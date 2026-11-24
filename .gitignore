@@ -78,3 +78,10 @@ logs/.scale_*.lock
 node_modules/
 cyclescope/frontend/dist/
 cyclescope/data/jobs/
+
+# Machine-specific HiPerGator settings
+cyclescope/hipergator.local.json
+.venv-hpg/
+
+# Derived display-order timestamp cache for uncalibrated interaction analysis
+**/interaction_frame_times.json

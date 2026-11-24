@@ -1,0 +1,1059 @@
+{
+  "jobs": [
+    {
+      "job_id": "11c8f6e6cd",
+      "video": "Pleasant Hill \u00b7 2019-11-12 00:00:00 \u00b7 1 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107900,
+      "actual_pts": 107900,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 11,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "no_predicted_collision": 4,
+        "insufficient_data": 6,
+        "calculated": 1
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 10,
+        "calculated": 1
+      },
+      "rejected_observations": 62,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "13c0d9a70f",
+      "video": "Pleasant Hill noon-hour pilot 2019-11-12.mp4",
+      "fps": 29.97,
+      "declared_frames": 107870,
+      "actual_pts": 107870,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 125,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 118,
+        "no_predicted_collision": 7
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 124,
+        "calculated": 1
+      },
+      "rejected_observations": 186,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "159ae3948b",
+      "video": "Pleasant Hill \u00b7 2019-11-12 13:00:00 \u00b7 1 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107855,
+      "actual_pts": 107855,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 137,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 129,
+        "no_predicted_collision": 8
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 136,
+        "calculated": 1
+      },
+      "rejected_observations": 120,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "16f2efafd3",
+      "video": "Pleasant Hill \u00b7 2019-11-12 08:00:00 \u00b7 6 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107880,
+      "actual_pts": 107880,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 692,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 621,
+        "no_predicted_collision": 69,
+        "calculated": 2
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 670,
+        "calculated": 16,
+        "insufficient_data": 6
+      },
+      "rejected_observations": 3965,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "3b65fdaa22",
+      "video": "Pleasant Hill \u00b7 2019-11-12 01:00:00 \u00b7 1 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107876,
+      "actual_pts": 107876,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 19,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "no_predicted_collision": 6,
+        "insufficient_data": 13
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 18,
+        "calculated": 1
+      },
+      "rejected_observations": 149,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "3ee3c416cb",
+      "video": "Pleasant Hill \u00b7 2019-11-12 21:00:00 \u00b7 1 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107876,
+      "actual_pts": 107876,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 52,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 48,
+        "no_predicted_collision": 3,
+        "calculated": 1
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 51,
+        "calculated": 1
+      },
+      "rejected_observations": 183,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "54b848d73d",
+      "video": "Pleasant Hill \u00b7 2019-11-12 16:00:00 \u00b7 15 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107873,
+      "actual_pts": 107873,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 4511,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 4133,
+        "no_predicted_collision": 333,
+        "calculated": 45
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 4302,
+        "calculated": 126,
+        "insufficient_data": 83
+      },
+      "output_truncated": true,
+      "rejected_observations": 5531,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "5688d75391",
+      "video": "Pleasant Hill \u00b7 2019-11-12 06:00:00 \u00b7 2 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107873,
+      "actual_pts": 107873,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 74,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 73,
+        "no_predicted_collision": 1
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 74
+      },
+      "rejected_observations": 59,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "5e5fd6466d",
+      "video": "Pleasant Hill \u00b7 2019-11-12 07:00:00 \u00b7 6 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107868,
+      "actual_pts": 107868,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 439,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 415,
+        "no_predicted_collision": 21,
+        "calculated": 3
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 431,
+        "calculated": 8
+      },
+      "rejected_observations": 513,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "85aedb7b01",
+      "video": "Pleasant Hill \u00b7 2019-11-12 15:00:00 \u00b7 3 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107842,
+      "actual_pts": 107842,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 572,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "no_predicted_collision": 66,
+        "insufficient_data": 498,
+        "calculated": 8
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 564,
+        "calculated": 7,
+        "insufficient_data": 1
+      },
+      "rejected_observations": 970,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "a5ae4ba78a",
+      "video": "Pleasant Hill \u00b7 2019-11-12 14:00:00 \u00b7 4 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107848,
+      "actual_pts": 107848,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 447,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 422,
+        "no_predicted_collision": 24,
+        "calculated": 1
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 439,
+        "insufficient_data": 2,
+        "calculated": 6
+      },
+      "rejected_observations": 422,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "d01631903d",
+      "video": "Pleasant Hill \u00b7 2019-11-12 17:00:00 \u00b7 3 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107851,
+      "actual_pts": 107851,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 1070,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 906,
+        "no_predicted_collision": 144,
+        "calculated": 20
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 1006,
+        "calculated": 41,
+        "insufficient_data": 23
+      },
+      "rejected_observations": 786,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "f3c566b1c6",
+      "video": "Pleasant Hill \u00b7 2019-11-12 10:00:00 \u00b7 1 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107848,
+      "actual_pts": 107848,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 389,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 374,
+        "no_predicted_collision": 13,
+        "calculated": 2
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 384,
+        "insufficient_data": 3,
+        "calculated": 2
+      },
+      "rejected_observations": 3274,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    },
+    {
+      "job_id": "fb2a07a08f",
+      "video": "Pleasant Hill \u00b7 2019-11-12 09:00:00 \u00b7 10 study cyclists",
+      "fps": 29.97,
+      "declared_frames": 107882,
+      "actual_pts": 107882,
+      "pts_interval_median_s": 0.03336699999999837,
+      "pts_interval_min_s": 0.033365999999659834,
+      "pts_interval_max_s": 0.033378000000084285,
+      "zone_polygon_px": [
+        [
+          290.74261474609375,
+          0.0
+        ],
+        [
+          471.6644592285156,
+          0.0
+        ],
+        [
+          638.1148681640625,
+          480.0
+        ],
+        [
+          23.133909225463867,
+          480.0
+        ]
+      ],
+      "zone_area_px2": 191016.67282104492,
+      "mode": "pixel_approximate",
+      "status": "evaluated",
+      "zone": {
+        "polygon_px": [
+          [
+            290.74261474609375,
+            0.0
+          ],
+          [
+            471.6644592285156,
+            0.0
+          ],
+          [
+            638.1148681640625,
+            480.0
+          ],
+          [
+            23.133909225463867,
+            480.0
+          ]
+        ],
+        "gate_id": "pleasant_1795061114281",
+        "reference_distance_feet": 25.0,
+        "definition": "Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion."
+      },
+      "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+      "horizon_s": 5.0,
+      "maximum_observation_gap_s": 0.2,
+      "pet_search_window_s": 10.0,
+      "prediction_zone_sampling_s": 0.05,
+      "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+      "timestamp_source": "video_presentation_timestamps_in_display_order",
+      "pairs_evaluated": 1393,
+      "cell_size_px": 8.0,
+      "ttc_status_counts": {
+        "insufficient_data": 1249,
+        "no_predicted_collision": 139,
+        "calculated": 5
+      },
+      "pet_status_counts": {
+        "no_shared_occupancy": 1370,
+        "insufficient_data": 7,
+        "calculated": 16
+      },
+      "rejected_observations": 7903,
+      "reason": "Pixel comparisons completed; inspect each TTC/PET status separately."
+    }
+  ],
+  "pairs": 9931,
+  "ttc_statuses": {
+    "no_predicted_collision": 838,
+    "insufficient_data": 9005,
+    "calculated": 88
+  },
+  "pet_statuses": {
+    "no_shared_occupancy": 9579,
+    "calculated": 227,
+    "insufficient_data": 125
+  },
+  "no_spatial_shared_cells": 9501,
+  "no_simultaneous_observed_frames": 7988,
+  "no_temporal_overlap": 7623,
+  "failed_pairs": 9867,
+  "scope": "All production-selected comparisons across 14 saved Pleasant Hill hour jobs, including comparisons beyond the 2,000-row UI display cap. No thresholds altered."
+}

@@ -107,3 +107,116 @@ scp rmathew1@hpg.rc.ufl.edu:/orange/xiangyan/rithika/vision/vision3/runs/detect/
 
 RT-DETR weights and the pretrained `microsoft/xclip-base-patch32` cache are separate.
 Model files, caches and local uploaded jobs are intentionally excluded from Git.
+
+## GPU processing from the Mac website
+
+This connection is now implemented. From the repository root on the Mac:
+
+```sh
+bash cyclescope/connect_hipergator.sh
+bash cyclescope/start.sh
+```
+
+Complete UF login/Duo in the first command. It creates a dedicated reusable SSH
+connection (`~/.ssh/cyclescope-%C`), without editing your SSH config or saving your
+password. If the API was already running before this update, restart its terminal.
+In **Analyze → Process videos using**, choose **HiPerGator GPU (Slurm)**, click
+**Check GPU connection**, select a short clip, then process it.
+
+The API transfers the selected MP4 only, an exact snapshot of the pipeline and its
+reference profile, and a request file to a unique directory under
+`/orange/xiangyan/rithika/vision/cyclescope_jobs`. Slurm requests one GPU, four CPUs,
+32 GB, two hours, partition `hpg-turin`, account/QOS `xiangyan`, based on the existing
+clearance launchers. Queue availability is not guaranteed. Change local settings
+by copying `cyclescope/hipergator.example.json` to
+`cyclescope/hipergator.local.json` (ignored by Git). `CYCLESCOPE_HPG_CONFIG` can
+select another file. The default Python is the existing cluster `yolo_env/bin/python`.
+No remote environment packages are automatically changed.
+
+Inference runs only inside the allocation and fails explicitly if CUDA is absent.
+The exact original scientific routines and detector settings are retained. The
+API displays the Slurm ID/phase, polls every 30 seconds, and downloads tracks plus
+CSV/JSON/log evidence to the local job folder. No frame-by-frame progress estimate
+is invented. You can cancel a submitted GPU job in its processing page.
+
+Remote identity and submission receipts survive API restarts and disconnected SSH
+responses. Retry a connection failure to recover the same job; retry a terminal
+Slurm failure starts a fresh remote attempt. Keep the Mac API running for automatic
+result download. If UF authentication expires, rerun the connection command.
+A remote job keeps running if your Mac disconnects. Jobs/outputs are retained on
+HiPerGator for diagnosis; deleting a local review does not delete remote files.
+Do not change settings or resubmit elsewhere to recover a connection failure.
+
+A successful connection check verifies Slurm commands and Python/weight paths, not
+CUDA or every Python package. Those are checked when the GPU worker runs. If a
+package fails, inspect the job's `hipergator-slurm.log`; use a separate compatible
+environment rather than altering the shared research environment blindly.
+
+## Fallback: run the entire website on an allocated HiPerGator node
+
+The frontend can be built on the Mac and served by the API as a single-port app.
+Moving only the frontend does not accelerate inference; this fallback runs the
+API and local processing on the GPU node too. This is a temporary allocated
+session, not permanent public hosting. The app stops when its Slurm allocation ends.
+
+On your Mac, from the repository root:
+
+```sh
+(cd cyclescope/frontend && npm run build)
+cyclescope/.venv/bin/python cyclescope/scripts/hosting_bundle.py
+scp /tmp/cyclescope-hosting.zip rmathew1@hpg.rc.ufl.edu:/orange/xiangyan/rithika/cyclescope-hosting.zip
+ssh rmathew1@hpg.rc.ufl.edu
+```
+
+Then on HiPerGator (separate app folder; preserves the original research checkout):
+
+```sh
+mkdir -p /orange/xiangyan/rithika/cyclescope_app
+cd /orange/xiangyan/rithika/cyclescope_app
+/orange/xiangyan/rithika/vision/yolo_env/bin/python -m zipfile -e /orange/xiangyan/rithika/cyclescope-hosting.zip .
+/orange/xiangyan/rithika/vision/yolo_env/bin/python -m venv --system-site-packages cyclescope/.venv-hpg
+cyclescope/.venv-hpg/bin/python -m pip install -r cyclescope/requirements.txt
+sbatch cyclescope/host_hipergator.slurm
+```
+
+The private environment inherits existing cluster Torch; CUDA is checked inside the
+job. If inherited Torch is incompatible with the assigned GPU, use the compatible
+cluster environment for that GPU rather than assuming a CPU wheel will work.
+Use `squeue -u rmathew1` to see when the allocation starts. Read
+`cyclescope-web-JOBID.log` using the numeric ID printed by `sbatch`; it prints the
+actual compute-node name and complete tunnel command. In another Mac terminal,
+run that printed `ssh -N -L 18000:NODE:8000 rmathew1@hpg.rc.ufl.edu` command, then
+open **http://localhost:18000**. Port 18000 avoids your local frontend/API ports.
+Choose **This computer (local)** in this hosted app: the computer is now the
+allocated GPU node. Do not select nested HiPerGator submission from inside it.
+Stop with `scancel JOBID` when finished. Saved reviews persist in the app folder.
+
+UF references: [SSH multiplexing](https://docs.rc.ufl.edu/access/ssh_multiplexing/),
+[GPU access](https://docs.rc.ufl.edu/scheduler/gpu_access/), and
+[Slurm scheduling](https://docs.rc.ufl.edu/quickstart/scheduling/).
+
+### Monitoring and retained files
+
+Keep the Mac API running to monitor remote jobs. Restarting it resumes saved remote
+submissions. An expired SSH connection can be renewed with the connection helper.
+Local deletion does not delete `/orange/xiangyan/rithika/vision/cyclescope_jobs/`
+folders; those retain the clip, exact code snapshot and logs for reproducibility.
+Failed jobs expose the tail of their Slurm log. If remote Python dependencies are
+incompatible, use a separate GPU-compatible environment and point the local
+`hipergator.local.json` `python` field to its absolute Python executable; do not
+modify a shared working research environment just to satisfy this app.
+
+### Verification boundary
+
+The Mac tests cover selected-clip dispatch, SSH/Slurm command generation, submission
+receipts, reconnect/restart behavior, GPU-only enforcement, result import and UI
+selection/status/cancellation. An extracted hosting archive was booted locally and
+served the frontend, all 180 dashboard entries and guide sources on one port.
+After UF login on November 17, real Slurm job **51705165** completed on an
+**NVIDIA L4**. All 36 frames were processed and four tracks downloaded successfully.
+`GPU_SMOKE_TEST.json` records the result. Pipeline-reported timing was 51.2 s versus
+the prior CPU 411.1 s, but full remote wall time was 515.9 s; cold shared-filesystem
+imports/startup contributed substantial overhead. The cluster and Mac dependencies
+differ, and this is not a controlled pure-device or long-video throughput benchmark.
+No physical measurement accuracy is established. The result is available in the
+local Video library as **GPU connection test — 36 frames**.

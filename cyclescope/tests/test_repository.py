@@ -65,8 +65,6 @@ class RepositoryTests(unittest.TestCase):
                 for invalid in ('..','../123456abcd','/tmp','123'):
                     with self.assertRaises(HTTPException): main.jdir(invalid)
                 updated['status']='processing';main.save(jid,updated)
-                with self.assertRaises(HTTPException):main.delete_job(jid)
-                updated['status']='ready';main.save(jid,updated)
                 main.delete_job(jid)
                 self.assertFalse((main.DATA/jid).exists())
             finally:main.DATA=original

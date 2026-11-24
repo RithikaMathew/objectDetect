@@ -1,0 +1,14 @@
+{
+  "seed": 20261118,
+  "permutations": 20000,
+  "reference_bootstrap_draws": 20000,
+  "long_window_s": 30,
+  "near_zero_mph": 1,
+  "session": "primary",
+  "non_transit_rule": "automatic duration >= long_window_s AND mph <= near_zero_mph; sensitivity flag, not a deletion",
+  "measured_distance_uncertainty": "Preserved after measurement; unknown remains unknown",
+  "source_run": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T025816Z_ed4845da",
+  "facility_inventory": "/Users/rithika/Desktop/objectDetect/reports/timing_lines/facility_media/20261119T015055Z_66da144e",
+  "scale_correction": false,
+  "inference": false
+}

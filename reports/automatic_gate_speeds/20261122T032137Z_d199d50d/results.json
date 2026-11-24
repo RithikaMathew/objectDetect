@@ -1,0 +1,1911 @@
+{
+  "saved": "2026-11-22T03:21:42.095619+00:00",
+  "method": "finite line intersection of consecutive uncoasted box-bottom-center observations; fps timing; 25 ft assumed workbook separation",
+  "primary_eligible": false,
+  "gate_registry_sha256": "2c62f96846eb61baaddce2c794d0f6d0dec4781cf9195bcfa037f3e4fde53788",
+  "jobs": [
+    {
+      "job_id": "11c8f6e6cd",
+      "name": "Pleasant Hill \u00b7 2019-11-12 00:00:00 \u00b7 1 study cyclists",
+      "state_sha256": "84a5be8548030b19c865295ad22dde3427464ff9c01b7a7f67a9b8dc789f15f0",
+      "active_cyclist_tracks": 1,
+      "estimated_tracks": 1,
+      "speeds": {
+        "1": {
+          "median_mph": 6.861838604368494,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.484094355498655,
+          "crossings": [
+            {
+              "frame": 53085.23614294372,
+              "bracket": [
+                53085,
+                53086
+              ],
+              "time_s": 1771.2791505820396
+            },
+            {
+              "frame": 53159.68445077802,
+              "bracket": [
+                53159,
+                53160
+              ],
+              "time_s": 1773.7632449375383
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            6.68232282962455,
+            7.051265764491074
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "job_id": "13c0d9a70f",
+      "name": "Pleasant Hill noon-hour pilot 2019-11-12.mp4",
+      "state_sha256": "bb338eeffda980351e75a24d968620cb98ddfb024845014cdcbba817009b2b61",
+      "active_cyclist_tracks": 2,
+      "estimated_tracks": 1,
+      "speeds": {
+        "5": {
+          "median_mph": 8.351478895122538,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.0410103120070744,
+          "crossings": [
+            {
+              "frame": 105292.44173355754,
+              "bracket": [
+                105292,
+                105293
+              ],
+              "time_s": 3513.261319104356
+            },
+            {
+              "frame": 105353.6108126084,
+              "bracket": [
+                105353,
+                105354
+              ],
+              "time_s": 3515.302329416363
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            8.087062220996277,
+            8.633770897265919
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "6": "Multiple line crossings; needs review"
+      }
+    },
+    {
+      "job_id": "159ae3948b",
+      "name": "Pleasant Hill \u00b7 2019-11-12 13:00:00 \u00b7 1 study cyclists",
+      "state_sha256": "2dff66cba6c10aea212524e934a5d51d4da13a60d99ae5c0851b6ace2d2322d3",
+      "active_cyclist_tracks": 1,
+      "estimated_tracks": 1,
+      "speeds": {
+        "1": {
+          "median_mph": 5.312180738487343,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 3.208748983625185,
+          "crossings": [
+            {
+              "frame": 4144.711025581923,
+              "bracket": [
+                4144,
+                4145
+              ],
+              "time_s": 138.2953295155797
+            },
+            {
+              "frame": 4240.87723262117,
+              "bracket": [
+                4240,
+                4241
+              ],
+              "time_s": 141.5040784992049
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            5.203952440813307,
+            5.425006366820728
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "job_id": "16f2efafd3",
+      "name": "Pleasant Hill \u00b7 2019-11-12 08:00:00 \u00b7 6 study cyclists",
+      "state_sha256": "b0c8e356e5ec0f7e4a288bd4b7379ffdf907800e46603eb609368a7f3cf67ed3",
+      "active_cyclist_tracks": 7,
+      "estimated_tracks": 2,
+      "speeds": {
+        "10": {
+          "median_mph": 8.893013207044978,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.9167243035185493,
+          "crossings": [
+            {
+              "frame": 72375.85253828211,
+              "bracket": [
+                72375,
+                72376
+              ],
+              "time_s": 2414.943361304041
+            },
+            {
+              "frame": 72318.40831090565,
+              "bracket": [
+                72318,
+                72319
+              ],
+              "time_s": 2413.0266370005224
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            8.593807931796738,
+            9.21380451852503
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "11": {
+          "median_mph": 9.286207194566915,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.8355668991994207,
+          "crossings": [
+            {
+              "frame": 72426.63518697854,
+              "bracket": [
+                72426,
+                72427
+              ],
+              "time_s": 2416.637810709995
+            },
+            {
+              "frame": 72371.62324700954,
+              "bracket": [
+                72371,
+                72372
+              ],
+              "time_s": 2414.8022438107955
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            8.960443601901408,
+            9.636551181223359
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "8": "No complete pair of observed yellow-line crossings",
+        "12": "No complete pair of observed yellow-line crossings",
+        "45": "No complete pair of observed yellow-line crossings",
+        "4562": "No complete pair of observed yellow-line crossings",
+        "4563": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "3b65fdaa22",
+      "name": "Pleasant Hill \u00b7 2019-11-12 01:00:00 \u00b7 1 study cyclists",
+      "state_sha256": "fffb6c10e24bd4b25af4ad5dbd3ab43c68f2f9073b8256e091cf25d937085afa",
+      "active_cyclist_tracks": 1,
+      "estimated_tracks": 0,
+      "speeds": {},
+      "unavailable": {
+        "1": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "3ee3c416cb",
+      "name": "Pleasant Hill \u00b7 2019-11-12 21:00:00 \u00b7 1 study cyclists",
+      "state_sha256": "fa068d6b93eb59f209e463287241992ef21175f3c255e5ecc5a85d0060cf5d86",
+      "active_cyclist_tracks": 1,
+      "estimated_tracks": 1,
+      "speeds": {
+        "1": {
+          "median_mph": 12.050131018652376,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.4145451629588024,
+          "crossings": [
+            {
+              "frame": 67829.86765905407,
+              "bracket": [
+                67829,
+                67830
+              ],
+              "time_s": 2263.2588474826184
+            },
+            {
+              "frame": 67872.26157758795,
+              "bracket": [
+                67872,
+                67873
+              ],
+              "time_s": 2264.673392645577
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            11.507257966819505,
+            12.646761969846025
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {}
+    },
+    {
+      "job_id": "54b848d73d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 16:00:00 \u00b7 15 study cyclists",
+      "state_sha256": "a46c6956e4702f0287293847ea9be8d57b185f57a3d50d3b8befc10973401cca",
+      "active_cyclist_tracks": 35,
+      "estimated_tracks": 11,
+      "speeds": {
+        "4": {
+          "median_mph": 12.565368080328183,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.3565423978419062,
+          "crossings": [
+            {
+              "frame": 11371.556229604243,
+              "bracket": [
+                11371,
+                11372
+              ],
+              "time_s": 379.4313056257672
+            },
+            {
+              "frame": 11412.211805267565,
+              "bracket": [
+                11412,
+                11413
+              ],
+              "time_s": 380.7878480236091
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            11.97621330349404,
+            13.215487389882316
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "16": {
+          "median_mph": 6.113398460746693,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.7882125882847504,
+          "crossings": [
+            {
+              "frame": 55087.86047096803,
+              "bracket": [
+                55087,
+                55088
+              ],
+              "time_s": 1838.1001158147492
+            },
+            {
+              "frame": 55171.423202238926,
+              "bracket": [
+                55171,
+                55172
+              ],
+              "time_s": 1840.888328403034
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            5.970499832571968,
+            6.263305124378205
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "20": {
+          "median_mph": 5.72911761229925,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.975232086152573,
+          "crossings": [
+            {
+              "frame": 56411.9500180979,
+              "bracket": [
+                56411,
+                56412
+              ],
+              "time_s": 1882.280614551148
+            },
+            {
+              "frame": 56501.11772371989,
+              "bracket": [
+                56501,
+                56502
+              ],
+              "time_s": 1885.2558466373005
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            5.603434563171003,
+            5.860568074862618
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "24": {
+          "median_mph": 6.783543436546731,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.512765592923188,
+          "crossings": [
+            {
+              "frame": 58537.16231888853,
+              "bracket": [
+                58537,
+                58538
+              ],
+              "time_s": 1953.1919358988498
+            },
+            {
+              "frame": 58612.469903708436,
+              "bracket": [
+                58612,
+                58613
+              ],
+              "time_s": 1955.704701491773
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            6.608048536470643,
+            6.968614147939326
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "28": {
+          "median_mph": 8.362950704083206,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.0382105728701845,
+          "crossings": [
+            {
+              "frame": 59818.88378568378,
+              "bracket": [
+                59818,
+                59819
+              ],
+              "time_s": 1995.9587516077338
+            },
+            {
+              "frame": 59879.9689565527,
+              "bracket": [
+                59879,
+                59880
+              ],
+              "time_s": 1997.996962180604
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            8.097818642494278,
+            8.646031909776475
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "31": {
+          "median_mph": 7.547705294934156,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.258362492888409,
+          "crossings": [
+            {
+              "frame": 60589.98666444302,
+              "bracket": [
+                60589,
+                60590
+              ],
+              "time_s": 2021.6879100581589
+            },
+            {
+              "frame": 60657.669788354884,
+              "bracket": [
+                60657,
+                60658
+              ],
+              "time_s": 2023.9462725510473
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            7.331075934158644,
+            7.777527046562831
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "32": {
+          "median_mph": 9.749945781497825,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.7482614701100374,
+          "crossings": [
+            {
+              "frame": 60897.50300473051,
+              "bracket": [
+                60897,
+                60898
+              ],
+              "time_s": 2031.9487155398904
+            },
+            {
+              "frame": 60949.89840098971,
+              "bracket": [
+                60949,
+                60950
+              ],
+              "time_s": 2033.6969770100004
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            9.391461554816631,
+            10.136883736359856
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "34": {
+          "median_mph": 9.215248027425032,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.8497011143624604,
+          "crossings": [
+            {
+              "frame": 60977.71562453724,
+              "bracket": [
+                60977,
+                60978
+              ],
+              "time_s": 2034.625145963872
+            },
+            {
+              "frame": 61033.15116693469,
+              "bracket": [
+                61033,
+                61034
+              ],
+              "time_s": 2036.4748470782345
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            8.89435794289663,
+            9.56015883450111
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "35": {
+          "median_mph": 8.565491940551595,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.9900146615930225,
+          "crossings": [
+            {
+              "frame": 60985.61903987572,
+              "bracket": [
+                60985,
+                60986
+              ],
+              "time_s": 2034.88885685271
+            },
+            {
+              "frame": 61045.25977928366,
+              "bracket": [
+                61045,
+                61046
+              ],
+              "time_s": 2036.878871514303
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            8.28757535412441,
+            8.862694649209816
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "45": {
+          "median_mph": 3.3146407982258173,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 5.14247412708437,
+          "crossings": [
+            {
+              "frame": 64553.60707188928,
+              "bracket": [
+                64553,
+                64554
+              ],
+              "time_s": 2153.940843239549
+            },
+            {
+              "frame": 64707.727021478,
+              "bracket": [
+                64707,
+                64708
+              ],
+              "time_s": 2159.0833173666333
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            3.272178053304903,
+            3.3582201026784877
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "65": {
+          "median_mph": 3.7879799692062996,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 4.499879799793689,
+          "crossings": [
+            {
+              "frame": 72972.68900509927,
+              "bracket": [
+                72972,
+                72973
+              ],
+              "time_s": 2434.8578246613038
+            },
+            {
+              "frame": 73107.55040269908,
+              "bracket": [
+                73107,
+                73108
+              ],
+              "time_s": 2439.3577044610975
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            3.732624989122252,
+            3.8450014974701494
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "1": "No complete pair of observed yellow-line crossings",
+        "2": "No complete pair of observed yellow-line crossings",
+        "5": "No complete pair of observed yellow-line crossings",
+        "13": "No complete pair of observed yellow-line crossings",
+        "14": "No complete pair of observed yellow-line crossings",
+        "17": "No complete pair of observed yellow-line crossings",
+        "19": "Multiple line crossings; needs review",
+        "21": "No complete pair of observed yellow-line crossings",
+        "22": "No complete pair of observed yellow-line crossings",
+        "23": "No complete pair of observed yellow-line crossings",
+        "26": "Multiple line crossings; needs review",
+        "27": "No complete pair of observed yellow-line crossings",
+        "29": "Multiple line crossings; needs review",
+        "37": "No complete pair of observed yellow-line crossings",
+        "39": "No complete pair of observed yellow-line crossings",
+        "40": "No complete pair of observed yellow-line crossings",
+        "43": "No complete pair of observed yellow-line crossings",
+        "44": "No complete pair of observed yellow-line crossings",
+        "46": "No complete pair of observed yellow-line crossings",
+        "47": "No complete pair of observed yellow-line crossings",
+        "49": "Multiple line crossings; needs review",
+        "56": "Multiple line crossings; needs review",
+        "60": "No complete pair of observed yellow-line crossings",
+        "71": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "5688d75391",
+      "name": "Pleasant Hill \u00b7 2019-11-12 06:00:00 \u00b7 2 study cyclists",
+      "state_sha256": "990706af75c2e15a479a2f09bd7984701097f524e4e5dabaad77161a073d4dc7",
+      "active_cyclist_tracks": 2,
+      "estimated_tracks": 1,
+      "speeds": {
+        "4": {
+          "median_mph": 15.272757330236844,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.1160692320900125,
+          "crossings": [
+            {
+              "frame": 101249.87029332457,
+              "bracket": [
+                101249,
+                101250
+              ],
+              "time_s": 3378.374050494647
+            },
+            {
+              "frame": 101283.3188882103,
+              "bracket": [
+                101283,
+                101284
+              ],
+              "time_s": 3379.490119726737
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            14.411072550940744,
+            16.24404125473188
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "2": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "5e5fd6466d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 07:00:00 \u00b7 6 study cyclists",
+      "state_sha256": "eba1ab0d0c97df4278b41d5216208a288ac4ac7f4a1759041035ad058bb50673",
+      "active_cyclist_tracks": 6,
+      "estimated_tracks": 5,
+      "speeds": {
+        "2": {
+          "median_mph": 19.769429039609836,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 0.8622127888115756,
+          "crossings": [
+            {
+              "frame": 23152.968347812544,
+              "bracket": [
+                23152,
+                23153
+              ],
+              "time_s": 772.538149743495
+            },
+            {
+              "frame": 23127.12783053186,
+              "bracket": [
+                23127,
+                23128
+              ],
+              "time_s": 771.6759369546834
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            18.349237824030173,
+            21.427902201652195
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "6": {
+          "median_mph": 9.430115587582153,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.8075552083264483,
+          "crossings": [
+            {
+              "frame": 45191.250669788744,
+              "bracket": [
+                45191,
+                45192
+              ],
+              "time_s": 1507.882905231523
+            },
+            {
+              "frame": 45245.423099382286,
+              "bracket": [
+                45245,
+                45246
+              ],
+              "time_s": 1509.6904604398494
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            9.094359571478977,
+            9.791613630170882
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "8": {
+          "median_mph": 12.47904839119944,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.3659258311295162,
+          "crossings": [
+            {
+              "frame": 54604.91552749567,
+              "bracket": [
+                54604,
+                54605
+              ],
+              "time_s": 1821.9858367532756
+            },
+            {
+              "frame": 54645.85232465462,
+              "bracket": [
+                54645,
+                54646
+              ],
+              "time_s": 1823.3517625844052
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            11.89777315797689,
+            13.120038369920916
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "10": {
+          "median_mph": 6.406317105841444,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.660726009006339,
+          "crossings": [
+            {
+              "frame": 77836.91633526079,
+              "bracket": [
+                77836,
+                77837
+              ],
+              "time_s": 2597.161038880907
+            },
+            {
+              "frame": 77916.6582937507,
+              "bracket": [
+                77916,
+                77917
+              ],
+              "time_s": 2599.8217648899135
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            6.249572216822631,
+            6.571126874730198
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "11": {
+          "median_mph": 13.163298359237826,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.2949227526619325,
+          "crossings": [
+            {
+              "frame": 102496.97089849708,
+              "bracket": [
+                102496,
+                102497
+              ],
+              "time_s": 3419.985682298868
+            },
+            {
+              "frame": 102458.1620635998,
+              "bracket": [
+                102458,
+                102459
+              ],
+              "time_s": 3418.690759546206
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            12.51817833106884,
+            13.878523298900951
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "5": "Multiple line crossings; needs review"
+      }
+    },
+    {
+      "job_id": "85aedb7b01",
+      "name": "Pleasant Hill \u00b7 2019-11-12 15:00:00 \u00b7 3 study cyclists",
+      "state_sha256": "5165fa438d88e1210847056988c07cb73a4976387fd64617f29e95ca86adada1",
+      "active_cyclist_tracks": 9,
+      "estimated_tracks": 2,
+      "speeds": {
+        "9": {
+          "median_mph": 6.0171576990022775,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.8328083454221087,
+          "crossings": [
+            {
+              "frame": 42441.39498432981,
+              "bracket": [
+                42441,
+                42442
+              ],
+              "time_s": 1416.1292954397668
+            },
+            {
+              "frame": 42526.29425044211,
+              "bracket": [
+                42526,
+                42527
+              ],
+              "time_s": 1418.962103785189
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            5.8786718873677755,
+            6.162325635491632
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "10": {
+          "median_mph": 7.902024066722223,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.1570998014594807,
+          "crossings": [
+            {
+              "frame": 44409.827849621026,
+              "bracket": [
+                44409,
+                44410
+              ],
+              "time_s": 1481.8094043917592
+            },
+            {
+              "frame": 44474.476130670766,
+              "bracket": [
+                44474,
+                44475
+              ],
+              "time_s": 1483.9665041932187
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            7.664897949071122,
+            8.154290335941909
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "1": "No complete pair of observed yellow-line crossings",
+        "5": "No complete pair of observed yellow-line crossings",
+        "8": "No complete pair of observed yellow-line crossings",
+        "11": "No complete pair of observed yellow-line crossings",
+        "15": "No complete pair of observed yellow-line crossings",
+        "19": "No complete pair of observed yellow-line crossings",
+        "20": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "a5ae4ba78a",
+      "name": "Pleasant Hill \u00b7 2019-11-12 14:00:00 \u00b7 4 study cyclists",
+      "state_sha256": "aa148bc3428af18427889232cbcdc5a5943baa53c356f7aa58bbd0240fc0ac6d",
+      "active_cyclist_tracks": 8,
+      "estimated_tracks": 4,
+      "speeds": {
+        "2": {
+          "median_mph": 13.390157446802561,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.2729838773871052,
+          "crossings": [
+            {
+              "frame": 20877.659612826115,
+              "bracket": [
+                20877,
+                20878
+              ],
+              "time_s": 696.6186056999038
+            },
+            {
+              "frame": 20839.508286020824,
+              "bracket": [
+                20839,
+                20840
+              ],
+              "time_s": 695.3456218225167
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            12.723172890514478,
+            14.1309411817355
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "7": {
+          "median_mph": 16.39332539458172,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.0397801626684213,
+          "crossings": [
+            {
+              "frame": 55306.272991298545,
+              "bracket": [
+                55306,
+                55307
+              ],
+              "time_s": 1845.387820864149
+            },
+            {
+              "frame": 55275.11077982337,
+              "bracket": [
+                55275,
+                55276
+              ],
+              "time_s": 1844.3480407014806
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            15.404650353602936,
+            17.517610869881718
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "9": {
+          "median_mph": 17.397597162636092,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 0.9797591234071206,
+          "crossings": [
+            {
+              "frame": 55401.022220760125,
+              "bracket": [
+                55401,
+                55402
+              ],
+              "time_s": 1848.5492899819862
+            },
+            {
+              "frame": 55371.658839831616,
+              "bracket": [
+                55371,
+                55372
+              ],
+              "time_s": 1847.5695308585791
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            16.28817613418947,
+            18.669194207466806
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "13": {
+          "median_mph": 12.010162328454742,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.4192526361671298,
+          "crossings": [
+            {
+              "frame": 102710.34800200815,
+              "bracket": [
+                102710,
+                102711
+              ],
+              "time_s": 3427.1053721057106
+            },
+            {
+              "frame": 102667.81300050221,
+              "bracket": [
+                102667,
+                102668
+              ],
+              "time_s": 3425.6861194695434
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            11.470803984575225,
+            12.602744634228092
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "3": "No complete pair of observed yellow-line crossings",
+        "6": "No complete pair of observed yellow-line crossings",
+        "11": "No complete pair of observed yellow-line crossings",
+        "14": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "d01631903d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 17:00:00 \u00b7 3 study cyclists",
+      "state_sha256": "e1a171ac49f5f4d7353789d6d7b94600f80bd0957180a3db09be083ee6c99d98",
+      "active_cyclist_tracks": 6,
+      "estimated_tracks": 3,
+      "speeds": {
+        "5": {
+          "median_mph": 7.652612124512906,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.2274034366454316,
+          "crossings": [
+            {
+              "frame": 18145.201420042777,
+              "bracket": [
+                18145,
+                18146
+              ],
+              "time_s": 605.4454928275868
+            },
+            {
+              "frame": 18211.95670103904,
+              "bracket": [
+                18211,
+                18212
+              ],
+              "time_s": 607.6728962642322
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            7.430007780130146,
+            7.888966967138156
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "6": {
+          "median_mph": 8.058437987294084,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.115230590882561,
+          "crossings": [
+            {
+              "frame": 18151.72491188603,
+              "bracket": [
+                18151,
+                18152
+              ],
+              "time_s": 605.6631602230908
+            },
+            {
+              "frame": 18215.118372694782,
+              "bracket": [
+                18215,
+                18216
+              ],
+              "time_s": 607.7783908139734
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            7.811977931880845,
+            8.320955782549099
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "16": {
+          "median_mph": 9.444725152241697,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.8047591931681382,
+          "crossings": [
+            {
+              "frame": 94561.90861704307,
+              "bracket": [
+                94561,
+                94562
+              ],
+              "time_s": 3155.2188394075097
+            },
+            {
+              "frame": 94507.81998402381,
+              "bracket": [
+                94507,
+                94508
+              ],
+              "time_s": 3153.4140802143415
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            9.107946570064437,
+            9.807365697972719
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "3": "No complete pair of observed yellow-line crossings",
+        "8": "No complete pair of observed yellow-line crossings",
+        "12": "Multiple line crossings; needs review"
+      }
+    },
+    {
+      "job_id": "f3c566b1c6",
+      "name": "Pleasant Hill \u00b7 2019-11-12 10:00:00 \u00b7 1 study cyclists",
+      "state_sha256": "06154dc706a7c8826ca50c2a804ad305dbba1114e22aed279ebff39ace2c9db1",
+      "active_cyclist_tracks": 21,
+      "estimated_tracks": 0,
+      "speeds": {},
+      "unavailable": {
+        "6": "No complete pair of observed yellow-line crossings",
+        "11": "No complete pair of observed yellow-line crossings",
+        "12": "No complete pair of observed yellow-line crossings",
+        "13": "No complete pair of observed yellow-line crossings",
+        "14": "No complete pair of observed yellow-line crossings",
+        "15": "No complete pair of observed yellow-line crossings",
+        "16": "No complete pair of observed yellow-line crossings",
+        "17": "No complete pair of observed yellow-line crossings",
+        "18": "No complete pair of observed yellow-line crossings",
+        "19": "No complete pair of observed yellow-line crossings",
+        "21": "No complete pair of observed yellow-line crossings",
+        "22": "No complete pair of observed yellow-line crossings",
+        "23": "No complete pair of observed yellow-line crossings",
+        "25": "No complete pair of observed yellow-line crossings",
+        "26": "No complete pair of observed yellow-line crossings",
+        "30": "No complete pair of observed yellow-line crossings",
+        "32": "No complete pair of observed yellow-line crossings",
+        "33": "Multiple line crossings; needs review",
+        "34": "No complete pair of observed yellow-line crossings",
+        "36": "No complete pair of observed yellow-line crossings",
+        "37": "No complete pair of observed yellow-line crossings"
+      }
+    },
+    {
+      "job_id": "fb2a07a08f",
+      "name": "Pleasant Hill \u00b7 2019-11-12 09:00:00 \u00b7 10 study cyclists",
+      "state_sha256": "f35783194804e58444c8ad9e15234a7878c996e35268489cd92957b52576e9ae",
+      "active_cyclist_tracks": 19,
+      "estimated_tracks": 2,
+      "speeds": {
+        "4": {
+          "median_mph": 10.529713022232956,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 1.6187957363571002,
+          "crossings": [
+            {
+              "frame": 5661.662498033131,
+              "bracket": [
+                5661,
+                5662
+              ],
+              "time_s": 188.91099426203306
+            },
+            {
+              "frame": 5613.147189814508,
+              "bracket": [
+                5613,
+                5614
+              ],
+              "time_s": 187.29219852567596
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            10.112821058447956,
+            10.982454858221368
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        },
+        "33": {
+          "median_mph": 7.570869185357734,
+          "samples": null,
+          "source": "automatic_gate",
+          "status": "exploratory_assumed_distance",
+          "delta_s": 2.251452789386576,
+          "crossings": [
+            {
+              "frame": 21130.700884663765,
+              "bracket": [
+                21130,
+                21131
+              ],
+              "time_s": 705.0617579133723
+            },
+            {
+              "frame": 21063.22484456585,
+              "bracket": [
+                21063,
+                21064
+              ],
+              "time_s": 702.8103051239857
+            }
+          ],
+          "gate_id": "pleasant_1795061114281",
+          "distance_feet": 25.0,
+          "timing_bound_mph": [
+            7.352927311448751,
+            7.802125357051561
+          ],
+          "reference_point": "bounding_box_bottom_center",
+          "primary_eligible": false,
+          "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+          "provenance": {
+            "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+            "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+            "workbook": {
+              "status": "assumed_workbook_zone_equals_visible_lines",
+              "candidates_feet": [
+                25.0
+              ],
+              "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+              "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+              "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+              "feet": 25.0
+            },
+            "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+          }
+        }
+      },
+      "unavailable": {
+        "3": "No complete pair of observed yellow-line crossings",
+        "11": "No complete pair of observed yellow-line crossings",
+        "18": "No complete pair of observed yellow-line crossings",
+        "20": "No complete pair of observed yellow-line crossings",
+        "21": "No complete pair of observed yellow-line crossings",
+        "35": "No complete pair of observed yellow-line crossings",
+        "43": "No complete pair of observed yellow-line crossings",
+        "64": "No complete pair of observed yellow-line crossings",
+        "68": "No complete pair of observed yellow-line crossings",
+        "71": "No complete pair of observed yellow-line crossings",
+        "72": "No complete pair of observed yellow-line crossings",
+        "75": "No complete pair of observed yellow-line crossings",
+        "81": "No complete pair of observed yellow-line crossings",
+        "87": "No complete pair of observed yellow-line crossings",
+        "89": "No complete pair of observed yellow-line crossings",
+        "91": "No complete pair of observed yellow-line crossings",
+        "92": "Multiple line crossings; needs review"
+      }
+    }
+  ],
+  "total_jobs": 14,
+  "active_cyclist_tracks": 119,
+  "estimated_tracks": 34
+}

@@ -1,0 +1,11 @@
+{
+  "reason": "HiPerGator Slurm controller is DOWN; SSH works",
+  "accepted_jobs": 34,
+  "planned_jobs": 34,
+  "resume_command": "cyclescope/.venv/bin/python -m tools.queue_positive_cyclist_hours --resume reports/positive_cyclist_hours/20261120T045906Z_0182c87b",
+  "retries_completed": 3,
+  "last_error": "sbatch: Batch job submission failed: Unable to contact slurm controller (connect failure)",
+  "submission_process_stopped": true,
+  "resolved": true,
+  "resolved_by": "reports/positive_cyclist_hours/20261120T045906Z_0182c87b/_SUBMITTED"
+}

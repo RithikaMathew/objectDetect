@@ -1,0 +1,8 @@
+{
+  "stage": "C_geometry",
+  "status": "failed",
+  "reason": "Exact camera/image-ground match missing; no measured scale inferred or borrowed from unmatched site means",
+  "row_count": 0,
+  "timestamp": "2026-11-18T02:58:16.877092+00:00",
+  "code_sha256": "675dc7b2de8cbfdc787814512d0ece59d229a440342378c4248e97e2f18ec960"
+}

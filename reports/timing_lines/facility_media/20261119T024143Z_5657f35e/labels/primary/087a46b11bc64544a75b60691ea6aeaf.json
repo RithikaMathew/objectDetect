@@ -1,0 +1,39 @@
+{
+  "encounter_id": "s00_aloma_path_2019-10-30_124500__automatic_1",
+  "session": "primary",
+  "annotator": "Rithika",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "yes",
+  "actual_facility": "Path",
+  "facility_status": "matched",
+  "record_status": "complete",
+  "completion_requirements": [],
+  "review_coverage": "partial_or_unrecorded",
+  "completion_basis": "facility_selections",
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 37.60427093760427,
+      "x": 686.5,
+      "y": 282.8,
+      "frame": 1128,
+      "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+      "local_media": [
+        {
+          "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+          "excerpt_offset_s": 19.89110193760427
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:29:28.456921+00:00",
+  "id": "087a46b11bc64544a75b60691ea6aeaf"
+}

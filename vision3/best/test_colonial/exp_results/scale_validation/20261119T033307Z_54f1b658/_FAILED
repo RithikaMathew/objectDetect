@@ -1,0 +1,4 @@
+{
+  "stage": "facility_workbook",
+  "reason": "Prediction-limit comparison produced a NumPy int64 count unsupported by strict JSON; fixed and rerun in a new directory."
+}

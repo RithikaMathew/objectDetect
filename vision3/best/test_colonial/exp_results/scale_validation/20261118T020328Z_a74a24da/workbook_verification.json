@@ -1,0 +1,20 @@
+{
+  "sheets": [
+    "README",
+    "Run_Status",
+    "Manifest",
+    "Reconciliation",
+    "TimeBase",
+    "Scale",
+    "Speeds",
+    "Agreement_vs_Wilson",
+    "Association",
+    "Reference_Raw",
+    "Detection_Eval",
+    "Review_Assisted",
+    "Flags"
+  ],
+  "manifest_rows": 1,
+  "formula_errors": 0,
+  "incomplete": true
+}

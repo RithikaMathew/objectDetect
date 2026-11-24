@@ -764,7 +764,9 @@ def main():
     ap.add_argument("--static-min-sec", type=float, default=3.0)
     ap.add_argument("--motion-diag", action="store_true", help="E3: write unexplained-motion candidates (does not change counts)")
     ap.add_argument("--export-vehicle-trajectories", action="store_true", help="Save observed vehicle tracks for later conflict review; counting unchanged")
+    ap.add_argument("--raw-detections", default=None, help="Optional new JSONL file for pre-tracker detector boxes; default off")
     args = ap.parse_args()
+    raw_capture = open(args.raw_detections, "x") if args.raw_detections else None
     if args.tta and any(v <= 0 or v % 32 for v in args.tta_sizes):
         ap.error("--tta-sizes must be positive multiples of 32")
     if args.ped_min_sec is None:
@@ -1215,6 +1217,9 @@ def main():
         det_frame = maybe_enhance(frame, fi)
         xyxy, conf, cls = detect_all(det_frame, night_det_conf if is_night_frame(fi) else args.det_conf)
 
+        if raw_capture is not None:
+            raw_capture.write(json.dumps(dict(frame=fi-1, detections=[dict(box=b.tolist(), score=float(s), cls=names[int(c)]) for b,s,c in zip(xyxy,conf,cls)])) + "\n")
+            raw_capture.flush()
         for c_ in cls.tolist():
             det_hist[names[c_]] += 1
 
@@ -1422,6 +1427,8 @@ def main():
         if fi % 100 == 0:
             print(f"frame {fi}/{total if total > 0 else '?'}", flush=True)
 
+    if raw_capture is not None:
+        raw_capture.close()
     cap.release()
     if fi <= max(0, args.start_frame - 1):
         sys.exit("ERROR: read 0 frames from video")

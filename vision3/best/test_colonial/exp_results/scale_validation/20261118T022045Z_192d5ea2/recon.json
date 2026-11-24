@@ -1,0 +1,32 @@
+{
+  "machine": "Mac",
+  "python": "3.13.2 (v3.13.2:4f8bb3947cf, Feb  4 2025, 11:51:10) [Clang 15.0.0 (clang-1500.3.9.4)]",
+  "platform": "macOS-27.0-arm64-arm-64bit-Mach-O",
+  "root": "/Users/rithika/Desktop/objectDetect",
+  "model_exists": true,
+  "remote": {
+    "connected": true,
+    "message": "SSH and Slurm tools ready; Python and weights exist. CUDA/dependencies are checked inside the GPU job.",
+    "host": "hpg.rc.ufl.edu"
+  },
+  "model_sha256": "eeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff",
+  "remote_paths_and_slurm": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial\neeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff  ../../runs/detect/finetune_runs/rtdetr_v3/weights/best.pt\n#SBATCH --job-name=colonial_v19\n#SBATCH --partition=hpg-turin\n#SBATCH --account=xiangyan\n#SBATCH --qos=xiangyan\n#SBATCH --gpus=1\n#SBATCH --mem=32gb\n#SBATCH --time=04:00:00\n#SBATCH --output=logs/slurm_%x_%A_%a.log\n/apps/ffmpeg/4.3.1/bin/ffprobe\n/apps/ffmpeg/4.3.1/bin/ffmpeg",
+  "cluster_versions": {
+    "python": "3.10.8 | packaged by conda-forge | (main, Nov 22 2022, 08:23:14) [GCC 10.4.0]",
+    "packages": {
+      "torch": "2.13.0",
+      "ultralytics": "8.4.146",
+      "numpy": "2.2.6",
+      "supervision": "0.30.5",
+      "transformers": "5.17.0"
+    }
+  },
+  "evidence_reused_from": "vision3/best/test_colonial/exp_results/scale_validation/20261118T021433Z_ccce9753",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "openpyxl": "3.1.5"
+  },
+  "git_commit": "026553980467fd00d237a0b40c6ba286837b061e",
+  "source_worktree": "Uncommitted code changes included via recorded file hashes"
+}

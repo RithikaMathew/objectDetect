@@ -1,0 +1,29 @@
+{
+  "note": "Context sheets sampled at requested whole-second offsets; refined sheets at requested 0.2-second offsets. Images are diagnostic visual review evidence, not exact crossing labels. Full stills use requested short-clip offset 21 seconds.",
+  "hashes": {
+    "s06_edgewater_n_2019-09-18_120000_crossing_01.png": "b28a4e742f5462e0acfe1c51678c7f0256a92bbafe5f78ac916a7a45096a8d4e",
+    "s00_aloma_path_2019-10-30_124500_crossing_02_full.png": "0c2a11df2892d9c20beca7ef269cecbe8b01acfc7f743df4a1418d51874a059e",
+    "s06_edgewater_n_2019-09-18_120000_crossing_01_refine.png": "b842974c41f7576a75205cd7de1bbec8ec67f33c54a29d51dfa297baaf88f26f",
+    "s00_aloma_path_2019-10-30_123000_crossing_01_refine.png": "a3be938ee911791c8de37941a645e944182f4711262dc1ddd675aac13bec68f6",
+    "s08_pleasant_hill_path_2019-11-12_124500_crossing_01.png": "af803b381128b0afa42c9508d051774d1e26ab568e940b4e00a7cc12ad441a8c",
+    "s09_rinehart_path_2019-10-02_120000_crossing_01.png": "fe4704449d287dc4186ddd03b9787b8d8bc6d434b64ba487263103053407678e",
+    "s06_edgewater_n_2019-09-18_123000_crossing_01.png": "6d6dfcb4fe2ada93643cc50310cc646e11d7c5eca9130fcea9da59f790456f48",
+    "s00_aloma_path_2019-10-30_123000_crossing_01.png": "17581a8887c510b07e2b84720d4d5686c72117ab4fd72fd0656198610620b4c3",
+    "s00_aloma_path_2019-10-30_124500_crossing_01_refine.png": "b6d3f1f6701f2494617965125c543a175432d37218618bb22d39ec7688c87f4b",
+    "s06_edgewater_n_2019-09-18_124500_crossing_02_full.png": "0c83edabea6e24a8600fa590f1505786f731ca4348823b46a1036afa3334eaad",
+    "s00_aloma_path_2019-10-30_120000_crossing_01.png": "5ed3c64caa20efcd1779d95ae0d8a16bfe4c206e10a79f55158878fde586f230",
+    "s08_pleasant_hill_path_2019-11-12_124500_crossing_01_refine.png": "2a0246e0dfedee02d2c572dd5872d255c54f9b90c423e311a0a07c9e945cb796",
+    "s06_edgewater_n_2019-09-18_121500_crossing_02_refine.png": "84a6b48e4cc07857b8fd223a4d6f21bc3d3f34ec5521d4379934e326821cc796",
+    "s06_edgewater_n_2019-09-18_121500_crossing_01_refine.png": "f5a2673ea05f432ccc24f886be34f2551112d8285d528c9b4dee498feb31383e",
+    "s06_edgewater_n_2019-09-18_124500_crossing_02.png": "b55992b434f763b5a505cda0b8ff0d597432b46bda3fd7c9554d9f70b60b6a88",
+    "s00_aloma_path_2019-10-30_120000_crossing_01_refine.png": "87fddca7194b6eefd88374ff94038b7646b474c60a9e108c9d2f34622eaf5c5f",
+    "s06_edgewater_n_2019-09-18_124500_crossing_01.png": "cacaa0fbe80e8718cc29e81f14a29ac7ad78a31e8358b0b67f48bf1d9b7e64c5",
+    "s00_aloma_path_2019-10-30_124500_crossing_01.png": "939b1c516e49f76dabda81389b122f62baa8d2cde4f3e404b3f31071446cf982",
+    "s00_aloma_path_2019-10-30_124500_crossing_02.png": "f402d209d75d1b74b1305d66519d4a1cbbe6f9cea854ea98572678b26e62cbb2",
+    "s09_rinehart_path_2019-10-02_120000_crossing_01_refine.png": "3e0055055a993c7d7faf8c440725859b32a9c46a6ddf430bf3b0a7b46f775bc1",
+    "s06_edgewater_n_2019-09-18_121500_crossing_02.png": "4a4a054cfb31ad618fa33670792b495cc4889d30e09fcf11b1427d457304a2fa",
+    "s06_edgewater_n_2019-09-18_121500_crossing_01.png": "93e13fd60b3d473f8663c951bd979220f07a8f9c387c66397de3459bd126e92d",
+    "s06_edgewater_n_2019-09-18_123000_crossing_01_full.png": "2858e074dd338764dedb03f6cd9f9e61ce09925e56f44ac2379242027e0669f5",
+    "s06_edgewater_n_2019-09-18_124500_crossing_01_full.png": "4b0459c350b353ea44b752874f5cf8e3c4c096fa1548c31eca35ebc683e81957"
+  }
+}

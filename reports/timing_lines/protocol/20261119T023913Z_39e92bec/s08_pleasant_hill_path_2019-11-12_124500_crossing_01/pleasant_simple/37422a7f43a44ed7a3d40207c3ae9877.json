@@ -1,0 +1,54 @@
+{
+  "kind": "gate",
+  "value": {
+    "site": "Pleasant Hill",
+    "camera_session": "s08_pleasant_hill_path_2019-11-12_124500",
+    "facility": "Path",
+    "lane": "unknown",
+    "direction": "unknown",
+    "gate_id": "pleasant_1795060423319",
+    "lines": [
+      {
+        "id": "first",
+        "points": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ]
+      },
+      {
+        "id": "second",
+        "points": [
+          [
+            562.177840909091,
+            261.01719472439436
+          ],
+          [
+            590.3232954545455,
+            342.18140753840584
+          ]
+        ]
+      }
+    ],
+    "distances": [
+      null
+    ],
+    "line_identity": "unknown",
+    "geometric_consistency": "not_tested",
+    "line_identity_source": "",
+    "geometry_method": ""
+  },
+  "session": "pleasant_simple",
+  "annotator": "owner_identity_unrecorded",
+  "source_video_sha256": "166c327cd16932c59ca4eb9d495ca40be0db466fcc8a934770d8cc509df6fb84",
+  "blind_to_reference_speeds": null,
+  "prior_exposure": "unrecorded",
+  "reference_speeds_hidden_in_interface": true,
+  "saved": "2026-11-19T03:53:43.352725+00:00",
+  "id": "37422a7f43a44ed7a3d40207c3ae9877"
+}

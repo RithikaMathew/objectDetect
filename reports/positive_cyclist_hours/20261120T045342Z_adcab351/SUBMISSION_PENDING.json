@@ -1,0 +1,15 @@
+{
+  "site": "Aloma Path",
+  "selected_hours": 34,
+  "study_bicycles": 191,
+  "reference_speed_n": 26,
+  "reference_mean_mph": 13.575419496687307,
+  "assumed_gate_distance_ft": 25,
+  "concurrency_limit": 2,
+  "reason": "UF SSH login expired; owner reconnect requested",
+  "submitted": false,
+  "command": "cyclescope/.venv/bin/python -m tools.queue_positive_cyclist_hours --manifest reports/positive_cyclist_hours/20261120T045342Z_adcab351/manifest.json",
+  "resolved": true,
+  "accepted_jobs": 34,
+  "resolved_by": "reports/positive_cyclist_hours/20261120T045906Z_0182c87b/_SUBMITTED"
+}

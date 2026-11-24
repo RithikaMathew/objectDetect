@@ -1,0 +1,11 @@
+{
+  "observations_sha256": "d30d596ac64c03752c9f9f10a46f39304adb7b0e9444e57bfd144ca393fe583e",
+  "phase_a": "vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d",
+  "padding": 20,
+  "code_sha256": "3784b56c731c0cc359fadfa8a2f2ac8a864436c9ee8b2581558d507da296ef06",
+  "inference": false,
+  "source_collection": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394",
+  "source_collection_receipt_sha256": "ce029198505528844e5ac8aad55cf92131ad59290adbf700b5239331202ad44f",
+  "facility_inventory": "/Users/rithika/Desktop/objectDetect/reports/timing_lines/facility_media/20261119T015055Z_66da144e",
+  "action": "SCP existing review files; unchanged excerpts hard-linked or copied; no jobs/inference"
+}

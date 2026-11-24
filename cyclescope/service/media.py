@@ -1,4 +1,6 @@
 """Media timing and exact, decoded clip selection; no camera-clock guessing."""
+from . import execution
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -8,7 +10,7 @@ from datetime import datetime, timedelta
 
 
 def probe(path):
-    result = subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
+    result = execution.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
         'stream=width,height,avg_frame_rate,duration:stream_tags=creation_time:format=duration:format_tags=creation_time',
         '-of','json',str(path)],capture_output=True,text=True,check=True)
     data=json.loads(result.stdout)
@@ -37,8 +39,26 @@ def clip_range(duration,start=0,end=None):
     return start,min(end,duration)
 
 
+
+def sha256(path):
+    with Path(path).open('rb') as stream:
+        digest=hashlib.sha256()
+        for block in iter(lambda:stream.read(1048576),b''):digest.update(block)
+        return digest.hexdigest()
+
+
 def extract(source,destination,start,end):
+    # Content-verified selections survive an expired SSH login or remote retry.
+    source,destination=Path(source),Path(destination)
+    receipt=destination.with_suffix(destination.suffix+'.selection.json')
+    selection=dict(source_sha256=sha256(source),start_s=start,end_s=end,encoding_version=1)
+    if destination.exists() and receipt.exists():
+        try:
+            saved=json.loads(receipt.read_text())
+            if saved.get('selection')==selection and saved.get('video_sha256')==sha256(destination):return
+        except (ValueError,OSError):pass
     # Seek after decoding input for an exact selection, then reset the clip clock.
-    subprocess.run(['ffmpeg','-v','error','-y','-i',str(source),'-ss',str(start),'-t',str(end-start),
+    execution.run(['ffmpeg','-v','error','-y','-i',str(source),'-ss',str(start),'-t',str(end-start),
         '-an','-vf','setpts=PTS-STARTPTS','-fps_mode','passthrough','-c:v','libx264','-crf','18',
         '-pix_fmt','yuv420p','-movflags','+faststart',str(destination)],check=True,capture_output=True)
+    receipt.write_text(json.dumps(dict(selection=selection,video_sha256=sha256(destination)),indent=2)+'\n')

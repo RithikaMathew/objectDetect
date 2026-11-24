@@ -1,0 +1,8 @@
+{
+  "stage": "C_sensitivity",
+  "status": "ok",
+  "reason": "Hypothetical scale factors only; no measured confidence bounds, correction or validated mph",
+  "row_count": 160,
+  "timestamp": "2026-11-18T02:57:41.660446+00:00",
+  "code_sha256": "d659d6ce790ead6e1876c5309c810e4c0490c604abbf72925c917a2099ca4430"
+}

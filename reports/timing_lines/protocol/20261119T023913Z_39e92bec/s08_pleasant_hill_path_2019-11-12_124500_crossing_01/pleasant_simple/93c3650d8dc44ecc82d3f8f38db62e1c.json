@@ -1,0 +1,126 @@
+{
+  "kind": "passage",
+  "value": {
+    "passage_id": "pleasant_c02",
+    "rider_cluster": "pleasant_overlapping_pair",
+    "reference_point": "front",
+    "user_type": "cyclist",
+    "status": "valid",
+    "flags": "Simplified human review; prior exposure to reference speeds and AI drafts unrecorded.",
+    "crossings": [
+      {
+        "line": "first",
+        "frame_before": 612,
+        "frame_after": 615,
+        "t_before": 20.4204,
+        "t_after": 20.5205,
+        "bracket_gap_frames": 3,
+        "quality": "coarse",
+        "contact_xy_before": [
+          578.5414772727273,
+          270.3803294057486
+        ],
+        "contact_xy_after": [
+          556.9414772727273,
+          272.7990965844928
+        ],
+        "t_cross": 20.47891429697766,
+        "occluded": false
+      },
+      {
+        "line": "second",
+        "frame_before": 669,
+        "frame_after": 676,
+        "t_before": 22.3223,
+        "t_after": 22.555867,
+        "bracket_gap_frames": 7,
+        "quality": "coarse",
+        "contact_xy_before": [
+          161.59602272727273,
+          282.6173481345748
+        ],
+        "contact_xy_after": [
+          122.32329545454546,
+          285.89009865126883
+        ],
+        "t_cross": 22.499543573395204,
+        "occluded": false
+      }
+    ],
+    "segments": [
+      {
+        "from_line": "first",
+        "to_line": "second",
+        "delta_s": 2.0206292764175444,
+        "speed_mph": null,
+        "distance": null,
+        "speed_basis": "unavailable_distance",
+        "worst_case_two_frame_time_error_s": 0.0667340000000003,
+        "combined_bracket_width_s": 0.3336669999999984,
+        "primary_eligible": false
+      }
+    ],
+    "primary_eligible": false,
+    "saw_draft": true,
+    "saw_proposals": false,
+    "gate_id": "pleasant_1795061114281",
+    "gate_definition": {
+      "site": "Pleasant Hill",
+      "camera_session": "s08_pleasant_hill_path_2019-11-12_124500",
+      "facility": "Path",
+      "lane": "unknown",
+      "direction": "unknown",
+      "gate_id": "pleasant_1795061114281",
+      "lines": [
+        {
+          "id": "first",
+          "points": [
+            [
+              562.177840909091,
+              261.01719472439436
+            ],
+            [
+              590.3232954545455,
+              342.18140753840584
+            ]
+          ]
+        },
+        {
+          "id": "second",
+          "points": [
+            [
+              148.50511363636363,
+              255.12624379434513
+            ],
+            [
+              107.26875,
+              329.09040547162977
+            ]
+          ]
+        }
+      ],
+      "distances": [
+        null
+      ],
+      "line_identity": "unknown",
+      "geometric_consistency": "not_tested",
+      "line_identity_source": "",
+      "geometry_method": "",
+      "annotator": "owner_identity_unrecorded",
+      "ts": "2026-11-19T04:05:14.311192+00:00",
+      "source_video_sha256": "166c327cd16932c59ca4eb9d495ca40be0db466fcc8a934770d8cc509df6fb84"
+    },
+    "duplicate_flag": false,
+    "potential_duplicate_ids": [
+      "pleasant_c01"
+    ]
+  },
+  "session": "pleasant_simple",
+  "annotator": "owner_identity_unrecorded",
+  "source_video_sha256": "166c327cd16932c59ca4eb9d495ca40be0db466fcc8a934770d8cc509df6fb84",
+  "blind_to_reference_speeds": null,
+  "prior_exposure": "unrecorded",
+  "reference_speeds_hidden_in_interface": true,
+  "saved": "2026-11-19T04:05:52.241759+00:00",
+  "id": "93c3650d8dc44ecc82d3f8f38db62e1c"
+}

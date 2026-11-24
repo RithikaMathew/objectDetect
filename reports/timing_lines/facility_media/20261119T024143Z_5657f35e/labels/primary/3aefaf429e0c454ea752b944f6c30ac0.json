@@ -1,0 +1,39 @@
+{
+  "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_26",
+  "session": "primary",
+  "annotator": "Rithika",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "no",
+  "actual_facility": "Travel Lane",
+  "facility_status": "excluded",
+  "record_status": "complete",
+  "completion_requirements": [],
+  "review_coverage": "partial_or_unrecorded",
+  "completion_basis": "facility_selections",
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 242.17550884217553,
+      "x": 510.2,
+      "y": 63.3,
+      "frame": 7259,
+      "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+      "local_media": [
+        {
+          "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_01",
+          "excerpt_offset_s": 4.0
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:30:58.748366+00:00",
+  "id": "3aefaf429e0c454ea752b944f6c30ac0"
+}

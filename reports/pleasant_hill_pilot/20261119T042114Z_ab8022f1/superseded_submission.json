@@ -1,0 +1,7 @@
+{
+  "previous_slurm_job_id": "51945614",
+  "reason": "Failed before inference: unavailable hashlib.file_digest on Python3.10.8",
+  "current_slurm_job_id": "51946202",
+  "website_job_id": "13c0d9a70f",
+  "current_batch": "reports/positive_cyclist_hours/20261119T045430Z_cfc285a1"
+}

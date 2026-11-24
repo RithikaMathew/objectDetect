@@ -1,0 +1,8 @@
+{
+  "stage": "B_sample",
+  "status": "ok",
+  "reason": "Frozen temporal-stratified clean frame sample extracted; image hashes verified",
+  "row_count": 108,
+  "timestamp": "2026-11-18T02:51:44.463048+00:00",
+  "code_sha256": "d659d6ce790ead6e1876c5309c810e4c0490c604abbf72925c917a2099ca4430"
+}

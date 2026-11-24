@@ -1,0 +1,226 @@
+[
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/13c0d9a70f",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 41972216,
+      "evidence.zip": 13337534,
+      "video.mp4": 178311953
+    },
+    "success": {
+      "slurm_job_id": "51946202",
+      "input_video_sha256": "979cfcc6bbcc184aa9a1bc83d59a286fe326c433e12441d608559b150c916eaf",
+      "tracks": 4751,
+      "frames": 107870,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/11c8f6e6cd",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 68713508,
+      "evidence.zip": 13007222,
+      "video.mp4": 177286715
+    },
+    "success": {
+      "slurm_job_id": "51946219",
+      "input_video_sha256": "570c890db18f269e25b1dd98069d54a743ce04df68bd23d51a4a41e5968271ce",
+      "tracks": 1127,
+      "frames": 107900,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/3b65fdaa22",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 70208194,
+      "evidence.zip": 12958626,
+      "video.mp4": 177245146
+    },
+    "success": {
+      "slurm_job_id": "51946220",
+      "input_video_sha256": "06f1fc5c799758686795e97d747d741d11cffe5135a1cfbff90ba4772459e7e3",
+      "tracks": 1063,
+      "frames": 107876,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/5688d75391",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 34552354,
+      "evidence.zip": 10788662,
+      "video.mp4": 177240239
+    },
+    "success": {
+      "slurm_job_id": "51946227",
+      "input_video_sha256": "1d2465fb12af44086a7edfe3ec109d2a53b5e02244b67152cfe5cd532a35db36",
+      "tracks": 2716,
+      "frames": 107873,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/5e5fd6466d",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 56467583,
+      "evidence.zip": 17176924,
+      "video.mp4": 177235106
+    },
+    "success": {
+      "slurm_job_id": "51946229",
+      "input_video_sha256": "5aea8e032adfd96a0a24217bf90cefdc830668dd4d6c2b9ef6a552a66622125d",
+      "tracks": 5023,
+      "frames": 107868,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/16f2efafd3",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 41226635,
+      "evidence.zip": 13641143,
+      "video.mp4": 180035814
+    },
+    "success": {
+      "slurm_job_id": "51946231",
+      "input_video_sha256": "586b3627f7ac8a94e556dba0e144f494eebc7688a31793350c53cfb17fd96914",
+      "tracks": 4560,
+      "frames": 107880,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/fb2a07a08f",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 51561704,
+      "evidence.zip": 15778986,
+      "video.mp4": 209484245
+    },
+    "success": {
+      "slurm_job_id": "51946243",
+      "input_video_sha256": "45e4dc8deb086a2cb2d95305395a6f1790d5ca9eb05ba2cb4d8ac591959909ed",
+      "tracks": 5579,
+      "frames": 107882,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/f3c566b1c6",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 26996728,
+      "evidence.zip": 8866423,
+      "video.mp4": 177197236
+    },
+    "success": {
+      "slurm_job_id": "51946365",
+      "input_video_sha256": "9e28b63d5f5c11804fe9a0a4bb401a4231e5e56d81505ac916d08c2f35aed910",
+      "tracks": 3645,
+      "frames": 107848,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/159ae3948b",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 58059237,
+      "evidence.zip": 17326598,
+      "video.mp4": 178074008
+    },
+    "success": {
+      "slurm_job_id": "51946480",
+      "input_video_sha256": "029b272a174a1fd314298940c64b8fb2016f6f8c7c351bdef889da98cfa84e6b",
+      "tracks": 5385,
+      "frames": 107855,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/a5ae4ba78a",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 77367099,
+      "evidence.zip": 21700134,
+      "video.mp4": 193142719
+    },
+    "success": {
+      "slurm_job_id": "51946481",
+      "input_video_sha256": "f828d97688782ad8f6ebc9473a7c70d2ebde9dac2721cbc8ce1fe811666d31b8",
+      "tracks": 6153,
+      "frames": 107848,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/85aedb7b01",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 62220084,
+      "evidence.zip": 18473374,
+      "video.mp4": 222892378
+    },
+    "success": {
+      "slurm_job_id": "51946482",
+      "input_video_sha256": "80c90484694082ec0e9b8aba52625e2c5def382004a857793a7b3e53ceb99844",
+      "tracks": 5328,
+      "frames": 107842,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/54b848d73d",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 48171263,
+      "evidence.zip": 15257420,
+      "video.mp4": 269844607
+    },
+    "success": {
+      "slurm_job_id": "51946483",
+      "input_video_sha256": "d48abd3953b4855763a7be10675e050a4f53b0ddaf3cb0484a12b95b75f898e0",
+      "tracks": 5273,
+      "frames": 107873,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/d01631903d",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 112136831,
+      "evidence.zip": 31511885,
+      "video.mp4": 177174564
+    },
+    "success": {
+      "slurm_job_id": "51946499",
+      "input_video_sha256": "8ff80bc74cd46f224e458ef66f27c76e875b800549841fd08cfd376984eb891b",
+      "tracks": 6414,
+      "frames": 107851,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  },
+  {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/3ee3c416cb",
+    "files": {
+      "_SUCCESS": 238,
+      "result.json": 44121077,
+      "evidence.zip": 12868637,
+      "video.mp4": 177202907
+    },
+    "success": {
+      "slurm_job_id": "51946511",
+      "input_video_sha256": "a973b16381b5890491d6ea3dc12a4812e57083a52e3d3377bc5614299a797dd0",
+      "tracks": 1506,
+      "frames": 107876,
+      "worker_sha256": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53"
+    }
+  }
+]

@@ -8,6 +8,7 @@ import { useEffect, useRef, useState } from "react";
  *  seekTo: {frame, n} object; change it to jump to a frame
  */
 export default function Stage({ src, fps, render, mode = "view", onPoint, onBox, seekTo }) {
+  const pendingSeek=useRef(null);
   const video = useRef(null), canvas = useRef(null), drag = useRef(null), renderRef = useRef(render);
   renderRef.current = render;
   const [frame, setFrame] = useState(0), [playing, setPlaying] = useState(false), [dur, setDur] = useState(0);
@@ -36,7 +37,7 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
     return () => cancelAnimationFrame(raf);
   }, [fps]);
 
-  const seek = (f) => { const v = video.current; v.pause(); v.currentTime = Math.max(0, (f + 0.5) / fps); };
+  const seek = (f) => { const v = video.current; pendingSeek.current=f; v.pause(); if(v.readyState>=1)v.currentTime = Math.max(0, (f + 0.5) / fps); };
   useEffect(() => { if (seekTo && video.current) seek(seekTo.frame); }, [seekTo]);
 
   const pos = (e) => { const r = canvas.current.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
@@ -50,7 +51,7 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
     if (!d || Math.hypot(d.x1 - d.x0, d.y1 - d.y0) < 8) return;
     const [ax, ay] = toVideo([Math.min(d.x0, d.x1), Math.min(d.y0, d.y1)]);
     const [bx, by] = toVideo([Math.max(d.x0, d.x1), Math.max(d.y0, d.y1)]);
-    onBox?.(round([ax, ay, bx, by]), frame);
+    onBox?.(round([ax, ay, bx, by]), Math.max(0,Math.floor(video.current.currentTime*fps+1e-3)));
   };
   const total = Math.max(1, Math.round(dur * fps));
   const key = (e) => {
@@ -65,10 +66,10 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
       <div className="stage-view">
         <div className="wrap">
           <video ref={video} src={src} muted playsInline preload="auto"
-                 onLoadedMetadata={(e) => setDur(e.target.duration)}
+                 onLoadedMetadata={(e) => {setDur(e.target.duration);if(pendingSeek.current!=null)seek(pendingSeek.current);}}
                  onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
           <canvas ref={canvas} className={mode === "draw" ? "draw" : ""} aria-label="Video overlay"
-                  onClick={(e) => { if (mode !== "draw" && video.current?.videoWidth) { video.current.pause(); onPoint?.(toVideo(pos(e)), frame); } }}
+                  onClick={(e) => { if (mode !== "draw" && video.current?.videoWidth) { video.current.pause(); onPoint?.(toVideo(pos(e)), Math.max(0,Math.floor(video.current.currentTime*fps+1e-3))); } }}
                   onPointerDown={mode === "draw" ? down : undefined}
                   onPointerMove={mode === "draw" ? move : undefined}
                   onPointerCancel={() => { drag.current = null; }}

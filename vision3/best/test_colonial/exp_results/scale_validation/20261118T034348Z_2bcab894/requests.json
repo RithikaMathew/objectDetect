@@ -1,0 +1,52 @@
+[
+  {
+    "key": "baxter",
+    "site": "Baxter",
+    "camera": "Baxter",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+  },
+  {
+    "key": "daniels_path",
+    "site": "Daniels",
+    "camera": "Daniels Path",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+  },
+  {
+    "key": "west_orange_path",
+    "site": "West Orange/Park",
+    "camera": "West Orange Path",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+  },
+  {
+    "key": "winter_park_rd_speed",
+    "site": "Winter Park",
+    "camera": "Winter Park Rd Speed",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+  },
+  {
+    "key": "silver_star_north",
+    "site": "Silver Star",
+    "camera": "Silver Star North Side",
+    "year": 2022,
+    "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+    "archive_member": "MioVision Data/2022 Data/Silver Star/North Side/Standard_SCU8PM_2022-05-10_0000/Standard_SCU8PM_2022-05-10_0000.013.jpg",
+    "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing."
+  },
+  {
+    "key": "silver_star_south",
+    "site": "Silver Star",
+    "camera": "Silver Star South Side",
+    "year": 2022,
+    "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+    "archive_member": "MioVision Data/2022 Data/Silver Star/South Side/Standard_SCU8OG_2022-05-10_0000/Standard_SCU8OG_2022-05-10_0000.013.jpg",
+    "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing."
+  }
+]

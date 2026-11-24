@@ -1,0 +1,21 @@
+{
+  "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/NBL Carroll/Standard_SCU8OG_2019-09-10_0000/Standard_SCU8OG_2019-09-10_0000.013.mp4",
+  "machine": "HiPerGator",
+  "status": "ok",
+  "timestamp_basis": "decoded_best_effort_pts",
+  "frames": 107883,
+  "pts_count": 107883,
+  "decoded_image_frames": 107883,
+  "median_step_s": 0.03336699999999837,
+  "estimated_fps": 29.96973057212362,
+  "max_pts_gap_s": 0.033378000000084285,
+  "nonpositive_pts_intervals": 0,
+  "irregular_gap_fraction": 0.0,
+  "sampled_near_duplicate_fraction": 0.0,
+  "sampled_frame_pairs": 3596,
+  "duplicate_threshold_mean_abs_gray": 1.0,
+  "sample_stride_frames": 30,
+  "duplicate_note": "Sampled image similarity can reflect a static scene. It is not proof of duplicated video frames.",
+  "burned_in_clock": "not_reviewed",
+  "clip_key": "source_05"
+}

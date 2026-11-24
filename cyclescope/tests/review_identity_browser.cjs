@@ -1,0 +1,15 @@
+// All API traffic is mocked. No production research labels are changed.
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{
+const page=await browser.newPage();const errors=[];page.on('pageerror',e=>errors.push(e.message));
+let state={id:'fixture',name:'Fixture',status:'ready',meta:{fps:30,frames:100,width:720,height:480,pipeline:'xclip_overlay_v19_colonial.py'},tracks:[{id:1,cls:'person',orig_cls:'cyclist',source:'model',boxes:[[0,10,10,40,60]],reviewed:false},{id:2,cls:'cyclist',source:'model',boxes:[[1,50,10,80,60]],reviewed:false}],analysis:{counts:{},speeds:{},computed_speeds:{},speed_status:{},facilities:{},events:[],calibrated:false}};
+let reviewed=false,linked=false;
+await page.route('**/api/**',async r=>{const q=r.request(),p=new URL(q.url()).pathname;
+if(p.endsWith('/timing-measurements'))return r.fulfill({json:[{id:'saved',label:'Saved rider · 8.46 mph',mph:8.46}]});
+if(q.method()==='PATCH'){assert.equal(q.postDataJSON().review_method,'opened_auto');reviewed=true;state.tracks.find(t=>p.endsWith('/'+t.id)).reviewed=true;return r.fulfill({json:state});}
+if(q.method()==='PUT'){assert.equal(q.postDataJSON().measurement_id,'saved');linked=true;state.analysis.speeds[2]={median_mph:8.46,source:'reviewed_override'};return r.fulfill({json:state});}
+if(q.method()!=='GET')throw Error('Unexpected mutation '+p);
+if(p.endsWith('/video'))return r.fulfill({status:204});return r.fulfill({json:state});});
+await page.goto('http://localhost:5173/#/job/fixture');await page.getByLabel('Show pedestrians',{exact:true}).check();await page.getByRole('button',{name:/#1 person/}).click();await page.getByText('Original pipeline label: cyclist. Current class: person.').waitFor();assert.ok(reviewed);
+await page.getByRole('button',{name:/#2 cyclist/}).click();await page.getByRole('tab',{name:'Speed',exact:true}).click();await page.getByLabel('Saved yellow-line timing',{exact:true}).selectOption('saved');await page.getByRole('button',{name:'Use this rider’s saved timing',exact:true}).click();await page.getByText('Saved line-timing speed for this object.').waitFor();assert.ok(linked);await page.getByRole('tab',{name:'Merge IDs',exact:true}).click();await page.getByLabel('Keep tracking ID').fill('1');assert.equal(await page.getByRole('button',{name:'Merge #2 into #1',exact:true}).isEnabled(),true);assert.equal(await page.getByLabel('Show estimated speeds on video',{exact:true}).count(),0);await page.getByRole('button',{name:/#2 cyclist/}).getByText(/8.5 mph · reviewed/).waitFor();assert.equal(await page.getByText(/objects shown. Choose All classes/).count(),0);assert.equal(await page.getByLabel('Saved yellow-line timing').count(),0);assert.deepEqual(errors,[]);console.log('Review controls passed; all API writes mocked.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

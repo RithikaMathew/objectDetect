@@ -1,0 +1,39 @@
+{
+  "encounter_id": "s06_edgewater_n_2019-09-18_121500__c01",
+  "session": "primary",
+  "annotator": "Rithika",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "yes",
+  "actual_facility": "Bike Lane",
+  "facility_status": "matched",
+  "record_status": "complete",
+  "completion_requirements": [],
+  "review_coverage": "partial_or_unrecorded",
+  "completion_basis": "facility_selections",
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 411.261503,
+      "x": 74,
+      "y": 303.2265625,
+      "frame": null,
+      "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+      "local_media": [
+        {
+          "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+          "excerpt_offset_s": 20.0
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:26:36.913696+00:00",
+  "id": "87ff1695e7b34216984c71f8bec690fa"
+}

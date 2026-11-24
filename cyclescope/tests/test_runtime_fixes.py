@@ -21,7 +21,7 @@ class RuntimeFixTests(unittest.TestCase):
 
     def test_normalized_upload_always_passes_explicit_chunk_and_no_camera_truth(self):
         with tempfile.TemporaryDirectory() as temp:
-            folder=Path(temp);weights=folder/'best.pt';weights.write_bytes(b'test only')
+            folder=Path(temp);weights=folder/'best.pt';weights.write_bytes(b'test only');(folder/'upload').write_bytes(b'fixture input for provenance hash')
             with patch.dict(repository.os.environ,{'DETECTOR_WEIGHTS':str(weights)}),patch.object(repository.subprocess,'run',return_value=SimpleNamespace(returncode=1)) as run:
                 with self.assertRaises(RuntimeError):repository.run(str(folder/'upload'),lambda p:None)
                 cmd=run.call_args.args[0]

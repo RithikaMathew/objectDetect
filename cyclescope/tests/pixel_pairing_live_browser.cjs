@@ -1,0 +1,36 @@
+// Real local GETs only. Blocks every mutation to protect production annotations.
+const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=require('node:fs');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{
+ const page=await browser.newPage({viewport:{width:1550,height:1150}}),errors=[],mutations=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/api/**',async route=>{if(route.request().method()!=='GET'){mutations.push(route.request().url());return route.abort();}return route.continue();});
+ const responsePromise=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/jobs/16f2efafd3'&&r.status()===200);
+ const {analysis,meta}=await (await fetch('http://localhost:8000/api/jobs/16f2efafd3')).json();const state={analysis,meta};
+ await page.goto('http://localhost:5173/#/job/16f2efafd3');assert.equal((await responsePromise).status(),200);
+ assert.equal(state.analysis.pixel_interactions.implementation,'pixel_pairing_v2');
+ const events=state.analysis.events;assert.ok(events.length>0&&events.length<692);
+ assert.deepEqual(events.filter(e=>e.cyclist_id===3&&e.other_id>=1249&&e.other_id<=1259),[]);
+ await page.getByRole('button',{name:`Interactions (${events.filter(e=>e.status!=='rejected').length})`,exact:true}).click();
+ const select=page.getByLabel('Selected interaction',{exact:true});await select.waitFor();
+ const visible=await select.locator('option').allTextContents();assert.equal(visible.length,events.length);
+ assert.ok(!visible.some(text=>/^#3 with #125[0-9]\b/.test(text)||/^#3 with #1249\b/.test(text)));
+ const candidate=events.find(e=>e.key==='10-2758')||events[0];
+ await select.selectOption(candidate.key);
+ const label=await select.locator('option:checked').textContent();
+ const clock=s=>`${Math.floor(s/60)}:${(s%60).toFixed(1).padStart(4,'0')}`;
+ assert.ok(label.includes(`#${candidate.cyclist_id} with #${candidate.other_id}`)&&label.includes(clock(candidate.time_s)));
+ const row=page.locator('li.event').filter({has:page.getByRole('button',{name:new RegExp(`${candidate.subject_cls} #${candidate.cyclist_id} and ${candidate.other_cls} #${candidate.other_id}\\b`)})});
+ await row.waitFor();
+ for(const kind of ['ttc','pet'])if(candidate.metrics[kind].status==='calculated')assert.ok((await row.textContent()).includes(candidate.metrics[kind].value_s.toFixed(3)+' s'));
+ await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2,null,{timeout:20000});
+ await page.getByRole('button',{name:'Go to interaction',exact:true}).click();
+ await page.waitForFunction(expected=>Math.abs(document.querySelector('video').currentTime-expected)<.1,candidate.time_s,{timeout:15000});
+ const expectedFrames=JSON.parse(fs.readFileSync('cyclescope/data/jobs/16f2efafd3/interaction_frame_times.json','utf8')).times;
+ assert.ok(Math.abs(expectedFrames[candidate.frame]-candidate.time_s)<1e-6);
+ const nextResponse=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/jobs/16f2efafd3'&&r.status()===200);
+ await page.getByRole('button',{name:'Refresh interactions',exact:true}).click();const refreshed=await nextResponse;assert.equal(refreshed.status(),200);await refreshed.finished();
+ await page.getByRole('button',{name:'Refresh interactions',exact:true}).waitFor();assert.equal(await select.locator('option').count(),events.length);
+ assert.deepEqual(mutations,[]);assert.deepEqual(errors,[]);
+ await page.screenshot({path:'reports/pixel_pairing_fix/20261122/live_08h_interface.png',fullPage:true});
+ console.log(JSON.stringify({implementation:state.analysis.pixel_interactions.implementation,candidates:events.length,unrelated_person3_pairs:0,verified_pair:candidate.key,frame:candidate.frame,pts_s:candidate.time_s,refresh_verified:true,mutations:0}));
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

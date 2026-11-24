@@ -9,6 +9,9 @@ function filenameClock(name) {
 }
 export default function UploadVideos({ onQueued, recordingLabel, jobs = [] }) {
   const [files,setFiles]=useState([]),[busy,setBusy]=useState(false),[error,setError]=useState(''),[workers,setWorkers]=useState(2);
+  const [rawCapture,setRawCapture]=useState(false);
+  const [target,setTarget]=useState('hipergator'),[connection,setConnection]=useState(null),[checking,setChecking]=useState(false);
+  const checkConnection=async()=>{setChecking(true);try{setConnection(await api.hipergatorStatus());}catch(e){setConnection({connected:false,message:e.message});}finally{setChecking(false);}};
   const urls=useRef([]),videos=useRef({});
   useEffect(()=>{api.config().then(c=>setWorkers(c.processing_workers)).catch(()=>{});return ()=>urls.current.forEach(URL.revokeObjectURL);},[]);
   const update=(id,patch)=>setFiles(rows=>rows.map(r=>r.id===id?{...r,...patch}:r));
@@ -17,13 +20,17 @@ export default function UploadVideos({ onQueued, recordingLabel, jobs = [] }) {
   const queue=async()=>{
     setBusy(true);setError('');
     const pending=files.filter(f=>['selected','failed'].includes(f.status));let cursor=0;
-    const uploadNext=async()=>{while(cursor<pending.length){const row=pending[cursor++];update(row.id,{status:'uploading',message:''});try{const job=await api.upload(row.file,row.useClock?row.clock:undefined,{start:row.start,end:row.end});update(row.id,{status:'queued',jobId:job.id});onQueued();}catch(e){update(row.id,{status:'failed',message:e.message});}}};
+    const uploadNext=async()=>{while(cursor<pending.length){const row=pending[cursor++];update(row.id,{status:'uploading',message:''});try{const job=await api.upload(row.file,row.useClock?row.clock:undefined,{start:row.start,end:row.end,target,rawCapture});update(row.id,{status:'queued',jobId:job.id});onQueued();}catch(e){update(row.id,{status:'failed',message:e.message});}}};
     await Promise.all(Array.from({length:Math.min(3,pending.length)},uploadNext));setBusy(false);
   };
   const pending=files.filter(f=>['selected','failed'].includes(f.status));
   return <section className="upload-videos">
     <p>Select one or more local videos. Choose a portion of each video before processing. {recordingLabel}</p>
-    <label className="drop"><input aria-label="Choose local videos" type="file" accept="video/*" multiple disabled={busy} onChange={e=>{choose(e.target.files);e.target.value='';}}/><strong>Choose local videos</strong><span>Batch uploads · up to {workers} videos process at once</span></label>
+    <label className="check"><input type="checkbox" checked={rawCapture} onChange={e=>setRawCapture(e.target.checked)} disabled={busy}/> Preserve raw detector boxes for independent research evaluation (optional)</label>
+    <div className="processing-choice"><label className="field">Process videos using<select aria-label="Processing location" value={target} disabled={busy} onChange={e=>setTarget(e.target.value)}><option value="local">This computer (local)</option><option value="hipergator">HiPerGator GPU (Slurm)</option></select></label>
+    {target==='hipergator'&&<><p>Only your selected clip is sent to HiPerGator. Jobs may wait for a GPU; completed results return here for review.</p><p>First run <code>bash cyclescope/connect_hipergator.sh</code> in your Mac terminal and complete UF login/Duo.</p><button type="button" className="btn" disabled={checking} onClick={checkConnection}>{checking?'Checking…':'Check GPU connection'}</button>{connection&&<p role="status" className={connection.connected?'save-notice':'error'}>{connection.message}</p>}<p className="muted">No GPU job runs during this connection check. Settings and Slurm resources: cyclescope/hipergator.example.json.</p></>}
+    </div>
+    <label className="drop"><input aria-label="Choose local videos" type="file" accept="video/*" multiple disabled={busy} onChange={e=>{choose(e.target.files);e.target.value='';}}/><strong>Choose local videos</strong><span>Batch uploads · up to {workers} {target==='hipergator'?'cluster jobs monitored':'videos processed'} at once</span></label>
     <p className="muted">The timeline starts at 00:00:00 in each file. You do not need to know the real recording time to select a clip.</p>
     {files.map(row=><article className="upload-card" key={row.id}>
       <div className="toolbar"><h3>{row.file.name}</h3><span className="chip">{jobs.find(j=>j.id===row.jobId)?.status || row.status}</span>{row.jobId?<a href={`#/job/${row.jobId}`}>Open processing / review</a>:<button className="link" disabled={busy} onClick={()=>{URL.revokeObjectURL(row.url);setFiles(f=>f.filter(r=>r.id!==row.id));}}>Remove from batch</button>}</div>

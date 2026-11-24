@@ -1,0 +1,11 @@
+{
+  "rows": 13,
+  "candidate": 9,
+  "reviewed": 0,
+  "unavailable": 4,
+  "input_hashes": {
+    "collection.json": "0190cee2387134ae3a3c7148aa218b14e51bc06f15e8c9af0a9fbe8dfc4eced6"
+  },
+  "output_sha256": "8ac34bbcd946903a9562b96e8b1a2cc15d789798d6960e9f6915bb0eb5398fb1",
+  "code_sha256": "c6653f2b781822e19a9a3dbb1da9caeafccbf4eec773fde2ad58714b1e24d2b2"
+}

@@ -1,0 +1,228 @@
+[
+  {
+    "clip_id": "s00_aloma_path_2019-10-30_124500_facility_01",
+    "source_clip": "s00_aloma_path_2019-10-30_124500",
+    "site": "Aloma",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+    "start_s": 883.1204537871205,
+    "end_s": 892.7554220887555,
+    "encounter_ids": [
+      "s00_aloma_path_2019-10-30_124500__automatic_6"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s00_aloma_path_2019-10-30_124500__automatic_6",
+        "start_s": 887.1204537871205,
+        "end_s": 888.7554220887555
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_120000_facility_01",
+    "source_clip": "s04_columbia_ave_2019-09-10_120000",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+    "start_s": 433.37070403737073,
+    "end_s": 443.305972639306,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_120000__automatic_42"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_120000__automatic_42",
+        "start_s": 437.37070403737073,
+        "end_s": 439.305972639306
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_01",
+    "source_clip": "s04_columbia_ave_2019-09-10_121500",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+    "start_s": 238.17550884217553,
+    "end_s": 260.65665665665665,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_121500__automatic_26"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_26",
+        "start_s": 242.17550884217553,
+        "end_s": 256.65665665665665
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_02",
+    "source_clip": "s04_columbia_ave_2019-09-10_121500",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+    "start_s": 305.20920920920923,
+    "end_s": 313.20920920920923,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_121500__automatic_40"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_40",
+        "start_s": 309.20920920920923,
+        "end_s": 309.20920920920923
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_03",
+    "source_clip": "s04_columbia_ave_2019-09-10_121500",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+    "start_s": 344.14814814814815,
+    "end_s": 352.14814814814815,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_121500__automatic_40"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_40",
+        "start_s": 348.14814814814815,
+        "end_s": 348.14814814814815
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_04",
+    "source_clip": "s04_columbia_ave_2019-09-10_121500",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+    "start_s": 362.0326993660327,
+    "end_s": 375.70503837170503,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_121500__automatic_40",
+      "s04_columbia_ave_2019-09-10_121500__automatic_55"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_40",
+        "start_s": 366.0326993660327,
+        "end_s": 366.0326993660327
+      },
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_55",
+        "start_s": 371.70503837170503,
+        "end_s": 371.70503837170503
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_05",
+    "source_clip": "s04_columbia_ave_2019-09-10_121500",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+    "start_s": 429.5669002335669,
+    "end_s": 437.5669002335669,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_121500__automatic_55"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_55",
+        "start_s": 433.5669002335669,
+        "end_s": 433.5669002335669
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_121500_facility_06",
+    "source_clip": "s04_columbia_ave_2019-09-10_121500",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+    "start_s": 509.4134134134134,
+    "end_s": 517.4134134134134,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_121500__automatic_55"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_55",
+        "start_s": 513.4134134134134,
+        "end_s": 513.4134134134134
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_123000_facility_01",
+    "source_clip": "s04_columbia_ave_2019-09-10_123000",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_123000.mp4",
+    "start_s": 310.9482816149483,
+    "end_s": 318.9482816149483,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_123000__automatic_17"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_123000__automatic_17",
+        "start_s": 314.9482816149483,
+        "end_s": 314.9482816149483
+      }
+    ]
+  },
+  {
+    "clip_id": "s04_columbia_ave_2019-09-10_123000_facility_02",
+    "source_clip": "s04_columbia_ave_2019-09-10_123000",
+    "site": "Columbia",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_123000.mp4",
+    "start_s": 375.01234567901236,
+    "end_s": 383.01234567901236,
+    "encounter_ids": [
+      "s04_columbia_ave_2019-09-10_123000__automatic_17"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s04_columbia_ave_2019-09-10_123000__automatic_17",
+        "start_s": 379.01234567901236,
+        "end_s": 379.01234567901236
+      }
+    ]
+  },
+  {
+    "clip_id": "s06_edgewater_n_2019-09-18_124500_facility_01",
+    "source_clip": "s06_edgewater_n_2019-09-18_124500",
+    "site": "Edgewater",
+    "source_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4",
+    "start_s": 836.940940940941,
+    "end_s": 846.6092759426093,
+    "encounter_ids": [
+      "s06_edgewater_n_2019-09-18_124500__automatic_16"
+    ],
+    "time_basis": "Saved review playback offsets; camera-clock continuity unverified",
+    "purpose": "Local evidence around missing automatic contact samples; no detector inference or facility assignment",
+    "expected_observations": [
+      {
+        "encounter_id": "s06_edgewater_n_2019-09-18_124500__automatic_16",
+        "start_s": 840.940940940941,
+        "end_s": 842.6092759426093
+      }
+    ]
+  }
+]

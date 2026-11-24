@@ -1,0 +1,23 @@
+{
+  "source_hashes": {
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4": "42c54734a706847ae38b84f166219ea24ee0d12d947e12eebe7afe8e78b0d9d7",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4": "10d31536cb453584c3b8672ec2a28925c8a748b32e612637548352aae094d769",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4": "84b60696501dae5059ae2562e82d350a02fdb368129003881893795054cf69b1",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_123000.mp4": "5af128a14029b4e4e77a56d73126f36833985963aaba5f2f7fddacf86df477e7",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4": "180e3936a78f5c30505b86bca89d20a891414b198730051f5dd4b8bec2fefdc6"
+  },
+  "hashes": {
+    "s00_aloma_path_2019-10-30_124500_facility_01.mp4": "f8e27f5b792971bc711e9d1fb2b723dfa660f3b3aba66042c5e46d75bbac4229",
+    "s04_columbia_ave_2019-09-10_120000_facility_01.mp4": "f821bc5206b1dfe18947911d679ed41e725f26ea7b32c2a885e9d84a99485466",
+    "s04_columbia_ave_2019-09-10_121500_facility_01.mp4": "69a011da6e20a1fd8d847a80c4f22cf73607f65e3638e6fef49de0ef1fbe69f6",
+    "s04_columbia_ave_2019-09-10_121500_facility_02.mp4": "ebb5b3d7a2e141acb0a9c3e8795298d2411ab5dd2c17d8f56babe87c709664ad",
+    "s04_columbia_ave_2019-09-10_121500_facility_03.mp4": "6f72cc15078ed588dd57fad9cddd65212a681a769fa83245ec190026a989fcf8",
+    "s04_columbia_ave_2019-09-10_121500_facility_04.mp4": "74180cb163b084bcfcc9b20a4abea631cd000f2231c0eeffb5a0c2842fac138e",
+    "s04_columbia_ave_2019-09-10_121500_facility_05.mp4": "68f631a5fc0100f3d14d0f6588d798f9f4708470d60251ebbbf4cdd5fc53987e",
+    "s04_columbia_ave_2019-09-10_121500_facility_06.mp4": "b864a97a92b2820e1025985ec20687b1932d9770643cbc2a92cecd34ddaad054",
+    "s04_columbia_ave_2019-09-10_123000_facility_01.mp4": "9906ae5df5d8c125ea1db60518314917c3f7bf28ef56356bbf4e5b5741cd059a",
+    "s04_columbia_ave_2019-09-10_123000_facility_02.mp4": "1751a975627bae429f75b85d1f4619c90e8b08ed6f778e4ad80ac2c7627a9168",
+    "s06_edgewater_n_2019-09-18_124500_facility_01.mp4": "cfe28393986f0900c2cafd7c3ae0c82fcc25969719007b27aed923fa8f04a1aa"
+  },
+  "inference": false
+}

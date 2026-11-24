@@ -1,0 +1,9 @@
+{
+  "run_log": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/logs/manualmatch_20261026_233356_s00_aloma_path_w03_v0000_d76968ef/s00_aloma_path_2019-10-30_124500_run_log.json",
+  "final_counts": {
+    "bicyclists": 3,
+    "pedestrians": 0,
+    "vehicles": 295
+  },
+  "runtime_s": 2407.7
+}

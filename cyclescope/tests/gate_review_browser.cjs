@@ -1,0 +1,13 @@
+// Real read-only source frames; PUT is intercepted so no research annotations are fabricated.
+const {chromium}=require('playwright');const assert=require('node:assert/strict');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'});try{
+ const page=await browser.newPage({viewport:{width:1280,height:1100}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.route('**/api/research/gate-review/**',async route=>{if(route.request().method()!=='PUT')return route.continue();const body=route.request().postDataJSON();assert.equal(body.reviewer,'Browser fixture');assert.equal(body.status,'reviewed');assert.equal(body.confirmed,true);await route.fulfill({json:{...body,elapsed_bounds_s:[1,2],distance_confirmed:false,speed_mph:null}});});
+ await page.goto('http://localhost:5173/#/gate-review');await page.getByRole('heading',{name:'Timing-line crossing review',exact:true}).waitFor();const encounter=page.getByLabel('Cyclist encounter',{exact:true});await encounter.waitFor();assert.equal(await encounter.locator('option').count(),2);
+ const image=page.getByRole('img',{name:/Crossing review decoded frame/});await image.evaluate(i=>i.decode());assert.equal(await page.getByLabel('Candidate timing gates').locator('line').count(),2);
+ const old=await image.getAttribute('src');await page.getByRole('button',{name:'Next decoded frame',exact:true}).click();assert.notEqual(await image.getAttribute('src'),old);await image.evaluate(i=>i.decode());
+ await page.getByRole('button',{name:'Set entry before to current frame',exact:true}).click();assert.equal(await page.getByLabel('Crossing clip',{exact:true}).isDisabled(),true);
+ await page.getByLabel('Reviewer name',{exact:true}).fill('Browser fixture');await page.getByLabel('Review status',{exact:true}).selectOption('reviewed');await page.getByLabel('I checked rider identity, both gate lines and the front-tire crossing brackets',{exact:true}).check();
+ await page.getByRole('button',{name:'Save crossing review',exact:true}).click();await page.getByText('Saved as a separate timing review. Original detections, labels and speeds are unchanged.',{exact:true}).waitFor();assert.equal(await page.getByLabel('Crossing clip',{exact:true}).isDisabled(),false);
+ await page.screenshot({path:'/tmp/cyclescope-gate-review-ui.png',fullPage:true});assert.deepEqual(errors,[]);console.log('Gate review passed: Pleasant Hill riders separate, native frame decoded/stepped, candidate lines visible, unsaved guard, confirmation/save UI (intercepted), no JS errors. No actual annotations written.');
+}finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});

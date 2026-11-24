@@ -1,0 +1,560 @@
+[
+  {
+    "job_id": "2ad1277c46",
+    "clip_key": "s00_aloma_path_2019-10-30_120000",
+    "session_id": "0f4f56fabcf642f59996e4cb56349671",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "6ad7c7ac74",
+    "clip_key": "s00_aloma_path_2019-10-30_123000",
+    "session_id": "bd0cf3e41b1d411db3a5789c74244a6b",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "ce93d96ceb",
+    "clip_key": "s00_aloma_path_2019-10-30_124500",
+    "session_id": "91175e7cf88d4ae7bd265d15474e59c7",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12290,
+        "stratum": 1
+      },
+      {
+        "frame": 12814,
+        "stratum": 1
+      },
+      {
+        "frame": 21474,
+        "stratum": 2
+      },
+      {
+        "frame": 23578,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "011c22e97d",
+    "clip_key": "s02_carroll_nbl_2019-09-10_123000",
+    "session_id": "b9490f2710844b118705e7f3013def07",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "5d89b5e270",
+    "clip_key": "s03_colonial_north_2019-07-10_123000",
+    "session_id": "0a1388894bbb4993997d619abccca09f",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "a8e5326656",
+    "clip_key": "s03_colonial_north_2019-07-10_124500",
+    "session_id": "303e5fdb8bbd4b24a06d5ef2ce612206",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12295,
+        "stratum": 1
+      },
+      {
+        "frame": 12819,
+        "stratum": 1
+      },
+      {
+        "frame": 21484,
+        "stratum": 2
+      },
+      {
+        "frame": 23588,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "ddeb269c08",
+    "clip_key": "s04_columbia_ave_2019-09-10_120000",
+    "session_id": "b4dcd55687ec413780710a36598a8c61",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "089bd6fffe",
+    "clip_key": "s04_columbia_ave_2019-09-10_121500",
+    "session_id": "92a70cc3836e4d8e9a07cdbc74c4f1f3",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "e7efd5103b",
+    "clip_key": "s04_columbia_ave_2019-09-10_123000",
+    "session_id": "1ff19c30db1048689a3469d36455f38c",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "b8157f9d43",
+    "clip_key": "s06_edgewater_n_2019-09-18_120000",
+    "session_id": "0f3f76c7cc53452581c7854e87f06611",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "089b1be1e7",
+    "clip_key": "s06_edgewater_n_2019-09-18_121500",
+    "session_id": "05636ca87fd54eaea46a192e9a09d588",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "059ef293f0",
+    "clip_key": "s06_edgewater_n_2019-09-18_123000",
+    "session_id": "9ff8e55c91e44a9cb4be8863285118e8",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "44e03f2d7a",
+    "clip_key": "s06_edgewater_n_2019-09-18_124500",
+    "session_id": "958fc1e2fd044aedbdf00fde10304eb3",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12291,
+        "stratum": 1
+      },
+      {
+        "frame": 12815,
+        "stratum": 1
+      },
+      {
+        "frame": 21477,
+        "stratum": 2
+      },
+      {
+        "frame": 23581,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "34af36ab91",
+    "clip_key": "s07_lee_road_n_2019-07-10_120000",
+    "session_id": "916726d623d44b7ba24d313b977f9a3e",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "0504aa0698",
+    "clip_key": "s07_lee_road_n_2019-07-10_121500",
+    "session_id": "5f21e96a4805478bb52ef705a500e551",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "2fcd691d4f",
+    "clip_key": "s08_pleasant_hill_path_2019-11-12_124500",
+    "session_id": "397c8e7e57784bb48739ed03956f26e6",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12297,
+        "stratum": 1
+      },
+      {
+        "frame": 12821,
+        "stratum": 1
+      },
+      {
+        "frame": 21489,
+        "stratum": 2
+      },
+      {
+        "frame": 23593,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "e16c76cd8d",
+    "clip_key": "s09_rinehart_path_2019-10-02_120000",
+    "session_id": "52ad38c744fd47b286e28d3fe23b5fc1",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12305,
+        "stratum": 1
+      },
+      {
+        "frame": 12829,
+        "stratum": 1
+      },
+      {
+        "frame": 21504,
+        "stratum": 2
+      },
+      {
+        "frame": 23608,
+        "stratum": 2
+      }
+    ]
+  },
+  {
+    "job_id": "c86bf75f27",
+    "clip_key": "s10_university_sw_speed_2019-09-25_124500",
+    "session_id": "1307368f18e7480db8d3b86e2efbfb8d",
+    "frames": [
+      {
+        "frame": 399,
+        "stratum": 0
+      },
+      {
+        "frame": 2386,
+        "stratum": 0
+      },
+      {
+        "frame": 12289,
+        "stratum": 1
+      },
+      {
+        "frame": 12813,
+        "stratum": 1
+      },
+      {
+        "frame": 21473,
+        "stratum": 2
+      },
+      {
+        "frame": 23577,
+        "stratum": 2
+      }
+    ]
+  }
+]

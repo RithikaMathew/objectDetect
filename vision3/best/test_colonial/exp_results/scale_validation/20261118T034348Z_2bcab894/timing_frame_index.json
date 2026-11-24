@@ -1,0 +1,616 @@
+[
+  {
+    "key": "baxter",
+    "site": "Baxter",
+    "camera": "Baxter",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified",
+    "job_id": "663e905537",
+    "session_id": "7c75f78dd38746f280841678926149e8",
+    "images": [
+      {
+        "frame": 0,
+        "source_offset_s": 10,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 1,
+        "source_offset_s": 30,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 2,
+        "source_offset_s": 50,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      }
+    ],
+    "state": {
+      "id": "663e905537",
+      "name": "Timing lines \u00b7 Baxter \u00b7 2019",
+      "status": "ready",
+      "research_label_only": true,
+      "research_purpose": "timing_line_inspection",
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "inspection_source": {
+        "key": "baxter",
+        "site": "Baxter",
+        "camera": "Baxter",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      }
+    },
+    "design": {
+      "id": "7c75f78dd38746f280841678926149e8",
+      "annotator": "Timing-line inspection (no labels required)",
+      "created": "2026-11-18T03:45:07.239078+00:00",
+      "purpose": "timing_line_inspection",
+      "unit": "inspection_still",
+      "frames": [
+        {
+          "frame": 0,
+          "source_offset_s": 10,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 1,
+          "source_offset_s": 30,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 2,
+          "source_offset_s": 50,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "other_vehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "source": {
+        "key": "baxter",
+        "site": "Baxter",
+        "camera": "Baxter",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      },
+      "predictions_hidden": true,
+      "evaluation_eligible": false,
+      "rule": "Purposeful stills to inspect visible scene markings; not random evaluation frames",
+      "used_for_training": "unknown"
+    }
+  },
+  {
+    "key": "daniels_path",
+    "site": "Daniels",
+    "camera": "Daniels Path",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified",
+    "job_id": "42fc32194a",
+    "session_id": "bfbb587d495b4d68ad6227c90573d918",
+    "images": [
+      {
+        "frame": 0,
+        "source_offset_s": 10,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 1,
+        "source_offset_s": 30,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 2,
+        "source_offset_s": 50,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      }
+    ],
+    "state": {
+      "id": "42fc32194a",
+      "name": "Timing lines \u00b7 Daniels Path \u00b7 2019",
+      "status": "ready",
+      "research_label_only": true,
+      "research_purpose": "timing_line_inspection",
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "inspection_source": {
+        "key": "daniels_path",
+        "site": "Daniels",
+        "camera": "Daniels Path",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      }
+    },
+    "design": {
+      "id": "bfbb587d495b4d68ad6227c90573d918",
+      "annotator": "Timing-line inspection (no labels required)",
+      "created": "2026-11-18T03:45:07.246462+00:00",
+      "purpose": "timing_line_inspection",
+      "unit": "inspection_still",
+      "frames": [
+        {
+          "frame": 0,
+          "source_offset_s": 10,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 1,
+          "source_offset_s": 30,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 2,
+          "source_offset_s": 50,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "other_vehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "source": {
+        "key": "daniels_path",
+        "site": "Daniels",
+        "camera": "Daniels Path",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      },
+      "predictions_hidden": true,
+      "evaluation_eligible": false,
+      "rule": "Purposeful stills to inspect visible scene markings; not random evaluation frames",
+      "used_for_training": "unknown"
+    }
+  },
+  {
+    "key": "west_orange_path",
+    "site": "West Orange/Park",
+    "camera": "West Orange Path",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified",
+    "job_id": "cf744b9c5a",
+    "session_id": "86d80da86b8b4ec7bebe873a8e245b1d",
+    "images": [
+      {
+        "frame": 0,
+        "source_offset_s": 10,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 1,
+        "source_offset_s": 30,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 2,
+        "source_offset_s": 50,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      }
+    ],
+    "state": {
+      "id": "cf744b9c5a",
+      "name": "Timing lines \u00b7 West Orange Path \u00b7 2019",
+      "status": "ready",
+      "research_label_only": true,
+      "research_purpose": "timing_line_inspection",
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "inspection_source": {
+        "key": "west_orange_path",
+        "site": "West Orange/Park",
+        "camera": "West Orange Path",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      }
+    },
+    "design": {
+      "id": "86d80da86b8b4ec7bebe873a8e245b1d",
+      "annotator": "Timing-line inspection (no labels required)",
+      "created": "2026-11-18T03:45:07.251793+00:00",
+      "purpose": "timing_line_inspection",
+      "unit": "inspection_still",
+      "frames": [
+        {
+          "frame": 0,
+          "source_offset_s": 10,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 1,
+          "source_offset_s": 30,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 2,
+          "source_offset_s": 50,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "other_vehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "source": {
+        "key": "west_orange_path",
+        "site": "West Orange/Park",
+        "camera": "West Orange Path",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      },
+      "predictions_hidden": true,
+      "evaluation_eligible": false,
+      "rule": "Purposeful stills to inspect visible scene markings; not random evaluation frames",
+      "used_for_training": "unknown"
+    }
+  },
+  {
+    "key": "winter_park_rd_speed",
+    "site": "Winter Park",
+    "camera": "Winter Park Rd Speed",
+    "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.013.mp4",
+    "year": 2019,
+    "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified",
+    "job_id": "4a6fa94f8a",
+    "session_id": "d3b39ec7cca5437a9d41078281bb8e05",
+    "images": [
+      {
+        "frame": 0,
+        "source_offset_s": 10,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 1,
+        "source_offset_s": 30,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      },
+      {
+        "frame": 2,
+        "source_offset_s": 50,
+        "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+      }
+    ],
+    "state": {
+      "id": "4a6fa94f8a",
+      "name": "Timing lines \u00b7 Winter Park Rd Speed \u00b7 2019",
+      "status": "ready",
+      "research_label_only": true,
+      "research_purpose": "timing_line_inspection",
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "inspection_source": {
+        "key": "winter_park_rd_speed",
+        "site": "Winter Park",
+        "camera": "Winter Park Rd Speed",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      }
+    },
+    "design": {
+      "id": "d3b39ec7cca5437a9d41078281bb8e05",
+      "annotator": "Timing-line inspection (no labels required)",
+      "created": "2026-11-18T03:45:07.258253+00:00",
+      "purpose": "timing_line_inspection",
+      "unit": "inspection_still",
+      "frames": [
+        {
+          "frame": 0,
+          "source_offset_s": 10,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 1,
+          "source_offset_s": 30,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        },
+        {
+          "frame": 2,
+          "source_offset_s": 50,
+          "description": "Clean video still at requested playback offset; inspection index is not native video frame number"
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "other_vehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 3,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "source": {
+        "key": "winter_park_rd_speed",
+        "site": "Winter Park",
+        "camera": "Winter Park Rd Speed",
+        "video": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.013.mp4",
+        "year": 2019,
+        "study_correspondence": "candidate camera alias; exact speed-study session and timing endpoints unverified"
+      },
+      "predictions_hidden": true,
+      "evaluation_eligible": false,
+      "rule": "Purposeful stills to inspect visible scene markings; not random evaluation frames",
+      "used_for_training": "unknown"
+    }
+  },
+  {
+    "key": "silver_star_north",
+    "site": "Silver Star",
+    "camera": "Silver Star North Side",
+    "year": 2022,
+    "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+    "archive_member": "MioVision Data/2022 Data/Silver Star/North Side/Standard_SCU8PM_2022-05-10_0000/Standard_SCU8PM_2022-05-10_0000.013.jpg",
+    "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing.",
+    "job_id": "a157f79590",
+    "session_id": "d719613682724079b9e6a7bbb9a44284",
+    "images": [
+      {
+        "frame": 0,
+        "source_offset_s": null,
+        "description": "Original archived camera JPEG sidecar; precise video frame/time correspondence unverified"
+      }
+    ],
+    "state": {
+      "id": "a157f79590",
+      "name": "Timing lines \u00b7 Silver Star North Side \u00b7 2022",
+      "status": "ready",
+      "research_label_only": true,
+      "research_purpose": "timing_line_inspection",
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 1,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "inspection_source": {
+        "key": "silver_star_north",
+        "site": "Silver Star",
+        "camera": "Silver Star North Side",
+        "year": 2022,
+        "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+        "archive_member": "MioVision Data/2022 Data/Silver Star/North Side/Standard_SCU8PM_2022-05-10_0000/Standard_SCU8PM_2022-05-10_0000.013.jpg",
+        "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing."
+      }
+    },
+    "design": {
+      "id": "d719613682724079b9e6a7bbb9a44284",
+      "annotator": "Timing-line inspection (no labels required)",
+      "created": "2026-11-18T03:45:07.260752+00:00",
+      "purpose": "timing_line_inspection",
+      "unit": "inspection_still",
+      "frames": [
+        {
+          "frame": 0,
+          "source_offset_s": null,
+          "description": "Original archived camera JPEG sidecar; precise video frame/time correspondence unverified"
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "other_vehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 1,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "source": {
+        "key": "silver_star_north",
+        "site": "Silver Star",
+        "camera": "Silver Star North Side",
+        "year": 2022,
+        "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+        "archive_member": "MioVision Data/2022 Data/Silver Star/North Side/Standard_SCU8PM_2022-05-10_0000/Standard_SCU8PM_2022-05-10_0000.013.jpg",
+        "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing."
+      },
+      "predictions_hidden": true,
+      "evaluation_eligible": false,
+      "rule": "Purposeful stills to inspect visible scene markings; not random evaluation frames",
+      "used_for_training": "unknown"
+    }
+  },
+  {
+    "key": "silver_star_south",
+    "site": "Silver Star",
+    "camera": "Silver Star South Side",
+    "year": 2022,
+    "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+    "archive_member": "MioVision Data/2022 Data/Silver Star/South Side/Standard_SCU8OG_2022-05-10_0000/Standard_SCU8OG_2022-05-10_0000.013.jpg",
+    "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing.",
+    "job_id": "393f60ca37",
+    "session_id": "56d2b80b06f14e9ea7e7658a69ef9af7",
+    "images": [
+      {
+        "frame": 0,
+        "source_offset_s": null,
+        "description": "Original archived camera JPEG sidecar; precise video frame/time correspondence unverified"
+      }
+    ],
+    "state": {
+      "id": "393f60ca37",
+      "name": "Timing lines \u00b7 Silver Star South Side \u00b7 2022",
+      "status": "ready",
+      "research_label_only": true,
+      "research_purpose": "timing_line_inspection",
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 1,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "inspection_source": {
+        "key": "silver_star_south",
+        "site": "Silver Star",
+        "camera": "Silver Star South Side",
+        "year": 2022,
+        "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+        "archive_member": "MioVision Data/2022 Data/Silver Star/South Side/Standard_SCU8OG_2022-05-10_0000/Standard_SCU8OG_2022-05-10_0000.013.jpg",
+        "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing."
+      }
+    },
+    "design": {
+      "id": "56d2b80b06f14e9ea7e7658a69ef9af7",
+      "annotator": "Timing-line inspection (no labels required)",
+      "created": "2026-11-18T03:45:07.263144+00:00",
+      "purpose": "timing_line_inspection",
+      "unit": "inspection_still",
+      "frames": [
+        {
+          "frame": 0,
+          "source_offset_s": null,
+          "description": "Original archived camera JPEG sidecar; precise video frame/time correspondence unverified"
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "other_vehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "width": 720,
+        "height": 480,
+        "frames": 1,
+        "fps": 1,
+        "media_kind": "inspection_stills",
+        "frame_basis": "inspection_index_not_native_video_frame",
+        "pipeline": "independent_label_only"
+      },
+      "source": {
+        "key": "silver_star_south",
+        "site": "Silver Star",
+        "camera": "Silver Star South Side",
+        "year": 2022,
+        "archive": "/orange/xiangyan/rithika/vision/MioVision_Data.zip",
+        "archive_member": "MioVision Data/2022 Data/Silver Star/South Side/Standard_SCU8OG_2022-05-10_0000/Standard_SCU8OG_2022-05-10_0000.013.jpg",
+        "study_correspondence": "2022 camera sidecar only; NOT established as the workbook speed-study camera/session. No 2019 Silver Star footage found in the archive listing."
+      },
+      "predictions_hidden": true,
+      "evaluation_eligible": false,
+      "rule": "Purposeful stills to inspect visible scene markings; not random evaluation frames",
+      "used_for_training": "unknown"
+    }
+  }
+]

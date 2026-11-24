@@ -1,0 +1,9 @@
+{
+  "run_log": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/logs/manualmatch_20261026_233356_s06_edgewater_n_w02_v0000_c4c16fdf/s06_edgewater_n_2019-09-18_123000_run_log.json",
+  "final_counts": {
+    "bicyclists": 0,
+    "pedestrians": 0,
+    "vehicles": 107
+  },
+  "runtime_s": 2301.3
+}

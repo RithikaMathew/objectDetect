@@ -1,0 +1,16 @@
+{
+  "slurm_ids": [
+    "51946090",
+    "51946091",
+    "51946092",
+    "51946093",
+    "51946100",
+    "51946103",
+    "51946105",
+    "51946107",
+    "51946108",
+    "51946110",
+    "51946121"
+  ],
+  "reason": "hashlib.file_digest absent in cluster Python; cancel before retry with compatible hashing"
+}

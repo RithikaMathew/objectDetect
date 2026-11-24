@@ -1,0 +1,21 @@
+{
+  "stage": "A4",
+  "status": "failed",
+  "reason": "ARA requires a reviewer-sourced shared road axis; missing values preserved. Workbook may be incomplete.",
+  "files": [
+    "agreement.csv",
+    "association.csv",
+    "speeds.csv"
+  ],
+  "timestamp": "2026-11-18T02:19:38.172802+00:00",
+  "source_hashes": {
+    "manual/analysis/review_inputs.json": "9d8cf363d5c002feb3de33414a9118faff4ba0826e7b4f4a235e53a71b6abef4",
+    "manual/analysis/normalized_observations.json": "d30d596ac64c03752c9f9f10a46f39304adb7b0e9444e57bfd144ca393fe583e",
+    "manual/analysis/encounters.csv": "6a3c2b0a0af8234f7aa71846f8f82ad705bad5f1c7b4b3055e1fe3a14f91b9e2",
+    "manual/analysis/same_video_comparison.csv": "59a15363b2f10d9267347eacdf99e3e99828465fd922295dcba9c317c7c87b88",
+    "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+    "reports/cluster_returns/20261027/completed_speed_batches/same_video_speed_times.csv": "004481d00838699f37512636f719ae383d4a34b5b749673ed68279b312e3ba2a",
+    "manual/analysis/final_batch_export.json": "6690438c780bfd8f4495f5898e29780d16d694d9eb0ed03469bd857a292b09a5"
+  },
+  "code_sha256": "105eee8103ca6ede3699cb519d8fdac14d4e0ee33dd59571305c6b876bed6a64"
+}

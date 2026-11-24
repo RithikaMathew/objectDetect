@@ -1,0 +1,11 @@
+{
+  "selection": {
+    "source_sha256": "979cfcc6bbcc184aa9a1bc83d59a286fe326c433e12441d608559b150c916eaf",
+    "start_s": 0,
+    "end_s": 3599.265922,
+    "encoding_version": 1
+  },
+  "video_sha256": "50491f23526c7e51c3161ef6fe9ec3f83b01b1a47bf7a488e598b45d17bf325a",
+  "adopted_existing_completed_selection": true,
+  "provenance": "Existing API ffmpeg conversion completed before SSH preflight failed; duration verified against original selection."
+}

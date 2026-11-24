@@ -1,0 +1,39 @@
+{
+  "encounter_id": "s00_aloma_path_2019-10-30_124500__automatic_2",
+  "session": "primary",
+  "annotator": "Rithika",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "no",
+  "actual_facility": "Bike Lane",
+  "facility_status": "excluded",
+  "record_status": "complete",
+  "completion_requirements": [],
+  "review_coverage": "partial_or_unrecorded",
+  "completion_basis": "facility_selections",
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 347.1137804471138,
+      "x": 43.3,
+      "y": 117.2,
+      "frame": 10404,
+      "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+      "local_media": [
+        {
+          "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+          "excerpt_offset_s": 20.18010444711382
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:29:35.615435+00:00",
+  "id": "0518f4c6381e4afba3341f7c91e47dfc"
+}

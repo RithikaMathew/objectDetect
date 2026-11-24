@@ -1,0 +1,2 @@
+clip_key,status,reason,saved_packet_audit_status,saved_packet_count,saved_packet_irregular_fraction,saved_audit_note,burned_in_clock
+s00_aloma_path_2019-10-30_120000,not_run,review_video_not_locally_available; renewed_cluster_auth_or_video_path_required,AUDITED_PACKET_PTS,26973,0.0,"Historical sorted PACKET PTS, not a fresh decoded-frame/duplicate-image audit",not_reviewed

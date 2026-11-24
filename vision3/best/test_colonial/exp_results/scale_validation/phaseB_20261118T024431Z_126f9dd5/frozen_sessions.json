@@ -1,0 +1,2168 @@
+[
+  {
+    "job_id": "2ad1277c46",
+    "state": {
+      "id": "2ad1277c46",
+      "name": "s00_aloma_path_2019-10-30_120000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s00_aloma_path_2019-10-30_120000",
+        "site": "Aloma",
+        "camera": "Aloma Path",
+        "date": "2019-10-30",
+        "device": "SCU8PM",
+        "review_video_name": "s00_aloma_path_2019-10-30_120000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_120000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Aloma Path/Standard_SCU8PM_2019-10-30_0000/Standard_SCU8PM_2019-10-30_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 0.0,
+        "bin_start": "2019-10-30 12:00:00",
+        "bin_end": "2019-10-30 12:15:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Path",
+            "direction": "",
+            "N": 26,
+            "source_mean_mph": 13.575419496687308
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 26,
+        "reference_mean_mph": 13.575419496687308,
+        "reference_exact_unit_mean_mph": 13.591729572173914,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "0f4f56fabcf642f59996e4cb56349671",
+      "created": "2026-11-18T02:44:31.999101+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "6ad7c7ac74",
+    "state": {
+      "id": "6ad7c7ac74",
+      "name": "s00_aloma_path_2019-10-30_123000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s00_aloma_path_2019-10-30_123000",
+        "site": "Aloma",
+        "camera": "Aloma Path",
+        "date": "2019-10-30",
+        "device": "SCU8PM",
+        "review_video_name": "s00_aloma_path_2019-10-30_123000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_123000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Aloma Path/Standard_SCU8PM_2019-10-30_0000/Standard_SCU8PM_2019-10-30_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 1800.0,
+        "bin_start": "2019-10-30 12:30:00",
+        "bin_end": "2019-10-30 12:45:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Path",
+            "direction": "",
+            "N": 26,
+            "source_mean_mph": 13.575419496687308
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 26,
+        "reference_mean_mph": 13.575419496687308,
+        "reference_exact_unit_mean_mph": 13.591729572173914,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "bd0cf3e41b1d411db3a5789c74244a6b",
+      "created": "2026-11-18T02:44:32.000159+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "ce93d96ceb",
+    "state": {
+      "id": "ce93d96ceb",
+      "name": "s00_aloma_path_2019-10-30_124500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26929,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s00_aloma_path_2019-10-30_124500",
+        "site": "Aloma",
+        "camera": "Aloma Path",
+        "date": "2019-10-30",
+        "device": "SCU8PM",
+        "review_video_name": "s00_aloma_path_2019-10-30_124500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Aloma Path/Standard_SCU8PM_2019-10-30_0000/Standard_SCU8PM_2019-10-30_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 2700.0,
+        "bin_start": "2019-10-30 12:45:00",
+        "bin_end": "2019-10-30 13:00:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Path",
+            "direction": "",
+            "N": 26,
+            "source_mean_mph": 13.575419496687308
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 26,
+        "reference_mean_mph": 13.575419496687308,
+        "reference_exact_unit_mean_mph": 13.591729572173914,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "91175e7cf88d4ae7bd265d15474e59c7",
+      "created": "2026-11-18T02:44:32.000979+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12290,
+          "stratum": 1
+        },
+        {
+          "frame": 12814,
+          "stratum": 1
+        },
+        {
+          "frame": 21474,
+          "stratum": 2
+        },
+        {
+          "frame": 23578,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26929,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "011c22e97d",
+    "state": {
+      "id": "011c22e97d",
+      "name": "s02_carroll_nbl_2019-09-10_123000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s02_carroll_nbl_2019-09-10_123000",
+        "site": "Carroll",
+        "camera": "Carroll NBL",
+        "date": "2019-09-10",
+        "device": "SCU8OG",
+        "review_video_name": "s02_carroll_nbl_2019-09-10_123000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s02_carroll_nbl_2019-09-10_123000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/NBL Carroll/Standard_SCU8OG_2019-09-10_0000/Standard_SCU8OG_2019-09-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 1800.0,
+        "bin_start": "2019-09-10 12:30:00",
+        "bin_end": "2019-09-10 12:45:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": false,
+        "reference_groups": [
+          {
+            "facility": "Travel Lane",
+            "direction": "East",
+            "N": 10,
+            "source_mean_mph": 12.2683058668741
+          },
+          {
+            "facility": "Travel Lane",
+            "direction": "West",
+            "N": 5,
+            "source_mean_mph": 11.139034526449162
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 15,
+        "reference_mean_mph": 11.891882086732453,
+        "reference_exact_unit_mean_mph": 11.906169490120597,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "b9490f2710844b118705e7f3013def07",
+      "created": "2026-11-18T02:44:32.002222+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "5d89b5e270",
+    "state": {
+      "id": "5d89b5e270",
+      "name": "s03_colonial_north_2019-07-10_123000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s03_colonial_north_2019-07-10_123000",
+        "site": "Colonial",
+        "camera": "Colonial North",
+        "date": "2019-07-10",
+        "device": "SCU8OG",
+        "review_video_name": "s03_colonial_north_2019-07-10_123000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_123000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Colonial/Standard_SCU8OG_2019-07-10_0000/Standard_SCU8OG_2019-07-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 1800.0,
+        "bin_start": "2019-07-10 12:30:00",
+        "bin_end": "2019-07-10 12:45:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "",
+            "N": 12,
+            "source_mean_mph": 11.112413245655505
+          },
+          {
+            "facility": "Sidewalk",
+            "direction": "East",
+            "N": 7,
+            "source_mean_mph": 7.291588884632105
+          },
+          {
+            "facility": "Sidewalk",
+            "direction": "West",
+            "N": 4,
+            "source_mean_mph": 8.7453634780547
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 23,
+        "reference_mean_mph": 9.537892828369982,
+        "reference_exact_unit_mean_mph": 9.54935205083098,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "0a1388894bbb4993997d619abccca09f",
+      "created": "2026-11-18T02:44:32.003122+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "a8e5326656",
+    "state": {
+      "id": "a8e5326656",
+      "name": "s03_colonial_north_2019-07-10_124500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26943,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s03_colonial_north_2019-07-10_124500",
+        "site": "Colonial",
+        "camera": "Colonial North",
+        "date": "2019-07-10",
+        "device": "SCU8OG",
+        "review_video_name": "s03_colonial_north_2019-07-10_124500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_124500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Colonial/Standard_SCU8OG_2019-07-10_0000/Standard_SCU8OG_2019-07-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 2700.0,
+        "bin_start": "2019-07-10 12:45:00",
+        "bin_end": "2019-07-10 13:00:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "",
+            "N": 12,
+            "source_mean_mph": 11.112413245655505
+          },
+          {
+            "facility": "Sidewalk",
+            "direction": "East",
+            "N": 7,
+            "source_mean_mph": 7.291588884632105
+          },
+          {
+            "facility": "Sidewalk",
+            "direction": "West",
+            "N": 4,
+            "source_mean_mph": 8.7453634780547
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 23,
+        "reference_mean_mph": 9.537892828369982,
+        "reference_exact_unit_mean_mph": 9.54935205083098,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "303e5fdb8bbd4b24a06d5ef2ce612206",
+      "created": "2026-11-18T02:44:32.003939+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12295,
+          "stratum": 1
+        },
+        {
+          "frame": 12819,
+          "stratum": 1
+        },
+        {
+          "frame": 21484,
+          "stratum": 2
+        },
+        {
+          "frame": 23588,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26943,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "ddeb269c08",
+    "state": {
+      "id": "ddeb269c08",
+      "name": "s04_columbia_ave_2019-09-10_120000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s04_columbia_ave_2019-09-10_120000",
+        "site": "Columbia",
+        "camera": "Columbia Ave",
+        "date": "2019-09-10",
+        "device": "SCU8PM",
+        "review_video_name": "s04_columbia_ave_2019-09-10_120000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 0.0,
+        "bin_start": "2019-09-10 12:00:00",
+        "bin_end": "2019-09-10 12:15:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "East",
+            "N": 4,
+            "source_mean_mph": 12.776920871099703
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "West",
+            "N": 5,
+            "source_mean_mph": 11.803669484688893
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 9,
+        "reference_mean_mph": 12.236225656427031,
+        "reference_exact_unit_mean_mph": 12.25092676854929,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "b4dcd55687ec413780710a36598a8c61",
+      "created": "2026-11-18T02:44:32.004702+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "089bd6fffe",
+    "state": {
+      "id": "089bd6fffe",
+      "name": "s04_columbia_ave_2019-09-10_121500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s04_columbia_ave_2019-09-10_121500",
+        "site": "Columbia",
+        "camera": "Columbia Ave",
+        "date": "2019-09-10",
+        "device": "SCU8PM",
+        "review_video_name": "s04_columbia_ave_2019-09-10_121500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 900.0,
+        "bin_start": "2019-09-10 12:15:00",
+        "bin_end": "2019-09-10 12:30:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "East",
+            "N": 4,
+            "source_mean_mph": 12.776920871099703
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "West",
+            "N": 5,
+            "source_mean_mph": 11.803669484688893
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 9,
+        "reference_mean_mph": 12.236225656427031,
+        "reference_exact_unit_mean_mph": 12.25092676854929,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "92a70cc3836e4d8e9a07cdbc74c4f1f3",
+      "created": "2026-11-18T02:44:32.005462+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "e7efd5103b",
+    "state": {
+      "id": "e7efd5103b",
+      "name": "s04_columbia_ave_2019-09-10_123000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s04_columbia_ave_2019-09-10_123000",
+        "site": "Columbia",
+        "camera": "Columbia Ave",
+        "date": "2019-09-10",
+        "device": "SCU8PM",
+        "review_video_name": "s04_columbia_ave_2019-09-10_123000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_123000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 1800.0,
+        "bin_start": "2019-09-10 12:30:00",
+        "bin_end": "2019-09-10 12:45:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "East",
+            "N": 4,
+            "source_mean_mph": 12.776920871099703
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "West",
+            "N": 5,
+            "source_mean_mph": 11.803669484688893
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 9,
+        "reference_mean_mph": 12.236225656427031,
+        "reference_exact_unit_mean_mph": 12.25092676854929,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "1ff19c30db1048689a3469d36455f38c",
+      "created": "2026-11-18T02:44:32.006236+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "b8157f9d43",
+    "state": {
+      "id": "b8157f9d43",
+      "name": "s06_edgewater_n_2019-09-18_120000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s06_edgewater_n_2019-09-18_120000",
+        "site": "Edgewater",
+        "camera": "Edgewater N",
+        "date": "2019-09-18",
+        "device": "SCU8OG",
+        "review_video_name": "s06_edgewater_n_2019-09-18_120000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_120000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 0.0,
+        "bin_start": "2019-09-18 12:00:00",
+        "bin_end": "2019-09-18 12:15:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "",
+            "N": 49,
+            "source_mean_mph": 12.144055770078278
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "S",
+            "N": 1,
+            "source_mean_mph": 6.098507462686567
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 50,
+        "reference_mean_mph": 12.023144803930444,
+        "reference_exact_unit_mean_mph": 12.037589911824632,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "0f3f76c7cc53452581c7854e87f06611",
+      "created": "2026-11-18T02:44:32.007102+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "089b1be1e7",
+    "state": {
+      "id": "089b1be1e7",
+      "name": "s06_edgewater_n_2019-09-18_121500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s06_edgewater_n_2019-09-18_121500",
+        "site": "Edgewater",
+        "camera": "Edgewater N",
+        "date": "2019-09-18",
+        "device": "SCU8OG",
+        "review_video_name": "s06_edgewater_n_2019-09-18_121500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_121500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 900.0,
+        "bin_start": "2019-09-18 12:15:00",
+        "bin_end": "2019-09-18 12:30:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "",
+            "N": 49,
+            "source_mean_mph": 12.144055770078278
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "S",
+            "N": 1,
+            "source_mean_mph": 6.098507462686567
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 50,
+        "reference_mean_mph": 12.023144803930444,
+        "reference_exact_unit_mean_mph": 12.037589911824632,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "05636ca87fd54eaea46a192e9a09d588",
+      "created": "2026-11-18T02:44:32.008076+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "059ef293f0",
+    "state": {
+      "id": "059ef293f0",
+      "name": "s06_edgewater_n_2019-09-18_123000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s06_edgewater_n_2019-09-18_123000",
+        "site": "Edgewater",
+        "camera": "Edgewater N",
+        "date": "2019-09-18",
+        "device": "SCU8OG",
+        "review_video_name": "s06_edgewater_n_2019-09-18_123000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_123000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 1800.0,
+        "bin_start": "2019-09-18 12:30:00",
+        "bin_end": "2019-09-18 12:45:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "",
+            "N": 49,
+            "source_mean_mph": 12.144055770078278
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "S",
+            "N": 1,
+            "source_mean_mph": 6.098507462686567
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 50,
+        "reference_mean_mph": 12.023144803930444,
+        "reference_exact_unit_mean_mph": 12.037589911824632,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "9ff8e55c91e44a9cb4be8863285118e8",
+      "created": "2026-11-18T02:44:32.008850+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "44e03f2d7a",
+    "state": {
+      "id": "44e03f2d7a",
+      "name": "s06_edgewater_n_2019-09-18_124500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26933,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s06_edgewater_n_2019-09-18_124500",
+        "site": "Edgewater",
+        "camera": "Edgewater N",
+        "date": "2019-09-18",
+        "device": "SCU8OG",
+        "review_video_name": "s06_edgewater_n_2019-09-18_124500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 2700.0,
+        "bin_start": "2019-09-18 12:45:00",
+        "bin_end": "2019-09-18 13:00:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Bike Lane",
+            "direction": "",
+            "N": 49,
+            "source_mean_mph": 12.144055770078278
+          },
+          {
+            "facility": "Bike Lane",
+            "direction": "S",
+            "N": 1,
+            "source_mean_mph": 6.098507462686567
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 50,
+        "reference_mean_mph": 12.023144803930444,
+        "reference_exact_unit_mean_mph": 12.037589911824632,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "958fc1e2fd044aedbdf00fde10304eb3",
+      "created": "2026-11-18T02:44:32.009779+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12291,
+          "stratum": 1
+        },
+        {
+          "frame": 12815,
+          "stratum": 1
+        },
+        {
+          "frame": 21477,
+          "stratum": 2
+        },
+        {
+          "frame": 23581,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26933,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "34af36ab91",
+    "state": {
+      "id": "34af36ab91",
+      "name": "s07_lee_road_n_2019-07-10_120000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s07_lee_road_n_2019-07-10_120000",
+        "site": "Lee",
+        "camera": "Lee Road N",
+        "date": "2019-07-10",
+        "device": "SCU8PM",
+        "review_video_name": "s07_lee_road_n_2019-07-10_120000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_120000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/NBL Lee Road/Standard_SCU8PM_2019-07-10_0000/Standard_SCU8PM_2019-07-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 0.0,
+        "bin_start": "2019-07-10 12:00:00",
+        "bin_end": "2019-07-10 12:15:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": false,
+        "reference_groups": [
+          {
+            "facility": "Travel Lane",
+            "direction": "West",
+            "N": 2,
+            "source_mean_mph": 8.726796729556256
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 2,
+        "reference_mean_mph": 8.726796729556256,
+        "reference_exact_unit_mean_mph": 8.737281467317034,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "916726d623d44b7ba24d313b977f9a3e",
+      "created": "2026-11-18T02:44:32.010537+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "0504aa0698",
+    "state": {
+      "id": "0504aa0698",
+      "name": "s07_lee_road_n_2019-07-10_121500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s07_lee_road_n_2019-07-10_121500",
+        "site": "Lee",
+        "camera": "Lee Road N",
+        "date": "2019-07-10",
+        "device": "SCU8PM",
+        "review_video_name": "s07_lee_road_n_2019-07-10_121500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_121500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/NBL Lee Road/Standard_SCU8PM_2019-07-10_0000/Standard_SCU8PM_2019-07-10_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 900.0,
+        "bin_start": "2019-07-10 12:15:00",
+        "bin_end": "2019-07-10 12:30:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": false,
+        "reference_groups": [
+          {
+            "facility": "Travel Lane",
+            "direction": "West",
+            "N": 2,
+            "source_mean_mph": 8.726796729556256
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 2,
+        "reference_mean_mph": 8.726796729556256,
+        "reference_exact_unit_mean_mph": 8.737281467317034,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "5f21e96a4805478bb52ef705a500e551",
+      "created": "2026-11-18T02:44:32.011252+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "2fcd691d4f",
+    "state": {
+      "id": "2fcd691d4f",
+      "name": "s08_pleasant_hill_path_2019-11-12_124500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26951,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s08_pleasant_hill_path_2019-11-12_124500",
+        "site": "Pleasant Hill",
+        "camera": "Pleasant Hill Path",
+        "date": "2019-11-12",
+        "device": "SCU8OG",
+        "review_video_name": "s08_pleasant_hill_path_2019-11-12_124500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s08_pleasant_hill_path_2019-11-12_124500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 2700.0,
+        "bin_start": "2019-11-12 12:45:00",
+        "bin_end": "2019-11-12 13:00:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Path",
+            "direction": "",
+            "N": 41,
+            "source_mean_mph": 9.860867904040742
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 41,
+        "reference_mean_mph": 9.860867904040742,
+        "reference_exact_unit_mean_mph": 9.872715162235425,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "397c8e7e57784bb48739ed03956f26e6",
+      "created": "2026-11-18T02:44:32.011841+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12297,
+          "stratum": 1
+        },
+        {
+          "frame": 12821,
+          "stratum": 1
+        },
+        {
+          "frame": 21489,
+          "stratum": 2
+        },
+        {
+          "frame": 23593,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26951,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "e16c76cd8d",
+    "state": {
+      "id": "e16c76cd8d",
+      "name": "s09_rinehart_path_2019-10-02_120000",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26973,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s09_rinehart_path_2019-10-02_120000",
+        "site": "Rinehart/CST",
+        "camera": "Rinehart Path",
+        "date": "2019-10-02",
+        "device": "SCU8PM",
+        "review_video_name": "s09_rinehart_path_2019-10-02_120000.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s09_rinehart_path_2019-10-02_120000.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000/Standard_SCU8PM_2019-10-02_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 0.0,
+        "bin_start": "2019-10-02 12:00:00",
+        "bin_end": "2019-10-02 12:15:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Path",
+            "direction": "",
+            "N": 25,
+            "source_mean_mph": 12.923291355867784
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 25,
+        "reference_mean_mph": 12.923291355867784,
+        "reference_exact_unit_mean_mph": 12.938817937392653,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "52ad38c744fd47b286e28d3fe23b5fc1",
+      "created": "2026-11-18T02:44:32.012392+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12305,
+          "stratum": 1
+        },
+        {
+          "frame": 12829,
+          "stratum": 1
+        },
+        {
+          "frame": 21504,
+          "stratum": 2
+        },
+        {
+          "frame": 23608,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26973,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  },
+  {
+    "job_id": "c86bf75f27",
+    "state": {
+      "id": "c86bf75f27",
+      "name": "s10_university_sw_speed_2019-09-25_124500",
+      "status": "ready",
+      "research_label_only": true,
+      "meta": {
+        "frames": 26927,
+        "fps": 29.97,
+        "width": 720,
+        "height": 480,
+        "pipeline": "independent_label_only"
+      },
+      "tracks": [],
+      "analysis": {
+        "calibrated": false
+      },
+      "research_study": "20261118T024431Z_126f9dd5",
+      "source_clip": {
+        "clip_key": "s10_university_sw_speed_2019-09-25_124500",
+        "site": "University",
+        "camera": "University SW Speed",
+        "date": "2019-09-25",
+        "device": "SCU8PM",
+        "review_video_name": "s10_university_sw_speed_2019-09-25_124500.mp4",
+        "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+        "review_machine": "HiPerGator",
+        "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/SW Speed University/Standard_SCU8PM_2019-09-25_0000/Standard_SCU8PM_2019-09-25_0000.013.mp4",
+        "source_machine": "HiPerGator_path_from_saved_manifest_not_live_verified",
+        "source_start_s": 2700.0,
+        "bin_start": "2019-09-25 12:45:00",
+        "bin_end": "2019-09-25 13:00:00",
+        "facility": "not_individually_verified",
+        "direction": "not_individually_verified",
+        "site_reference_present": true,
+        "site_facility_reference_present": true,
+        "reference_groups": [
+          {
+            "facility": "Sidewalk",
+            "direction": "East",
+            "N": 32,
+            "source_mean_mph": 8.979176036503503
+          },
+          {
+            "facility": "Sidewalk",
+            "direction": "West",
+            "N": 46,
+            "source_mean_mph": 9.847788448539927
+          }
+        ],
+        "facility_correspondence": "candidate_camera_channels_not_individual_riders",
+        "reference_N": 78,
+        "reference_mean_mph": 9.491434638473702,
+        "reference_exact_unit_mean_mph": 9.502838044126653,
+        "reference_basis": "site_all_workbook_facilities_and_directions_descriptive_only",
+        "session_correspondence": "not_established",
+        "rider_matching": "none",
+        "measurement_window_matching": "none",
+        "individual_speed_accuracy_available": false,
+        "used_for_training": "unknown",
+        "camera_match_status": "candidate_alias_not_verified",
+        "source": "manual/analysis/review_inputs.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_exists_on_hipergator": true
+      },
+      "source_phaseA": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d"
+    },
+    "design": {
+      "id": "1307368f18e7480db8d3b86e2efbfb8d",
+      "created": "2026-11-18T02:44:32.012962+00:00",
+      "annotator": "primary",
+      "seed": 20261117,
+      "rule": "three equal temporal strata; uniform without replacement within each; all six trained classes",
+      "unit": "frame",
+      "frames": [
+        {
+          "frame": 399,
+          "stratum": 0
+        },
+        {
+          "frame": 2386,
+          "stratum": 0
+        },
+        {
+          "frame": 12289,
+          "stratum": 1
+        },
+        {
+          "frame": 12813,
+          "stratum": 1
+        },
+        {
+          "frame": 21473,
+          "stratum": 2
+        },
+        {
+          "frame": 23577,
+          "stratum": 2
+        }
+      ],
+      "classes": [
+        "bus",
+        "car",
+        "cyclist",
+        "othervehicle",
+        "person",
+        "truck"
+      ],
+      "meta": {
+        "frames": 26927,
+        "width": 720,
+        "height": 480,
+        "fps": 29.97
+      },
+      "used_for_training": "unknown",
+      "training_eligibility": "headline_requires_confirmed_no_training_exposure",
+      "predictions_hidden": true,
+      "prior_exposure": "not_established; annotator must declare familiarity in each label",
+      "tracking_metrics": "unavailable; isolated frames have no sequence identities"
+    }
+  }
+]

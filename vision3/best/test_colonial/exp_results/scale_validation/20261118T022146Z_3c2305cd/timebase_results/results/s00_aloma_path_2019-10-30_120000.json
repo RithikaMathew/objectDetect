@@ -1,0 +1,21 @@
+{
+  "path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_120000.mp4",
+  "machine": "HiPerGator",
+  "status": "ok",
+  "timestamp_basis": "decoded_best_effort_pts",
+  "frames": 26973,
+  "pts_count": 26973,
+  "decoded_image_frames": 26973,
+  "median_step_s": 0.03336699999999837,
+  "estimated_fps": 29.96973057212362,
+  "max_pts_gap_s": 0.03336700000011206,
+  "nonpositive_pts_intervals": 0,
+  "irregular_gap_fraction": 0.0,
+  "sampled_near_duplicate_fraction": 0.0,
+  "sampled_frame_pairs": 899,
+  "duplicate_threshold_mean_abs_gray": 1.0,
+  "sample_stride_frames": 30,
+  "duplicate_note": "Sampled image similarity can reflect a static scene. It is not proof of duplicated video frames.",
+  "burned_in_clock": "not_reviewed",
+  "clip_key": "s00_aloma_path_2019-10-30_120000"
+}

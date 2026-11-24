@@ -1,0 +1,15 @@
+{
+  "camera": "Colonial North",
+  "exact_camera_pin": null,
+  "segment_matches_2019": false,
+  "same_visible_endpoints": false,
+  "same_rider_plane": false,
+  "perspective_mapping_trusted": false,
+  "independent_measurement": false,
+  "source": null,
+  "plane": null,
+  "image_points": null,
+  "length_m": null,
+  "length_uncertainty_m": null,
+  "endpoint_uncertainty_note": null
+}

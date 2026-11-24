@@ -1,0 +1,26 @@
+{
+  "website_job_id": "13c0d9a70f",
+  "source_duration_s": 3599.265922,
+  "review_complete": false,
+  "study_hour_count": 2,
+  "count_scope": "Path, both directions, nominal noon hour; source begins camera 12:00:01",
+  "source_clock_continuity": "first/end samples checked; full continuity unverified",
+  "existing_human_timings": [
+    {
+      "passage": "pleasant_c01",
+      "description": "dark clothing/lower rider",
+      "speed_mph": 8.458752483922913,
+      "track_match": "pending"
+    },
+    {
+      "passage": "pleasant_c02",
+      "description": "red top/upper rider",
+      "speed_mph": 8.435715915031738,
+      "track_match": "pending"
+    }
+  ],
+  "gate_distance_assumption_ft": 25,
+  "missing_detection_review": "Watch entire source window; do not infer completeness from proposal review",
+  "raw_and_reviewed_counts": "report separately",
+  "whole_site_gpu_run": "not submitted; wait for pilot review"
+}

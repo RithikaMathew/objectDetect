@@ -1,0 +1,14 @@
+{
+  "rows": {
+    "crossings": 0,
+    "passages": 0,
+    "gates": 0,
+    "scan_intervals": 0,
+    "clock_readings": 0,
+    "reliability": 0
+  },
+  "input_hashes": {},
+  "code_sha256": "561660d522cbcba5b907f9251ff82c64193a60b90fbcedd6a76b9868a98d4c10",
+  "inference": false,
+  "method_agreement": "pending_verified_same_rider_and_window_pairs"
+}

@@ -1,0 +1,9 @@
+{
+  "run_log": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/logs/manualmatch_20261026_233356_s07_lee_road_n_w00_v0000_4fc9a4b2/s07_lee_road_n_2019-07-10_120000_run_log.json",
+  "final_counts": {
+    "bicyclists": 1,
+    "pedestrians": 2,
+    "vehicles": 152
+  },
+  "runtime_s": 2371.4
+}

@@ -1,19 +1,22 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { api } from "./api";
 import UploadVideos from "./UploadVideos";
+import VideoLibrary from "./VideoLibrary";
+import MappedSites from "./MappedSites";
 const number=v=>v==null||v===''?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:2});
 
 export default function Home(){
   const [jobs,setJobs]=useState([]),[data,setData]=useState(null),[err,setErr]=useState('');
   const [countsOnly,setCountsOnly]=useState(false),[refsOnly,setRefsOnly]=useState(false),[query,setQuery]=useState('');
-  const [year,setYear]=useState('all'),[site,setSite]=useState('all'),[deleting,setDeleting]=useState(null);
+  const [year,setYear]=useState('all'),[site,setSite]=useState('all'),[deleting,setDeleting]=useState(null),[removing,setRemoving]=useState(null);
+  const [evidenceView,setEvidenceView]=useState('recordings');
   const [recording,setRecording]=useState(''),[date,setDate]=useState('');
-  useEffect(()=>{const refresh=()=>api.list().then(setJobs).catch(e=>setErr(e.message));refresh();api.dashboard().then(setData).catch(e=>setErr(e.message));const timer=setInterval(refresh,2500);return()=>clearInterval(timer);},[]);
+  useEffect(()=>{let stop=false,timer;const refresh=async()=>{try{const rows=await api.list();if(!stop)setJobs(rows);}catch(e){if(!stop)setErr(e.message);}if(!stop)timer=setTimeout(refresh,5000);};refresh();api.dashboard().then(setData).catch(e=>setErr(e.message));return()=>{stop=true;clearTimeout(timer);};},[]);
   useLayoutEffect(()=>{if(data && ['#analyze','#library'].includes(location.hash)) document.getElementById(location.hash.slice(1))?.scrollIntoView({block:'start'});},[Boolean(data)]);
   const rows=(data?.rows||[]).filter(r=>(year==='all'||r.years.includes(year)||(year==='unknown'&&!r.years.length))&&(site==='all'||r.location===site||r.study_sites.includes(site))&&(!countsOnly||r.bicycles!=null)&&(!refsOnly||r.references?.length)&&[r.location,r.device,...r.study_sites].join(' ').toLowerCase().includes(query.toLowerCase()));
   const sessions=(data?.sessions||[]).filter(s=>`${s.collection}|${s.location}|${s.device}`===recording),selected=sessions.find(s=>s.date===date);
   const recordings=[...new Map((data?.sessions||[]).map(s=>[`${s.collection}|${s.location}|${s.device}`,s])).entries()];
-  const remove=async id=>{try{await api.remove(id);setJobs(j=>j.filter(x=>x.id!==id));setDeleting(null);}catch(e){setErr(e.message);}};
+  const remove=async id=>{setRemoving(id);setErr('');try{await api.remove(id);setJobs(j=>j.filter(x=>x.id!==id));setDeleting(null);}catch(e){setErr(e.message);}finally{setRemoving(null);}};
   const speed=(r,field,sample)=>r.speeds.length?r.speeds.map(s=><div key={s.camera} title={`${s.camera}; ${s.clips} selected clips (${s.minutes} minutes)`}>{number(s[field])}<small className="sample">n={s[sample]||0}</small></div>):<span className="empty-value" title="No same-video speed comparison returned">—</span>;
   return <div className="home">
     <section className="overview-hero"><div><p className="eyebrow">THE RECORDING LIBRARY</p><h1>Recording overview</h1><p className="lede">Explore the archive. Find the evidence. Review what matters.</p></div><a className="btn primary" href="#analyze">＋ Analyze videos</a></section>
@@ -25,7 +28,10 @@ export default function Home(){
       <div><span>Speed-reference locations</span><strong>{new Set(rows.flatMap(r=>(r.references||[]).map(s=>s.location))).size}</strong><small>{data?.references?.length||0} workbook locations · {data?data.rows.reduce((n,r)=>n+r.speeds.length,0):0} clip comparisons overall</small></div>
     </div>
     <section className="archive-section">
-      <div className="section-heading"><div><p className="eyebrow">SOURCE-BACKED DATA</p><h2>Archive and study evidence</h2></div><span className="chip">{rows.length} entries</span></div>
+      <div className="section-heading"><div><p className="eyebrow">SOURCE-BACKED DATA</p><h2>Archive and study evidence</h2></div><span className="chip">{evidenceView==='sites'?`${data?.mapped_sites?.named_sites??'—'} mapped sites`:`${rows.length} recording entries`}</span></div>
+      <div className="evidence-switch" aria-label="Study evidence views"><button className="btn" aria-pressed={evidenceView==='recordings'} onClick={()=>setEvidenceView('recordings')}>Recordings &amp; video evidence</button><button className="btn" aria-pressed={evidenceView==='sites'} onClick={()=>setEvidenceView('sites')}>Mapped study sites {data?.mapped_sites?.named_sites ? `(${data.mapped_sites.named_sites})` : ''}</button></div>
+      <p className="evidence-explanation">Recording entries group archive evidence by collection, location/view and device, and include study-only rows. Mapped sites are geographic records from a separate inventory. Several recording entries may relate to one site; the two inventories have different coverage and are not a verified one-to-one match.</p>
+      {evidenceView==='sites'?<MappedSites data={data?.mapped_sites}/>:<>
       <div className="filter-bar">
         <label className="search-field"><span>Search</span><input aria-label="Search locations" placeholder="Location, study name or device…" value={query} onChange={e=>setQuery(e.target.value)}/></label>
         <label>Year<select aria-label="Year" value={year} onChange={e=>setYear(e.target.value)}><option value="all">All years</option>{[...new Set(data?.rows.flatMap(r=>r.years))].sort().map(y=><option key={y}>{y}</option>)}<option value="unknown">Year not established</option></select></label>
@@ -41,6 +47,7 @@ export default function Home(){
         <td>{speed(r,'automatic_mean_mph','automatic_speed_sample')}</td><td>{speed(r,'manual_mean_mph','manual_speed_sample')}</td>
         <td className="coverage-notes"><details><summary>View evidence</summary>{r.speeds.map(s=><p key={s.camera}>{s.camera}: {s.clips} selected clips · {s.minutes} min. Study comparison used {s.study_mean_mph} mph (n={s.study_speed_sample}); its source conversion differs slightly from the exact-unit workbook mean.</p>)}{r.references?.map(ref=><p key={ref.location}>Workbook: {ref.location}; {ref.sample} records. Camera association: candidate alias, unverified. No matched-person accuracy claim.</p>)}<p>{r.notes.join(' ')}</p><p>Hours cover the entire archive group. Multi-year totals are combined where per-year durations were not returned.</p></details></td>
       </tr>)}</tbody></table>{!rows.length&&<p className="empty-state">No groups match these filters. Try another year or clear the filters.</p>}</div>}
+      </>}
     </section>
     {data&&<details className="provenance-card"><summary>About these sources and location names</summary><p>Inventory names are preserved exactly. BL, NBL and SW are folder labels; study-camera names appear beneath them. Devices and view folders remain separate, even when street names repeat. Associations between a workbook street and a camera are candidate aliases and may need visual verification.</p><p>Hours and video counts come from the completed archive audit. Workbook speed references exist for {data.references?.length} locations; only nine have the saved same-video comparison. Silver Star has references but no mapped recording. Source files support these values; the original remote videos have not been independently remeasured here.</p><details><summary>Technical source files and fingerprints</summary>{data.source_manifest?.map(s=><p className="source-record" key={s.path}>{s.path}<br/>SHA-256: {s.sha256}</p>)}</details></details>}
     <section id="analyze" className="analyze-section"><div className="section-heading"><div><p className="eyebrow">START A REVIEW</p><h2>Analyze a video</h2><p className="muted">Choose your clips. Keep the original evidence.</p></div><span className="chip">RT-DETR + X-CLIP</span></div>
@@ -49,6 +56,6 @@ export default function Home(){
       <UploadVideos jobs={jobs} recordingLabel={selected?`Archive context: ${selected.location}, ${selected.date}.`:''} onQueued={()=>api.list().then(setJobs).catch(e=>setErr(e.message))}/>
     </section>
     {err&&<p className="error" role="alert">{err}</p>}
-    <section id="library" className="library-section"><div className="section-heading"><div><p className="eyebrow">YOUR WORKSPACE</p><h2>Previous videos</h2></div><span className="chip">{jobs.length} videos</span></div>{!jobs.length&&<p className="empty-state">No uploaded videos yet.</p>}<ul className="jobs">{jobs.map(j=><li key={j.id}><span className={`job-dot ${j.status}`}/><a href={`#/job/${j.id}`}>{j.name||j.id}</a><span className={`chip status-${j.status}`}>{j.status}</span>{deleting===j.id?<span className="btns"><button className="btn danger" onClick={()=>remove(j.id)}>Delete video and results</button><button className="btn" onClick={()=>setDeleting(null)}>Cancel</button></span>:<button className="btn quiet danger" disabled={['queued','processing'].includes(j.status)} onClick={()=>setDeleting(j.id)}>Delete</button>}</li>)}</ul></section>
+    <VideoLibrary jobs={jobs} remove={remove} deleting={deleting} setDeleting={setDeleting} removing={removing}/>
   </div>;
 }

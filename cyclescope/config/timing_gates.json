@@ -1,0 +1,49 @@
+[
+  {
+    "id": "pleasant_1795061114281",
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          562.177840909091,
+          261.01719472439436
+        ],
+        [
+          590.3232954545455,
+          342.18140753840584
+        ]
+      ],
+      [
+        [
+          148.50511363636363,
+          255.12624379434513
+        ],
+        [
+          107.26875,
+          329.09040547162977
+        ]
+      ]
+    ],
+    "distance_feet": 25.0,
+    "assumption": "Assume the saved Pleasant Hill lines stay fixed across this recording session and the Excel 25 ft zone equals their separation; neither independently verified. Automatic box-bottom proxy, not manually identified front tire.",
+    "provenance": {
+      "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+      "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+      "workbook": {
+        "status": "assumed_workbook_zone_equals_visible_lines",
+        "candidates_feet": [
+          25.0
+        ],
+        "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+        "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+        "feet": 25.0
+      },
+      "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+    }
+  }
+]

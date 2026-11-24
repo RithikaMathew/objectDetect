@@ -1,0 +1,8 @@
+{
+  "seed": 20261117,
+  "bootstrap_iterations": 2000,
+  "ARA_lateral_threshold": 0.25,
+  "ARA_axis": "not_supplied",
+  "limits": null,
+  "reuse_run": "vision3/best/test_colonial/exp_results/scale_validation/20261118T022554Z_734f7586"
+}

@@ -1,0 +1,3062 @@
+{
+  "experiment_only": true,
+  "production_continuity_unchanged": true,
+  "description": "Read-only fit-count experiment grouping only by existing 0.20 s time gap, using existing real samples and unchanged 0.10 s fit-span rule. No interpolated positions or metric results.",
+  "person3": {
+    "id": 3,
+    "cls": "person",
+    "observed_points": 194,
+    "current_fits": 164,
+    "timestamp_gap_only_fit_count": 189
+  },
+  "paired_vehicles": 421,
+  "zero_fits_current": 168,
+  "zero_fits_timestamp_gap_only": 134,
+  "tracks": [
+    {
+      "id": 3,
+      "cls": "person",
+      "observed_points": 194,
+      "current_fits": 164,
+      "timestamp_gap_only_fit_count": 189
+    },
+    {
+      "id": 4,
+      "cls": "person",
+      "observed_points": 73,
+      "current_fits": 55,
+      "timestamp_gap_only_fit_count": 63
+    },
+    {
+      "id": 6,
+      "cls": "person",
+      "observed_points": 274,
+      "current_fits": 249,
+      "timestamp_gap_only_fit_count": 267
+    },
+    {
+      "id": 7,
+      "cls": "person",
+      "observed_points": 318,
+      "current_fits": 291,
+      "timestamp_gap_only_fit_count": 309
+    },
+    {
+      "id": 8,
+      "cls": "cyclist",
+      "observed_points": 81,
+      "current_fits": 58,
+      "timestamp_gap_only_fit_count": 76
+    },
+    {
+      "id": 9,
+      "cls": "person",
+      "observed_points": 21,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 15
+    },
+    {
+      "id": 10,
+      "cls": "cyclist",
+      "observed_points": 93,
+      "current_fits": 85,
+      "timestamp_gap_only_fit_count": 88
+    },
+    {
+      "id": 11,
+      "cls": "cyclist",
+      "observed_points": 87,
+      "current_fits": 82,
+      "timestamp_gap_only_fit_count": 82
+    },
+    {
+      "id": 12,
+      "cls": "cyclist",
+      "observed_points": 39,
+      "current_fits": 33,
+      "timestamp_gap_only_fit_count": 35
+    },
+    {
+      "id": 16,
+      "cls": "person",
+      "observed_points": 375,
+      "current_fits": 274,
+      "timestamp_gap_only_fit_count": 357
+    },
+    {
+      "id": 39,
+      "cls": "person",
+      "observed_points": 19,
+      "current_fits": 16,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 45,
+      "cls": "cyclist",
+      "observed_points": 59,
+      "current_fits": 39,
+      "timestamp_gap_only_fit_count": 52
+    },
+    {
+      "id": 47,
+      "cls": "person",
+      "observed_points": 155,
+      "current_fits": 104,
+      "timestamp_gap_only_fit_count": 134
+    },
+    {
+      "id": 1249,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1250,
+      "cls": "car",
+      "observed_points": 24,
+      "current_fits": 12,
+      "timestamp_gap_only_fit_count": 21
+    },
+    {
+      "id": 1251,
+      "cls": "truck",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1252,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 1253,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 15
+    },
+    {
+      "id": 1254,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 1255,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 1256,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 12,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 1257,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 1258,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 1259,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1260,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1261,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1262,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 1263,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 1264,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 1265,
+      "cls": "car",
+      "observed_points": 27,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 24
+    },
+    {
+      "id": 1266,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1267,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1268,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 11,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 1269,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1270,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1271,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1272,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 13
+    },
+    {
+      "id": 1273,
+      "cls": "car",
+      "observed_points": 18,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 15
+    },
+    {
+      "id": 1274,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 1275,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1276,
+      "cls": "car",
+      "observed_points": 21,
+      "current_fits": 11,
+      "timestamp_gap_only_fit_count": 18
+    },
+    {
+      "id": 1277,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1278,
+      "cls": "car",
+      "observed_points": 25,
+      "current_fits": 17,
+      "timestamp_gap_only_fit_count": 19
+    },
+    {
+      "id": 1279,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 1280,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 1281,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1282,
+      "cls": "truck",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1283,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1284,
+      "cls": "truck",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1285,
+      "cls": "car",
+      "observed_points": 36,
+      "current_fits": 22,
+      "timestamp_gap_only_fit_count": 33
+    },
+    {
+      "id": 1286,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1287,
+      "cls": "car",
+      "observed_points": 16,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 13
+    },
+    {
+      "id": 1288,
+      "cls": "car",
+      "observed_points": 23,
+      "current_fits": 12,
+      "timestamp_gap_only_fit_count": 20
+    },
+    {
+      "id": 1289,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 1290,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1291,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1292,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1293,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1294,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1295,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1296,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 1297,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1298,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 1299,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2389,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 2390,
+      "cls": "car",
+      "observed_points": 24,
+      "current_fits": 10,
+      "timestamp_gap_only_fit_count": 18
+    },
+    {
+      "id": 2391,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2392,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2393,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 12
+    },
+    {
+      "id": 2394,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2395,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 2396,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2397,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2398,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 2399,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2400,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2401,
+      "cls": "car",
+      "observed_points": 36,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 33
+    },
+    {
+      "id": 2402,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 2403,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2404,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2405,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2406,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 11,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 2407,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2408,
+      "cls": "car",
+      "observed_points": 6,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2409,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2410,
+      "cls": "car",
+      "observed_points": 12,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 10
+    },
+    {
+      "id": 2411,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2412,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2413,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2414,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2415,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2416,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2417,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2418,
+      "cls": "car",
+      "observed_points": 16,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 13
+    },
+    {
+      "id": 2419,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2420,
+      "cls": "car",
+      "observed_points": 6,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2421,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2422,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2423,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2424,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2425,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2426,
+      "cls": "car",
+      "observed_points": 6,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2427,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2428,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2429,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2430,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 13,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 2431,
+      "cls": "car",
+      "observed_points": 24,
+      "current_fits": 10,
+      "timestamp_gap_only_fit_count": 17
+    },
+    {
+      "id": 2432,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2433,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2434,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2435,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2436,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 2437,
+      "cls": "truck",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2438,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2439,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2440,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2441,
+      "cls": "car",
+      "observed_points": 30,
+      "current_fits": 20,
+      "timestamp_gap_only_fit_count": 27
+    },
+    {
+      "id": 2442,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2605,
+      "cls": "car",
+      "observed_points": 33,
+      "current_fits": 19,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 2606,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2607,
+      "cls": "car",
+      "observed_points": 12,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 2608,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2609,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2610,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2611,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2612,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 17
+    },
+    {
+      "id": 2613,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2614,
+      "cls": "car",
+      "observed_points": 12,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 2615,
+      "cls": "truck",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2616,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2617,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2618,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2619,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 2620,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 2621,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2622,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 2623,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2624,
+      "cls": "car",
+      "observed_points": 16,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 13
+    },
+    {
+      "id": 2625,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 10,
+      "timestamp_gap_only_fit_count": 10
+    },
+    {
+      "id": 2626,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2627,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 2628,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2629,
+      "cls": "car",
+      "observed_points": 34,
+      "current_fits": 23,
+      "timestamp_gap_only_fit_count": 32
+    },
+    {
+      "id": 2630,
+      "cls": "car",
+      "observed_points": 20,
+      "current_fits": 10,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 2631,
+      "cls": "car",
+      "observed_points": 20,
+      "current_fits": 16,
+      "timestamp_gap_only_fit_count": 17
+    },
+    {
+      "id": 2632,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 2633,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2634,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 2635,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2636,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 2637,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2638,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2639,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2640,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 2641,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2642,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2643,
+      "cls": "car",
+      "observed_points": 6,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2644,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2645,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2646,
+      "cls": "car",
+      "observed_points": 20,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 2647,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2648,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 2649,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2650,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2651,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2652,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2653,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2654,
+      "cls": "truck",
+      "observed_points": 14,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 2655,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2656,
+      "cls": "car",
+      "observed_points": 18,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 2657,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 2658,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2659,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 12
+    },
+    {
+      "id": 2660,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2661,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2662,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2663,
+      "cls": "car",
+      "observed_points": 12,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 2664,
+      "cls": "car",
+      "observed_points": 33,
+      "current_fits": 23,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 2665,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 2666,
+      "cls": "car",
+      "observed_points": 64,
+      "current_fits": 43,
+      "timestamp_gap_only_fit_count": 62
+    },
+    {
+      "id": 2667,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 2668,
+      "cls": "car",
+      "observed_points": 22,
+      "current_fits": 15,
+      "timestamp_gap_only_fit_count": 20
+    },
+    {
+      "id": 2669,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2670,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2671,
+      "cls": "car",
+      "observed_points": 27,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 22
+    },
+    {
+      "id": 2672,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 2673,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2674,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2675,
+      "cls": "car",
+      "observed_points": 27,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 25
+    },
+    {
+      "id": 2676,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2677,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2744,
+      "cls": "car",
+      "observed_points": 444,
+      "current_fits": 59,
+      "timestamp_gap_only_fit_count": 358
+    },
+    {
+      "id": 2745,
+      "cls": "car",
+      "observed_points": 563,
+      "current_fits": 76,
+      "timestamp_gap_only_fit_count": 511
+    },
+    {
+      "id": 2749,
+      "cls": "car",
+      "observed_points": 561,
+      "current_fits": 137,
+      "timestamp_gap_only_fit_count": 490
+    },
+    {
+      "id": 2750,
+      "cls": "car",
+      "observed_points": 591,
+      "current_fits": 362,
+      "timestamp_gap_only_fit_count": 548
+    },
+    {
+      "id": 2751,
+      "cls": "car",
+      "observed_points": 27,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 18
+    },
+    {
+      "id": 2752,
+      "cls": "car",
+      "observed_points": 158,
+      "current_fits": 37,
+      "timestamp_gap_only_fit_count": 153
+    },
+    {
+      "id": 2753,
+      "cls": "car",
+      "observed_points": 21,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 2754,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 2755,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 2756,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 2757,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2758,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2759,
+      "cls": "car",
+      "observed_points": 25,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 21
+    },
+    {
+      "id": 2760,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2761,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2762,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 15,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 2763,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2764,
+      "cls": "car",
+      "observed_points": 29,
+      "current_fits": 16,
+      "timestamp_gap_only_fit_count": 26
+    },
+    {
+      "id": 2765,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2766,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2767,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 2768,
+      "cls": "car",
+      "observed_points": 26,
+      "current_fits": 12,
+      "timestamp_gap_only_fit_count": 21
+    },
+    {
+      "id": 2769,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 2770,
+      "cls": "car",
+      "observed_points": 17,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 2771,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 2772,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 3008,
+      "cls": "car",
+      "observed_points": 1998,
+      "current_fits": 1173,
+      "timestamp_gap_only_fit_count": 1904
+    },
+    {
+      "id": 3028,
+      "cls": "car",
+      "observed_points": 2578,
+      "current_fits": 2029,
+      "timestamp_gap_only_fit_count": 2522
+    },
+    {
+      "id": 3111,
+      "cls": "car",
+      "observed_points": 408,
+      "current_fits": 56,
+      "timestamp_gap_only_fit_count": 355
+    },
+    {
+      "id": 3140,
+      "cls": "car",
+      "observed_points": 86,
+      "current_fits": 51,
+      "timestamp_gap_only_fit_count": 77
+    },
+    {
+      "id": 3144,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 3145,
+      "cls": "car",
+      "observed_points": 179,
+      "current_fits": 51,
+      "timestamp_gap_only_fit_count": 158
+    },
+    {
+      "id": 3146,
+      "cls": "car",
+      "observed_points": 24,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 22
+    },
+    {
+      "id": 3147,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 3148,
+      "cls": "car",
+      "observed_points": 396,
+      "current_fits": 289,
+      "timestamp_gap_only_fit_count": 389
+    },
+    {
+      "id": 3149,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 3150,
+      "cls": "car",
+      "observed_points": 45,
+      "current_fits": 28,
+      "timestamp_gap_only_fit_count": 42
+    },
+    {
+      "id": 3151,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 10
+    },
+    {
+      "id": 3152,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 3153,
+      "cls": "car",
+      "observed_points": 36,
+      "current_fits": 17,
+      "timestamp_gap_only_fit_count": 32
+    },
+    {
+      "id": 3154,
+      "cls": "car",
+      "observed_points": 213,
+      "current_fits": 95,
+      "timestamp_gap_only_fit_count": 188
+    },
+    {
+      "id": 3155,
+      "cls": "car",
+      "observed_points": 21,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 15
+    },
+    {
+      "id": 3156,
+      "cls": "car",
+      "observed_points": 43,
+      "current_fits": 22,
+      "timestamp_gap_only_fit_count": 35
+    },
+    {
+      "id": 3157,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 3158,
+      "cls": "car",
+      "observed_points": 46,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 36
+    },
+    {
+      "id": 3159,
+      "cls": "car",
+      "observed_points": 607,
+      "current_fits": 247,
+      "timestamp_gap_only_fit_count": 557
+    },
+    {
+      "id": 3160,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 3161,
+      "cls": "car",
+      "observed_points": 20,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 17
+    },
+    {
+      "id": 3162,
+      "cls": "car",
+      "observed_points": 462,
+      "current_fits": 299,
+      "timestamp_gap_only_fit_count": 437
+    },
+    {
+      "id": 3163,
+      "cls": "car",
+      "observed_points": 314,
+      "current_fits": 103,
+      "timestamp_gap_only_fit_count": 285
+    },
+    {
+      "id": 4052,
+      "cls": "car",
+      "observed_points": 143,
+      "current_fits": 67,
+      "timestamp_gap_only_fit_count": 121
+    },
+    {
+      "id": 4065,
+      "cls": "car",
+      "observed_points": 36,
+      "current_fits": 24,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 4070,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4071,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 16,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 4072,
+      "cls": "car",
+      "observed_points": 29,
+      "current_fits": 15,
+      "timestamp_gap_only_fit_count": 26
+    },
+    {
+      "id": 4073,
+      "cls": "car",
+      "observed_points": 33,
+      "current_fits": 13,
+      "timestamp_gap_only_fit_count": 27
+    },
+    {
+      "id": 4074,
+      "cls": "truck",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4075,
+      "cls": "car",
+      "observed_points": 27,
+      "current_fits": 17,
+      "timestamp_gap_only_fit_count": 24
+    },
+    {
+      "id": 4076,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4077,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 4078,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4079,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4080,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4081,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4082,
+      "cls": "car",
+      "observed_points": 25,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 22
+    },
+    {
+      "id": 4083,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4084,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 4085,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4086,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4087,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4088,
+      "cls": "car",
+      "observed_points": 16,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4089,
+      "cls": "car",
+      "observed_points": 12,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 4090,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4091,
+      "cls": "car",
+      "observed_points": 38,
+      "current_fits": 19,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 4092,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 4093,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 4094,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 4095,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4096,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4097,
+      "cls": "car",
+      "observed_points": 22,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 19
+    },
+    {
+      "id": 4098,
+      "cls": "car",
+      "observed_points": 25,
+      "current_fits": 15,
+      "timestamp_gap_only_fit_count": 18
+    },
+    {
+      "id": 4099,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4100,
+      "cls": "car",
+      "observed_points": 43,
+      "current_fits": 26,
+      "timestamp_gap_only_fit_count": 37
+    },
+    {
+      "id": 4101,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4102,
+      "cls": "truck",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4103,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 4104,
+      "cls": "car",
+      "observed_points": 66,
+      "current_fits": 52,
+      "timestamp_gap_only_fit_count": 60
+    },
+    {
+      "id": 4105,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 4106,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4107,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 4108,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4109,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4110,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4111,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4112,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4113,
+      "cls": "car",
+      "observed_points": 54,
+      "current_fits": 38,
+      "timestamp_gap_only_fit_count": 50
+    },
+    {
+      "id": 4114,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4115,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4116,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4117,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4118,
+      "cls": "car",
+      "observed_points": 42,
+      "current_fits": 25,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 4119,
+      "cls": "car",
+      "observed_points": 35,
+      "current_fits": 29,
+      "timestamp_gap_only_fit_count": 32
+    },
+    {
+      "id": 4120,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 4121,
+      "cls": "car",
+      "observed_points": 51,
+      "current_fits": 29,
+      "timestamp_gap_only_fit_count": 46
+    },
+    {
+      "id": 4122,
+      "cls": "truck",
+      "observed_points": 21,
+      "current_fits": 17,
+      "timestamp_gap_only_fit_count": 17
+    },
+    {
+      "id": 4123,
+      "cls": "car",
+      "observed_points": 6,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4124,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4125,
+      "cls": "car",
+      "observed_points": 109,
+      "current_fits": 74,
+      "timestamp_gap_only_fit_count": 89
+    },
+    {
+      "id": 4126,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4127,
+      "cls": "car",
+      "observed_points": 70,
+      "current_fits": 50,
+      "timestamp_gap_only_fit_count": 67
+    },
+    {
+      "id": 4128,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4129,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4130,
+      "cls": "car",
+      "observed_points": 25,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 20
+    },
+    {
+      "id": 4131,
+      "cls": "car",
+      "observed_points": 18,
+      "current_fits": 12,
+      "timestamp_gap_only_fit_count": 15
+    },
+    {
+      "id": 4132,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4133,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 10,
+      "timestamp_gap_only_fit_count": 10
+    },
+    {
+      "id": 4134,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4135,
+      "cls": "car",
+      "observed_points": 31,
+      "current_fits": 18,
+      "timestamp_gap_only_fit_count": 28
+    },
+    {
+      "id": 4136,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 4137,
+      "cls": "car",
+      "observed_points": 49,
+      "current_fits": 28,
+      "timestamp_gap_only_fit_count": 46
+    },
+    {
+      "id": 4138,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4139,
+      "cls": "car",
+      "observed_points": 29,
+      "current_fits": 11,
+      "timestamp_gap_only_fit_count": 26
+    },
+    {
+      "id": 4140,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4141,
+      "cls": "car",
+      "observed_points": 69,
+      "current_fits": 63,
+      "timestamp_gap_only_fit_count": 66
+    },
+    {
+      "id": 4142,
+      "cls": "car",
+      "observed_points": 96,
+      "current_fits": 25,
+      "timestamp_gap_only_fit_count": 78
+    },
+    {
+      "id": 4143,
+      "cls": "car",
+      "observed_points": 840,
+      "current_fits": 479,
+      "timestamp_gap_only_fit_count": 750
+    },
+    {
+      "id": 4144,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4145,
+      "cls": "car",
+      "observed_points": 23,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 4146,
+      "cls": "car",
+      "observed_points": 22,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 19
+    },
+    {
+      "id": 4147,
+      "cls": "car",
+      "observed_points": 51,
+      "current_fits": 34,
+      "timestamp_gap_only_fit_count": 44
+    },
+    {
+      "id": 4148,
+      "cls": "car",
+      "observed_points": 28,
+      "current_fits": 18,
+      "timestamp_gap_only_fit_count": 21
+    },
+    {
+      "id": 4149,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4150,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 4151,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4152,
+      "cls": "car",
+      "observed_points": 61,
+      "current_fits": 51,
+      "timestamp_gap_only_fit_count": 55
+    },
+    {
+      "id": 4153,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4154,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 10
+    },
+    {
+      "id": 4155,
+      "cls": "car",
+      "observed_points": 48,
+      "current_fits": 19,
+      "timestamp_gap_only_fit_count": 44
+    },
+    {
+      "id": 4156,
+      "cls": "car",
+      "observed_points": 50,
+      "current_fits": 23,
+      "timestamp_gap_only_fit_count": 43
+    },
+    {
+      "id": 4157,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 4158,
+      "cls": "car",
+      "observed_points": 108,
+      "current_fits": 89,
+      "timestamp_gap_only_fit_count": 103
+    },
+    {
+      "id": 4159,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4160,
+      "cls": "car",
+      "observed_points": 40,
+      "current_fits": 28,
+      "timestamp_gap_only_fit_count": 37
+    },
+    {
+      "id": 4161,
+      "cls": "car",
+      "observed_points": 79,
+      "current_fits": 25,
+      "timestamp_gap_only_fit_count": 63
+    },
+    {
+      "id": 4162,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4163,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4164,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4165,
+      "cls": "car",
+      "observed_points": 57,
+      "current_fits": 48,
+      "timestamp_gap_only_fit_count": 52
+    },
+    {
+      "id": 4166,
+      "cls": "car",
+      "observed_points": 30,
+      "current_fits": 13,
+      "timestamp_gap_only_fit_count": 24
+    },
+    {
+      "id": 4167,
+      "cls": "car",
+      "observed_points": 34,
+      "current_fits": 25,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 4168,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4169,
+      "cls": "car",
+      "observed_points": 40,
+      "current_fits": 28,
+      "timestamp_gap_only_fit_count": 37
+    },
+    {
+      "id": 4170,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4171,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4172,
+      "cls": "car",
+      "observed_points": 106,
+      "current_fits": 65,
+      "timestamp_gap_only_fit_count": 97
+    },
+    {
+      "id": 4173,
+      "cls": "car",
+      "observed_points": 18,
+      "current_fits": 10,
+      "timestamp_gap_only_fit_count": 13
+    },
+    {
+      "id": 4246,
+      "cls": "car",
+      "observed_points": 909,
+      "current_fits": 424,
+      "timestamp_gap_only_fit_count": 842
+    },
+    {
+      "id": 4247,
+      "cls": "car",
+      "observed_points": 611,
+      "current_fits": 169,
+      "timestamp_gap_only_fit_count": 539
+    },
+    {
+      "id": 4248,
+      "cls": "car",
+      "observed_points": 906,
+      "current_fits": 271,
+      "timestamp_gap_only_fit_count": 852
+    },
+    {
+      "id": 4249,
+      "cls": "car",
+      "observed_points": 499,
+      "current_fits": 182,
+      "timestamp_gap_only_fit_count": 434
+    },
+    {
+      "id": 4253,
+      "cls": "car",
+      "observed_points": 73,
+      "current_fits": 28,
+      "timestamp_gap_only_fit_count": 63
+    },
+    {
+      "id": 4255,
+      "cls": "car",
+      "observed_points": 56,
+      "current_fits": 13,
+      "timestamp_gap_only_fit_count": 41
+    },
+    {
+      "id": 4256,
+      "cls": "car",
+      "observed_points": 51,
+      "current_fits": 39,
+      "timestamp_gap_only_fit_count": 45
+    },
+    {
+      "id": 4257,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4258,
+      "cls": "car",
+      "observed_points": 36,
+      "current_fits": 28,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 4259,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4260,
+      "cls": "car",
+      "observed_points": 65,
+      "current_fits": 31,
+      "timestamp_gap_only_fit_count": 54
+    },
+    {
+      "id": 4261,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4262,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4263,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4264,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4265,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4266,
+      "cls": "car",
+      "observed_points": 18,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4267,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4268,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4269,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4270,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4271,
+      "cls": "car",
+      "observed_points": 44,
+      "current_fits": 24,
+      "timestamp_gap_only_fit_count": 42
+    },
+    {
+      "id": 4272,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4273,
+      "cls": "car",
+      "observed_points": 10,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 4274,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4275,
+      "cls": "truck",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4276,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 4277,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4278,
+      "cls": "car",
+      "observed_points": 28,
+      "current_fits": 16,
+      "timestamp_gap_only_fit_count": 22
+    },
+    {
+      "id": 4279,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4280,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 4281,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 4282,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4283,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 4284,
+      "cls": "car",
+      "observed_points": 20,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 4285,
+      "cls": "car",
+      "observed_points": 20,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 4286,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4287,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4288,
+      "cls": "car",
+      "observed_points": 44,
+      "current_fits": 30,
+      "timestamp_gap_only_fit_count": 40
+    },
+    {
+      "id": 4289,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4290,
+      "cls": "car",
+      "observed_points": 23,
+      "current_fits": 17,
+      "timestamp_gap_only_fit_count": 21
+    },
+    {
+      "id": 4291,
+      "cls": "car",
+      "observed_points": 12,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4292,
+      "cls": "car",
+      "observed_points": 7,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 4
+    },
+    {
+      "id": 4293,
+      "cls": "car",
+      "observed_points": 15,
+      "current_fits": 11,
+      "timestamp_gap_only_fit_count": 12
+    },
+    {
+      "id": 4294,
+      "cls": "car",
+      "observed_points": 21,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 17
+    },
+    {
+      "id": 4295,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4296,
+      "cls": "car",
+      "observed_points": 5,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 2
+    },
+    {
+      "id": 4297,
+      "cls": "car",
+      "observed_points": 14,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 6
+    },
+    {
+      "id": 4298,
+      "cls": "car",
+      "observed_points": 39,
+      "current_fits": 31,
+      "timestamp_gap_only_fit_count": 34
+    },
+    {
+      "id": 4299,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4300,
+      "cls": "car",
+      "observed_points": 64,
+      "current_fits": 33,
+      "timestamp_gap_only_fit_count": 58
+    },
+    {
+      "id": 4301,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4302,
+      "cls": "truck",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4303,
+      "cls": "car",
+      "observed_points": 19,
+      "current_fits": 13,
+      "timestamp_gap_only_fit_count": 14
+    },
+    {
+      "id": 4304,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 6,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4305,
+      "cls": "car",
+      "observed_points": 23,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 15
+    },
+    {
+      "id": 4306,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4307,
+      "cls": "truck",
+      "observed_points": 21,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 19
+    },
+    {
+      "id": 4308,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4309,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4310,
+      "cls": "car",
+      "observed_points": 32,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 29
+    },
+    {
+      "id": 4311,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4312,
+      "cls": "car",
+      "observed_points": 21,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 16
+    },
+    {
+      "id": 4313,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 4,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4314,
+      "cls": "truck",
+      "observed_points": 39,
+      "current_fits": 26,
+      "timestamp_gap_only_fit_count": 37
+    },
+    {
+      "id": 4315,
+      "cls": "car",
+      "observed_points": 13,
+      "current_fits": 7,
+      "timestamp_gap_only_fit_count": 7
+    },
+    {
+      "id": 4316,
+      "cls": "truck",
+      "observed_points": 6,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4317,
+      "cls": "car",
+      "observed_points": 16,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 13
+    },
+    {
+      "id": 4318,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4319,
+      "cls": "car",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4320,
+      "cls": "car",
+      "observed_points": 61,
+      "current_fits": 44,
+      "timestamp_gap_only_fit_count": 59
+    },
+    {
+      "id": 4321,
+      "cls": "car",
+      "observed_points": 8,
+      "current_fits": 2,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4322,
+      "cls": "car",
+      "observed_points": 29,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 20
+    },
+    {
+      "id": 4323,
+      "cls": "car",
+      "observed_points": 6,
+      "current_fits": 3,
+      "timestamp_gap_only_fit_count": 3
+    },
+    {
+      "id": 4324,
+      "cls": "car",
+      "observed_points": 9,
+      "current_fits": 5,
+      "timestamp_gap_only_fit_count": 5
+    },
+    {
+      "id": 4325,
+      "cls": "car",
+      "observed_points": 28,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 25
+    },
+    {
+      "id": 4326,
+      "cls": "car",
+      "observed_points": 65,
+      "current_fits": 47,
+      "timestamp_gap_only_fit_count": 60
+    },
+    {
+      "id": 4327,
+      "cls": "car",
+      "observed_points": 47,
+      "current_fits": 21,
+      "timestamp_gap_only_fit_count": 31
+    },
+    {
+      "id": 4328,
+      "cls": "car",
+      "observed_points": 11,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 8
+    },
+    {
+      "id": 4329,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4330,
+      "cls": "truck",
+      "observed_points": 12,
+      "current_fits": 9,
+      "timestamp_gap_only_fit_count": 9
+    },
+    {
+      "id": 4331,
+      "cls": "car",
+      "observed_points": 16,
+      "current_fits": 8,
+      "timestamp_gap_only_fit_count": 11
+    },
+    {
+      "id": 4332,
+      "cls": "car",
+      "observed_points": 3,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4333,
+      "cls": "car",
+      "observed_points": 2,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    },
+    {
+      "id": 4334,
+      "cls": "car",
+      "observed_points": 21,
+      "current_fits": 14,
+      "timestamp_gap_only_fit_count": 18
+    },
+    {
+      "id": 4335,
+      "cls": "car",
+      "observed_points": 4,
+      "current_fits": 1,
+      "timestamp_gap_only_fit_count": 1
+    },
+    {
+      "id": 4336,
+      "cls": "car",
+      "observed_points": 90,
+      "current_fits": 61,
+      "timestamp_gap_only_fit_count": 87
+    },
+    {
+      "id": 4562,
+      "cls": "cyclist",
+      "observed_points": 1,
+      "current_fits": 0,
+      "timestamp_gap_only_fit_count": 0
+    }
+  ]
+}

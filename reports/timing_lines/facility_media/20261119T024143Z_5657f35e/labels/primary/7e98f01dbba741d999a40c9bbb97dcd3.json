@@ -1,0 +1,41 @@
+{
+  "encounter_id": "s06_edgewater_n_2019-09-18_121500__automatic_22",
+  "session": "primary",
+  "annotator": "Rithika",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "",
+  "actual_facility": "",
+  "facility_status": "unknown",
+  "record_status": "draft",
+  "completion_requirements": [
+    "Choose Yes, No, Ambiguous or Cannot see"
+  ],
+  "review_coverage": "partial_or_unrecorded",
+  "completion_basis": "facility_selections",
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 411.0443777110444,
+      "x": 34.4,
+      "y": 305.9,
+      "frame": 12320,
+      "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+      "local_media": [
+        {
+          "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+          "excerpt_offset_s": 19.78287471104437
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:31:34.119975+00:00",
+  "id": "7e98f01dbba741d999a40c9bbb97dcd3"
+}

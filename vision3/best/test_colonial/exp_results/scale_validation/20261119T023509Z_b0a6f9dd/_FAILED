@@ -1,0 +1,4 @@
+{
+  "reason": "Full-video transfer stopped after owner authorized CPU-only short-window extraction; partial files are not published.",
+  "inference": false
+}

@@ -67,7 +67,9 @@ failure, never a fallback to another detector. The fine-tuned weights have now b
   a new copy when review edits must be preserved.
 - **Deletion:** previous videos can be deleted with an inline confirmation. This
   removes only that upload and its job directory; repository evidence stays intact.
-  Active jobs cannot be deleted.
+  Active jobs can be stopped and deleted: local subprocess groups are terminated,
+  and submitted GPU jobs are cancelled through Slurm before local files are removed.
+  If GPU cancellation cannot be confirmed, files remain available for retry.
 
 Data defaults to `cyclescope/data/jobs` independently of the launch directory.
 Override with `DATA_DIR` for an isolated review/test session. Storage is local JSON,
@@ -165,3 +167,226 @@ not a synthetic test. It passed on CPU and imported four tracks. Runtime was
 workflow. See `HIPERGATOR_NEXT_STEPS.md` for which source files/calibrations are
 still needed and read-only transfer commands. No new training or inventory audit
 is required for these application fixes.
+
+
+## HiPerGator GPU processing and hosting
+
+New uploads default to **HiPerGator GPU (Slurm)**. You can select **This computer
+(local)** explicitly. The GPU option sends only the
+selected clip. First run `bash cyclescope/connect_hipergator.sh` on your Mac and
+complete UF login/Duo, then **Check GPU connection**. Default Slurm resources and
+paths come from `hipergator.example.json`; copy it to ignored
+`hipergator.local.json` for local changes. The GPU job uses a snapshot of this
+checkout's scientific code and the existing remote weights/environment.
+
+The video page shows the Slurm job ID and queued/running/download/reconnect status,
+and offers cancellation after submission. Results, command logs and trajectory
+exports are downloaded for local review. Disconnects preserve the remote ID;
+API restarts resume monitoring, and interrupted submissions use a remote receipt
+and lock to avoid resubmission. Failed GPU jobs never silently fall back to CPU.
+Local deletion does not remove retained remote job folders. Logs and exports are
+also available in `remote-evidence.zip` within the local job folder.
+
+A fallback `host_hipergator.slurm` serves the built frontend and API on one GPU
+compute node. `scripts/hosting_bundle.py` packages the built UI, runtime code and
+dashboard sources without dependencies, uploads or weights. Full deployment,
+private environment and SSH tunnel commands are in
+[HIPERGATOR_NEXT_STEPS.md](HIPERGATOR_NEXT_STEPS.md).
+
+`GPU_SMOKE_TEST.json` records the first real GPU test (November 17): Slurm job
+51705165 completed on an NVIDIA L4, processed the same 36-frame CPU test clip and
+returned four tracks. Pipeline-reported runtime was 51.2 s versus CPU 411.1 s;
+full remote wall time was 515.9 s due to substantial startup/import overhead plus
+transport and monitoring. This tiny test does not establish end-to-end speedup,
+representative throughput or accuracy. The completed test appears in Video library.
+
+
+Review has an optional **Show estimated speeds on video** toggle (off by default).
+It displays available track-level mph estimates or reviewed overrides; missing
+speeds stay unavailable. It does not create physical speed from pixels. See the
+[research briefing](../docs/RESEARCH_BRIEFING.md) for units and limitations.
+
+## Independent research labels (Phase B)
+
+The video library contains 18 **Independent labels** entries imported from the
+existing 2019 review clips. These entries contain six clean images each, not
+processed videos or model boxes. Open an entry and create a session with your
+name and the same seed (20261117); `primary` is a frozen placeholder. Then
+draw every relevant object, choose its class, and explicitly mark the frame
+complete. Save before changing frames. Empty frames may be marked complete with
+zero boxes. Otherwise save an exclusion reason. Revisions are append-only and
+separate from assisted review; drawing/relabeling/removing an object clears the
+completion confirmation.
+
+Record whether you have previously seen predictions for that video. Training
+exposure is unknown in the imported study; create a new session with confirmed
+metadata when known. Headline evaluation requires confirmed no training exposure
+and complete labels with no prior model familiarity. Do not report the resulting
+sample as representative of all locations/years. A second annotator should create
+a separate session with the same seed, without seeing the first annotator's labels.
+The six classes match the detector; the original frozen import used the display
+alias `othervehicle`, normalized explicitly to model class `other_vehicle` on
+export. New sessions use `other_vehicle`.
+
+On new uploads, **Preserve raw detector boxes for independent research evaluation**
+is optional and off by default. Capture occurs after confidence filtering and
+SAHI/NMS, before tracking, X-CLIP and final rules. It does not change detector or
+tracker settings. Raw frame records, arguments, model/code/input hashes, and
+original pipeline tracks are preserved separately from corrections. Historical
+tracked outputs cannot substitute for raw boxes. The capture transport and flag
+have fixture tests; a new real GPU capture has not been run for this study.
+
+Research tools (run from repository root with `cyclescope/.venv/bin/python`):
+
+```sh
+# Restore the existing sample after a fresh checkout (connect to HiPerGator first).
+python tools/restore_independent.py vision3/best/test_colonial/exp_results/scale_validation/phaseB_20261118T024431Z_126f9dd5
+
+# Make another study only if needed; this creates another 108-frame sample.
+python tools/prepare_independent.py --phase-a-run PATH_TO_PHASE_A_RUN --annotator primary
+
+# selection.json is [{"folder":"cyclescope/data/jobs/JOB_ID","session_id":"SESSION_ID"}]
+# Choose one primary session per clip, each with a verified raw snapshot.
+python tools/export_independent.py --selection selection.json --out evaluation_input.json
+python tools/detection_eval.py evaluation_input.json --out PATH_TO_NEW_EVALUATION_FOLDER
+
+# Optional second-annotator agreement, kept separate from detector accuracy.
+python tools/annotator_agreement.py cyclescope/data/jobs/JOB_ID FIRST_SESSION SECOND_SESSION --out agreement.json
+
+# Rebuild the combined workbook in a fresh run directory.
+python tools/build_study_report.py --phase-a-run PATH_TO_PHASE_A_RUN --study PATH_TO_PHASE_B_STUDY
+```
+
+The evaluator reports class precision/recall/F1, confidence-ranked **all-points AP**
+at IoU 0.3 and 0.5, spatially matched class confusion and clip-bootstrap intervals.
+This is not COCO AP. AP uses the captured thresholded detector stream, so omitted
+low-confidence predictions cannot be recovered. No tracking accuracy is computed
+from isolated frames. Unknown/exposed samples are separate exploratory results;
+missing raw frames are errors, not empty predictions. A workbook can import an
+evaluation with `--evaluation PATH/detection_eval.json` after its `_SUCCESS` exists.
+
+## Geometry and rough speed scenarios (Phase C)
+
+No independently validated metric-speed sample, exact Colonial camera pin, or
+measured matched ground segment is established. The existing learned-map mph is a
+conditional baseline. `Scale_Sensitivity` applies explicitly hypothetical factors
+0.5, 0.75, 1, 1.25 and 1.5 to those saved speeds. The factors are not estimates,
+confidence limits or corrections. They do not establish metres, lateral clearance,
+PET or a near-miss classification. Site reference means are not used to calibrate
+individual riders.
+
+`tools/geometry_check.py` requires exact camera/2019 segment correspondence,
+matching visible endpoints, rider plane, independently measured length and
+uncertainty, and a justified perspective mapping. A single matched length gives
+only a conditional along-road consistency check; it cannot validate a homography
+or lateral clearance. The combined report includes an evidence template. Do not
+fill it with guessed coordinates or generic road widths.
+
+## Known cyclist passages for timing-line inspection
+
+Open **Video library → Watch known cyclist passages** (`#/cyclist-clips`). This
+read-only gallery uses short clean clips around saved manual sightings rather
+than processing full recordings. Pleasant Hill is listed first. The first set
+contains 28 clips covering 30 encounters across nine sites, with 20 seconds of
+padding and overlapping windows merged. Offsets identify observed track portions,
+not verified crossings of the yellow timing lines. There is no new inference,
+replacement detector, or new mph calculation.
+
+Distance provenance: `Bike Lane Study Counts/bicyclist speeds.xlsx`, worksheet
+`Path`, `B3 = Pleasant Hill`, `D3 = Path`, `F1 = Zone Length (Feet)`, `F3 = 25`.
+All 41 Pleasant Hill rows use 25 feet. The worksheet does not identify the visible
+endpoints or prove that the selected camera/session uses that same zone. Do not
+apply 25 feet to other sites or treat it as verified line separation. Inspect the
+short clips first; complete road dimensions are unnecessary for average speed
+between gates if their actual separation and same-path crossings are confirmed.
+
+To generate another collection intentionally (new CPU Slurm job and output folder):
+
+```sh
+cyclescope/.venv/bin/python tools/prepare_cyclist_clips.py \
+  --phase-a-run vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d \
+  --remote
+```
+
+The collection includes `cyclist_clip_index.csv`, saved playback offsets,
+provenance, a local `index.html`, original clean clips and remote receipt.
+Videos/ZIPs are excluded from Git. Retained remote extraction files can be copied
+back after a fresh checkout; keep the receipt and index. No full 48-hour processing
+or lighter search model is needed for these already located encounters.
+
+### Inspect timing lines at the five additional speed-reference locations
+
+Use **Video library → Inspect timing lines · five locations**
+(`#/timing-line-frames`). Open a view to see its additional images in Independent
+labels. This is view-only inspection; no boxes or saved labels are needed.
+Baxter, Daniels Path, West Orange Path and Winter Park speed view have 2019 images.
+Silver Star shows north/south **2022 archived camera JPEGs**, explicitly not
+established as the workbook's study recording. These purposeful stills are
+excluded from the frozen detection evaluation and its export.
+
+To restore the inspection images after a checkout, connect to HiPerGator, then:
+
+```sh
+cyclescope/.venv/bin/python tools/restore_timing_line_frames.py \
+  vision3/best/test_colonial/exp_results/scale_validation/20261118T034348Z_2bcab894
+```
+
+### Review candidate gate crossings
+
+Open **Video library → Review candidate line crossings** (`#/gate-review`).
+Draft gates and broad visual entry/exit brackets are prepared for nine encounters
+at Aloma, Edgewater, Pleasant Hill and Rinehart/CST. Four additional encounters
+use another scene region and are marked unavailable for the foreground pair.
+Pleasant Hill's two cyclists have separate records. Later riders in a clip must
+not be confused with the selected encounter.
+
+Step through decoded frames, inspect the same front tire's ground contact, and
+set a frame before and after each crossing. Redraw lines if needed: click the two
+left-gate endpoints, then the two right-gate endpoints. Mark a record reviewed
+only after checking rider identity, both gate lines and crossing brackets; enter
+your name and save. Unavailable observations need a reason. Revisions are appended
+separately from detections and independent labels. The elapsed bracket uses actual
+PTS: earliest exit minus latest entry, through latest exit minus earliest entry.
+A reviewed crossing does **not** confirm gate distance or enable mph calculation.
+
+```sh
+# Export current candidate/reviewed timings into a fresh CSV export directory.
+cyclescope/.venv/bin/python -m tools.export_gate_reviews
+```
+# Research review workflows (November 18, 2026)
+
+In **Video library**, choose **Review rider facilities** for speed-blind human
+labels or **Timing study** for new multi-gate timing annotations. All 30 manual
+encounters and 32 automatic identities now have local sample-frame coverage. The
+facility page hides speeds and offers fixed repeat/second-annotator sessions.
+Facility selections autosave: **✓ Saved** confirms a complete server record;
+**✓ Draft saved** retains unfinished work and lists the remaining steps. You may
+navigate immediately. Only the two facility selections are required. Reviewer
+name and notes are optional; viewing coverage is tracked separately. Incomplete
+drafts are excluded from matched-speed comparisons.
+Use additional evidence samples when needed to decide. Use a different
+session name for a delayed repeat or second annotator.
+
+Timing study supports multiple ordered lines/gates, ground-contact clicks,
+decoded frames, zoom/arrows, conditional speed previews, distance provenance,
+clock readings and scanned intervals. Front/rear contact must be consistent
+within a passage. Coarse brackets are excluded from primary analysis. Existing
+AI draft brackets remain a separate assisted workflow. Saved-track proposals
+are optional and start hidden; these are not raw detector evaluation boxes.
+
+Use the facility page to rebuild/download the evidence workbook. CLI equivalents:
+
+```sh
+cyclescope/.venv/bin/python -m tools.build_facility_report
+cyclescope/.venv/bin/python -m tools.export_timing_study
+cyclescope/.venv/bin/python -m tools.gate_agreement verified_speed_pairs.csv
+```
+
+Run from the repository root. These tools create new result folders, preserve
+missing evidence, and never perform inference or scale correction. The latest
+research status and limitations are in [HANDOFF.md](../HANDOFF.md).
+
+Full Python checks use `cyclescope/.venv/bin/python -m pytest tests cyclescope/tests -q`
+(install pytest in the local venv if missing). Browser test:
+`NODE_PATH=/tmp/cyclescope-browser/node_modules node cyclescope/tests/study_browser.cjs`.
+The browser test intercepts saves to avoid creating research annotations.

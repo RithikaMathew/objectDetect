@@ -1,0 +1,313 @@
+{
+  "clips": [
+    {
+      "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+      "duration_s": 42.809433,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+      "duration_s": 41.975267,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+      "duration_s": 41.808433,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+      "duration_s": 44.177467,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+      "duration_s": 41.975267,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+      "duration_s": 42.175467,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+      "duration_s": 44.110733,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+      "duration_s": 82.4824,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_01",
+      "duration_s": 43.576867,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+      "duration_s": 42.475767,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s04_columbia_ave_2019-09-10_121500_crossing_01",
+      "duration_s": 41.908533,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s04_columbia_ave_2019-09-10_123000_crossing_01",
+      "duration_s": 41.775067,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+      "duration_s": 43.009633,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+      "duration_s": 41.374667,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+      "duration_s": 42.275567,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s06_edgewater_n_2019-09-18_123000_crossing_01",
+      "duration_s": 43.510133,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_01",
+      "duration_s": 44.978267,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+      "duration_s": 45.578867,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_01",
+      "duration_s": 43.309933,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+      "duration_s": 42.409033,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+      "duration_s": 43.376667,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+      "duration_s": 43.877167,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+      "duration_s": 43.5435,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+      "duration_s": 42.409033,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_01",
+      "duration_s": 44.577867,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+      "duration_s": 42.976267,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+      "duration_s": 42.976267,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    },
+    {
+      "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+      "duration_s": 44.177467,
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 720,
+          "height": 480
+        }
+      ]
+    }
+  ],
+  "total_duration_s": 1245.611036
+}

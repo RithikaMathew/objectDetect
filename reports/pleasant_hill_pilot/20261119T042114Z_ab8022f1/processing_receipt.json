@@ -1,0 +1,31 @@
+{
+  "id": "13c0d9a70f",
+  "status": "processing",
+  "processing_target": "hipergator",
+  "remote": {
+    "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/270c64844ec44a129402e1309c350358",
+    "config": {
+      "host": "hpg.rc.ufl.edu",
+      "user": "rmathew1",
+      "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+      "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+      "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+      "account": "xiangyan",
+      "qos": "xiangyan",
+      "partition": "hpg-turin",
+      "time": "04:00:00",
+      "memory": "32G",
+      "cpus": 4
+    },
+    "phase": "pending",
+    "prepared": true,
+    "job_id": "51945614",
+    "last_contact": 1795063700.520776
+  },
+  "error": null,
+  "clip_start_s": 0,
+  "clip_end_s": 3599.265922,
+  "checked_at": "2026-11-19T04:48:46.553785+00:00",
+  "phase": "pending",
+  "next_step": "Wait for GPU job completion and automatic website import, then owner reviews pilot"
+}

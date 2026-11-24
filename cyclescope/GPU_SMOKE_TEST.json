@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "date": "2026-11-17",
+  "scope": "Real SSH/Slurm/CUDA execution and result-download smoke test; not accuracy or representative performance validation",
+  "job_id": "51705165",
+  "gpu": "NVIDIA L4",
+  "device": "cuda",
+  "frames": 36,
+  "imported_tracks": 4,
+  "pipeline_reported_runtime_s": 51.2,
+  "slurm_elapsed_s": 482,
+  "end_to_end_wall_time_s": 515.9168080412783,
+  "prior_cpu_pipeline_reported_runtime_s": 411.1,
+  "reported_runtime_ratio": 8.03,
+  "timing_note": "Pipeline timer includes model setup after argument/video initialization but excludes Python import time. End-to-end includes transfer, queue, worker startup, imports, polling and downloads. Shared-filesystem I/O waits observed. Cluster and Mac dependencies differ; no pure-device benchmark or long-video throughput claim.",
+  "selected_clip_sha256": "0cb11693ac1a2d50eefaf65698761895dbe8b2e471b439079b910a95a33b9224",
+  "code_payload_sha256": "aa8648a5b03bd6e56ad0cd48280cb69c99a68c9a8d0fd62149bea75d3ac5314a",
+  "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/cee43c29128841e8a57f8e3636fb56a4",
+  "review_job_id": "7aeab1d1d1"
+}

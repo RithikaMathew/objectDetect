@@ -1,0 +1,41 @@
+{
+  "encounter_id": "s08_pleasant_hill_path_2019-11-12_124500__automatic_2",
+  "session": "primary",
+  "annotator": "Rithika",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "",
+  "actual_facility": "",
+  "facility_status": "unknown",
+  "record_status": "draft",
+  "completion_requirements": [
+    "Choose Yes, No, Ambiguous or Cannot see"
+  ],
+  "review_coverage": "partial_or_unrecorded",
+  "completion_basis": "facility_selections",
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 812.5792459125793,
+      "x": 700.3,
+      "y": 330.3,
+      "frame": 24354,
+      "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+      "local_media": [
+        {
+          "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+          "excerpt_offset_s": 19.522022912579246
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:32:08.187208+00:00",
+  "id": "566fe2e93b2f48b4be3f6a34f2accffd"
+}

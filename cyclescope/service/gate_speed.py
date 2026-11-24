@@ -1,0 +1,210 @@
+"""Exploratory gate timing; distances are assumed, never surveyed geometry."""
+import json
+
+SPEED_CLASSES=frozenset(("cyclist","car","truck","bus","motorcycle","vehicle","other_vehicle"))
+import math
+from pathlib import Path
+
+
+def observed(track):
+    if track['source']=='manual':
+        return [dict(frame=int(f)+1,foot_x=(b[0]+b[2])/2,foot_y=b[3],coasted=0,
+                     box_w=b[2]-b[0],box_h=b[3]-b[1],point_source='manual_keyframe')
+                for f,b in track.get('keys',{}).items()]
+    return track.get('observations',[])
+
+
+def confirmed_distance(gate):
+    if not gate:return gate
+    evidence=gate.get('provenance',{});distance=gate.get('distance_feet')
+    if distance and (evidence.get('workbook',{}).get('feet')==distance or 'workbook' in evidence.get('distance_note','').lower()):
+        return {**gate,'distance_basis':'owner_confirmed_excel_zone_equals_yellow_lines',
+                'distance_confirmation':'Owner confirmed Excel zone distance matches the visible yellow-line separation.',
+                'assumption':f'Excel distance {distance:g} ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.'}
+    return gate
+
+
+def config(root,state):
+    meta=state.get('meta') or {};saved=state.get('timing_gate')
+    if saved and [meta.get('width'),meta.get('height')]==saved.get('image_size'):return confirmed_distance(saved)
+    path=Path(root)/'cyclescope/config/timing_gates.json'
+    if not path.exists():return None
+    source=state.get('remote_source',{}).get('path','')
+    for gate in json.loads(path.read_text()):
+        matches=gate.get('source_directory') and '/'+gate['source_directory'].strip('/')+'/' in source
+        if not matches and state.get('camera_view_id')!=gate['id']:continue
+        if [meta.get('width'),meta.get('height')]!=gate['image_size']:continue
+        return confirmed_distance(gate)
+    return None
+
+
+def line_position(point,line):
+    p,q=line;u=(q[0]-p[0],q[1]-p[1]);length=u[0]**2+u[1]**2
+    return ((point[0]-p[0])*u[0]+(point[1]-p[1])*u[1])/length if length else float('nan')
+
+
+def crossing(a,b,line,extend=False):
+    """Intersect motion with a segment, or its extended straight image line."""
+    p,q=line;u=(q[0]-p[0],q[1]-p[1])
+    side=lambda v:u[0]*(v[1]-p[1])-u[1]*(v[0]-p[0])
+    sa,sb=side(a),side(b)
+    if sa*sb>0 or sa==sb:return None
+    t=sa/(sa-sb);hit=(a[0]+t*(b[0]-a[0]),a[1]+t*(b[1]-a[1]))
+    v=line_position(hit,line)
+    return t if 0<=t<=1 and (extend or 0<=v<=1) else None
+
+
+def outside_corridor(rows,start,end,gate):
+    import cv2
+    import numpy as np
+    hull=cv2.convexHull(np.asarray([p for line in gate['lines']for p in line],np.float32))
+    return any(cv2.pointPolygonTest(hull,(float(r['foot_x']),float(r['foot_y'])),True)<-3
+               for r in rows if start<int(r['frame'])-1<end)
+
+
+def measured(hits,meta,gate,rows,source):
+    fps=float(meta['fps']);delta=abs(hits[1]['time_s']-hits[0]['time_s'])
+    if delta<=1/fps:return None,'Crossings are less than one frame apart. Check the line placement and reselect the crossing frames.'
+    extended=any(not h['on_marked_segment']for h in hits)
+    detour=outside_corridor(rows,min(h['frame']for h in hits),max(h['frame']for h in hits),gate)
+    equivalent=extended or detour
+    first,last=sorted(hits,key=lambda h:h['time_s'])
+    min_dt=(last['bracket'][0]-first['bracket'][1])/fps
+    max_dt=(last['bracket'][1]-first['bracket'][0])/fps
+    widths=[(h['bracket'][1]-h['bracket'][0])/fps for h in hits]
+    coarse=source=='automatic_gate_coarse'
+    single_frame=all(h.get('quality')=='single_crossing_frame'for h in hits)
+    if coarse and (max(widths)>1 or min_dt<=0 or sum(widths)/delta>.5):
+        return None,'The crossing gap is too long or its timing brackets overlap/are too wide for a bounded coarse estimate.'
+    return dict(median_mph=gate['distance_feet']/delta*3600/5280,samples=None,source=source,
+        status='equivalent_rate_unverified_route' if equivalent else 'exploratory_assumed_distance',delta_s=delta,
+        crossings=hits,gate_id=gate['id'],distance_feet=gate['distance_feet'],distance_basis=gate.get('distance_basis','supplied_gate_distance'),coarse_timing=coarse,
+        maximum_crossing_gap_s=max(widths),timing_assumption='Selected crossing frames with +/- one frame selection allowance at each line; not verified before/after brackets' if single_frame else 'Linear interpolation between observed bracketing positions; timing-only bounds exclude distance and contact-position error',
+        coarse_policy={'max_gap_s':1,'max_combined_bracket_fraction':.5} if coarse else None,
+        timing_bound_mph=[gate['distance_feet']/max_dt*3600/5280,gate['distance_feet']/min_dt*3600/5280] if min_dt>0 else None,
+        reference_point='human_front_tire_ground_contact' if single_frame else 'human_clicked_contact' if source=='reviewed_gate_contacts' else 'bounding_box_bottom_center',
+        annotation_method='two_crossing_frames' if single_frame else 'bracketed_crossings',
+        primary_eligible=False,extended_lines_used=extended,route_outside_marked_corridor=detour,equivalent_rate=equivalent,
+        assumption=gate['assumption'],provenance=gate['provenance']),(
+        'Crossing is outside the marked segments or the observed route leaves their corridor. Displayed mph is the assumed zone distance divided by elapsed time; actual detour speed needs the traveled ground distance.' if equivalent else
+        'Average crossing speed using saved zone distance; includes any waiting between lines. Not instantaneous speed.')
+
+
+def human_hits(track,meta,gate):
+    contacts=track.get('speed_contacts',{});hits=[]
+    if all(f'{i}_crossing' in contacts for i in (0,1)):
+        for i,line in enumerate(gate['lines']):
+            contact=contacts[f'{i}_crossing'];frame=contact['frame']
+            hits.append(dict(frame=frame,bracket=[max(0,frame-1),frame+1],time_s=frame/float(meta['fps']),
+                             on_marked_segment=0<=line_position(contact['point'],line)<=1,quality='single_crossing_frame'))
+        return hits
+    return None
+
+
+def jump_targets(hits,gaps=None,human=False):
+    targets=[]
+    for i,group in enumerate(hits):
+        if group:
+            hit=group[0]
+            label='your saved contact' if human else 'candidate box crossing'
+            if hit.get('quality')=='single_crossing_frame':
+                targets.append(dict(line=i+1,frame=hit['frame'],side='crossing',kind='human_contact',label=f'Line {i+1} · your saved crossing · frame {hit["frame"]}'))
+                continue
+            for side,frame in zip(('before','after'),hit['bracket']):
+                targets.append(dict(line=i+1,frame=frame,side=side,kind='human_contact' if human else 'automatic_candidate',
+                    label=f'Line {i+1} · {label} · {side} · frame {frame}'))
+        elif gaps and gaps[i]:
+            for side,frame in zip(('before gap','after gap'),gaps[i][0]):
+                targets.append(dict(line=i+1,frame=frame,side=side,kind='detection_gap',
+                    label=f'Line {i+1} · {side} · frame {frame}'))
+    return targets
+
+
+def diagnose(track,meta,gate):
+    fps=float(meta['fps']);hits=[[],[]];gaps=[[],[]];gap_hits=[[],[]]
+    raw=observed(track);rows=sorted((r for r in raw if not int(r.get('coasted',0))),key=lambda r:int(r['frame']))
+    detail=dict(code='missing_crossings',action='Mark two crossing frames: one at each line, using the front tire ground contact.',
+                observed_positions=len(rows),predicted_positions=len(raw)-len(rows),crossings=[0,0],jump_frames=[],jump_targets=[])
+    if track.get('speed_contacts'):
+        try:human=human_hits(track,meta,gate)
+        except ValueError as exc:
+            detail.update(code='invalid_contacts',reason=str(exc));return None,str(exc),detail
+        if human:
+            speed,status=measured(human,meta,gate,rows,'reviewed_gate_contacts')
+            detail.update(code='human_contacts' if speed else 'timing_too_short',reason=status,crossings=[1,1],jump_frames=[h['bracket'][0]for h in human],jump_targets=jump_targets([[h]for h in human],human=True))
+            return speed,status,detail
+    for a,b in zip(rows,rows[1:]):
+        fa,fb=int(a['frame']),int(b['frame'])
+        pa,pb=(float(a['foot_x']),float(a['foot_y'])),(float(b['foot_x']),float(b['foot_y']))
+        if not all(math.isfinite(x)for x in (*pa,*pb)):continue
+        for i,line in enumerate(gate['lines']):
+            fraction=crossing(pa,pb,line,extend=True)
+            if fraction is None:continue
+            frame=fa-1+fraction;point=[x+fraction*(y-x)for x,y in zip(pa,pb)]
+            if fb-fa!=1:
+                gaps[i].append([fa-1,fb-1]);gap_hits[i].append(dict(frame=frame,bracket=[fa-1,fb-1],time_s=frame/fps,on_marked_segment=0<=line_position(point,line)<=1,quality='coarse'));continue
+            if not hits[i] or abs(frame-hits[i][-1]['frame'])>1e-6:
+                hits[i].append(dict(frame=frame,bracket=[fa-1,fb-1],time_s=frame/fps,on_marked_segment=0<=line_position(point,line)<=1))
+    detail.update(crossings=[len(h)for h in hits],gap_brackets=gaps,jump_targets=jump_targets(hits,gaps),jump_frames=[h[0]['bracket'][0]for h in hits if h]+[g[0][0]for g in gaps if g])
+    coarse_rejection=None
+    combined=[h+g for h,g in zip(hits,gap_hits)]
+    if any(gap_hits) and all(len(group)==1 for group in combined):
+        speed,status=measured([group[0]for group in combined],meta,gate,rows,'automatic_gate_coarse')
+        if speed:
+            low,high=speed['timing_bound_mph']
+            status=f'Coarse estimate: a crossing is bracketed across up to {speed["maximum_crossing_gap_s"]:.2f} s of missing observations. Timing-only range {low:.1f}–{high:.1f} mph; uses the saved zone distance and linear motion across the gap. '+status
+            detail.update(code='coarse_gate',reason=status,action='No extra clicks required for this coarse estimate. Mark two crossing frames only if you want to refine the crossing timing.')
+            return speed,status,detail
+        coarse_rejection=status
+    if len(rows)<2:
+        detail['code']='insufficient_observations'
+        reason=(f'Only {len(rows)} manually marked position(s). Assisted tracking boxes follow the object for display, but are not confirmed speed measurements.' if track['source']=='manual' else
+                f'Only {len(rows)} observed position(s); {len(raw)-len(rows)} predicted/coasted positions are excluded.')
+    elif any(len(h)>1 for h in combined):
+        detail['code']='multiple_crossings'
+        reason=f'Multiple line crossings: found {len(combined[0])} crossings of line 1 and {len(combined[1])} of line 2. A pause, reversal or box jitter makes the intended passage ambiguous.'
+    elif any(len(h)==0 for h in hits):
+        missing=[i for i,h in enumerate(hits)if not h];gap=next(((i,gaps[i][0])for i in missing if gaps[i]),None)
+        if gap:
+            i,(a,b)=gap;detail['code']='detection_gap'
+            reason=f'Line {i+1} falls between frames {a} and {b}, with missing observed frames in between. The displayed box may be predicted or interpolated.'
+            if coarse_rejection:reason+=' '+coarse_rejection
+        else:
+            detail['code']='missing_line_crossing'
+            names=' and '.join(str(i+1)for i in missing)
+            reason=f'No observed crossing of line {names} in this ID’s frames {int(rows[0]["frame"])-1}–{int(rows[-1]["frame"])-1}. Check for a split ID or a rider who never crossed both lines.'
+            detail['action']='Merge IDs only if they are the same rider. If the rider visibly crosses both lines, mark two crossing frames. If not, gate speed cannot be measured for this passage.'
+    else:
+        speed,reason=measured([h[0]for h in hits],meta,gate,rows,'automatic_gate')
+        detail.update(code='automatic_gate' if speed else 'timing_too_short',reason=reason)
+        return speed,reason,detail
+    detail['reason']=reason
+    if not detail['jump_frames'] and rows:
+        frame=int(rows[0]['frame'])-1;detail['jump_frames']=[frame]
+        detail['jump_targets']=[dict(frame=frame,kind='track_start',label=f'Track start · frame {frame}')]
+    return None,reason,detail
+
+
+def estimate(track,meta,gate):
+    speed,status,_=diagnose(track,meta,gate);return speed,status
+
+
+def apply(root,state,out):
+    gate=config(root,state);out['speed_diagnostics']={}
+    out['gate_speed_status']='Saved timing lines unavailable for this camera view' if gate is None else gate['assumption']
+    for track in state['tracks']:
+        if track.get('deleted') or track.get('suppressed'):continue
+        tid=str(track['id'])
+        if track['cls'] not in SPEED_CLASSES:
+            out['speed_status'].setdefault(tid,'Speed measurements are available only for cyclists and vehicles.');continue
+        if gate is None:
+            reason='No timing lines match this camera view and image size.';action='Open Timing lines and mark both lines, or choose the matching saved camera view.';code='missing_gate'
+        elif not gate.get('distance_feet'):
+            reason='Both timing lines are saved, but their separation is unknown.';action='Enter the matching workbook zone distance in Timing lines; do not guess a new distance.';code='missing_distance'
+        else:
+            speed,status,detail=diagnose(track,state['meta'],gate)
+            out['speed_diagnostics'][tid]=detail;out['speed_status'][tid]=status
+            if speed:out['speeds'][tid]=speed
+            continue
+        out['speed_status'][tid]=reason
+        out['speed_diagnostics'][tid]=dict(code=code,reason=reason,action=action,jump_frames=[])

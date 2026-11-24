@@ -1,0 +1,142 @@
+[
+  {
+    "hour": "2019-11-12T12:00:00",
+    "slurm_job_id": "51946202",
+    "website_job_id": "13c0d9a70f",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "ready",
+    "import_phase": "completed",
+    "study_bicycles": 2
+  },
+  {
+    "hour": "2019-11-12T00:00:00",
+    "slurm_job_id": "51946219",
+    "website_job_id": "11c8f6e6cd",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "ready",
+    "import_phase": "completed",
+    "study_bicycles": 1
+  },
+  {
+    "hour": "2019-11-12T01:00:00",
+    "slurm_job_id": "51946220",
+    "website_job_id": "3b65fdaa22",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "processing",
+    "import_phase": "downloading",
+    "study_bicycles": 1
+  },
+  {
+    "hour": "2019-11-12T06:00:00",
+    "slurm_job_id": "51946227",
+    "website_job_id": "5688d75391",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "processing",
+    "import_phase": "downloading",
+    "study_bicycles": 2
+  },
+  {
+    "hour": "2019-11-12T07:00:00",
+    "slurm_job_id": "51946229",
+    "website_job_id": "5e5fd6466d",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 6
+  },
+  {
+    "hour": "2019-11-12T08:00:00",
+    "slurm_job_id": "51946231",
+    "website_job_id": "16f2efafd3",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 6
+  },
+  {
+    "hour": "2019-11-12T09:00:00",
+    "slurm_job_id": "51946243",
+    "website_job_id": "fb2a07a08f",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 10
+  },
+  {
+    "hour": "2019-11-12T10:00:00",
+    "slurm_job_id": "51946365",
+    "website_job_id": "f3c566b1c6",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 1
+  },
+  {
+    "hour": "2019-11-12T13:00:00",
+    "slurm_job_id": "51946480",
+    "website_job_id": "159ae3948b",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 1
+  },
+  {
+    "hour": "2019-11-12T14:00:00",
+    "slurm_job_id": "51946481",
+    "website_job_id": "a5ae4ba78a",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 4
+  },
+  {
+    "hour": "2019-11-12T15:00:00",
+    "slurm_job_id": "51946482",
+    "website_job_id": "85aedb7b01",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 3
+  },
+  {
+    "hour": "2019-11-12T16:00:00",
+    "slurm_job_id": "51946483",
+    "website_job_id": "54b848d73d",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 15
+  },
+  {
+    "hour": "2019-11-12T17:00:00",
+    "slurm_job_id": "51946499",
+    "website_job_id": "d01631903d",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 3
+  },
+  {
+    "hour": "2019-11-12T21:00:00",
+    "slurm_job_id": "51946511",
+    "website_job_id": "3ee3c416cb",
+    "gpu_state": "COMPLETED",
+    "exit_code": "0:0",
+    "website_status": "queued",
+    "import_phase": "reconnecting",
+    "study_bicycles": 1
+  }
+]

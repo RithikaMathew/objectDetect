@@ -1,4 +1,5 @@
 """Adapters to the repository's scientific code; no duplicate metric formulas."""
+from . import execution, site_inventory
 import csv
 import json
 import os
@@ -128,13 +129,13 @@ def dashboard():
     import hashlib
     paths=[reference_source,source,archive_source,'data/video_site_mapping.csv','manual/analysis/recording_durations.csv','manual/analysis/same_video_comparison.csv','data/all_videos.txt']
     manifest=[dict(path=path,sha256=hashlib.sha256((ROOT/path).read_bytes()).hexdigest()) for path in paths]
-    return dict(rows=sorted(rows,key=lambda r:(r['location'],r['year'],r['device'])), sessions=sessions,source_manifest=manifest,references=references,reference_source=reference_source,
+    return dict(mapped_sites=site_inventory.read_inventory(), rows=sorted(rows,key=lambda r:(r['location'],r['year'],r['device'])), sessions=sessions,source_manifest=manifest,references=references,reference_source=reference_source,
                 source=source, archive_source=archive_source,
                 speed_source='manual/analysis/same_video_comparison.csv',
                 session_source='data/all_videos.txt (partial saved listing; not every audited video is listed)')
 
 
-def run(video, progress, session_start=None):
+def run(video, progress, session_start=None, raw_capture=False):
     """Run the actual RT-DETR + X-CLIP entrypoint in an isolated job directory."""
     weights = Path(os.environ.get('DETECTOR_WEIGHTS', str(ROOT / 'vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt')))
     if not weights.is_file():
@@ -167,11 +168,18 @@ def run(video, progress, session_start=None):
         if profile.get(key) == '1': command.append(flag)
     for key, flag in values.items():
         if profile.get(key): command.extend([flag, profile[key]])
+    if raw_capture: command.extend(['--raw-detections',str((destination/'raw_detections.jsonl').resolve())])
+    import hashlib
+    with Path(video).open('rb') as source:
+        digest=hashlib.sha256()
+        for block in iter(lambda:source.read(1048576),b''):digest.update(block)
+        video_sha256=digest.hexdigest()
+    (destination/'provenance.json').write_text(json.dumps(dict(video_sha256=video_sha256,detector_capture_stage='detect_all output after confidence filtering and SAHI/NMS; before tracking, X-CLIP and final rules',weights_sha256=hashlib.sha256(weights.read_bytes()).hexdigest(),pipeline_sha256=hashlib.sha256((CODE/'xclip_overlay_v19_colonial.py').read_bytes()).hexdigest(),arguments=command,raw_capture=raw_capture,frame_basis='zero_based_decoded_index'),indent=2))
     (destination / 'command.json').write_text(json.dumps(command, indent=2))
     progress(.05)
     env={**os.environ,'PYTHONUNBUFFERED':'1'}
     with (destination / 'pipeline.log').open('w') as output:
-        result = subprocess.run(command, stdout=output, stderr=subprocess.STDOUT, env=env)
+        result = execution.run(command, stdout=output, stderr=subprocess.STDOUT, env=env)
     if result.returncode:
         raise RuntimeError('RT-DETR/X-CLIP failed. See inference/pipeline.log: ' + (destination / 'pipeline.log').read_text()[-1500:])
     logs = list(destination.glob('logs/cyclescope/*_run_log.json'))
@@ -240,8 +248,16 @@ def _analyze(state):
         hits=[next((z['name'] for z in regions if cv2.pointPolygonTest(np.asarray(z['points'],np.float32),point,False)>=0),'unassigned') for point in pixels]
         facilities[str(track['id'])]=Counter(hits).most_common(1)[0][0] if hits else track.get('facility','unassigned')
     out['facilities']=facilities
-    if not c or not c.get('world_points_metres'): return out
-    H, hull = homography(c)
+    def pixel_fallback(reason=None):
+        from . import pixel_interactions
+        out['events'],out['pixel_interactions']=pixel_interactions.analyze(ROOT,state)
+        out['interaction_status']=out['pixel_interactions']['reason']
+        out['provenance']['interactions']='pixel_interactions: approximate image-plane occupancy and swept footprints'
+        if reason:out['pixel_interactions']['calibration_rejection']=reason
+        return out
+    if not c or not c.get('world_points_metres'): return pixel_fallback()
+    try:H, hull = homography(c)
+    except (ValueError,KeyError,TypeError,cv2.error) as exc:return pixel_fallback(str(exc))
     out['calibrated'] = True
     fps = state['meta']['fps']
     rows = []
@@ -293,10 +309,16 @@ def analyze(state):
     """Preserve computed evidence; reviewed values affect displayed speeds only."""
     import copy
     out=_analyze(state)
+    from . import gate_speed, count_comparison
+    speed_ids={str(t['id']) for t in state['tracks'] if t['cls'] in gate_speed.SPEED_CLASSES and not t.get('deleted') and not t.get('suppressed')}
+    out['speeds']={k:v for k,v in out['speeds'].items() if str(k) in speed_ids}
+    out['trajectory_speeds']=copy.deepcopy(out['speeds'])
+    out['count_comparison']=count_comparison.summarize(state)
+    gate_speed.apply(ROOT,state,out)
     out['computed_speeds']=copy.deepcopy(out['speeds'])
     active={str(t['id']) for t in state['tracks'] if not t.get('deleted') and not t.get('suppressed')}
     for tid,entry in state.get('speed_overrides',{}).items():
-        if tid not in active:continue
+        if tid not in active or tid not in speed_ids:continue
         computed=out['computed_speeds'].get(tid,{}).get('median_mph')
         out['speeds'][tid]=dict(median_mph=entry['mph'],samples=None,source='reviewed_override',
             reason=entry['reason'],computed_mph=computed,status='reviewed_override_not_trajectory_measurement')

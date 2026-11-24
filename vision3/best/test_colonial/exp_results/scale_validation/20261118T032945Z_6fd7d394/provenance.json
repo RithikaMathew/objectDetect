@@ -1,0 +1,7 @@
+{
+  "observations_sha256": "d30d596ac64c03752c9f9f10a46f39304adb7b0e9444e57bfd144ca393fe583e",
+  "phase_a": "vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d",
+  "padding": 20,
+  "code_sha256": "5adaf524dc1dbf2dbee21ff4e880b9b79be8ec018fbe53fd3f6f20b4f9378fb5",
+  "inference": false
+}

@@ -1,12 +1,15 @@
 import { useEffect, useState } from "react";
 import { api } from "./api";
 import Review from "./Review";
-import Calibrate from "./Calibrate";
+import Independent from "./Independent";
+import TimingSetup from "./TimingSetup";
+import Quality from "./Quality";
 
 export default function Job({ id }) {
   const [job, setJob] = useState(null);
   const [view, setView] = useState("review");
   const [err, setErr] = useState("");
+  const [notice,setNotice]=useState("");
 
   // Poll while the backend is detecting + tracking.
   useEffect(() => {
@@ -16,7 +19,7 @@ export default function Job({ id }) {
         const j = await api.get(id);
         if (stop) return;
         setJob(j);
-        if (j.status === "queued" || j.status === "processing") timer = setTimeout(tick, 1500);
+        if (j.status === "queued" || j.status === "processing" || j.status === "cancelling") timer = setTimeout(tick, 1500);
       } catch (e) { setErr(e.message); }
     };
     tick();
@@ -36,9 +39,12 @@ export default function Job({ id }) {
         <h2>{job.status==='queued'?'Queued: ':'Analyzing: '}{job.name}</h2>
         <a href="#/">Back to dashboard / queue more videos</a>
         <progress value={job.progress} max="1" />
-        <p className="muted">{Math.round(job.progress * 100)}%. {job.status==='queued'?'Waiting for a processing slot. Other videos can run in parallel.':'Detecting and tracking road users.'}</p>
+        {job.processing_target==='hipergator'&&<div className="hint"><strong>HiPerGator GPU · {job.remote?.phase?.replaceAll('_',' ')||'preparing selected clip'}</strong>{job.remote?.job_id&&<p>Slurm job {job.remote.job_id}</p>}{job.remote?.connection_error&&<p role="status">Connection interrupted; monitoring will reconnect. Your GPU job is retained. Run bash cyclescope/connect_hipergator.sh if UF login expired.</p>}{job.remote?.job_id&&<button className="btn danger" onClick={async()=>{try{const result=await api.cancelRemote(id);setNotice(result.message);}catch(e){setNotice(e.message);}}}>Cancel GPU job</button>}<p role="status">{notice}</p><p>Slurm queue time is separate from processing time. Frame progress is unavailable while the remote job runs.</p></div>}
+        <p className="muted">{job.processing_target==='hipergator'?'Results will download automatically.':`${Math.round(job.progress * 100)}%.`} {job.status==='queued'?'Waiting for a processing slot. Other videos can run in parallel.':job.processing_target==='hipergator'&&!job.remote?'Preparing the selected video locally before transfer.':job.processing_target==='hipergator'&&job.remote?.phase!=='running'?'GPU stage: '+(job.remote?.phase?.replaceAll('_',' ')||'preparing')+'.':'Detecting and tracking road users.'}</p>
       </div>
     );
+
+  if (job.research_label_only) return <><h1>{job.name}</h1><button className="btn" onClick={async()=>{try{setJob(await api.completeReview(id,!job.review_completion));}catch(e){setNotice(e.message);}}}>{job.review_completion?'✓ Review finished · reopen':'Finish video review'}</button><p role="status">{notice}</p><Independent id={job.id} inspectionOnly={job.research_purpose==='timing_line_inspection'}/></>;
 
   const legacy = job.meta?.pipeline !== 'xclip_overlay_v19_colonial.py';
   return (
@@ -48,13 +54,14 @@ export default function Job({ id }) {
       <nav className="tabs main" aria-label="Workflow">
         <button className={view === "review" ? "on" : ""} onClick={() => setView("review")}>Review</button>
         <button className={view === "calibrate" ? "on" : ""} onClick={() => setView("calibrate")}>
-          Calibrate{job.analysis.calibrated ? "" : " (needed)"}
+          Timing lines{job.timing_gate ? " ✓" : " (set once)"}
         </button>
+        <button className={view==="quality"?"on":""} onClick={()=>setView("quality")}>Model quality</button>
         <span className="file">{job.name}</span>
       </nav>
-      {view === "review"
+      {view === "quality" ? <Quality job={job} setJob={setJob}/> : view === "review"
         ? <Review job={job} setJob={setJob} onCalibrate={() => setView("calibrate")} />
-        : <Calibrate job={job} setJob={setJob} done={() => setView("review")} />}
+        : <TimingSetup job={job} setJob={setJob} done={() => setView("review")} />}
     </>
   );
 }

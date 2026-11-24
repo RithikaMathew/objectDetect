@@ -1,0 +1,226 @@
+[
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "5e5fd6466d",
+    "name": "Pleasant Hill \u00b7 2019-11-12 07:00:00 \u00b7 6 study cyclists",
+    "status": "processing",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946229",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "fb2a07a08f",
+    "name": "Pleasant Hill \u00b7 2019-11-12 09:00:00 \u00b7 10 study cyclists",
+    "status": "processing",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946243",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "3ee3c416cb",
+    "name": "Pleasant Hill \u00b7 2019-11-12 21:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946511",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "d01631903d",
+    "name": "Pleasant Hill \u00b7 2019-11-12 17:00:00 \u00b7 3 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946499",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "54b848d73d",
+    "name": "Pleasant Hill \u00b7 2019-11-12 16:00:00 \u00b7 15 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946483",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "85aedb7b01",
+    "name": "Pleasant Hill \u00b7 2019-11-12 15:00:00 \u00b7 3 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946482",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "a5ae4ba78a",
+    "name": "Pleasant Hill \u00b7 2019-11-12 14:00:00 \u00b7 4 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946481",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "159ae3948b",
+    "name": "Pleasant Hill \u00b7 2019-11-12 13:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946480",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "f3c566b1c6",
+    "name": "Pleasant Hill \u00b7 2019-11-12 10:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946365",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": null,
+    "research_label_only": false,
+    "id": "13c0d9a70f",
+    "name": "Pleasant Hill noon-hour pilot 2019-11-12.mp4",
+    "status": "processing",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946202",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": 3599.265922
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "16f2efafd3",
+    "name": "Pleasant Hill \u00b7 2019-11-12 08:00:00 \u00b7 6 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946231",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "5688d75391",
+    "name": "Pleasant Hill \u00b7 2019-11-12 06:00:00 \u00b7 2 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946227",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "3b65fdaa22",
+    "name": "Pleasant Hill \u00b7 2019-11-12 01:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946220",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  },
+  {
+    "research_purpose": "positive_cyclist_hour",
+    "research_label_only": false,
+    "id": "11c8f6e6cd",
+    "name": "Pleasant Hill \u00b7 2019-11-12 00:00:00 \u00b7 1 study cyclists",
+    "status": "processing",
+    "progress": 0,
+    "processing_target": "hipergator",
+    "remote": {
+      "job_id": "51946219",
+      "phase": "pending",
+      "connection_error": null
+    },
+    "clip_start_s": 0,
+    "clip_end_s": null
+  }
+]

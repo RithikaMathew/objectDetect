@@ -1,0 +1,9 @@
+{
+  "run_log": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/logs/manualmatch_20261026_233356_s08_pleasant_hill_path_w03_v0000_5baaa9b6/s08_pleasant_hill_path_2019-11-12_124500_run_log.json",
+  "final_counts": {
+    "bicyclists": 2,
+    "pedestrians": 0,
+    "vehicles": 204
+  },
+  "runtime_s": 2299.0
+}

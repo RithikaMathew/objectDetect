@@ -1,0 +1,21 @@
+{
+  "rows": {
+    "crossings": 4,
+    "passages": 2,
+    "gates": 2,
+    "scan_intervals": 0,
+    "clock_readings": 0,
+    "reliability": 0
+  },
+  "input_hashes": {
+    "/Users/rithika/Desktop/objectDetect/reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/c4cbc68d32784a3bbde324a9eb3ef169.json": "1ba7112319d470d6f8a0ab03fcec29d8659951272899eaf47908cc6fa7c06032",
+    "/Users/rithika/Desktop/objectDetect/reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/7b916718eee2446882dd3b0e8ed5cdb6.json": "1d60243d2c5c56f35819c669b8f6c4cb027cb30b975a3c4530d90f23395f8f36",
+    "/Users/rithika/Desktop/objectDetect/reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+    "/Users/rithika/Desktop/objectDetect/reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/37422a7f43a44ed7a3d40207c3ae9877.json": "1d37e5bd7bb31fa04580b93ba6251ba80e57d465abeb16ea747d00c972c3c95e",
+    "/Users/rithika/Desktop/objectDetect/reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/93c3650d8dc44ecc82d3f8f38db62e1c.json": "314e7f25a65ba683d7d6c3d4c98347fcc02590aaae9232b13b76a7173ac31e14",
+    "/Users/rithika/Desktop/objectDetect/reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/360f546100514f17849ffb4fdd49e5e2.json": "91f147a44659dd8fbe7d34a5b7fec575b9ce940fd0918f2c339ce81e0f6095e4"
+  },
+  "code_sha256": "79919b140ecfabcc1c12f10e86745d19d4d72dc67301c5ae573290ac9e9574b8",
+  "inference": false,
+  "method_agreement": "pending_verified_same_rider_and_window_pairs"
+}

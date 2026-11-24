@@ -10,6 +10,8 @@ occupancy-based PET is unavailable. No new HiPerGator job is pending.
 
 ## Results
 
+- [Consolidated research briefing: methods, evidence, limitations and research questions](docs/RESEARCH_BRIEFING.md).
+
 - [Current handoff: speed, clearance and near misses](HANDOFF.md).
 
 - [Latest video-only review and corrected results](reports/near_miss_next/README.md).

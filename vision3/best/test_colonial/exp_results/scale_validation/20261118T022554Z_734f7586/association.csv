@@ -1,0 +1,3 @@
+stream,sites,spearman,permutation_p_two_sided,pooled_descriptive_difference_mph,site_cluster_ci_low_mph,site_cluster_ci_high_mph,note
+manual,9,0.31666666666666665,0.4272863568215892,2.1599590293793756,0.5056578357684918,4.110504792272594,"Pooled CI resamples site differences only, not combined sampling uncertainty; nine sites. Permutation assumes site exchangeability; no scale/accuracy test."
+automatic,9,0.35,0.35082458770614694,0.8392097063396832,-1.4331376474911217,3.2618226547236713,"Pooled CI resamples site differences only, not combined sampling uncertainty; nine sites. Permutation assumes site exchangeability; no scale/accuracy test."

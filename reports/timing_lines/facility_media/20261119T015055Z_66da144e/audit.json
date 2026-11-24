@@ -1,0 +1,3809 @@
+{
+  "run_id": "20261119T015055Z_66da144e",
+  "status": "blocked_missing_media",
+  "summary": {
+    "manual": {
+      "available": 30,
+      "partial": 0,
+      "missing": 0
+    },
+    "automatic": {
+      "available": 25,
+      "partial": 1,
+      "missing": 6
+    }
+  },
+  "riders": [
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_120000__c01",
+      "stream": "manual",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 238.380344,
+          "x": 687,
+          "y": 265.7265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 239.780344,
+          "x": 297,
+          "y": 267.7265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+              "excerpt_offset_s": 21.400000000000006
+            }
+          ]
+        },
+        {
+          "review_offset_s": 241.180344,
+          "x": 10,
+          "y": 248.7265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+              "excerpt_offset_s": 22.799999999999983
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 15,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_123000__c01",
+      "stream": "manual",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 150.679252,
+          "x": 697,
+          "y": 256.7265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 151.679252,
+          "x": 300,
+          "y": 254.7265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+              "excerpt_offset_s": 21.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 152.679252,
+          "x": 8,
+          "y": 247.7265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+              "excerpt_offset_s": 22.0
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 11,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_124500__c01",
+      "stream": "manual",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 37.713169,
+          "x": 685,
+          "y": 280.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 38.713169,
+          "x": 283,
+          "y": 280.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+              "excerpt_offset_s": 21.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 39.513169,
+          "x": 39,
+          "y": 266.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+              "excerpt_offset_s": 21.799999999999997
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 10,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_124500__c02",
+      "stream": "manual",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 346.933676,
+          "x": 20,
+          "y": 130.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 349.133676,
+          "x": 342,
+          "y": 100.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+              "excerpt_offset_s": 22.19999999999999
+            }
+          ]
+        },
+        {
+          "review_offset_s": 351.133676,
+          "x": 702,
+          "y": 142.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+              "excerpt_offset_s": 24.19999999999999
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 22,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s02_carroll_nbl_2019-09-10_123000__c01",
+      "stream": "manual",
+      "site": "Carroll",
+      "source_clip": "s02_carroll_nbl_2019-09-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 539.468868,
+          "x": 691,
+          "y": 297.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 540.468868,
+          "x": 453,
+          "y": 301.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 21.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 541.468868,
+          "x": 133,
+          "y": 323.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 22.0
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 11,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s02_carroll_nbl_2019-09-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s02_carroll_nbl_2019-09-10_123000__c02",
+      "stream": "manual",
+      "site": "Carroll",
+      "source_clip": "s02_carroll_nbl_2019-09-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 832.716728,
+          "x": 146,
+          "y": 332.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 833.916728,
+          "x": 496,
+          "y": 308.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+              "excerpt_offset_s": 21.200000000000045
+            }
+          ]
+        },
+        {
+          "review_offset_s": 834.916728,
+          "x": 693,
+          "y": 288.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+              "excerpt_offset_s": 22.200000000000045
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 12,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s02_carroll_nbl_2019-09-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s03_colonial_north_2019-07-10_123000__c01",
+      "stream": "manual",
+      "site": "Colonial",
+      "source_clip": "s03_colonial_north_2019-07-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 620.689532,
+          "x": 160,
+          "y": 91.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 622.789532,
+          "x": 322,
+          "y": 188.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+              "excerpt_offset_s": 22.100000000000023
+            }
+          ]
+        },
+        {
+          "review_offset_s": 624.789532,
+          "x": 706,
+          "y": 416.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+              "excerpt_offset_s": 24.100000000000023
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 21,
+      "reference_facilities": [
+        "Bike Lane",
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s03_colonial_north_2019-07-10_124500__c01",
+      "stream": "manual",
+      "site": "Colonial",
+      "source_clip": "s03_colonial_north_2019-07-10_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 491.586378,
+          "x": 122,
+          "y": 99.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 493.786378,
+          "x": 285,
+          "y": 210.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 22.19999999999999
+            }
+          ]
+        },
+        {
+          "review_offset_s": 495.586378,
+          "x": 675,
+          "y": 471.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 24.0
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 20,
+      "reference_facilities": [
+        "Bike Lane",
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s03_colonial_north_2019-07-10_124500__c02",
+      "stream": "manual",
+      "site": "Colonial",
+      "source_clip": "s03_colonial_north_2019-07-10_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 530.69095,
+          "x": 170,
+          "y": 103.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 59.10457200000002
+            }
+          ]
+        },
+        {
+          "review_offset_s": 532.690946,
+          "x": 395,
+          "y": 210.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 61.10456800000003
+            }
+          ]
+        },
+        {
+          "review_offset_s": 534.090943,
+          "x": 704,
+          "y": 404.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 62.504565000000014
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 16,
+      "reference_facilities": [
+        "Bike Lane",
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_120000__c01",
+      "stream": "manual",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 152.678007,
+          "x": 364,
+          "y": 71.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 154.478007,
+          "x": 245,
+          "y": 101.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_01",
+              "excerpt_offset_s": 21.799999999999983
+            }
+          ]
+        },
+        {
+          "review_offset_s": 156.278007,
+          "x": 113,
+          "y": 141.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_01",
+              "excerpt_offset_s": 23.599999999999994
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 14,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_120000__c02",
+      "stream": "manual",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 301.191673,
+          "x": 235,
+          "y": 434.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 302.391673,
+          "x": 578,
+          "y": 237.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 21.200000000000045
+            }
+          ]
+        },
+        {
+          "review_offset_s": 303.691673,
+          "x": 703,
+          "y": 156.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 22.5
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 13,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_121500__c01",
+      "stream": "manual",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 740.984184,
+          "x": 453,
+          "y": 448.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_121500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 741.884184,
+          "x": 607,
+          "y": 329.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_121500_crossing_01",
+              "excerpt_offset_s": 20.899999999999977
+            }
+          ]
+        },
+        {
+          "review_offset_s": 742.884184,
+          "x": 710,
+          "y": 253.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_121500_crossing_01",
+              "excerpt_offset_s": 21.899999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 9,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_123000__c01",
+      "stream": "manual",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 263.077635,
+          "x": 462,
+          "y": 471.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 264.077633,
+          "x": 646,
+          "y": 321.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 20.999998000000005
+            }
+          ]
+        },
+        {
+          "review_offset_s": 264.877631,
+          "x": 714,
+          "y": 248.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 21.79999600000002
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 10,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_120000__c01",
+      "stream": "manual",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 364.16645,
+          "x": 41,
+          "y": 296.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 365.76645,
+          "x": 420,
+          "y": 277.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 21.600000000000023
+            }
+          ]
+        },
+        {
+          "review_offset_s": 367.16645,
+          "x": 688,
+          "y": 260.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 23.0
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 16,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_121500__c01",
+      "stream": "manual",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 411.261503,
+          "x": 74,
+          "y": 303.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 412.061503,
+          "x": 435,
+          "y": 292.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+              "excerpt_offset_s": 20.80000000000001
+            }
+          ]
+        },
+        {
+          "review_offset_s": 412.661503,
+          "x": 672,
+          "y": 292.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+              "excerpt_offset_s": 21.399999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 8,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": false
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_121500__c02",
+      "stream": "manual",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 769.861677,
+          "x": 68,
+          "y": 320.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 771.161677,
+          "x": 454,
+          "y": 323.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+              "excerpt_offset_s": 21.300000000000068
+            }
+          ]
+        },
+        {
+          "review_offset_s": 772.161677,
+          "x": 701,
+          "y": 309.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+              "excerpt_offset_s": 22.300000000000068
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 12,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_123000__c01",
+      "stream": "manual",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 145.912353,
+          "x": 645,
+          "y": 78.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_123000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 147.812347,
+          "x": 330,
+          "y": 57.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_123000_crossing_01",
+              "excerpt_offset_s": 21.899993999999992
+            }
+          ]
+        },
+        {
+          "review_offset_s": 149.412346,
+          "x": 49,
+          "y": 89.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_123000_crossing_01",
+              "excerpt_offset_s": 23.499993000000018
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 18,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_124500__c01",
+      "stream": "manual",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 71.059166,
+          "x": 607,
+          "y": 70.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 73.859158,
+          "x": 317,
+          "y": 48.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_01",
+              "excerpt_offset_s": 22.79999199999999
+            }
+          ]
+        },
+        {
+          "review_offset_s": 76.059151,
+          "x": 94,
+          "y": 72.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_01",
+              "excerpt_offset_s": 24.999984999999995
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 22,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_124500__c02",
+      "stream": "manual",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 303.264673,
+          "x": 656,
+          "y": 72.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 306.564673,
+          "x": 341,
+          "y": 45.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+              "excerpt_offset_s": 23.30000000000001
+            }
+          ]
+        },
+        {
+          "review_offset_s": 308.864673,
+          "x": 121,
+          "y": 65.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+              "excerpt_offset_s": 25.599999999999966
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 20,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_120000__c01",
+      "stream": "manual",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 559.436585,
+          "x": 133,
+          "y": 72.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 561.436585,
+          "x": 279,
+          "y": 236.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_01",
+              "excerpt_offset_s": 22.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 562.736585,
+          "x": 553,
+          "y": 475.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_01",
+              "excerpt_offset_s": 23.299999999999955
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 14,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_120000__c02",
+      "stream": "manual",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 776.454835,
+          "x": 128,
+          "y": 87.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 778.054835,
+          "x": 266,
+          "y": 265.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+              "excerpt_offset_s": 21.600000000000023
+            }
+          ]
+        },
+        {
+          "review_offset_s": 778.854835,
+          "x": 448,
+          "y": 463.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+              "excerpt_offset_s": 22.399999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 8,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_121500__c01",
+      "stream": "manual",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 659.047602,
+          "x": 147,
+          "y": 87.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 661.647602,
+          "x": 340,
+          "y": 323.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+              "excerpt_offset_s": 22.600000000000023
+            }
+          ]
+        },
+        {
+          "review_offset_s": 662.447602,
+          "x": 538,
+          "y": 473.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+              "excerpt_offset_s": 23.399999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 10,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_121500__c02",
+      "stream": "manual",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 775.161245,
+          "x": 463,
+          "y": 439.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 776.661245,
+          "x": 223,
+          "y": 167.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+              "excerpt_offset_s": 21.5
+            }
+          ]
+        },
+        {
+          "review_offset_s": 779.061245,
+          "x": 116,
+          "y": 47.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+              "excerpt_offset_s": 23.899999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 13,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s08_pleasant_hill_path_2019-11-12_124500__c01",
+      "stream": "manual",
+      "site": "Pleasant Hill",
+      "source_clip": "s08_pleasant_hill_path_2019-11-12_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 813.057223,
+          "x": 673,
+          "y": 325.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 814.857223,
+          "x": 227,
+          "y": 323.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 21.799999999999955
+            }
+          ]
+        },
+        {
+          "review_offset_s": 816.457223,
+          "x": 12,
+          "y": 289.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 23.399999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 11,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s08_pleasant_hill_path_2019-11-12_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s08_pleasant_hill_path_2019-11-12_124500__c02",
+      "stream": "manual",
+      "site": "Pleasant Hill",
+      "source_clip": "s08_pleasant_hill_path_2019-11-12_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 813.195906,
+          "x": 696,
+          "y": 271.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 20.138683000000015
+            }
+          ]
+        },
+        {
+          "review_offset_s": 815.195906,
+          "x": 270,
+          "y": 273.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 22.138683000000015
+            }
+          ]
+        },
+        {
+          "review_offset_s": 816.595906,
+          "x": 46,
+          "y": 267.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 23.538682999999992
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 12,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s08_pleasant_hill_path_2019-11-12_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s09_rinehart_path_2019-10-02_120000__c01",
+      "stream": "manual",
+      "site": "Rinehart/CST",
+      "source_clip": "s09_rinehart_path_2019-10-02_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 703.636991,
+          "x": 81,
+          "y": 313.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 705.036991,
+          "x": 433,
+          "y": 344.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+              "excerpt_offset_s": 21.399999999999977
+            }
+          ]
+        },
+        {
+          "review_offset_s": 706.036991,
+          "x": 686,
+          "y": 346.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+              "excerpt_offset_s": 22.399999999999977
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 9,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s09_rinehart_path_2019-10-02_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__c01",
+      "stream": "manual",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 44.129557,
+          "x": 252,
+          "y": 99.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_01",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 47.029557,
+          "x": 309,
+          "y": 224.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_01",
+              "excerpt_offset_s": 22.9
+            }
+          ]
+        },
+        {
+          "review_offset_s": 48.729557,
+          "x": 421,
+          "y": 476.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_01",
+              "excerpt_offset_s": 24.6
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 13,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__c02",
+      "stream": "manual",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 92.107739,
+          "x": 274,
+          "y": 155.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 94.207732,
+          "x": 337,
+          "y": 304.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+              "excerpt_offset_s": 22.099992999999998
+            }
+          ]
+        },
+        {
+          "review_offset_s": 95.107729,
+          "x": 394,
+          "y": 460.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+              "excerpt_offset_s": 22.99999000000001
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 8,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__c03",
+      "stream": "manual",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 356.685674,
+          "x": 274,
+          "y": 121.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 358.785674,
+          "x": 361,
+          "y": 295.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+              "excerpt_offset_s": 22.099999999999966
+            }
+          ]
+        },
+        {
+          "review_offset_s": 359.685674,
+          "x": 446,
+          "y": 472.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+              "excerpt_offset_s": 23.0
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 8,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__c04",
+      "stream": "manual",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+      "samples": [
+        {
+          "review_offset_s": 415.737788,
+          "x": 433,
+          "y": 411.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+              "excerpt_offset_s": 20.0
+            }
+          ]
+        },
+        {
+          "review_offset_s": 418.037788,
+          "x": 292,
+          "y": 151.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+              "excerpt_offset_s": 22.299999999999955
+            }
+          ]
+        },
+        {
+          "review_offset_s": 419.937788,
+          "x": 256,
+          "y": 89.2265625,
+          "frame": null,
+          "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+              "excerpt_offset_s": 24.19999999999999
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 14,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_120000__automatic_2",
+      "stream": "automatic",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 238.0714047380714,
+          "x": 701.7,
+          "y": 310.1,
+          "frame": 7136,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+              "excerpt_offset_s": 19.6910607380714
+            }
+          ]
+        },
+        {
+          "review_offset_s": 239.50617283950618,
+          "x": 351.1,
+          "y": 274.3,
+          "frame": 7179,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+              "excerpt_offset_s": 21.12582883950617
+            }
+          ]
+        },
+        {
+          "review_offset_s": 241.0076743410077,
+          "x": 18.6,
+          "y": 265.3,
+          "frame": 7224,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+              "excerpt_offset_s": 22.627330341007678
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 87,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_123000__automatic_1",
+      "stream": "automatic",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 150.6172839506173,
+          "x": 679.9,
+          "y": 285.7,
+          "frame": 4515,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+              "excerpt_offset_s": 19.9380319506173
+            }
+          ]
+        },
+        {
+          "review_offset_s": 151.61828495161828,
+          "x": 289.8,
+          "y": 256.3,
+          "frame": 4545,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+              "excerpt_offset_s": 20.939032951618287
+            }
+          ]
+        },
+        {
+          "review_offset_s": 152.38571905238572,
+          "x": 40.1,
+          "y": 252.9,
+          "frame": 4568,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_123000_crossing_01",
+              "excerpt_offset_s": 21.706467052385733
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 46,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_124500__automatic_1",
+      "stream": "automatic",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 37.60427093760427,
+          "x": 686.5,
+          "y": 282.8,
+          "frame": 1128,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+              "excerpt_offset_s": 19.89110193760427
+            }
+          ]
+        },
+        {
+          "review_offset_s": 38.60527193860527,
+          "x": 296.4,
+          "y": 281.7,
+          "frame": 1158,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+              "excerpt_offset_s": 20.89210293860527
+            }
+          ]
+        },
+        {
+          "review_offset_s": 39.57290623957291,
+          "x": 15.7,
+          "y": 269.2,
+          "frame": 1187,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_01",
+              "excerpt_offset_s": 21.859737239572908
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 60,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_124500__automatic_2",
+      "stream": "automatic",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 347.1137804471138,
+          "x": 43.3,
+          "y": 117.2,
+          "frame": 10404,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+              "excerpt_offset_s": 20.18010444711382
+            }
+          ]
+        },
+        {
+          "review_offset_s": 349.7163830497164,
+          "x": 482.6,
+          "y": 104.6,
+          "frame": 10482,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+              "excerpt_offset_s": 22.782707049716407
+            }
+          ]
+        },
+        {
+          "review_offset_s": 351.0176843510177,
+          "x": 703.8,
+          "y": 138.1,
+          "frame": 10521,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s00_aloma_path_2019-10-30_124500_crossing_02",
+              "excerpt_offset_s": 24.0840083510177
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 79,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s00_aloma_path_2019-10-30_124500__automatic_6",
+      "stream": "automatic",
+      "site": "Aloma",
+      "source_clip": "s00_aloma_path_2019-10-30_124500",
+      "media_status": "missing",
+      "required_samples": 3,
+      "available_samples": 0,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 887.1204537871205,
+          "x": 24.6,
+          "y": 296.0,
+          "frame": 26588,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 887.9546212879546,
+          "x": 348.7,
+          "y": 312.7,
+          "frame": 26613,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 888.7554220887555,
+          "x": 697.0,
+          "y": 312.9,
+          "frame": 26637,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 50,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_124500.mp4",
+      "missing_review_offsets_s": [
+        887.1204537871205,
+        887.9546212879546,
+        888.7554220887555
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s02_carroll_nbl_2019-09-10_123000__automatic_25",
+      "stream": "automatic",
+      "site": "Carroll",
+      "source_clip": "s02_carroll_nbl_2019-09-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 539.1391391391392,
+          "x": 699.6,
+          "y": 295.9,
+          "frame": 16159,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 19.670271139139118
+            }
+          ]
+        },
+        {
+          "review_offset_s": 540.3403403403404,
+          "x": 442.6,
+          "y": 301.7,
+          "frame": 16195,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 20.871472340340347
+            }
+          ]
+        },
+        {
+          "review_offset_s": 541.5081748415082,
+          "x": 104.4,
+          "y": 322.5,
+          "frame": 16230,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 22.039306841508164
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 72,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s02_carroll_nbl_2019-09-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s02_carroll_nbl_2019-09-10_123000__automatic_39",
+      "stream": "automatic",
+      "site": "Carroll",
+      "source_clip": "s02_carroll_nbl_2019-09-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 832.3656990323657,
+          "x": 118.0,
+          "y": 337.0,
+          "frame": 24947,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+              "excerpt_offset_s": 19.648971032365694
+            }
+          ]
+        },
+        {
+          "review_offset_s": 833.6002669336003,
+          "x": 441.4,
+          "y": 318.7,
+          "frame": 24984,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+              "excerpt_offset_s": 20.883538933600335
+            }
+          ]
+        },
+        {
+          "review_offset_s": 834.8348348348349,
+          "x": 697.7,
+          "y": 294.1,
+          "frame": 25021,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s02_carroll_nbl_2019-09-10_123000_crossing_02",
+              "excerpt_offset_s": 22.11810683483486
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 75,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s02_carroll_nbl_2019-09-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s03_colonial_north_2019-07-10_123000__automatic_6",
+      "stream": "automatic",
+      "site": "Colonial",
+      "source_clip": "s03_colonial_north_2019-07-10_123000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 614.2142142142143,
+          "x": 60.9,
+          "y": 52.6,
+          "frame": 18409,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+              "excerpt_offset_s": 13.524682214214295
+            }
+          ]
+        },
+        {
+          "review_offset_s": 619.4861528194862,
+          "x": 127.5,
+          "y": 89.9,
+          "frame": 18567,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+              "excerpt_offset_s": 18.79662081948618
+            }
+          ]
+        },
+        {
+          "review_offset_s": 624.7580914247582,
+          "x": 706.9,
+          "y": 425.7,
+          "frame": 18725,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_123000_crossing_01",
+              "excerpt_offset_s": 24.068559424758178
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 317,
+      "reference_facilities": [
+        "Bike Lane",
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_123000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s03_colonial_north_2019-07-10_124500__automatic_6",
+      "stream": "automatic",
+      "site": "Colonial",
+      "source_clip": "s03_colonial_north_2019-07-10_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 486.986986986987,
+          "x": 55.3,
+          "y": 62.1,
+          "frame": 14596,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 15.400608986986981
+            }
+          ]
+        },
+        {
+          "review_offset_s": 491.1244577911245,
+          "x": 115.4,
+          "y": 106.6,
+          "frame": 14720,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 19.53807979112446
+            }
+          ]
+        },
+        {
+          "review_offset_s": 495.26192859526196,
+          "x": 653.3,
+          "y": 480.8,
+          "frame": 14844,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 23.67555059526194
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 249,
+      "reference_facilities": [
+        "Bike Lane",
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s03_colonial_north_2019-07-10_124500__automatic_7",
+      "stream": "automatic",
+      "site": "Colonial",
+      "source_clip": "s03_colonial_north_2019-07-10_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 524.2575909242576,
+          "x": 58.6,
+          "y": 51.1,
+          "frame": 15713,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 52.67121292425753
+            }
+          ]
+        },
+        {
+          "review_offset_s": 529.1291291291292,
+          "x": 121.6,
+          "y": 78.3,
+          "frame": 15859,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 57.54275112912916
+            }
+          ]
+        },
+        {
+          "review_offset_s": 534.0340340340341,
+          "x": 704.6,
+          "y": 407.9,
+          "frame": 16006,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s03_colonial_north_2019-07-10_124500_crossing_01",
+              "excerpt_offset_s": 62.44765603403408
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 292,
+      "reference_facilities": [
+        "Bike Lane",
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s03_colonial_north_2019-07-10_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_120000__automatic_27",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 295.5622288955622,
+          "x": 413.1,
+          "y": 480.2,
+          "frame": 8859,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 14.370555895562234
+            }
+          ]
+        },
+        {
+          "review_offset_s": 298.8988988988989,
+          "x": 646.3,
+          "y": 340.4,
+          "frame": 8959,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 17.707225898898912
+            }
+          ]
+        },
+        {
+          "review_offset_s": 303.23656990323656,
+          "x": 693.1,
+          "y": 328.6,
+          "frame": 9089,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 22.044896903236577
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 151,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_120000__automatic_31",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 301.13446780113446,
+          "x": 249.2,
+          "y": 415.6,
+          "frame": 9026,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 19.942794801134482
+            }
+          ]
+        },
+        {
+          "review_offset_s": 302.4024024024024,
+          "x": 580.2,
+          "y": 240.0,
+          "frame": 9064,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 21.21072940240242
+            }
+          ]
+        },
+        {
+          "review_offset_s": 303.7370704037371,
+          "x": 712.8,
+          "y": 152.0,
+          "frame": 9104,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_120000_crossing_02",
+              "excerpt_offset_s": 22.545397403737127
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 76,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_120000__automatic_42",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_120000",
+      "media_status": "missing",
+      "required_samples": 3,
+      "available_samples": 0,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 437.37070403737073,
+          "x": 210.8,
+          "y": 360.8,
+          "frame": 13109,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 438.3717050383717,
+          "x": 613.3,
+          "y": 159.3,
+          "frame": 13139,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 439.305972639306,
+          "x": 711.3,
+          "y": 110.4,
+          "frame": 13167,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 56,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_120000.mp4",
+      "missing_review_offsets_s": [
+        437.37070403737073,
+        438.3717050383717,
+        439.305972639306
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_26",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_121500",
+      "media_status": "missing",
+      "required_samples": 3,
+      "available_samples": 0,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 242.17550884217553,
+          "x": 510.2,
+          "y": 63.3,
+          "frame": 7259,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 248.68201534868203,
+          "x": 694.7,
+          "y": 169.7,
+          "frame": 7454,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 256.65665665665665,
+          "x": 693.2,
+          "y": 328.4,
+          "frame": 7693,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 380,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+      "missing_review_offsets_s": [
+        242.17550884217553,
+        248.68201534868203,
+        256.65665665665665
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_40",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_121500",
+      "media_status": "missing",
+      "required_samples": 3,
+      "available_samples": 0,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 309.20920920920923,
+          "x": 693.0,
+          "y": 328.6,
+          "frame": 9268,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 348.14814814814815,
+          "x": 693.3,
+          "y": 327.3,
+          "frame": 10435,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 366.0326993660327,
+          "x": 405.8,
+          "y": 480.0,
+          "frame": 10971,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 445,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+      "missing_review_offsets_s": [
+        309.20920920920923,
+        348.14814814814815,
+        366.0326993660327
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_121500__automatic_55",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_121500",
+      "media_status": "missing",
+      "required_samples": 3,
+      "available_samples": 0,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 371.70503837170503,
+          "x": 693.3,
+          "y": 328.0,
+          "frame": 11141,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 433.5669002335669,
+          "x": 693.5,
+          "y": 327.6,
+          "frame": 12995,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 513.4134134134134,
+          "x": 693.3,
+          "y": 328.8,
+          "frame": 15388,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 1166,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_121500.mp4",
+      "missing_review_offsets_s": [
+        371.70503837170503,
+        433.5669002335669,
+        513.4134134134134
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s04_columbia_ave_2019-09-10_123000__automatic_17",
+      "stream": "automatic",
+      "site": "Columbia",
+      "source_clip": "s04_columbia_ave_2019-09-10_123000",
+      "media_status": "partial",
+      "required_samples": 3,
+      "available_samples": 1,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 262.8962295628962,
+          "x": 439.8,
+          "y": 480.3,
+          "frame": 7880,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_123000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s04_columbia_ave_2019-09-10_123000_crossing_01",
+              "excerpt_offset_s": 19.818594562896237
+            }
+          ]
+        },
+        {
+          "review_offset_s": 314.9482816149483,
+          "x": 693.0,
+          "y": 327.6,
+          "frame": 9440,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_123000/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 379.01234567901236,
+          "x": 693.3,
+          "y": 328.8,
+          "frame": 11360,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_123000/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 693,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s04_columbia_ave_2019-09-10_123000.mp4",
+      "missing_review_offsets_s": [
+        314.9482816149483,
+        379.01234567901236
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_120000__automatic_24",
+      "stream": "automatic",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 356.38972305638976,
+          "x": 708.0,
+          "y": 391.8,
+          "frame": 10682,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 12.223273056389758
+            }
+          ]
+        },
+        {
+          "review_offset_s": 367.701034367701,
+          "x": 452.1,
+          "y": 351.4,
+          "frame": 11021,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 23.53458436770103
+            }
+          ]
+        },
+        {
+          "review_offset_s": 370.20353687020355,
+          "x": 37.2,
+          "y": 154.1,
+          "frame": 11096,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 26.037086870203552
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 137,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_120000__automatic_26",
+      "stream": "automatic",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 363.9305972639306,
+          "x": 31.4,
+          "y": 299.0,
+          "frame": 10908,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 19.764147263930624
+            }
+          ]
+        },
+        {
+          "review_offset_s": 367.0337003670337,
+          "x": 687.7,
+          "y": 265.9,
+          "frame": 11001,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 22.867250367033705
+            }
+          ]
+        },
+        {
+          "review_offset_s": 387.1204537871205,
+          "x": 708.1,
+          "y": 390.5,
+          "frame": 11603,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_120000_crossing_01",
+              "excerpt_offset_s": 42.954003787120485
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 186,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_121500__automatic_22",
+      "stream": "automatic",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 411.0443777110444,
+          "x": 34.4,
+          "y": 305.9,
+          "frame": 12320,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+              "excerpt_offset_s": 19.78287471104437
+            }
+          ]
+        },
+        {
+          "review_offset_s": 411.8785452118786,
+          "x": 388.4,
+          "y": 295.1,
+          "frame": 12345,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+              "excerpt_offset_s": 20.617042211878584
+            }
+          ]
+        },
+        {
+          "review_offset_s": 412.71271271271274,
+          "x": 692.5,
+          "y": 314.4,
+          "frame": 12370,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_01",
+              "excerpt_offset_s": 21.45120971271274
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 51,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_121500__automatic_49",
+      "stream": "automatic",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 769.6363029696363,
+          "x": 49.0,
+          "y": 327.4,
+          "frame": 23067,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+              "excerpt_offset_s": 19.774625969636304
+            }
+          ]
+        },
+        {
+          "review_offset_s": 770.8708708708709,
+          "x": 408.7,
+          "y": 327.1,
+          "frame": 23104,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+              "excerpt_offset_s": 21.009193870870945
+            }
+          ]
+        },
+        {
+          "review_offset_s": 772.072072072072,
+          "x": 694.4,
+          "y": 311.9,
+          "frame": 23140,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_121500_crossing_02",
+              "excerpt_offset_s": 22.21039507207206
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 74,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_124500__automatic_9",
+      "stream": "automatic",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 302.4024024024024,
+          "x": 693.2,
+          "y": 84.1,
+          "frame": 9064,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+              "excerpt_offset_s": 19.137729402402385
+            }
+          ]
+        },
+        {
+          "review_offset_s": 306.47313980647317,
+          "x": 331.8,
+          "y": 48.2,
+          "frame": 9186,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+              "excerpt_offset_s": 23.208466806473155
+            }
+          ]
+        },
+        {
+          "review_offset_s": 308.57524190857526,
+          "x": 119.7,
+          "y": 69.2,
+          "frame": 9249,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s06_edgewater_n_2019-09-18_124500_crossing_02",
+              "excerpt_offset_s": 25.31056890857525
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 62,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s06_edgewater_n_2019-09-18_124500__automatic_16",
+      "stream": "automatic",
+      "site": "Edgewater",
+      "source_clip": "s06_edgewater_n_2019-09-18_124500",
+      "media_status": "missing",
+      "required_samples": 3,
+      "available_samples": 0,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 840.940940940941,
+          "x": 58.3,
+          "y": 299.6,
+          "frame": 25204,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 841.7751084417752,
+          "x": 427.8,
+          "y": 288.7,
+          "frame": 25229,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv",
+          "local_media": []
+        },
+        {
+          "review_offset_s": 842.6092759426093,
+          "x": 703.8,
+          "y": 274.9,
+          "frame": 25254,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv",
+          "local_media": []
+        }
+      ],
+      "recorded_samples": 50,
+      "reference_facilities": [
+        "Bike Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s06_edgewater_n_2019-09-18_124500.mp4",
+      "missing_review_offsets_s": [
+        840.940940940941,
+        841.7751084417752,
+        842.6092759426093
+      ],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_120000__automatic_42",
+      "stream": "automatic",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 774.0073406740074,
+          "x": 108.4,
+          "y": 37.6,
+          "frame": 23198,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+              "excerpt_offset_s": 17.55250567400742
+            }
+          ]
+        },
+        {
+          "review_offset_s": 775.975975975976,
+          "x": 120.9,
+          "y": 91.3,
+          "frame": 23257,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+              "excerpt_offset_s": 19.52114097597598
+            }
+          ]
+        },
+        {
+          "review_offset_s": 777.9446112779447,
+          "x": 260.7,
+          "y": 223.1,
+          "frame": 23316,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_120000_crossing_02",
+              "excerpt_offset_s": 21.489776277944657
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 119,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_121500__automatic_28",
+      "stream": "automatic",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 655.2552552552553,
+          "x": 32.0,
+          "y": 142.4,
+          "frame": 19639,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+              "excerpt_offset_s": 16.20765325525531
+            }
+          ]
+        },
+        {
+          "review_offset_s": 658.958958958959,
+          "x": 146.2,
+          "y": 105.0,
+          "frame": 19750,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+              "excerpt_offset_s": 19.911356958959004
+            }
+          ]
+        },
+        {
+          "review_offset_s": 661.8284951618285,
+          "x": 430.3,
+          "y": 434.0,
+          "frame": 19836,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_01",
+              "excerpt_offset_s": 22.780893161828544
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 173,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s07_lee_road_n_2019-07-10_121500__automatic_36",
+      "stream": "automatic",
+      "site": "Lee",
+      "source_clip": "s07_lee_road_n_2019-07-10_121500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 775.2752752752752,
+          "x": 438.5,
+          "y": 409.2,
+          "frame": 23236,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+              "excerpt_offset_s": 20.11403027527524
+            }
+          ]
+        },
+        {
+          "review_offset_s": 777.4774774774775,
+          "x": 156.1,
+          "y": 116.5,
+          "frame": 23302,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+              "excerpt_offset_s": 22.316232477477456
+            }
+          ]
+        },
+        {
+          "review_offset_s": 779.6463129796464,
+          "x": 111.2,
+          "y": 40.7,
+          "frame": 23367,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s07_lee_road_n_2019-07-10_121500_crossing_02",
+              "excerpt_offset_s": 24.485067979646374
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 131,
+      "reference_facilities": [
+        "Travel Lane"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s07_lee_road_n_2019-07-10_121500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s08_pleasant_hill_path_2019-11-12_124500__automatic_2",
+      "stream": "automatic",
+      "site": "Pleasant Hill",
+      "source_clip": "s08_pleasant_hill_path_2019-11-12_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 812.5792459125793,
+          "x": 700.3,
+          "y": 330.3,
+          "frame": 24354,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 19.522022912579246
+            }
+          ]
+        },
+        {
+          "review_offset_s": 814.3476810143477,
+          "x": 307.3,
+          "y": 332.0,
+          "frame": 24407,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 21.290458014347678
+            }
+          ]
+        },
+        {
+          "review_offset_s": 816.0493827160494,
+          "x": 26.0,
+          "y": 289.8,
+          "frame": 24458,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 22.9921597160494
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 101,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s08_pleasant_hill_path_2019-11-12_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s08_pleasant_hill_path_2019-11-12_124500__automatic_3",
+      "stream": "automatic",
+      "site": "Pleasant Hill",
+      "source_clip": "s08_pleasant_hill_path_2019-11-12_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 813.1131131131132,
+          "x": 673.5,
+          "y": 283.5,
+          "frame": 24370,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 20.05589011311315
+            }
+          ]
+        },
+        {
+          "review_offset_s": 814.7814481147815,
+          "x": 340.0,
+          "y": 272.0,
+          "frame": 24420,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 21.72422511478146
+            }
+          ]
+        },
+        {
+          "review_offset_s": 816.5498832165499,
+          "x": 56.2,
+          "y": 280.7,
+          "frame": 24473,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01",
+              "excerpt_offset_s": 23.492660216549893
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 99,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s08_pleasant_hill_path_2019-11-12_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s09_rinehart_path_2019-10-02_120000__automatic_2",
+      "stream": "automatic",
+      "site": "Rinehart/CST",
+      "source_clip": "s09_rinehart_path_2019-10-02_120000",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 703.3366700033367,
+          "x": 64.6,
+          "y": 317.9,
+          "frame": 21080,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s09_rinehart_path_2019-10-02_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+              "excerpt_offset_s": 19.69967900333677
+            }
+          ]
+        },
+        {
+          "review_offset_s": 704.6713380046714,
+          "x": 386.0,
+          "y": 348.9,
+          "frame": 21120,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s09_rinehart_path_2019-10-02_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+              "excerpt_offset_s": 21.034347004671417
+            }
+          ]
+        },
+        {
+          "review_offset_s": 705.9726393059726,
+          "x": 693.4,
+          "y": 356.9,
+          "frame": 21159,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s09_rinehart_path_2019-10-02_120000/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s09_rinehart_path_2019-10-02_120000_crossing_01",
+              "excerpt_offset_s": 22.335648305972654
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 80,
+      "reference_facilities": [
+        "Path"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s09_rinehart_path_2019-10-02_120000.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__automatic_13",
+      "stream": "automatic",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 87.38738738738739,
+          "x": 231.7,
+          "y": 76.1,
+          "frame": 2620,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+              "excerpt_offset_s": 15.279648387387397
+            }
+          ]
+        },
+        {
+          "review_offset_s": 91.3913913913914,
+          "x": 257.9,
+          "y": 153.7,
+          "frame": 2740,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+              "excerpt_offset_s": 19.2836523913914
+            }
+          ]
+        },
+        {
+          "review_offset_s": 94.86152819486153,
+          "x": 379.7,
+          "y": 480.2,
+          "frame": 2844,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_02",
+              "excerpt_offset_s": 22.75378919486154
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 161,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__automatic_25",
+      "stream": "automatic",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 355.58892225558895,
+          "x": 263.7,
+          "y": 91.1,
+          "frame": 10658,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+              "excerpt_offset_s": 18.90324825558895
+            }
+          ]
+        },
+        {
+          "review_offset_s": 357.6576576576577,
+          "x": 314.6,
+          "y": 203.9,
+          "frame": 10720,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+              "excerpt_offset_s": 20.971983657657688
+            }
+          ]
+        },
+        {
+          "review_offset_s": 359.693026359693,
+          "x": 497.4,
+          "y": 480.4,
+          "frame": 10781,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_03",
+              "excerpt_offset_s": 23.007352359693016
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 74,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    },
+    {
+      "encounter_id": "s10_university_sw_speed_2019-09-25_124500__automatic_31",
+      "stream": "automatic",
+      "site": "University",
+      "source_clip": "s10_university_sw_speed_2019-09-25_124500",
+      "media_status": "available",
+      "required_samples": 3,
+      "available_samples": 3,
+      "contact_proxy": "automatic_bounding_box_bottom_centre_not_verified_tire",
+      "samples": [
+        {
+          "review_offset_s": 415.48214881548216,
+          "x": 442.4,
+          "y": 479.0,
+          "frame": 12453,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+              "excerpt_offset_s": 19.74436081548214
+            }
+          ]
+        },
+        {
+          "review_offset_s": 418.284951618285,
+          "x": 276.4,
+          "y": 146.3,
+          "frame": 12537,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+              "excerpt_offset_s": 22.54716361828497
+            }
+          ]
+        },
+        {
+          "review_offset_s": 420.42042042042044,
+          "x": 254.9,
+          "y": 88.7,
+          "frame": 12601,
+          "point_source": "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv",
+          "local_media": [
+            {
+              "clip_id": "s10_university_sw_speed_2019-09-25_124500_crossing_04",
+              "excerpt_offset_s": 24.68263242042042
+            }
+          ]
+        }
+      ],
+      "recorded_samples": 77,
+      "reference_facilities": [
+        "Sidewalk"
+      ],
+      "facility_status": "unknown",
+      "reason": "Human speed-blind facility review not performed",
+      "point_error": null,
+      "remote_review_video": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s10_university_sw_speed_2019-09-25_124500.mp4",
+      "missing_review_offsets_s": [],
+      "has_usable_saved_speed": true
+    }
+  ],
+  "media_errors": {},
+  "input_hashes": {
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/data.json": "b94e804533a68e7bd65afc547c7c635d6f88b025c0be8b01d0c88f966b177092",
+    "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json": "d30d596ac64c03752c9f9f10a46f39304adb7b0e9444e57bfd144ca393fe583e",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/requests.json": "dd2e48b46551c41a38a3f81fd88edb1f81d19f73c223c0a3fe15f5c3b0036f76",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/_SUCCESS": "ce029198505528844e5ac8aad55cf92131ad59290adbf700b5239331202ad44f",
+    "/Users/rithika/Desktop/objectDetect/tools/audit_facility_media.py": "1f9ac6dfab7447480a8b26befef6c25bd9a02ad8d3b97c9d18af99f8efeb084a",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s00_aloma_path_2019-10-30_120000_crossing_01.mp4": "3684c7e4bb4944b274f96001b6a07ad779f368d6abe7fddcf67ffaf507779143",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s00_aloma_path_2019-10-30_123000_crossing_01.mp4": "298cdad51233bcaca9cf04a860f6745c25e6c5601651c9436f6650623f3166d4",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s00_aloma_path_2019-10-30_124500_crossing_01.mp4": "65b0b79765ac11204fa66ecb11a1e513f3f1e75b3be49c7dba6abb949247cd14",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s00_aloma_path_2019-10-30_124500_crossing_02.mp4": "ea685ba8df7ba0ece42bcdfdeaab9deacab8ee80cce561459ee7bdb18d2f97a5",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s02_carroll_nbl_2019-09-10_123000_crossing_01.mp4": "24e8915c5628e68e7ab17f2bf49dcc119020e517df63e5e0a551f76c0d9d2c14",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s02_carroll_nbl_2019-09-10_123000_crossing_02.mp4": "7d7956765885a53e168c57f07e62e0a9e3819b21a40d88ef35dba0680ae26e4a",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s03_colonial_north_2019-07-10_123000_crossing_01.mp4": "a659610fff0ff21c7caca6ef46cc5f53360d19b9e1112948459dd5136da4163c",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s03_colonial_north_2019-07-10_124500_crossing_01.mp4": "e813cff0c7611c85727b0fdb1555d5641b0d1bae498a640ca0bf66db50d30da7",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s04_columbia_ave_2019-09-10_120000_crossing_01.mp4": "bcf2c32e17b44a9766dd2dfe2688b12b99cd8be453526bcd88a19c2d72ddf582",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s04_columbia_ave_2019-09-10_120000_crossing_02.mp4": "1eadbdfb870743d23fecaa0147845c9610b5f1e702a496bc5faba66e4c4ca28f",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s04_columbia_ave_2019-09-10_121500_crossing_01.mp4": "2688c16045fa3925e5bd9ebd54024b4fa2821c7083b76c7c039923ca4dabf255",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s04_columbia_ave_2019-09-10_123000_crossing_01.mp4": "585d91b766966f61042e8842e106aeef90774115c9728e9374aee220d56e5842",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s06_edgewater_n_2019-09-18_120000_crossing_01.mp4": "0c469b1a2c0cd0bccbe0194bcc208a3125fa3102082f5c17ceec6f63538b2af9",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s06_edgewater_n_2019-09-18_121500_crossing_01.mp4": "7475cee56fec135ea60014e60b3679223368c2895fd7312cbe32b37a8ff9d768",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s06_edgewater_n_2019-09-18_121500_crossing_02.mp4": "20a051459d78374d4c79dc424188f9be90f726d6f2e2792469e2194f6a8a7f5b",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s06_edgewater_n_2019-09-18_123000_crossing_01.mp4": "2797efdccaad4f12702291eb54f24fc96b0bc8d5c4abe577d5be5d6cc500d54e",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s06_edgewater_n_2019-09-18_124500_crossing_01.mp4": "6a29f168e50f3d214aa9a956a99b9fddb010a8fd60ef82ef1aaee46326154bfb",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s06_edgewater_n_2019-09-18_124500_crossing_02.mp4": "9a9d7fe77e7bf3cef94c9c5545cce9852baa481e33b86ff518e368abb9f1ae57",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s07_lee_road_n_2019-07-10_120000_crossing_01.mp4": "6e2a44968f048ff772c7d480a3cfedaf458df1e5d30bc5bc5d37986e2bb11828",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s07_lee_road_n_2019-07-10_120000_crossing_02.mp4": "f56842db6a6fb2c24fbd87283b2ce34ce5d484e3a364e431cb1b678dc810fa91",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s07_lee_road_n_2019-07-10_121500_crossing_01.mp4": "72d3f05412bb7baaac11af729855ebcbd35af3b91c0a3dd450345359c15739ff",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s07_lee_road_n_2019-07-10_121500_crossing_02.mp4": "671e9827cc41260000f689e727792ab5cf25811ea7db921a54cb361bf50d165d",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s08_pleasant_hill_path_2019-11-12_124500_crossing_01.mp4": "166c327cd16932c59ca4eb9d495ca40be0db466fcc8a934770d8cc509df6fb84",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s09_rinehart_path_2019-10-02_120000_crossing_01.mp4": "7a20a933079bee09735611a4b7f0058f212da48ec811f2a6cfbd14cf232ced97",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s10_university_sw_speed_2019-09-25_124500_crossing_01.mp4": "f7b6b11570e6ca924de92007b121c56ce6fdd8f85a2d53db7976228ffce65874",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s10_university_sw_speed_2019-09-25_124500_crossing_02.mp4": "b90bc29fac825d2c96bcfa295688924dc359bfdb5a5f0cb7928df1558fcb1759",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s10_university_sw_speed_2019-09-25_124500_crossing_03.mp4": "63394400c07cd7213671373be64ac0bde68fa374653405747c93755d4f366a36",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T032945Z_6fd7d394/clips/s10_university_sw_speed_2019-09-25_124500_crossing_04.mp4": "c65f4624b15117103c499caed2bfc1a6123815b288ad0dc7e089655517441f30",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_120000/run_log.json": "7189beb3521877252c265ea10a2727d744feb4a113d9802de9e90790f787bb1d",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_120000/trajectories.csv": "cd29fe300a642b4c248ca678b8811aabdac59394c2398d90ec4c22592b486214",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_123000/run_log.json": "793d84e5cb03d6bc797e07e6f62707f7d703d9ebcb6142da55406fbb646fed9e",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_123000/trajectories.csv": "e73f34fc59230a564f8b1e32c3d52e11bfa9bd03f5a41c2ac84e6fa3cd027905",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/run_log.json": "0bf4e06afbf1c56f62bb0452bfa0bdb630f5201a04fc89abfce8cd657d0e46ed",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s00_aloma_path_2019-10-30_124500/trajectories.csv": "adba0c197441f0742251b8b3fb661565350d72272068b287a83dd9adbb80d41b",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/run_log.json": "90d71b1b033415046dfbf22d59a2aa69c9b6b119f315c1499449517420267fe7",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s02_carroll_nbl_2019-09-10_123000/trajectories.csv": "97c0a1ddfd25bcda027c776e33ce091497c6bfda74f81dfb46a1443926d39fe2",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_123000/run_log.json": "58265ccdecf0167ad06ac26b24ae0075004d012c84d5bf7cbdc5127ffda4c570",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_123000/trajectories.csv": "9950b47b573f211b444e6f468273f6d8f0a1a6560959de9e12265a25d9da26a8",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/run_log.json": "d624a3401a725bc22cf5098fae1aa6748a076c794a35a13d3be2e8a6bcf46b67",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s03_colonial_north_2019-07-10_124500/trajectories.csv": "61470ac074aed763e6e4205fd739bdf8074c481cd1d6f4fc76b821e075f49c55",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/run_log.json": "600807f110df2e329d4236446fdf046ad2f6c4dbf72b727b3c6f56cd378a99b3",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_120000/trajectories.csv": "c3bf9c12a20306cf4ecbe987371cb1905ff4ac1bc66a0738c69c9ca6a12bd639",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/run_log.json": "a76d94ea8c3c0dd4da8e134ef697af5ee6251a2130df6e5da69298a90cc8e30e",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_121500/trajectories.csv": "6f5ffe004bbe1f3926be2d1b76706dd83ed99f9b12b505206ded5668de0953c7",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_123000/run_log.json": "8483f2cdfe1039e6f192402f8a08b0f88f69ec92a5d0b067645f29f2ad0d87c1",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s04_columbia_ave_2019-09-10_123000/trajectories.csv": "ab3ece6b78315078f8fe6a3f462fb33ff02e1d4bcf1d6e21b861aa14c0008ba6",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/run_log.json": "9f1e94b9e505a7bf2458bab791b110c39c58be4ea554822cce94d87ad5f1d3fd",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_120000/trajectories.csv": "50adbd89514a9cc1c3c4373b5bc7091bb64f923a3c284e40fc222b67ed97843b",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/run_log.json": "792f1dd73c80dc4789ef4c4426445b5d730f2fadb6a674938c25e92741cdb11a",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_121500/trajectories.csv": "ec0b471fa828710782deddfa1126a9250c21b234a8ee42faa3bf0603de0abb31",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/run_log.json": "d4457bfb3207895ef2e8aff052dbad48a827147f1d903250cc5b4d3b75de8825",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s06_edgewater_n_2019-09-18_124500/trajectories.csv": "9b3822b28761573d8a19385ca50e5c2947207a0ceeb66d54c00b5c7c927c6dae",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_120000/run_log.json": "ec3ec297649335825c39aa52291cfb07bb7a755e2fb46efbfa5099a4e782a7af",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_120000/trajectories.csv": "8ed3aca35b1f18733ebc316995b74743be9f1affe1ac7b80443e26ac89d3704d",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/run_log.json": "144e13c37b706052001346a8198f97880b712dcd930dffc8fa324c6b5a3b3f08",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s07_lee_road_n_2019-07-10_121500/trajectories.csv": "a9870a120418e09a36c34a34f794b8a68cb562f8292e3d9bc667ca2874ab2906",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/run_log.json": "780be5530387748c0a9e24079a9d16f9d56b7bc99142151980c0265b8e127ad0",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s08_pleasant_hill_path_2019-11-12_124500/trajectories.csv": "43bde8d8b040be0804270fd668555c92795835a46c26e4e1ecc943a0d3b37774",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s09_rinehart_path_2019-10-02_120000/run_log.json": "9ef3b0d4fda9707345d3b478731b79bd3b8a922641b3f6a67053ab2012b298e8",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s09_rinehart_path_2019-10-02_120000/trajectories.csv": "588a06211a27ac9e63ef358ce6cb2240e0a342954d6ab32159eef175bf0a45ab",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/run_log.json": "03c47c6c141ba25d95b3ff9f553858db747e9efbabcea4ee8589af5cc073eff0",
+    "/Users/rithika/Desktop/objectDetect/vision3/best/test_colonial/exp_results/scale_validation/20261118T023121Z_167f869d/remote_inputs/windows/s10_university_sw_speed_2019-09-25_124500/trajectories.csv": "5ea7bc15f1f49a8e52882ca2a0757856b2a9e477b253a9b625268c9e2edc5c1d"
+  },
+  "sampling": "First, middle, last recorded non-coasted contact sample; all required for available status",
+  "limitation": "Representative-frame availability does not establish full-track visibility, identity, facility, camera clock continuity or blinding.",
+  "source_time_basis": "Saved review playback seconds; automatic one-based frame minus one divided by saved FPS; camera clock unverified",
+  "inference": false,
+  "remote_access": false,
+  "human_labels": 0
+}

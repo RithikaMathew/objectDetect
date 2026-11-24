@@ -1,0 +1,162 @@
+{
+  "run": "20261119T045430Z_cfc285a1",
+  "manifest": "/Users/rithika/Desktop/objectDetect/reports/positive_cyclist_hours/20261119T043938Z_84455622/manifest.json",
+  "manifest_sha256": "873ff473513909ce8c447ecf33f633da1e99ec59aa47d0c69c394465cc342d95",
+  "config": {
+    "host": "hpg.rc.ufl.edu",
+    "user": "rmathew1",
+    "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+    "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+    "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+    "account": "xiangyan",
+    "qos": "xiangyan",
+    "partition": "hpg-turin",
+    "time": "04:00:00",
+    "memory": "32G",
+    "cpus": 4
+  },
+  "remote_batch": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1",
+  "pilot_slurm_job_id": "51945614",
+  "concurrency_limit": 2,
+  "jobs": [
+    {
+      "website_job_id": "11c8f6e6cd",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.001.mp4",
+      "hour": "2019-11-12T00:00:00",
+      "study_bicycles": 1,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/11c8f6e6cd",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.001.mp4",
+      "slurm_job_id": "51946090",
+      "dependency": "51945614",
+      "registered": true
+    },
+    {
+      "website_job_id": "3b65fdaa22",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.002.mp4",
+      "hour": "2019-11-12T01:00:00",
+      "study_bicycles": 1,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/3b65fdaa22",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.002.mp4",
+      "slurm_job_id": "51946091",
+      "dependency": null,
+      "registered": true
+    },
+    {
+      "website_job_id": "5688d75391",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.007.mp4",
+      "hour": "2019-11-12T06:00:00",
+      "study_bicycles": 2,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/5688d75391",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.007.mp4",
+      "slurm_job_id": "51946092",
+      "dependency": "51946090",
+      "registered": true
+    },
+    {
+      "website_job_id": "5e5fd6466d",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.008.mp4",
+      "hour": "2019-11-12T07:00:00",
+      "study_bicycles": 6,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/5e5fd6466d",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.008.mp4",
+      "slurm_job_id": "51946093",
+      "dependency": "51946091",
+      "registered": true
+    },
+    {
+      "website_job_id": "16f2efafd3",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.009.mp4",
+      "hour": "2019-11-12T08:00:00",
+      "study_bicycles": 6,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/16f2efafd3",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.009.mp4",
+      "slurm_job_id": "51946100",
+      "dependency": "51946092",
+      "registered": true
+    },
+    {
+      "website_job_id": "fb2a07a08f",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.010.mp4",
+      "hour": "2019-11-12T09:00:00",
+      "study_bicycles": 10,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/fb2a07a08f",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.010.mp4",
+      "slurm_job_id": "51946103",
+      "dependency": "51946093",
+      "registered": true
+    },
+    {
+      "website_job_id": "f3c566b1c6",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.011.mp4",
+      "hour": "2019-11-12T10:00:00",
+      "study_bicycles": 1,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/f3c566b1c6",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.011.mp4",
+      "slurm_job_id": "51946105",
+      "dependency": "51946100",
+      "registered": true
+    },
+    {
+      "website_job_id": "159ae3948b",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.014.mp4",
+      "hour": "2019-11-12T13:00:00",
+      "study_bicycles": 1,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/159ae3948b",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.014.mp4",
+      "slurm_job_id": "51946107",
+      "dependency": "51946103",
+      "registered": true
+    },
+    {
+      "website_job_id": "a5ae4ba78a",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.015.mp4",
+      "hour": "2019-11-12T14:00:00",
+      "study_bicycles": 4,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/a5ae4ba78a",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.015.mp4",
+      "slurm_job_id": "51946108",
+      "dependency": "51946105",
+      "registered": true
+    },
+    {
+      "website_job_id": "85aedb7b01",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.016.mp4",
+      "hour": "2019-11-12T15:00:00",
+      "study_bicycles": 3,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/85aedb7b01",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.016.mp4",
+      "slurm_job_id": "51946110",
+      "dependency": "51946107",
+      "registered": true
+    },
+    {
+      "website_job_id": "54b848d73d",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.017.mp4",
+      "hour": "2019-11-12T16:00:00",
+      "study_bicycles": 15,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/54b848d73d",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.017.mp4",
+      "slurm_job_id": "51946121",
+      "dependency": "51946108",
+      "registered": true
+    },
+    {
+      "website_job_id": "d01631903d",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.018.mp4",
+      "hour": "2019-11-12T17:00:00",
+      "study_bicycles": 3,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/d01631903d",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.018.mp4"
+    },
+    {
+      "website_job_id": "3ee3c416cb",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.022.mp4",
+      "hour": "2019-11-12T21:00:00",
+      "study_bicycles": 1,
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1/3ee3c416cb",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.022.mp4"
+    }
+  ],
+  "code_uploaded": true,
+  "code_sha256": "43606c22197e1dde7b890bfdabf8729244d85bc45064f59071c3c8e3439570fe"
+}

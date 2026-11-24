@@ -1,0 +1,2 @@
+# Optional Phase A workbook dependency; install locally or in a new private cluster environment.
+openpyxl>=3.1,<4

@@ -1,0 +1,39 @@
+{
+  "encounter_id": "s00_aloma_path_2019-10-30_120000__c01",
+  "session": "primary",
+  "annotator": "R",
+  "blind_to_speed": null,
+  "speeds_hidden_in_interface": true,
+  "blinding_basis": "Review interface hides speeds; prior reviewer exposure not assessed",
+  "in_timed_facility": "",
+  "actual_facility": "",
+  "facility_status": "unknown",
+  "record_status": "draft",
+  "completion_requirements": [
+    "Choose Yes, No, Ambiguous or Cannot see"
+  ],
+  "reason": "",
+  "viewed_samples": [
+    0
+  ],
+  "evidence": [
+    {
+      "review_offset_s": 238.380344,
+      "x": 687,
+      "y": 265.7265625,
+      "frame": null,
+      "point_source": "/Users/rithika/Desktop/objectDetect/manual/analysis/normalized_observations.json",
+      "local_media": [
+        {
+          "clip_id": "s00_aloma_path_2019-10-30_120000_crossing_01",
+          "excerpt_offset_s": 20.0
+        }
+      ]
+    }
+  ],
+  "contact_proxy": "rear_tire_per_historical_instructions_not_per_point_verified",
+  "source_inventory_sha256": "844969484e9bd9e652a290f6a8ee93e46a67f29a61638b2e4bcb45055cf57928",
+  "polygon_crosscheck": "not_performed",
+  "saved": "2026-11-19T03:11:46.639960+00:00",
+  "id": "c818e99d02f04ab6b9b79d7dbdd233c5"
+}

@@ -1,0 +1,20 @@
+[
+  {
+    "job_id": "16f2efafd3",
+    "pair": "10-2758",
+    "original_anchor_frame": 72385,
+    "original_anchor_pts_s": 2415.248578,
+    "review_clip_start_s": 2413.248578,
+    "duration_s": 5,
+    "warning": "Candidate review material, not a confirmed physical near miss. Saved labels include apparent class errors."
+  },
+  {
+    "job_id": "d01631903d",
+    "pair": "3-538",
+    "original_anchor_frame": 9668,
+    "original_anchor_pts_s": 322.589256,
+    "review_clip_start_s": 320.589256,
+    "duration_s": 5,
+    "warning": "Candidate review material, not a confirmed physical near miss. Saved labels include apparent class errors."
+  }
+]

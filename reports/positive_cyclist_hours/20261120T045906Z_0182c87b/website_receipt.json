@@ -1,0 +1,820 @@
+[
+  {
+    "id": "d19e51d02c",
+    "name": "Aloma Path \u00b7 01/34 \u00b7 2019-10-30 06:00:00 \u00b7 6 study cyclists",
+    "status": "processing",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/d19e51d02c",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "running",
+      "prepared": true,
+      "job_id": "52082946",
+      "last_contact": 1795188726.2751858
+    }
+  },
+  {
+    "id": "909ca8ab71",
+    "name": "Aloma Path \u00b7 02/34 \u00b7 2019-10-30 07:00:00 \u00b7 8 study cyclists",
+    "status": "processing",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/909ca8ab71",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "running",
+      "prepared": true,
+      "job_id": "52082950",
+      "last_contact": 1795188730.2706509
+    }
+  },
+  {
+    "id": "037d80e104",
+    "name": "Aloma Path \u00b7 03/34 \u00b7 2019-10-30 08:00:00 \u00b7 15 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/037d80e104",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52082952"
+    }
+  },
+  {
+    "id": "9a9d80f650",
+    "name": "Aloma Path \u00b7 04/34 \u00b7 2019-10-30 09:00:00 \u00b7 15 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/9a9d80f650",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52082956"
+    }
+  },
+  {
+    "id": "1405e87165",
+    "name": "Aloma Path \u00b7 05/34 \u00b7 2019-10-30 10:00:00 \u00b7 10 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/1405e87165",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52082959"
+    }
+  },
+  {
+    "id": "df6bba06f2",
+    "name": "Aloma Path \u00b7 06/34 \u00b7 2019-10-30 11:00:00 \u00b7 5 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/df6bba06f2",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52082967"
+    }
+  },
+  {
+    "id": "ac673cef70",
+    "name": "Aloma Path \u00b7 07/34 \u00b7 2019-10-30 12:00:00 \u00b7 4 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/ac673cef70",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52082971"
+    }
+  },
+  {
+    "id": "c143e554a5",
+    "name": "Aloma Path \u00b7 08/34 \u00b7 2019-10-30 13:00:00 \u00b7 4 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/c143e554a5",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083010"
+    }
+  },
+  {
+    "id": "d442c284ee",
+    "name": "Aloma Path \u00b7 09/34 \u00b7 2019-10-30 14:00:00 \u00b7 6 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/d442c284ee",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083017"
+    }
+  },
+  {
+    "id": "0de90b0685",
+    "name": "Aloma Path \u00b7 10/34 \u00b7 2019-10-30 15:00:00 \u00b7 4 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/0de90b0685",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083021"
+    }
+  },
+  {
+    "id": "117efa4486",
+    "name": "Aloma Path \u00b7 11/34 \u00b7 2019-10-30 16:00:00 \u00b7 6 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/117efa4486",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083025"
+    }
+  },
+  {
+    "id": "a668daeed3",
+    "name": "Aloma Path \u00b7 12/34 \u00b7 2019-10-30 17:00:00 \u00b7 9 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/a668daeed3",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083029"
+    }
+  },
+  {
+    "id": "d33ae3c7e9",
+    "name": "Aloma Path \u00b7 13/34 \u00b7 2019-10-30 18:00:00 \u00b7 9 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/d33ae3c7e9",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083033"
+    }
+  },
+  {
+    "id": "a64d5f8ea1",
+    "name": "Aloma Path \u00b7 14/34 \u00b7 2019-10-30 19:00:00 \u00b7 3 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/a64d5f8ea1",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083038"
+    }
+  },
+  {
+    "id": "e940ddfe79",
+    "name": "Aloma Path \u00b7 15/34 \u00b7 2019-10-30 20:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/e940ddfe79",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083049"
+    }
+  },
+  {
+    "id": "a84eaf9ec6",
+    "name": "Aloma Path \u00b7 16/34 \u00b7 2019-10-30 22:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/a84eaf9ec6",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083054"
+    }
+  },
+  {
+    "id": "0c89f6ee52",
+    "name": "Aloma Path \u00b7 17/34 \u00b7 2019-10-30 23:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/0c89f6ee52",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083060"
+    }
+  },
+  {
+    "id": "a1c9caca40",
+    "name": "Aloma Path \u00b7 18/34 \u00b7 2019-10-31 04:00:00 \u00b7 2 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/a1c9caca40",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083065"
+    }
+  },
+  {
+    "id": "a984e31b3f",
+    "name": "Aloma Path \u00b7 19/34 \u00b7 2019-10-31 06:00:00 \u00b7 5 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/a984e31b3f",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083069"
+    }
+  },
+  {
+    "id": "bdc6fb4605",
+    "name": "Aloma Path \u00b7 20/34 \u00b7 2019-10-31 07:00:00 \u00b7 11 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/bdc6fb4605",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083073"
+    }
+  },
+  {
+    "id": "f6d544e761",
+    "name": "Aloma Path \u00b7 21/34 \u00b7 2019-10-31 08:00:00 \u00b7 13 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/f6d544e761",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083076"
+    }
+  },
+  {
+    "id": "6a1c046a0b",
+    "name": "Aloma Path \u00b7 22/34 \u00b7 2019-10-31 09:00:00 \u00b7 10 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/6a1c046a0b",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083082"
+    }
+  },
+  {
+    "id": "0ea008efc2",
+    "name": "Aloma Path \u00b7 23/34 \u00b7 2019-10-31 10:00:00 \u00b7 13 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/0ea008efc2",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083111"
+    }
+  },
+  {
+    "id": "479dfe792d",
+    "name": "Aloma Path \u00b7 24/34 \u00b7 2019-10-31 11:00:00 \u00b7 7 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/479dfe792d",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083186"
+    }
+  },
+  {
+    "id": "10c33e9255",
+    "name": "Aloma Path \u00b7 25/34 \u00b7 2019-10-31 12:00:00 \u00b7 5 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/10c33e9255",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083195"
+    }
+  },
+  {
+    "id": "b112d60326",
+    "name": "Aloma Path \u00b7 26/34 \u00b7 2019-10-31 13:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/b112d60326",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083203"
+    }
+  },
+  {
+    "id": "e9f8089756",
+    "name": "Aloma Path \u00b7 27/34 \u00b7 2019-10-31 14:00:00 \u00b7 2 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/e9f8089756",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083207"
+    }
+  },
+  {
+    "id": "cd1993a231",
+    "name": "Aloma Path \u00b7 28/34 \u00b7 2019-10-31 15:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/cd1993a231",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083213"
+    }
+  },
+  {
+    "id": "6d3167f60f",
+    "name": "Aloma Path \u00b7 29/34 \u00b7 2019-10-31 16:00:00 \u00b7 2 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/6d3167f60f",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083218"
+    }
+  },
+  {
+    "id": "1ab46d5cd0",
+    "name": "Aloma Path \u00b7 30/34 \u00b7 2019-10-31 17:00:00 \u00b7 6 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/1ab46d5cd0",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083237"
+    }
+  },
+  {
+    "id": "90b5e4540c",
+    "name": "Aloma Path \u00b7 31/34 \u00b7 2019-10-31 18:00:00 \u00b7 2 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/90b5e4540c",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083239"
+    }
+  },
+  {
+    "id": "853340dd22",
+    "name": "Aloma Path \u00b7 32/34 \u00b7 2019-10-31 19:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/853340dd22",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083243"
+    }
+  },
+  {
+    "id": "1907fcc04b",
+    "name": "Aloma Path \u00b7 33/34 \u00b7 2019-10-31 21:00:00 \u00b7 2 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/1907fcc04b",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083245"
+    }
+  },
+  {
+    "id": "452d89fb6d",
+    "name": "Aloma Path \u00b7 34/34 \u00b7 2019-10-31 23:00:00 \u00b7 1 study cyclists",
+    "status": "queued",
+    "remote": {
+      "directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261120T045906Z_0182c87b/452d89fb6d",
+      "config": {
+        "host": "hpg.rc.ufl.edu",
+        "user": "rmathew1",
+        "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+        "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+        "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+        "account": "xiangyan",
+        "qos": "xiangyan",
+        "partition": "hpg-turin",
+        "time": "04:00:00",
+        "memory": "32G",
+        "cpus": 4
+      },
+      "phase": "pending",
+      "prepared": true,
+      "job_id": "52083247"
+    }
+  }
+]

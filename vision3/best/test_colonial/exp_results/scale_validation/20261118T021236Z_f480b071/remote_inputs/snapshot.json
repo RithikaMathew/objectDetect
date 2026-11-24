@@ -1,0 +1,33 @@
+{
+  "clips": [
+    {
+      "clip_key": "s00_aloma_path_2019-10-30_120000",
+      "review_video_path": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/MANUAL_BICYCLE_REVIEW_47586267/s00_aloma_path_2019-10-30_120000.mp4",
+      "review_exists": true,
+      "source_video_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Aloma Path/Standard_SCU8PM_2019-10-30_0000/Standard_SCU8PM_2019-10-30_0000.013.mp4",
+      "source_exists": true,
+      "camera": "s00_aloma_path",
+      "window": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/windows/w00",
+      "reference_site": "Aloma"
+    }
+  ],
+  "missing": [],
+  "source_hashes": {
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/calibration/calibration.json": "3167e5d5f047dd2dcda259942ca16929235935d837b9bc0f48b1d9d734cf694d",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/windows/w00/run_log.json": "7189beb3521877252c265ea10a2727d744feb4a113d9802de9e90790f787bb1d",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/windows/w00/pipeline_task.json": "b43d44c9fdbff46c03f1a28a7e1e29ed359acf1968037f0bb1e14acbf7267ff3",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/windows/w00/result.json": "4cf6e079c060dc4d9cc95e8ff581aad2784241c9a7b7200dac3a14fbd4e37cac",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/windows/w00/s00_aloma_path_2019-10-30_120000_tracks.csv": "17259d08700ce326f17df0bd15eb33e6eaf9b11f8f3b544bb647cf8eb632181a",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s00_aloma_path/windows/w00/s00_aloma_path_2019-10-30_120000_trajectories.csv": "cd29fe300a642b4c248ca678b8811aabdac59394c2398d90ec4c22592b486214",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s02_carroll_nbl/calibration/calibration.json": "d520563deecb49d4245e662dd4439678c9adf8b7598c5edc63080052d302b702",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s03_colonial_north/calibration/calibration.json": "780d812dd3b732a3fdd9515fbab320d8e0b540221918b6d3872f2b4a8aea8135",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s04_columbia_ave/calibration/calibration.json": "7f36aad3244ad872f07502be421d60603b978dbaf1b71ef562aa4054ce6fd03b",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s06_edgewater_n/calibration/calibration.json": "fe6b2a70690bc0efc62cef09cef44ddc0f6bb1060511fdfc9b677aa14cf6eccf",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s07_lee_road_n/calibration/calibration.json": "c0abd79a8ea4c43816de8d3bc27d399cf7b0054d6cdc5ddae629d92979e0e857",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s08_pleasant_hill_path/calibration/calibration.json": "5e296475824cc1b051ad90da426187ec6b9583f4ff7aa9b29a3118be7495da83",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s09_rinehart_path/calibration/calibration.json": "e1bc34cda869ba385c8f0da3edc730a6a6af0b549a9b2ec6efe91b9cf0a3424e",
+    "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/s10_university_sw_speed/calibration/calibration.json": "226fab095b673fe7bafec0d89a3c4624634dcc7103ff3c8b2f5b082059b5370c"
+  },
+  "original_manifest": "/orange/xiangyan/rithika/vision/vision3/best/test_colonial/exp_results/ADAPTIVE_SPEED_manualmatch_20261026_233356/manifest.json",
+  "original_manifest_sha256": "0285c3b421e8c0de91eb0d602212b12ae2d167182fa0f0103e9dba5c0e4a706e"
+}

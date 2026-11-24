@@ -1,0 +1,39 @@
+{
+  "source": "Bike Lane Study Counts/Pleasant_Hill_Path_723248_11-12-2019.xls",
+  "source_sha256": "43db27757a67015977fe682df79fa5f71e4abcec9ff795a0ff4599eff51d4dad",
+  "sheet": "Bicycles",
+  "date": "2019-11-12",
+  "window": "12:00\u201313:00 camera time; source alignment pending first/last visual clock checks",
+  "bins": [
+    {
+      "workbook_row": 55,
+      "start": "12:00 PM",
+      "southbound": 0,
+      "northbound": 0,
+      "total": 0
+    },
+    {
+      "workbook_row": 56,
+      "start": "12:15 PM",
+      "southbound": 0,
+      "northbound": 0,
+      "total": 0
+    },
+    {
+      "workbook_row": 57,
+      "start": "12:30 PM",
+      "southbound": 0,
+      "northbound": 0,
+      "total": 0
+    },
+    {
+      "workbook_row": 58,
+      "start": "12:45 PM",
+      "southbound": 2,
+      "northbound": 0,
+      "total": 2
+    }
+  ],
+  "total": 2,
+  "note": "Study channel counts, not person-level speed truth. Full-site 56 must not be used as one-hour target."
+}

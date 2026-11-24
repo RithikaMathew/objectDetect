@@ -1,0 +1,3 @@
+track_id,label,counted,first_time,last_time,bin_index,facility,secs,mean_conf,weighted_bicyclist,weighted_pedestrian,disp_px,det_label,det_cyclist_pct,xclip_label,labels_agree
+1,BICYCLIST,0,2019-10-02 12:04:10,2019-10-02 12:04:11,0,unassigned,0.93,0.758,0.978,0.022,516.4,cyclist,100.0,BICYCLIST,1
+2,BICYCLIST,1,2019-10-02 12:11:43,2019-10-02 12:11:45,0,unassigned,2.67,0.812,0.986,0.014,630.0,cyclist,100.0,BICYCLIST,1

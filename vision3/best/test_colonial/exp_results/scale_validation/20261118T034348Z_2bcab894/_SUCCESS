@@ -1,0 +1,23 @@
+{
+  "locations": 5,
+  "views": 6,
+  "frames": 14,
+  "image_hashes": {
+    "cyclescope/data/jobs/663e905537/research/frames/0.png": "a7b5c2babe34992cebd767de5e79c51a1e80c9cd0f6c9b1da50ed9fde8c36a41",
+    "cyclescope/data/jobs/663e905537/research/frames/1.png": "920f0e86ab4d21886eca04c8838b871b3bd104f7c7a3c0c4dad1fe43d8e768d9",
+    "cyclescope/data/jobs/663e905537/research/frames/2.png": "91eb13a13e3973fc157c2087c865fa12726a7a17c9e528b980b0b2cd5a2f2a0f",
+    "cyclescope/data/jobs/42fc32194a/research/frames/0.png": "dce29e1cc3bcac3c2d95f8f3c52fcec8dc69423b0f6b44cedbc2e1de79f37a3b",
+    "cyclescope/data/jobs/42fc32194a/research/frames/1.png": "199ca4b13f98ba6156ae865660bd0eb7b03cacc3972a869644ce50b8c69bd08a",
+    "cyclescope/data/jobs/42fc32194a/research/frames/2.png": "7c347a01edd4205af86c02560504900aaf5771fec54d5a7f0457d8222555a2ef",
+    "cyclescope/data/jobs/cf744b9c5a/research/frames/0.png": "208603ce68905c4c27a4d998a21bbdab14dc9ce62f77355407a3cbc76c5b0a38",
+    "cyclescope/data/jobs/cf744b9c5a/research/frames/1.png": "f7e2d6c8afd527fe89f48233151282e45be28dae74b76c34ea4e73646f02c366",
+    "cyclescope/data/jobs/cf744b9c5a/research/frames/2.png": "8c9a07b9ca1c14643477b0c503c342d9026ac4a86818e8ac05df8286ef979aa3",
+    "cyclescope/data/jobs/4a6fa94f8a/research/frames/0.png": "5af951bdcf42b0c0a76e2f85e912e22ce6007f94068f075765b01587b799fe94",
+    "cyclescope/data/jobs/4a6fa94f8a/research/frames/1.png": "51aa379c0c96fc8a9b3038a831f99b6f0460351b038c17a7b558fe5c0eb232d3",
+    "cyclescope/data/jobs/4a6fa94f8a/research/frames/2.png": "07467e894cf39b06ce39687bada2cb234bb3992f228a774b8b0914a1faaafec3",
+    "cyclescope/data/jobs/a157f79590/research/frames/0.png": "76952db2983e17bd2802e72a547d3b12b53af94064176a4a1245e7582c96d218",
+    "cyclescope/data/jobs/393f60ca37/research/frames/0.png": "e8a90031a6fc80e14bef404882e05beaa12199ed0e341ad44b818098d83098db"
+  },
+  "code_sha256": "f0d20c95c1ed677c7ab297e0a50efb398ee1f8ed065b4e1cc2ee833de662c98d",
+  "inference": false
+}

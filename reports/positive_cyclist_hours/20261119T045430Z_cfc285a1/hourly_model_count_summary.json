@@ -1,0 +1,166 @@
+{
+  "totals": {
+    "model_cyclist_tracks": 124,
+    "study_bicycles": 56,
+    "difference": 68,
+    "matching_hours": 7
+  },
+  "definition": "Original pipeline cyclist tracks before human edits; not verified unique rider counts.",
+  "time_basis": "Nominal source-hour mapping; all source camera-clock alignments not independently verified.",
+  "rows": [
+    {
+      "hour": "2019-11-12T00:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/11c8f6e6cd",
+      "website_job_id": "11c8f6e6cd",
+      "study_bicycles": 1,
+      "slurm_job_id": "51946219",
+      "model_cyclist_tracks": 1,
+      "difference": 0,
+      "source_sha256": "570c890db18f269e25b1dd98069d54a743ce04df68bd23d51a4a41e5968271ce",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T01:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/3b65fdaa22",
+      "website_job_id": "3b65fdaa22",
+      "study_bicycles": 1,
+      "slurm_job_id": "51946220",
+      "model_cyclist_tracks": 1,
+      "difference": 0,
+      "source_sha256": "06f1fc5c799758686795e97d747d741d11cffe5135a1cfbff90ba4772459e7e3",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T06:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/5688d75391",
+      "website_job_id": "5688d75391",
+      "study_bicycles": 2,
+      "slurm_job_id": "51946227",
+      "model_cyclist_tracks": 2,
+      "difference": 0,
+      "source_sha256": "1d2465fb12af44086a7edfe3ec109d2a53b5e02244b67152cfe5cd532a35db36",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T07:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/5e5fd6466d",
+      "website_job_id": "5e5fd6466d",
+      "study_bicycles": 6,
+      "slurm_job_id": "51946229",
+      "model_cyclist_tracks": 6,
+      "difference": 0,
+      "source_sha256": "5aea8e032adfd96a0a24217bf90cefdc830668dd4d6c2b9ef6a552a66622125d",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T08:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/16f2efafd3",
+      "website_job_id": "16f2efafd3",
+      "study_bicycles": 6,
+      "slurm_job_id": "51946231",
+      "model_cyclist_tracks": 12,
+      "difference": 6,
+      "source_sha256": "586b3627f7ac8a94e556dba0e144f494eebc7688a31793350c53cfb17fd96914",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T09:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/fb2a07a08f",
+      "website_job_id": "fb2a07a08f",
+      "study_bicycles": 10,
+      "slurm_job_id": "51946243",
+      "model_cyclist_tracks": 19,
+      "difference": 9,
+      "source_sha256": "45e4dc8deb086a2cb2d95305395a6f1790d5ca9eb05ba2cb4d8ac591959909ed",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T10:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/f3c566b1c6",
+      "website_job_id": "f3c566b1c6",
+      "study_bicycles": 1,
+      "slurm_job_id": "51946365",
+      "model_cyclist_tracks": 21,
+      "difference": 20,
+      "source_sha256": "9e28b63d5f5c11804fe9a0a4bb401a4231e5e56d81505ac916d08c2f35aed910",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T12:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/13c0d9a70f",
+      "website_job_id": "13c0d9a70f",
+      "study_bicycles": 2,
+      "slurm_job_id": "51946202",
+      "model_cyclist_tracks": 2,
+      "difference": 0,
+      "source_sha256": "979cfcc6bbcc184aa9a1bc83d59a286fe326c433e12441d608559b150c916eaf",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T13:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/159ae3948b",
+      "website_job_id": "159ae3948b",
+      "study_bicycles": 1,
+      "slurm_job_id": "51946480",
+      "model_cyclist_tracks": 1,
+      "difference": 0,
+      "source_sha256": "029b272a174a1fd314298940c64b8fb2016f6f8c7c351bdef889da98cfa84e6b",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T14:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/a5ae4ba78a",
+      "website_job_id": "a5ae4ba78a",
+      "study_bicycles": 4,
+      "slurm_job_id": "51946481",
+      "model_cyclist_tracks": 8,
+      "difference": 4,
+      "source_sha256": "f828d97688782ad8f6ebc9473a7c70d2ebde9dac2721cbc8ce1fe811666d31b8",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T15:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/85aedb7b01",
+      "website_job_id": "85aedb7b01",
+      "study_bicycles": 3,
+      "slurm_job_id": "51946482",
+      "model_cyclist_tracks": 9,
+      "difference": 6,
+      "source_sha256": "80c90484694082ec0e9b8aba52625e2c5def382004a857793a7b3e53ceb99844",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T16:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/54b848d73d",
+      "website_job_id": "54b848d73d",
+      "study_bicycles": 15,
+      "slurm_job_id": "51946483",
+      "model_cyclist_tracks": 35,
+      "difference": 20,
+      "source_sha256": "d48abd3953b4855763a7be10675e050a4f53b0ddaf3cb0484a12b95b75f898e0",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T17:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/d01631903d",
+      "website_job_id": "d01631903d",
+      "study_bicycles": 3,
+      "slurm_job_id": "51946499",
+      "model_cyclist_tracks": 6,
+      "difference": 3,
+      "source_sha256": "8ff80bc74cd46f224e458ef66f27c76e875b800549841fd08cfd376984eb891b",
+      "device": "cuda"
+    },
+    {
+      "hour": "2019-11-12T21:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/3ee3c416cb",
+      "website_job_id": "3ee3c416cb",
+      "study_bicycles": 1,
+      "slurm_job_id": "51946511",
+      "model_cyclist_tracks": 1,
+      "difference": 0,
+      "source_sha256": "a973b16381b5890491d6ea3dc12a4812e57083a52e3d3377bc5614299a797dd0",
+      "device": "cuda"
+    }
+  ]
+}

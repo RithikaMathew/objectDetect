@@ -1,0 +1,8 @@
+{
+  "stage": "B_evaluation",
+  "status": "failed",
+  "reason": "No detection or tracking accuracy asserted without independent labels/raw boxes",
+  "row_count": 0,
+  "timestamp": "2026-11-18T02:58:16.876278+00:00",
+  "code_sha256": "675dc7b2de8cbfdc787814512d0ece59d229a440342378c4248e97e2f18ec960"
+}

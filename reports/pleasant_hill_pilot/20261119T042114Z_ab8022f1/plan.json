@@ -1,0 +1,26 @@
+{
+  "run": "20261119T042114Z_ab8022f1",
+  "source": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000/Standard_SCU8OG_2019-11-12_0000.013.mp4",
+  "site": "Pleasant Hill",
+  "facility": "Path",
+  "requested_scope": "one original source file containing previously reviewed two riders; approximately one hour",
+  "full_site_count": 56,
+  "reference_speed_n": 41,
+  "reference_speed_mean_mph": 9.860867904040742,
+  "clock_status": "first and near-end visible clocks agree with playback approximately; intervening continuity not exhaustively verified",
+  "source_video": "/Users/rithika/Desktop/objectDetect/reports/pleasant_hill_pilot/20261119T042114Z_ab8022f1/source.mp4",
+  "source_sha256": "979cfcc6bbcc184aa9a1bc83d59a286fe326c433e12441d608559b150c916eaf",
+  "duration_s": 3599.265922,
+  "width": 720,
+  "height": 480,
+  "session_start": "2019-11-12T12:00:01",
+  "first_frame_evidence": "first_frame.png",
+  "research_raw_capture": true,
+  "website_job_id": "13c0d9a70f",
+  "website_url": "http://localhost:5173/#/job/13c0d9a70f",
+  "end_sample": {
+    "playback_offset_s": 3598,
+    "camera_clock": "2019-11-12T12:59:59",
+    "evidence": "end_sample.png"
+  }
+}

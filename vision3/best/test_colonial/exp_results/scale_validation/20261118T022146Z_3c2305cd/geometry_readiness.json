@@ -1,0 +1,18 @@
+[
+  {
+    "camera": "Colonial North (candidate association)",
+    "status": "unavailable",
+    "source_class": "candidate_external_geometry_constraint",
+    "value": null,
+    "uncertainty": null,
+    "corridor": "Wilson Table 2: W Colonial, Hiawassee to Tampa; corridor is not an exact camera pin",
+    "required": "Exact camera/view location; matching 2019 segment; same visible edges; road/sidewalk plane correspondence",
+    "candidate_source": "FDOT RCI Feature 212 SURWIDTH; total through-lane width in feet, rounded to nearest foot; excludes bike/auxiliary/parking lanes",
+    "conclusion": "No segment width retrieved or used. A corridor name and current inventory do not establish 2019 cyclist-plane scale.",
+    "source_urls": [
+      "https://metroplanorlando.gov/wp-content/uploads/Bicyclist-Crash-Types-and-Risk-White-Paper-July-2021.pdf",
+      "https://www.fdot.gov/statistics/rci/default.shtm",
+      "https://ftp.fdot.gov/public/file/w5aALh2h80KCYNW_-ApKNA/FDOT_RCI_Handbook_F212.pdf"
+    ]
+  }
+]

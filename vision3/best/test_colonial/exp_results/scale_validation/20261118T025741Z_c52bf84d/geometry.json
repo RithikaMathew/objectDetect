@@ -1,0 +1,20 @@
+{
+  "status": "unavailable",
+  "missing": [
+    "exact_camera_pin",
+    "segment_matches_2019",
+    "same_visible_endpoints",
+    "same_rider_plane",
+    "perspective_mapping_trusted",
+    "independent_measurement",
+    "source",
+    "plane",
+    "image_points",
+    "length_m",
+    "length_uncertainty_m",
+    "endpoint_uncertainty_note"
+  ],
+  "value": null,
+  "ratio": null,
+  "reason": "Unmatched geometry must not be converted to a camera scale"
+}
