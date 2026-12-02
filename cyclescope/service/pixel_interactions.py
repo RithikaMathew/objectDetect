@@ -14,7 +14,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from . import gate_speed
+from . import gate_speed, interaction_settings
 
 HORIZON = 5.0
 MAX_GAP = .20
@@ -291,18 +291,22 @@ def evaluate_pair(a,b,zone,cell,prepared=None):
     return ttc,pet
 
 
-def analyze(root,state,*,audit=None):
+def analyze(root,state,*,audit=None,motion_estimator=None):
     meta=state.get('meta') or {};gate=gate_speed.config(root,state)
-    base=dict(implementation='pixel_pairing_v2',mode='pixel_approximate',status='insufficient_data',zone=None,
+    base=dict(implementation='pixel_pairing_v2',mode='pixel_approximate',status='not_performed',zone=None,
         warning='Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.',
         horizon_s=HORIZON,maximum_observation_gap_s=MAX_GAP,pet_search_window_s=PET_WINDOW,prediction_zone_sampling_s=.05,
         footprint='Detected box width × bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.',
         timestamp_source='video_presentation_timestamps_in_display_order',pairs_evaluated=0)
-    if not gate:return [],{**base,'reason':'Save both timing lines for this camera to define the monitoring zone.'}
-    try:zone=zone_polygon(gate['lines'],meta['width'],meta['height'])
+    settings=state.get('interaction_settings') or {}
+    pair_types=settings.get('pair_types',list(interaction_settings.DEFAULT_TYPES))
+    base['pair_types']=pair_types
+    try:
+        zone=interaction_settings.review_zone(gate,settings,meta['width'],meta['height'])
     except (ValueError,KeyError,TypeError) as exc:return [],{**base,'reason':str(exc)}
-    base['zone']=dict(polygon_px=zone.tolist(),gate_id=gate.get('id'),reference_distance_feet=gate.get('distance_feet'),
-        definition='Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion.')
+    base['zone']=dict(polygon_px=zone.tolist(),gate_id=(gate or {}).get('id'),reference_distance_feet=(gate or {}).get('distance_feet'),
+        definition='Image-only review area (whole image by default); no timing lines or physical scale.' if not gate else 'User conflict outline clipped to the yellow-line strip.' if settings.get('conflict_polygon_px') else 'Image-clipped region between extended yellow lines; includes adjacent road/grass. Reference distance is not used for pixel metric conversion.',
+        source=('user_image_roi' if settings.get('conflict_polygon_px') else 'default_whole_image') if not gate else 'user_conflict_polygon' if settings.get('conflict_polygon_px') else 'extended_timing_lines')
     try:times=[float(t) for t in frame_times(root,state)]
     except (ValueError,TypeError):times=[]
     if not times or not all(math.isfinite(float(t)) for t in times) or any(float(b)<=float(a) for a,b in zip(times,times[1:])):
@@ -318,24 +322,31 @@ def analyze(root,state,*,audit=None):
         (subjects if track['cls'] in ('cyclist','person') else vehicles).append(item)
     events=[]
     base['ttc_status_counts']={};base['pet_status_counts']={}
-    base['excluded_pair_reasons']={};base['candidate_pairs']=0; base['ttc_eligible_pairs']=0; base['pet_eligible_pairs']=0
-    if not subjects or not vehicles:return [],{**base,'reason':'Insufficient reliable timestamped subject/vehicle observations with valid box dimensions.','rejected_observations':rejected}
+    base['excluded_pair_reasons']={};base['insufficient_evidence_pairs']=0;base['candidate_pairs']=0; base['ttc_eligible_pairs']=0; base['pet_eligible_pairs']=0
+    targets=vehicles+[item for item in subjects if ('cyclist_cyclist' in pair_types and item[0]['cls']=='cyclist') or ('cyclist_person' in pair_types and item[0]['cls']=='person')]
+    if not subjects or not targets:return [],{**base,'status':'insufficient_evidence','reason':'Insufficient reliable timestamped subject/vehicle observations with valid box dimensions.','rejected_observations':rejected}
     # Temporal buckets avoid comparing every cyclist with an entire day's vehicles.
     buckets=defaultdict(set)
-    for i,(_,rows) in enumerate(vehicles):
+    for i,(_,rows) in enumerate(targets):
         for k in range(int(rows[0]['t']//PET_WINDOW)-1,int(rows[-1]['t']//PET_WINDOW)+2):buckets[k].add(i)
     prepared={}
     def prepare(rows):
         key=id(rows)
-        if key not in prepared:prepared[key]=(motion(rows),occupancy(rows,cell,zone))
+        if key not in prepared:prepared[key]=((motion_estimator or motion)(rows),occupancy(rows,cell,zone))
         return prepared[key]
+    seen_pairs=set()
     for subject,a in subjects:
         if not any(r['zone'] for r in a):continue
         candidates=set()
         for k in range(int(a[0]['t']//PET_WINDOW),int(a[-1]['t']//PET_WINDOW)+1):candidates.update(buckets[k])
         for i in sorted(candidates):
-            vehicle,b=vehicles[i]
+            vehicle,b=targets[i]
+            pair_kind=interaction_settings.pair_type(subject['cls'],vehicle['cls'])
+            identity=tuple(sorted((subject['id'],vehicle['id'])))
+            if subject['id']==vehicle['id'] or pair_kind not in pair_types or identity in seen_pairs:continue
+            seen_pairs.add(identity)
             ttc,pet=evaluate_pair(a,b,zone,cell,(prepare(a),prepare(b)));base['pairs_evaluated']+=1
+            if ttc['status']=='insufficient_data' or pet['status']=='insufficient_data':base['insufficient_evidence_pairs']+=1
             te,pe=ttc['eligibility']['eligible'],pet['eligibility']['eligible']
             if audit is not None:audit.append(dict(subject_id=subject['id'],subject_cls=subject['cls'],vehicle_id=vehicle['id'],vehicle_cls=vehicle['cls'],included=te or pe,ttc=ttc,pet=pet))
             if not (te or pe):
@@ -355,8 +366,11 @@ def analyze(root,state,*,audit=None):
             key=f"{subject['id']}-{vehicle['id']}"
             event=dict(key=key,cyclist_id=subject['id'],subject_cls=subject['cls'],other_id=vehicle['id'],other_cls=vehicle['cls'],
                 frame=anchor['frame'],time_s=anchor['time_s'],min_dist_m=None,min_ttc_s=ttc['value_s'],
-                mode='pixel_approximate',severity='exploratory image-space comparison',status=state.get('decisions',{}).get(key,'auto'),
+                calculation_version='pixel_pairing_v2_legacy_metrics',mode='pixel_approximate',severity='exploratory image-space comparison',status=state.get('decisions',{}).get(key,'auto'),
                 metrics=dict(ttc=ttc,pet=pet,min_sampled_clearance_m=None,sampled_occupancy_pet_s=pet['value_s'],coordinate_units='pixels',primary_eligible=False))
+            if settings:event['pair_type']=pair_kind
             if replace is None:events.append(event)
             else:events[replace]=event
+    from . import interaction_review
+    base['review_diagnostics']=interaction_review.annotate(events,subjects+vehicles,zone,cell,prepared)
     return events,{**base,'status':'evaluated','rejected_observations':rejected,'reason':'Only spatially and temporally supported pixel candidates are listed. No temporal overlap, insufficient observations, no predicted collision and no shared conflict area are assessed separately.'}

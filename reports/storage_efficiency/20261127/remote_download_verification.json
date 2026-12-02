@@ -1,0 +1,21 @@
+{
+  "job_id": "c1742f9a71",
+  "status": 206,
+  "bytes_returned": 1024,
+  "content_range": "bytes 0-1023/99702579",
+  "elapsed_seconds": 14.44,
+  "cache": {
+    "cached": true,
+    "pinned": false,
+    "managed": true,
+    "limit_gb": 8.0
+  },
+  "cached_playback": {
+    "status": 206,
+    "bytes_returned": 1024,
+    "elapsed_seconds": 0.031
+  },
+  "checksum_matches_inference": true,
+  "actual_frame_timestamp_count": 26963,
+  "api_pid": 92238
+}

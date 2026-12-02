@@ -1,0 +1,26 @@
+{
+  "attempt": 3,
+  "checked_at": "2026-11-27T06:40:20.792296+00:00",
+  "eligible_jobs": 10,
+  "excluded_jobs": 27,
+  "eligible_site": "Daniels Path",
+  "distance_feet": 27,
+  "eligible_statuses": {
+    "processing": 2,
+    "queued": 8
+  },
+  "slurm_ids": [
+    "52989811",
+    "52989815",
+    "52989817",
+    "52989819",
+    "52989835",
+    "52989836",
+    "52989840",
+    "52989841",
+    "52989844",
+    "52989845"
+  ],
+  "excluded_remote_jobs_confirmed_inactive": true,
+  "merges_compact_enabled": true
+}

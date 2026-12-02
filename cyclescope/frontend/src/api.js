@@ -1,4 +1,5 @@
-// Thin client for the FastAPI backend. Every mutation returns the full, recomputed job.
+import {unpackReview} from './reviewPayload';
+// Fast object edits return small patches; full analyses load separately.
 const parse = async (r) => {
   if (!r.ok) {
     const body = await r.json().catch(() => ({}));
@@ -10,11 +11,13 @@ const send = (method, url, body) =>
   fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(parse);
 
 export const api = {
+  geometry:(id,classes)=>fetch(`/api/jobs/${id}/review-geometry?classes=${classes.join(',')}`).then(parse).then(unpackReview),
+  interactions:id=>fetch(`/api/jobs/${id}/interaction-analysis`).then(parse),
   quality: (id,session='') => fetch(`/api/jobs/${id}/quality${session?'?session_id='+encodeURIComponent(session):''}`).then(parse),
-  speedContact: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-contact`,body),
-  completeReview: (id,complete) => send('PUT',`/api/jobs/${id}/review-completion`,{complete}),
+  speedContact: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-contact?compact=true`,body),
+  completeReview: (id,complete) => send('PUT',`/api/jobs/${id}/review-completion?compact=true`,{complete}),
   timingSetup: id => fetch(`/api/jobs/${id}/timing-setup`).then(parse),
-  saveTimingSetup: (id,body) => send('PUT',`/api/jobs/${id}/timing-setup`,body),
+  saveTimingSetup: (id,body,setupOnly=false) => send('PUT',`/api/jobs/${id}/timing-setup${setupOnly?'?setup_only=true':''}`,body),
   follow: (id,tid,seconds=10,clear=false) => send('POST',`/api/jobs/${id}/tracks/${tid}/follow`,{seconds,clear}),
   independentList: id => fetch(`/api/jobs/${id}/independent`).then(parse),
   independentStart: (id,body) => send('POST',`/api/jobs/${id}/independent`,body),
@@ -26,9 +29,10 @@ export const api = {
   setSpeed: (id, tid, body) => send("PUT", `/api/jobs/${id}/tracks/${tid}/speed`, body),
   dashboard: () => fetch('/api/dashboard').then(parse),
   remove: (id) => send('DELETE', `/api/jobs/${id}`),
+  resumeResultImport:id=>send('POST',`/api/jobs/${id}/resume-result-import`),
   reprocess: (id) => send('POST', `/api/jobs/${id}/reprocess`),
   list: () => fetch("/api/jobs").then(parse),
-  get: (id) => fetch(`/api/jobs/${id}`, {cache:"no-store"}).then(parse),
+  get: (id) => fetch(`/api/jobs/${id}?compact=true`, {cache:"no-store"}).then(parse).then(unpackReview),
   upload: (file, sessionStart, clip = {}) => {
     const f = new FormData();
     f.append("file", file);
@@ -45,10 +49,18 @@ export const api = {
   setCalibration: (id, body) => send("PUT", `/api/jobs/${id}/calibration`, body),
   addTrack: (id, body) => send("POST", `/api/jobs/${id}/tracks`, body),
   addKeyframe: (id, tid, body) => send("POST", `/api/jobs/${id}/tracks/${tid}/keyframes`, body),
-  mergeTrack: (id,tid,target_id)=>send('POST',`/api/jobs/${id}/tracks/${tid}/merge`,{target_id}),
-  undoMerge: (id,merge)=>send('POST',`/api/jobs/${id}/merges/${merge}/undo`,{}),
+  mergeTrack: (id,tid,target_id)=>send('POST',`/api/jobs/${id}/tracks/${tid}/merge?compact=true`,{target_id}),
+  undoMerge: (id,merge)=>send('POST',`/api/jobs/${id}/merges/${merge}/undo?compact=true`,{}),
   timings: id=>fetch(`/api/jobs/${id}/timing-measurements`).then(parse),
   linkTiming: (id,tid,measurement_id)=>send('PUT',`/api/jobs/${id}/tracks/${tid}/timing-measurement`,{measurement_id}),
-  patchTrack: (id, tid, body) => send("PATCH", `/api/jobs/${id}/tracks/${tid}`, body),
+  mergeSelected: (id,body)=>send('POST',`/api/jobs/${id}/merge-selected?compact=true`,body),
+  assistedPath:(id,tid,clear=false)=>send('POST',`/api/jobs/${id}/tracks/${tid}/assisted-path`,{clear}),
+  displayGaps: (id,tid,max_gap_s=2,clear=false)=>send('POST',`/api/jobs/${id}/tracks/${tid}/display-gaps`,{max_gap_s,clear}),
+  bulkTracks: (id, body) => send("POST", `/api/jobs/${id}/tracks/bulk`, body),
+  patchTrack: (id, tid, body) => send("PATCH", `/api/jobs/${id}/tracks/${tid}?compact=true`, body),
+  reviewMoment:(id,key,frame)=>send('PUT',`/api/jobs/${id}/interaction-moments/${encodeURIComponent(key)}`,{frame}),
+  flagEncounter: (id,body)=>send('POST',`/api/jobs/${id}/possible-near-misses`,body),
+  setInteractionSettings: (id, body) => send("PUT", `/api/jobs/${id}/interaction-settings`, body),
+  bulkEvents: (id, event_keys, status) => send("PUT", `/api/jobs/${id}/events/bulk`, {event_keys,status}),
   setEvent: (id, key, status) => send("PUT", `/api/jobs/${id}/events/${encodeURIComponent(key)}`, { status }),
 };

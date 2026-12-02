@@ -20,13 +20,21 @@ def merge(state,source_id,target_id):
     overrides=state.get('speed_overrides',{})
     if str(source_id) in overrides:raise ValueError('Clear the source ID’s reviewed speed before merging; the kept ID retains its speed')
     before=copy.deepcopy([source,target]);updated=copy.deepcopy(target)
+    updated.pop('assisted_path',None)
+    updated.pop('display_gap_proposal',None)  # Recompute derived display assistance for the new identity.
     updated['boxes']=sorted({b[0]:b for b in source['boxes']+target['boxes']}.values(),key=lambda b:b[0])
     from .gate_speed import observed
     updated['observations']=sorted({int(r['frame']):r for r in observed(source)+observed(target)}.values(),key=lambda r:int(r['frame']))
     if source['source']!=target['source']:
         updated['source']='merged'
         updated['member_sources']=sorted(set(source.get('member_sources',[source['source']])+target.get('member_sources',[target['source']])))
-    if source['source']=='manual':updated['keys']={**source.get('keys',{}),**target.get('keys',{})}
+    if source.get('keys') or target.get('keys'):
+        updated['keys']={**source.get('keys',{}),**target.get('keys',{})}
+        updated['tracking_boxes']=sorted({b[0]:b for b in source.get('tracking_boxes',[])+target.get('tracking_boxes',[])}.values(),key=lambda b:b[0])
+        if updated['source']=='merged':
+            from .manual_tracker import update_display
+            updated.pop('correction_base_boxes',None)
+            update_display(updated,1)
     if source.get('speed_contacts') or target.get('speed_contacts'):
         updated['speed_contacts']={**source.get('speed_contacts',{}),**target.get('speed_contacts',{})}
     updated['merged_member_ids']=sorted(set(source.get('merged_member_ids',[source_id])+target.get('merged_member_ids',[target_id])))
@@ -35,7 +43,7 @@ def merge(state,source_id,target_id):
     source.update(deleted=True,merged_into=target_id,reviewed=True,review_method='identity_merge_confirmed')
     state.setdefault('track_merge_history',[]).append(dict(id=uuid.uuid4().hex,source_id=source_id,target_id=target_id,
         before=before,after_hashes=[fingerprint(source),fingerprint(target)],saved=datetime.now(timezone.utc).isoformat(),
-        overlap_policy='kept ID wins on shared frames; gaps are not interpolated',undone=False))
+        overlap_policy='explicit manual keys override detector boxes; otherwise kept ID wins; manual-key interpolation is display only',undone=False))
 
 
 def undo(state,merge_id):
@@ -73,3 +81,50 @@ def timing_measurements(root,state):
                         reference_point=p['reference_point'],primary_eligible=p['primary_eligible'],
                         evidence_source_sha256=p['source_video_sha256'],annotation_saved=p['ts']))
     return result
+
+
+def bulk_edit(state, track_ids, action, cls=None):
+    """Validate the entire selection before applying audited, reversible edits."""
+    classes={'cyclist','person','car','truck','bus','motorcycle'}
+    if action not in {'delete','set_class'}:raise ValueError('Unknown bulk action')
+    if action=='set_class' and cls not in classes:raise ValueError('Choose a valid object class')
+    if action=='delete' and cls is not None:raise ValueError('Delete does not accept a class')
+    ids=list(dict.fromkeys(track_ids))
+    if not ids:raise ValueError('Select at least one object')
+    lookup={t['id']:t for t in state['tracks']}
+    for tid in ids:
+        if tid not in lookup:raise ValueError(f'Object #{tid} not found')
+        if any(lookup[tid].get(k) for k in ('deleted','suppressed','merged_into')):
+            raise ValueError(f'Object #{tid} is hidden or merged; select active objects')
+    batch_id=uuid.uuid4().hex
+    saved=datetime.now(timezone.utc).isoformat()
+    changes={('deleted' if action=='delete' else 'cls'):True if action=='delete' else cls,
+             'reviewed':True,'review_method':'explicit_confirmation'}
+    for tid in ids:
+        track=lookup[tid]
+        before={k:track.get(k) for k in changes}
+        if any(before[k]!=v for k,v in changes.items()):
+            track.update(changes)
+            state.setdefault('review_audit',[]).append(dict(id=uuid.uuid4().hex,
+                batch_id=batch_id,track_id=tid,before=before,after=dict(changes),saved=saved))
+
+
+def bulk_decide_events(state, keys, status, events):
+    """Apply explicit review labels only, validating the whole current candidate set."""
+    if status not in ('auto','confirmed','rejected'):raise ValueError('Invalid interaction decision')
+    keys=list(dict.fromkeys(keys))
+    if not keys:raise ValueError('Select at least one interaction')
+    lookup={e['key']:e for e in events}
+    for key in keys:
+        if key not in lookup:raise ValueError(f'Interaction {key} is no longer available; refresh the list')
+    batch=uuid.uuid4().hex;stamp=datetime.now(timezone.utc).isoformat()
+    meaning={'auto':'unreviewed','confirmed':'keep_close_interaction','rejected':'dismiss_unrelated'}[status]
+    for key in keys:
+        before=state.get('decisions',{}).get(key,'auto')
+        if before!=status:
+            state.setdefault('interaction_decision_audit',[]).append(dict(key=key,batch_id=batch,
+                before=before,after=status,meaning=meaning,saved=stamp,
+                frame=lookup[key].get('frame'),time_s=lookup[key].get('time_s'),
+                interaction_settings=copy.deepcopy(state.get('interaction_settings'))))
+        state.setdefault('decisions',{})[key]=status
+        lookup[key]['status']=status

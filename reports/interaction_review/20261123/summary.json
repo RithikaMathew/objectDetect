@@ -1,0 +1,294 @@
+{
+  "videos": 14,
+  "candidates": 373,
+  "pet_categories": {
+    "simultaneous_image_overlap": 152,
+    "sequential_pet": 75,
+    "insufficient_data": 125,
+    "no_shared_occupancy": 21
+  },
+  "flagged_event_counts": {
+    "possible_fragmented_id": 114,
+    "multiple_vehicle_neighborhood": 221,
+    "possible_duplicate_id": 4
+  },
+  "all_raw_events_identical": true,
+  "source_states_unchanged": true,
+  "by_video": [
+    {
+      "job_id": "11c8f6e6cd",
+      "name": "Pleasant Hill \u00b7 2019-11-12 00:00:00 \u00b7 1 study cyclists",
+      "candidates": 1,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 1
+      },
+      "flagged_event_counts": {},
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "13c0d9a70f",
+      "name": "Pleasant Hill noon-hour pilot 2019-11-12.mp4",
+      "candidates": 1,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 1
+      },
+      "flagged_event_counts": {},
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "159ae3948b",
+      "name": "Pleasant Hill \u00b7 2019-11-12 13:00:00 \u00b7 1 study cyclists",
+      "candidates": 1,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "sequential_pet": 1
+      },
+      "flagged_event_counts": {
+        "possible_fragmented_id": 1
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "16f2efafd3",
+      "name": "Pleasant Hill \u00b7 2019-11-12 08:00:00 \u00b7 6 study cyclists",
+      "candidates": 22,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 14,
+        "insufficient_data": 6,
+        "sequential_pet": 2
+      },
+      "flagged_event_counts": {
+        "possible_fragmented_id": 7,
+        "multiple_vehicle_neighborhood": 12
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "3b65fdaa22",
+      "name": "Pleasant Hill \u00b7 2019-11-12 01:00:00 \u00b7 1 study cyclists",
+      "candidates": 1,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 1
+      },
+      "flagged_event_counts": {},
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "3ee3c416cb",
+      "name": "Pleasant Hill \u00b7 2019-11-12 21:00:00 \u00b7 1 study cyclists",
+      "candidates": 1,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 1
+      },
+      "flagged_event_counts": {},
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "54b848d73d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 16:00:00 \u00b7 15 study cyclists",
+      "candidates": 224,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 76,
+        "insufficient_data": 83,
+        "sequential_pet": 50,
+        "no_shared_occupancy": 15
+      },
+      "flagged_event_counts": {
+        "multiple_vehicle_neighborhood": 143,
+        "possible_fragmented_id": 77,
+        "possible_duplicate_id": 4
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "5688d75391",
+      "name": "Pleasant Hill \u00b7 2019-11-12 06:00:00 \u00b7 2 study cyclists",
+      "candidates": 0,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {},
+      "flagged_event_counts": {},
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "5e5fd6466d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 07:00:00 \u00b7 6 study cyclists",
+      "candidates": 8,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 8
+      },
+      "flagged_event_counts": {
+        "multiple_vehicle_neighborhood": 3,
+        "possible_fragmented_id": 2
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "85aedb7b01",
+      "name": "Pleasant Hill \u00b7 2019-11-12 15:00:00 \u00b7 3 study cyclists",
+      "candidates": 8,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "simultaneous_image_overlap": 7,
+        "insufficient_data": 1
+      },
+      "flagged_event_counts": {
+        "possible_fragmented_id": 3
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "a5ae4ba78a",
+      "name": "Pleasant Hill \u00b7 2019-11-12 14:00:00 \u00b7 4 study cyclists",
+      "candidates": 8,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "insufficient_data": 2,
+        "simultaneous_image_overlap": 3,
+        "sequential_pet": 3
+      },
+      "flagged_event_counts": {
+        "possible_fragmented_id": 3,
+        "multiple_vehicle_neighborhood": 4
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "d01631903d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 17:00:00 \u00b7 3 study cyclists",
+      "candidates": 69,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "no_shared_occupancy": 5,
+        "simultaneous_image_overlap": 27,
+        "sequential_pet": 14,
+        "insufficient_data": 23
+      },
+      "flagged_event_counts": {
+        "multiple_vehicle_neighborhood": 54,
+        "possible_fragmented_id": 19
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "f3c566b1c6",
+      "name": "Pleasant Hill \u00b7 2019-11-12 10:00:00 \u00b7 1 study cyclists",
+      "candidates": 6,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "insufficient_data": 3,
+        "simultaneous_image_overlap": 1,
+        "sequential_pet": 1,
+        "no_shared_occupancy": 1
+      },
+      "flagged_event_counts": {},
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    },
+    {
+      "job_id": "fb2a07a08f",
+      "name": "Pleasant Hill \u00b7 2019-11-12 09:00:00 \u00b7 10 study cyclists",
+      "candidates": 23,
+      "unchanged": true,
+      "implementation": "interaction_review_v1",
+      "pet_categories": {
+        "insufficient_data": 7,
+        "simultaneous_image_overlap": 12,
+        "sequential_pet": 4
+      },
+      "flagged_event_counts": {
+        "possible_fragmented_id": 2,
+        "multiple_vehicle_neighborhood": 5
+      },
+      "warning": "Flags are unvalidated review heuristics. Original metrics, candidate pairs and tracking IDs are preserved.",
+      "fragment_max_gap_s": 0.5,
+      "fragment_max_separation": "One mean observed box width",
+      "stationary_window_each_side_s": 1.0,
+      "stationary_min_span_s": 1.0,
+      "stationary_max_width_fraction": 0.1
+    }
+  ]
+}

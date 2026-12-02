@@ -1,0 +1,399 @@
+{
+  "source_state_sha256": "20baca9fbc7fb3f18d9b27930c99323b86d89b3546cc0493f7ebc432614fb071",
+  "event": {
+    "key": "11-14",
+    "cyclist_id": 11,
+    "subject_cls": "cyclist",
+    "other_id": 14,
+    "other_cls": "car",
+    "frame": 143,
+    "time_s": 4.325,
+    "min_dist_m": null,
+    "min_ttc_s": null,
+    "calculation_version": "pixel_pairing_v2_legacy_metrics",
+    "mode": "pixel_approximate",
+    "severity": "exploratory image-space comparison",
+    "status": "confirmed",
+    "metrics": {
+      "ttc": {
+        "status": "insufficient_data",
+        "value_s": null,
+        "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds.",
+        "eligible_samples": 0,
+        "sampling_gap_max_s": 0.04999999999999982,
+        "discontinuous_runs": [
+          6,
+          5
+        ],
+        "eligibility": {
+          "eligible": false,
+          "code": "insufficient_velocity_fits",
+          "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds."
+        }
+      },
+      "pet": {
+        "status": "insufficient_data",
+        "value_s": null,
+        "reason": "Shared-cell entry/exit is truncated or hidden by missing observations.",
+        "shared_cells": true,
+        "eligibility": {
+          "eligible": true,
+          "code": "shared_occupancy_within_window",
+          "cell": [
+            54,
+            56
+          ],
+          "frame": 143,
+          "time_s": 4.325,
+          "separation_s": 0.4333330000000002,
+          "reason": "Observed footprints occupy shared in-zone pixel cells within the existing 10-second window; entry/exit completeness is assessed separately."
+        }
+      },
+      "min_sampled_clearance_m": null,
+      "sampled_occupancy_pet_s": null,
+      "coordinate_units": "pixels",
+      "primary_eligible": false
+    },
+    "pair_type": "cyclist_vehicle",
+    "review_diagnostics": {
+      "pet": {
+        "kind": "insufficient_data",
+        "sequential_pet_applicable": false
+      },
+      "flags": [],
+      "identities_merged": false,
+      "support": {
+        "tracks": [
+          {
+            "id": 11,
+            "cls": "cyclist",
+            "observed_points": 47,
+            "velocity_fits": 33,
+            "continuous_runs": 6,
+            "longest_run_points": 38,
+            "longest_run_s": 1.2,
+            "first_frame": 50,
+            "last_frame": 132,
+            "first_time_s": 1.416667,
+            "last_time_s": 3.966667,
+            "in_zone_points": 47,
+            "median_frame_interval_s": 0.03333300000000006,
+            "missing_frames": 36,
+            "gap_count": 5,
+            "gap_examples": [
+              {
+                "after_frame": 54,
+                "before_frame": 59,
+                "gap_s": 0.08333400000000002,
+                "missing_frames": 4
+              },
+              {
+                "after_frame": 96,
+                "before_frame": 113,
+                "gap_s": 0.5583330000000002,
+                "missing_frames": 16
+              },
+              {
+                "after_frame": 113,
+                "before_frame": 121,
+                "gap_s": 0.266667,
+                "missing_frames": 7
+              },
+              {
+                "after_frame": 121,
+                "before_frame": 130,
+                "gap_s": 0.2999999999999998,
+                "missing_frames": 8
+              },
+              {
+                "after_frame": 130,
+                "before_frame": 132,
+                "gap_s": 0.07500000000000018,
+                "missing_frames": 1
+              }
+            ],
+            "excluded_observations": {
+              "coasted": 60
+            },
+            "short_track": false,
+            "fit_requirement": "At least 3 consecutive observed samples spanning 0.10 seconds within a 0.5-second history."
+          },
+          {
+            "id": 14,
+            "cls": "car",
+            "observed_points": 5,
+            "velocity_fits": 0,
+            "continuous_runs": 5,
+            "longest_run_points": 1,
+            "longest_run_s": 0.0,
+            "first_frame": 130,
+            "last_frame": 161,
+            "first_time_s": 3.891667,
+            "last_time_s": 4.925,
+            "in_zone_points": 5,
+            "median_frame_interval_s": null,
+            "missing_frames": 27,
+            "gap_count": 4,
+            "gap_examples": [
+              {
+                "after_frame": 130,
+                "before_frame": 134,
+                "gap_s": 0.14166599999999985,
+                "missing_frames": 3
+              },
+              {
+                "after_frame": 134,
+                "before_frame": 143,
+                "gap_s": 0.29166700000000034,
+                "missing_frames": 8
+              },
+              {
+                "after_frame": 143,
+                "before_frame": 149,
+                "gap_s": 0.20000000000000018,
+                "missing_frames": 5
+              },
+              {
+                "after_frame": 149,
+                "before_frame": 161,
+                "gap_s": 0.39999999999999947,
+                "missing_frames": 11
+              }
+            ],
+            "excluded_observations": {},
+            "short_track": false,
+            "fit_requirement": "At least 3 consecutive observed samples spanning 0.10 seconds within a 0.5-second history."
+          }
+        ],
+        "simultaneous_observed_frames": 1,
+        "simultaneous_velocity_fits": 0,
+        "ttc_explanation": "#14 (car): 5 points across 5 continuous runs; longest run 1 points / 0.000 s. No run provides a usable velocity fit.",
+        "pet_explanation": "Shared-cell entry/exit is truncated or hidden by missing observations. Shared-cell boundary evidence: missing exit observation: 28. Counts describe cell passages, not distinct encounters.",
+        "shared_cells": 21,
+        "pet_boundary_counts": {
+          "missing_exit_observation": 28
+        },
+        "pet_boundary_examples": [
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              54,
+              56
+            ],
+            "exit_frame": 130,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              54,
+              57
+            ],
+            "exit_frame": 130,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              54,
+              58
+            ],
+            "exit_frame": 130,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              54,
+              58
+            ],
+            "exit_frame": 132,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              55,
+              56
+            ],
+            "exit_frame": 130,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              55,
+              57
+            ],
+            "exit_frame": 130,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              55,
+              58
+            ],
+            "exit_frame": 130,
+            "entry_frame": 143
+          },
+          {
+            "code": "missing_exit_observation",
+            "cell": [
+              55,
+              58
+            ],
+            "exit_frame": 132,
+            "entry_frame": 143
+          }
+        ],
+        "anchors": {},
+        "ttc_zero_image_overlap": false,
+        "collision_verified": false
+      }
+    },
+    "estimated_metrics": {
+      "ttc": {
+        "status": "calculated",
+        "value_s": 0.19685416289650437,
+        "frame": 134,
+        "time_s": 4.033333,
+        "footprint_sensitivity_s": [
+          0.35780153849396024,
+          0.19685416289650437,
+          0.03590678729904848
+        ],
+        "reason": "Reconstructed estimate: Approximate constant pixel-velocity footprint overlap inside the monitoring zone; five-second horizon.",
+        "eligible_samples": 11,
+        "sampling_gap_max_s": 0.04999999999999982,
+        "discontinuous_runs": [
+          1,
+          1
+        ],
+        "eligibility": {
+          "eligible": true,
+          "code": "predicted_in_zone_overlap",
+          "frame": 134,
+          "time_s": 4.033333,
+          "reason": "Simultaneous reconstructed velocity fits predict footprint overlap inside the monitoring zone within five seconds."
+        }
+      },
+      "pet": {
+        "status": "calculated",
+        "value_s": 0.0,
+        "interval_s": [
+          0.0,
+          0.0
+        ],
+        "frame": 137,
+        "time_s": 4.125,
+        "cell": [
+          58,
+          59
+        ],
+        "simultaneous_occupancy": true,
+        "reason": "Reconstructed estimate: Approximate shared-cell occupancy timing; interval includes frame sampling, not geometry error.",
+        "eligibility": {
+          "eligible": true,
+          "code": "shared_occupancy_within_window",
+          "cell": [
+            60,
+            56
+          ],
+          "frame": 136,
+          "time_s": 4.091667,
+          "separation_s": 0.20000000000000018,
+          "reason": "Reconstructed footprints occupy shared in-zone pixel cells within the existing 10-second window; entry/exit completeness is assessed separately."
+        }
+      },
+      "min_sampled_clearance_m": null,
+      "sampled_occupancy_pet_s": 0.0,
+      "coordinate_units": "pixels",
+      "primary_eligible": false,
+      "estimate_provenance": {
+        "method": "assisted_anchor_image_timing_v1",
+        "motion": "Retrospective two-position secant velocity on timestamped reconstructed paths",
+        "footprint": "Same image footprint/grid kernels as original; no physical calibration",
+        "max_anchor_gap_s": 2.0,
+        "continuation_s": 0.5,
+        "independently_validated": false,
+        "warning": "Assumes linear image motion between anchors. Zero interpolation residual is not accuracy or confidence. No geometry uncertainty interval is established."
+      }
+    },
+    "estimated_frame": 134,
+    "estimated_time_s": 4.033333,
+    "review_frame": 135,
+    "review_time_s": 4.058333,
+    "review_moment_source": "manual_review"
+  },
+  "method": {
+    "implementation": "pixel_pairing_v2",
+    "mode": "pixel_approximate",
+    "status": "evaluated",
+    "zone": {
+      "polygon_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          2396.0,
+          0.0
+        ],
+        [
+          2396.0,
+          1344.0
+        ],
+        [
+          0.0,
+          1344.0
+        ]
+      ],
+      "gate_id": null,
+      "reference_distance_feet": null,
+      "definition": "Image-only review area (whole image by default); no timing lines or physical scale.",
+      "source": "user_image_roi"
+    },
+    "warning": "Image-plane estimates, not calibrated TTC/PET or proof of physical conflict. Perspective, contact proxies and footprint assumptions remain unvalidated.",
+    "horizon_s": 5.0,
+    "maximum_observation_gap_s": 0.2,
+    "pet_search_window_s": 10.0,
+    "prediction_zone_sampling_s": 0.05,
+    "footprint": "Detected box width \u00d7 bottom 15% of box height, centered at bottom-contact proxy; fixed during each prediction. Sensitivity uses 75%/125% size.",
+    "timestamp_source": "video_presentation_timestamps_in_display_order",
+    "pairs_evaluated": 1,
+    "pair_types": [
+      "cyclist_vehicle"
+    ],
+    "cell_size_px": 22.4,
+    "ttc_status_counts": {
+      "calculated": 1
+    },
+    "pet_status_counts": {
+      "calculated": 1
+    },
+    "excluded_pair_reasons": {},
+    "insufficient_evidence_pairs": 0,
+    "candidate_pairs": 1,
+    "ttc_eligible_pairs": 1,
+    "pet_eligible_pairs": 1,
+    "rejected_observations": 0,
+    "reason": "Only spatially and temporally supported pixel candidates are listed. No temporal overlap, insufficient observations, no predicted collision and no shared conflict area are assessed separately.",
+    "tracks": {
+      "11": {
+        "status": "reconstructed",
+        "anchor_count": 47,
+        "inferred_points": 44,
+        "skipped_gaps": [],
+        "extrapolate_s": 0.5
+      },
+      "14": {
+        "status": "reconstructed",
+        "anchor_count": 5,
+        "inferred_points": 42,
+        "skipped_gaps": [],
+        "extrapolate_s": 0.5
+      }
+    }
+  }
+}

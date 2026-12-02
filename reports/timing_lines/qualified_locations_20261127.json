@@ -1,0 +1,31 @@
+{
+  "checked_at": "2026-11-27T06:44:32.424726+00:00",
+  "locations": [
+    {
+      "location": "Pleasant Hill Path",
+      "cyclists": 56,
+      "reference_distance_feet": 25,
+      "two_lines_evidence": "Owner-reviewed video and saved two-line timing gate, cyclescope/config/timing_gates.json"
+    },
+    {
+      "location": "West Orange Path",
+      "cyclists": 109,
+      "reference_distance_feet": 29,
+      "two_lines_evidence": "cyclescope/data/jobs/cf744b9c5a/research/frames/0.png"
+    },
+    {
+      "location": "Rinehart Path",
+      "cyclists": 164,
+      "reference_distance_feet": 30,
+      "two_lines_evidence": "cyclescope/data/jobs/e16c76cd8d/research/frames/399.png"
+    },
+    {
+      "location": "Aloma Path",
+      "cyclists": 191,
+      "reference_distance_feet": 25,
+      "two_lines_evidence": "cyclescope/data/jobs/2ad1277c46/research/frames/399.png"
+    }
+  ],
+  "excluded_daniels": "Owner sees only one yellow line; previous broad visible label superseded.",
+  "scope": "Two lines visible in saved camera samples; recheck if camera view changes. Cyclist counts are workbook study totals, not counts per quarter hour. No replacement jobs submitted."
+}

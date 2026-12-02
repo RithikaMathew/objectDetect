@@ -1,0 +1,1757 @@
+{
+  "run": "20261127T061629Z_7b67c560",
+  "site": "Daniels Path, Winter Park Rd Speed, Baxter",
+  "config": {
+    "host": "hpg.rc.ufl.edu",
+    "user": "rmathew1",
+    "remote_root": "/orange/xiangyan/rithika/vision/cyclescope_jobs",
+    "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+    "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+    "account": "xiangyan",
+    "qos": "xiangyan",
+    "partition": "hpg-turin",
+    "time": "04:00:00",
+    "memory": "32G",
+    "cpus": 4
+  },
+  "remote_batch": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03",
+  "pilot_slurm_job_id": null,
+  "concurrency_limit": 2,
+  "jobs": [
+    {
+      "interval_start": "2019-10-23T13:15:00",
+      "interval_end": "2019-10-23T13:30:00",
+      "hour": "2019-10-23T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.014.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 60,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "6f8608c813",
+      "session_start": "2019-10-23T13:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/6f8608c813",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/6f8608c813",
+          "slurm_job_id": "52988503",
+          "dependency": null
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/6f8608c813",
+          "slurm_job_id": "52988967",
+          "dependency": null
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989811",
+      "dependency": null,
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-23T15:15:00",
+      "interval_end": "2019-10-23T15:30:00",
+      "hour": "2019-10-23T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.016.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 68,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "c3894a6dd9",
+      "session_start": "2019-10-23T15:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/c3894a6dd9",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/c3894a6dd9",
+          "slurm_job_id": "52988513",
+          "dependency": null
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c3894a6dd9",
+          "slurm_job_id": "52988971",
+          "dependency": null
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989815",
+      "dependency": null,
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-23T18:15:00",
+      "interval_end": "2019-10-23T18:30:00",
+      "hour": "2019-10-23T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.019.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 80,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "06c1b8aa28",
+      "session_start": "2019-10-23T18:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/06c1b8aa28",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/06c1b8aa28",
+          "slurm_job_id": "52988516",
+          "dependency": "52988503"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/06c1b8aa28",
+          "slurm_job_id": "52989018",
+          "dependency": "52988967"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989817",
+      "dependency": "52989811",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T07:00:00",
+      "interval_end": "2019-10-24T07:15:00",
+      "hour": "2019-10-24T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.032.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 131,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "b2c1046315",
+      "session_start": "2019-10-24T07:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/b2c1046315",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/b2c1046315",
+          "slurm_job_id": "52988518",
+          "dependency": "52988513"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/b2c1046315",
+          "slurm_job_id": "52989026",
+          "dependency": "52988971"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989819",
+      "dependency": "52989815",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T08:30:00",
+      "interval_end": "2019-10-24T08:45:00",
+      "hour": "2019-10-24T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.033.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 137,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "e321fe71c0",
+      "session_start": "2019-10-24T08:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/e321fe71c0",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/e321fe71c0",
+          "slurm_job_id": "52988525",
+          "dependency": "52988516"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/e321fe71c0",
+          "slurm_job_id": "52989027",
+          "dependency": "52989018"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989835",
+      "dependency": "52989817",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T10:15:00",
+      "interval_end": "2019-10-24T10:30:00",
+      "hour": "2019-10-24T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.035.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.035.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 144,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "2ceb236e7a",
+      "session_start": "2019-10-24T10:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/2ceb236e7a",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/2ceb236e7a",
+          "slurm_job_id": "52988526",
+          "dependency": "52988518"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/2ceb236e7a",
+          "slurm_job_id": "52989029",
+          "dependency": "52989026"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989836",
+      "dependency": "52989819",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T11:00:00",
+      "interval_end": "2019-10-24T11:15:00",
+      "hour": "2019-10-24T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.036.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.036.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 147,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "6a41b71744",
+      "session_start": "2019-10-24T11:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/6a41b71744",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/6a41b71744",
+          "slurm_job_id": "52988531",
+          "dependency": "52988525"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/6a41b71744",
+          "slurm_job_id": "52989042",
+          "dependency": "52989027"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989840",
+      "dependency": "52989835",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T11:45:00",
+      "interval_end": "2019-10-24T12:00:00",
+      "hour": "2019-10-24T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.036.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.036.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 150,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "182f7dea0b",
+      "session_start": "2019-10-24T11:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/182f7dea0b",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/182f7dea0b",
+          "slurm_job_id": "52988535",
+          "dependency": "52988526"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/182f7dea0b",
+          "slurm_job_id": "52989053",
+          "dependency": "52989029"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989841",
+      "dependency": "52989836",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T14:00:00",
+      "interval_end": "2019-10-24T14:15:00",
+      "hour": "2019-10-24T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.039.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.039.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 159,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "b53d719cf3",
+      "session_start": "2019-10-24T14:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/b53d719cf3",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/b53d719cf3",
+          "slurm_job_id": "52988539",
+          "dependency": "52988531"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/b53d719cf3",
+          "slurm_job_id": "52989054",
+          "dependency": "52989042"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989844",
+      "dependency": "52989840",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-10-24T18:30:00",
+      "interval_end": "2019-10-24T18:45:00",
+      "hour": "2019-10-24T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.043.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/Daniels Path/Standard_SCU8PM_2019-10-23_0000/Standard_SCU8PM_2019-10-23_0000.043.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 177,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Daniels Path",
+      "website_job_id": "f6b141e703",
+      "session_start": "2019-10-24T18:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/restricted03/f6b141e703",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/f6b141e703",
+          "slurm_job_id": "52988553",
+          "dependency": "52988535"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/f6b141e703",
+          "slurm_job_id": "52989058",
+          "dependency": "52989053"
+        }
+      ],
+      "eligibility": {
+        "eligible": false,
+        "reason": "Owner reports only one yellow line visible",
+        "visible_line_count": 1
+      },
+      "excluded_by_policy": true,
+      "slurm_job_id": "52989845",
+      "dependency": "52989841",
+      "registered": true
+    },
+    {
+      "interval_start": "2019-09-25T05:00:00",
+      "interval_end": "2019-09-25T05:15:00",
+      "hour": "2019-09-25T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.006.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 27,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "50c9e39915",
+      "session_start": "2019-09-25T05:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/50c9e39915",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/50c9e39915",
+          "slurm_job_id": "52988608",
+          "dependency": "52988539"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/50c9e39915",
+          "slurm_job_id": "52989061",
+          "dependency": "52989054"
+        }
+      ],
+      "slurm_job_id": "52989061",
+      "dependency": "52989054",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-25T07:45:00",
+      "interval_end": "2019-09-25T08:00:00",
+      "hour": "2019-09-25T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.008.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 38,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "1aa633b454",
+      "session_start": "2019-09-25T07:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/1aa633b454",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/1aa633b454",
+          "slurm_job_id": "52988614",
+          "dependency": "52988553"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/1aa633b454",
+          "slurm_job_id": "52989071",
+          "dependency": "52989058"
+        }
+      ],
+      "slurm_job_id": "52989071",
+      "dependency": "52989058",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-25T18:15:00",
+      "interval_end": "2019-09-25T18:30:00",
+      "hour": "2019-09-25T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 80,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "1b0803fd8d",
+      "session_start": "2019-09-25T18:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/1b0803fd8d",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/1b0803fd8d",
+          "slurm_job_id": "52988615",
+          "dependency": "52988608"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/1b0803fd8d",
+          "slurm_job_id": "52989078",
+          "dependency": "52989061"
+        }
+      ],
+      "slurm_job_id": "52989078",
+      "dependency": "52989061",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-25T18:30:00",
+      "interval_end": "2019-09-25T18:45:00",
+      "hour": "2019-09-25T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 81,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "4db433592d",
+      "session_start": "2019-09-25T18:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/4db433592d",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/4db433592d",
+          "slurm_job_id": "52988620",
+          "dependency": "52988614"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/4db433592d",
+          "slurm_job_id": "52989079",
+          "dependency": "52989071"
+        }
+      ],
+      "slurm_job_id": "52989079",
+      "dependency": "52989071",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-25T19:00:00",
+      "interval_end": "2019-09-25T19:15:00",
+      "hour": "2019-09-25T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 83,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "b18d0d2bc5",
+      "session_start": "2019-09-25T19:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/b18d0d2bc5",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/b18d0d2bc5",
+          "slurm_job_id": "52988628",
+          "dependency": "52988615"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/b18d0d2bc5",
+          "slurm_job_id": "52989082",
+          "dependency": "52989078"
+        }
+      ],
+      "slurm_job_id": "52989082",
+      "dependency": "52989078",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-25T19:15:00",
+      "interval_end": "2019-09-25T19:30:00",
+      "hour": "2019-09-25T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 84,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "0e5b309674",
+      "session_start": "2019-09-25T19:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/0e5b309674",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/0e5b309674",
+          "slurm_job_id": "52988637",
+          "dependency": "52988620"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/0e5b309674",
+          "slurm_job_id": "52989083",
+          "dependency": "52989079"
+        }
+      ],
+      "slurm_job_id": "52989083",
+      "dependency": "52989079",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-26T03:00:00",
+      "interval_end": "2019-09-26T03:15:00",
+      "hour": "2019-09-26T03:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.028.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.028.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 115,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "c09e993092",
+      "session_start": "2019-09-26T03:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c09e993092",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/c09e993092",
+          "slurm_job_id": "52988643",
+          "dependency": "52988628"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c09e993092",
+          "slurm_job_id": "52989085",
+          "dependency": "52989082"
+        }
+      ],
+      "slurm_job_id": "52989085",
+      "dependency": "52989082",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-26T15:00:00",
+      "interval_end": "2019-09-26T15:15:00",
+      "hour": "2019-09-26T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.040.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.040.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 163,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "64ce4d729b",
+      "session_start": "2019-09-26T15:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/64ce4d729b",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/64ce4d729b",
+          "slurm_job_id": "52988646",
+          "dependency": "52988637"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/64ce4d729b",
+          "slurm_job_id": "52989086",
+          "dependency": "52989083"
+        }
+      ],
+      "slurm_job_id": "52989086",
+      "dependency": "52989083",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-26T16:00:00",
+      "interval_end": "2019-09-26T16:15:00",
+      "hour": "2019-09-26T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.041.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.041.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 167,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "45933d364c",
+      "session_start": "2019-09-26T16:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/45933d364c",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/45933d364c",
+          "slurm_job_id": "52988650",
+          "dependency": "52988643"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/45933d364c",
+          "slurm_job_id": "52989087",
+          "dependency": "52989085"
+        }
+      ],
+      "slurm_job_id": "52989087",
+      "dependency": "52989085",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-26T17:00:00",
+      "interval_end": "2019-09-26T17:15:00",
+      "hour": "2019-09-26T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 171,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "1bcd5b719c",
+      "session_start": "2019-09-26T17:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/1bcd5b719c",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/1bcd5b719c",
+          "slurm_job_id": "52988651",
+          "dependency": "52988646"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/1bcd5b719c",
+          "slurm_job_id": "52989088",
+          "dependency": "52989086"
+        }
+      ],
+      "slurm_job_id": "52989088",
+      "dependency": "52989086",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-26T17:30:00",
+      "interval_end": "2019-09-26T17:45:00",
+      "hour": "2019-09-26T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 173,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Winter Park Rd Speed",
+      "website_job_id": "f93ec1df78",
+      "session_start": "2019-09-26T17:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/f93ec1df78",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/f93ec1df78",
+          "slurm_job_id": "52988656",
+          "dependency": "52988650"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/f93ec1df78",
+          "slurm_job_id": "52989089",
+          "dependency": "52989087"
+        }
+      ],
+      "slurm_job_id": "52989089",
+      "dependency": "52989087",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Winter Park Rd Speed",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          32.0,
+          67.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-18T04:15:00",
+      "interval_end": "2019-09-18T04:30:00",
+      "hour": "2019-09-18T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.005.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 24,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "eddd194b61",
+      "session_start": "2019-09-18T04:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/eddd194b61",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/eddd194b61",
+          "slurm_job_id": "52988661",
+          "dependency": "52988651"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/eddd194b61",
+          "slurm_job_id": "52989091",
+          "dependency": "52989088"
+        }
+      ],
+      "slurm_job_id": "52989091",
+      "dependency": "52989088",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-18T05:00:00",
+      "interval_end": "2019-09-18T05:15:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 27,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "4a4f335c8d",
+      "session_start": "2019-09-18T05:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/4a4f335c8d",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/4a4f335c8d",
+          "slurm_job_id": "52988665",
+          "dependency": "52988656"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/4a4f335c8d",
+          "slurm_job_id": "52989092",
+          "dependency": "52989089"
+        }
+      ],
+      "slurm_job_id": "52989092",
+      "dependency": "52989089",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-18T05:30:00",
+      "interval_end": "2019-09-18T05:45:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 29,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "49f2107574",
+      "session_start": "2019-09-18T05:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/49f2107574",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/49f2107574",
+          "slurm_job_id": "52988666",
+          "dependency": "52988661"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/49f2107574",
+          "slurm_job_id": "52989100",
+          "dependency": "52989091"
+        }
+      ],
+      "slurm_job_id": "52989100",
+      "dependency": "52989091",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-18T06:45:00",
+      "interval_end": "2019-09-18T07:00:00",
+      "hour": "2019-09-18T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.007.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 7,
+      "study_interval_count": 1,
+      "workbook_row": 34,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "14d0230408",
+      "session_start": "2019-09-18T06:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/14d0230408",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/14d0230408",
+          "slurm_job_id": "52988684",
+          "dependency": "52988665"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/14d0230408",
+          "slurm_job_id": "52989101",
+          "dependency": "52989092"
+        }
+      ],
+      "slurm_job_id": "52989101",
+      "dependency": "52989092",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-18T13:30:00",
+      "interval_end": "2019-09-18T13:45:00",
+      "hour": "2019-09-18T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.014.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 61,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "e1b67ab7f6",
+      "session_start": "2019-09-18T13:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/e1b67ab7f6",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/e1b67ab7f6",
+          "slurm_job_id": "52988687",
+          "dependency": "52988666"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/e1b67ab7f6",
+          "slurm_job_id": "52989112",
+          "dependency": "52989100"
+        }
+      ],
+      "slurm_job_id": "52989112",
+      "dependency": "52989100",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T05:30:00",
+      "interval_end": "2019-09-19T05:45:00",
+      "hour": "2019-09-19T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 125,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "c842626de9",
+      "session_start": "2019-09-19T05:30:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c842626de9",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/c842626de9",
+          "slurm_job_id": "52988688",
+          "dependency": "52988684"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c842626de9",
+          "slurm_job_id": "52989114",
+          "dependency": "52989101"
+        }
+      ],
+      "slurm_job_id": "52989114",
+      "dependency": "52989101",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T05:45:00",
+      "interval_end": "2019-09-19T06:00:00",
+      "hour": "2019-09-19T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 126,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "ba1184962b",
+      "session_start": "2019-09-19T05:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/ba1184962b",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/ba1184962b",
+          "slurm_job_id": "52988690",
+          "dependency": "52988687"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/ba1184962b",
+          "slurm_job_id": "52989115",
+          "dependency": "52989112"
+        }
+      ],
+      "slurm_job_id": "52989115",
+      "dependency": "52989112",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T06:45:00",
+      "interval_end": "2019-09-19T07:00:00",
+      "hour": "2019-09-19T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.031.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 9,
+      "study_interval_count": 1,
+      "workbook_row": 130,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "fee181df0b",
+      "session_start": "2019-09-19T06:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/fee181df0b",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/fee181df0b",
+          "slurm_job_id": "52988692",
+          "dependency": "52988688"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/fee181df0b",
+          "slurm_job_id": "52989117",
+          "dependency": "52989114"
+        }
+      ],
+      "slurm_job_id": "52989117",
+      "dependency": "52989114",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T07:00:00",
+      "interval_end": "2019-09-19T07:15:00",
+      "hour": "2019-09-19T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.032.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 131,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "b0e6214262",
+      "session_start": "2019-09-19T07:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/b0e6214262",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/b0e6214262",
+          "slurm_job_id": "52988704",
+          "dependency": "52988690"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/b0e6214262",
+          "slurm_job_id": "52989118",
+          "dependency": "52989115"
+        }
+      ],
+      "slurm_job_id": "52989118",
+      "dependency": "52989115",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T08:45:00",
+      "interval_end": "2019-09-19T09:00:00",
+      "hour": "2019-09-19T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.033.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 138,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "331458b7e5",
+      "session_start": "2019-09-19T08:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/331458b7e5",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/331458b7e5",
+          "slurm_job_id": "52988706",
+          "dependency": "52988692"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/331458b7e5",
+          "slurm_job_id": "52989119",
+          "dependency": "52989117"
+        }
+      ],
+      "slurm_job_id": "52989119",
+      "dependency": "52989117",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T11:45:00",
+      "interval_end": "2019-09-19T12:00:00",
+      "hour": "2019-09-19T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.036.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.036.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 150,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "96b5bfbac9",
+      "session_start": "2019-09-19T11:45:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/96b5bfbac9",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/96b5bfbac9",
+          "slurm_job_id": "52988709",
+          "dependency": "52988704"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/96b5bfbac9",
+          "slurm_job_id": "52989120",
+          "dependency": "52989118"
+        }
+      ],
+      "slurm_job_id": "52989120",
+      "dependency": "52989118",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T13:00:00",
+      "interval_end": "2019-09-19T13:15:00",
+      "hour": "2019-09-19T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.038.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.038.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 155,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "21a293e4a1",
+      "session_start": "2019-09-19T13:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/21a293e4a1",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/21a293e4a1",
+          "slurm_job_id": "52988720",
+          "dependency": "52988706"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/21a293e4a1",
+          "slurm_job_id": "52989121",
+          "dependency": "52989119"
+        }
+      ],
+      "slurm_job_id": "52989121",
+      "dependency": "52989119",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T17:15:00",
+      "interval_end": "2019-09-19T17:30:00",
+      "hour": "2019-09-19T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.042.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 172,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "81e35dd9c8",
+      "session_start": "2019-09-19T17:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/81e35dd9c8",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/81e35dd9c8",
+          "slurm_job_id": "52988724",
+          "dependency": "52988709"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/81e35dd9c8",
+          "slurm_job_id": "52989123",
+          "dependency": "52989120"
+        }
+      ],
+      "slurm_job_id": "52989123",
+      "dependency": "52989120",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T18:00:00",
+      "interval_end": "2019-09-19T18:15:00",
+      "hour": "2019-09-19T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.043.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.043.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 175,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "511b1facd3",
+      "session_start": "2019-09-19T18:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/511b1facd3",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/511b1facd3",
+          "slurm_job_id": "52988726",
+          "dependency": "52988720"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/511b1facd3",
+          "slurm_job_id": "52989124",
+          "dependency": "52989121"
+        }
+      ],
+      "slurm_job_id": "52989124",
+      "dependency": "52989121",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T20:00:00",
+      "interval_end": "2019-09-19T20:15:00",
+      "hour": "2019-09-19T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.045.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.045.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 183,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "c6f7a12238",
+      "session_start": "2019-09-19T20:00:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c6f7a12238",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/c6f7a12238",
+          "slurm_job_id": "52988729",
+          "dependency": "52988724"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/c6f7a12238",
+          "slurm_job_id": "52989128",
+          "dependency": "52989123"
+        }
+      ],
+      "slurm_job_id": "52989128",
+      "dependency": "52989123",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    },
+    {
+      "interval_start": "2019-09-19T22:15:00",
+      "interval_end": "2019-09-19T22:30:00",
+      "hour": "2019-09-19T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.047.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.047.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 192,
+      "clock_alignment": "filename_inferred_not_verified",
+      "site": "Baxter",
+      "website_job_id": "a9d0715e40",
+      "session_start": "2019-09-19T22:15:00",
+      "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/a9d0715e40",
+      "submission_history": [
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/a9d0715e40",
+          "slurm_job_id": "52988731",
+          "dependency": "52988726"
+        },
+        {
+          "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/a9d0715e40",
+          "slurm_job_id": "52989129",
+          "dependency": "52989124"
+        }
+      ],
+      "slurm_job_id": "52989129",
+      "dependency": "52989124",
+      "registered": true,
+      "eligibility": {
+        "eligible": false,
+        "site": "Baxter",
+        "yellow_lines_reviewed_visible": true,
+        "distance_candidates_feet": [
+          25.0,
+          48.0
+        ],
+        "reason": "Missing or multiple reference distances",
+        "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+        "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+        "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+        "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+      },
+      "excluded_by_policy": true
+    }
+  ],
+  "manifest_sha256": "61b0969aa109dbb4bea03491538d1f06da2986332fb2466916b86b88cf98e91d",
+  "manifest_hashes": {
+    "reports/positive_cyclist_hours/20261127T061629Z_7b67c560/daniels_path_quarters.json": "7111eec4f34670aa80e6cf66bb94c3873d7b61a61cff4b669c66c77320722cdd",
+    "reports/positive_cyclist_hours/20261127T061629Z_7b67c560/winter_park_rd_speed_quarters.json": "b0d5974d37a0d238c77b617c4d2496fda5e92107a40526b0c54f9e86934d7bda",
+    "reports/positive_cyclist_hours/20261127T061629Z_7b67c560/baxter_quarters.json": "1ac5aaac1573e5a963a188184cacf2b358f10b8747d8d1a4634a416ef8adc857"
+  },
+  "interval_minutes": 15,
+  "prepared_only": false,
+  "attempt": 3,
+  "code_uploaded": true,
+  "submitted_at": "2026-11-27T06:40:20.792296+00:00",
+  "code_sha256": "3ffb80db67b264b618c347a5d5691873bbb3e5d06164d3b5d593e1c3e7987d52"
+}

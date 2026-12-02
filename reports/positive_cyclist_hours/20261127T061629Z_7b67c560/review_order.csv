@@ -1,0 +1,11 @@
+location,interval_start,interval_end,excel_cyclists,website_job_id,source_hour,source_offset_s,clock_alignment
+Daniels Path,2019-10-23T13:15:00,2019-10-23T13:30:00,1,6f8608c813,2019-10-23T13:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-23T15:15:00,2019-10-23T15:30:00,1,c3894a6dd9,2019-10-23T15:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-23T18:15:00,2019-10-23T18:30:00,1,06c1b8aa28,2019-10-23T18:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T07:00:00,2019-10-24T07:15:00,1,b2c1046315,2019-10-24T07:00:00,0.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T08:30:00,2019-10-24T08:45:00,1,e321fe71c0,2019-10-24T08:00:00,1800.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T10:15:00,2019-10-24T10:30:00,2,2ceb236e7a,2019-10-24T10:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T11:00:00,2019-10-24T11:15:00,1,6a41b71744,2019-10-24T11:00:00,0.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T11:45:00,2019-10-24T12:00:00,1,182f7dea0b,2019-10-24T11:00:00,2700.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T14:00:00,2019-10-24T14:15:00,1,b53d719cf3,2019-10-24T14:00:00,0.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T18:30:00,2019-10-24T18:45:00,1,f6b141e703,2019-10-24T18:00:00,1800.0,filename_inferred_not_verified

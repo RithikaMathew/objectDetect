@@ -91,8 +91,8 @@ def test_zone_only_no_metres_and_distance_does_not_change_pixel_metrics(tmp_path
 def test_missing_or_invalid_pts_and_gate_have_explicit_status(tmp_path):
  s=state();s['meta']['frame_timestamps_s']=[0,0]
  events,info=p.analyze(tmp_path,s)
- assert not events and info['status']=='insufficient_data' and 'timestamps' in info['reason']
- s.pop('timing_gate');assert 'timing lines' in p.analyze(tmp_path,s)[1]['reason']
+ assert not events and info['status']=='not_performed' and 'timestamps' in info['reason']
+ s.pop('timing_gate');assert 'timestamps' in p.analyze(tmp_path,s)[1]['reason']
 
 
 def test_calibrated_branch_unchanged_and_fallback_does_not_supply_speed(monkeypatch,tmp_path):

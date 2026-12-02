@@ -11,5 +11,6 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.getByLabel('Show pedestrians',{exact:true}).check();await page.getByRole('button',{name:/#2 person/}).click();assert.equal(await page.getByRole('tab',{name:'Speed',exact:true}).count(),0);
  assert.equal(await page.getByRole('button',{name:/#2 person/}).getByText('Speed unavailable',{exact:true}).count(),0);
  await page.getByLabel('Show car',{exact:true}).check();await page.getByRole('button',{name:/#3 car/}).click();await page.getByRole('tab',{name:'Speed',exact:true}).click();await page.getByRole('button',{name:'Mark Line 1 crossing',exact:true}).waitFor();
+ state.analysis.count_comparison.interval_minutes=15;await page.reload();await page.getByRole('region',{name:'Cyclist count comparison'}).getByText(/Excel \(15 minutes\): 6/).waitFor();await page.getByText('Reference interval: 2019-11-12 08:00:00 · 15 minutes',{exact:true}).waitFor();
  assert.deepEqual(errors,[]);console.log('Separate class checkboxes, pedestrian speed exclusion, vehicle controls and Excel/current count comparison passed. No writes.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

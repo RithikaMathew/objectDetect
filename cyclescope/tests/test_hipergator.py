@@ -124,17 +124,19 @@ class HiPerGatorTests(unittest.TestCase):
             self.assertEqual(saved['meta']['clock_source'],'filename_inferred_not_verified')
             self.assertEqual(saved['meta']['selected_duration_s'],3599)
 
-    def test_remote_source_completion_downloads_original_for_website_without_resubmit(self):
+    def test_remote_source_completion_keeps_video_remote_without_resubmit(self):
         with tempfile.TemporaryDirectory() as temp:
             video=Path(temp)/'video.mp4'
             state=dict(remote_source={'path':'/orange/xiangyan/rithika/vision/pilot_clips/hour.mp4'},remote=dict(config=hpg.DEFAULTS,directory='/orange/test/job',prepared=True,job_id='12345'))
             def download(cfg,source,dest,download=False):
                 if source.endswith('result.json'):Path(dest).write_text(json.dumps({'meta':{'device':'cuda'},'tracks':[]}))
                 if source.endswith('video.mp4'):Path(dest).write_bytes(b'original remote source')
-            with patch.object(hpg,'submit') as submit,patch.object(hpg,'copy',side_effect=download),patch.object(hpg,'scheduler_state',return_value='COMPLETED'):
-                hpg.run(video,None,state,lambda:None)
+            with patch('cyclescope.service.video_cache.remote_media',return_value={'duration_s':900,'frame_timestamps_s':[0,.033,.066]}),patch.object(hpg,'submit') as submit,patch.object(hpg,'copy',side_effect=download),patch.object(hpg,'scheduler_state',return_value='COMPLETED'):
+                meta, tracks = hpg.run(video,None,state,lambda:None)
+            self.assertEqual(meta['frame_timestamps_s'],[0,.033,.066])
             submit.assert_not_called()
-            self.assertEqual(video.read_bytes(),b'original remote source')
+            self.assertFalse(video.exists())
+            self.assertEqual(state['source_media']['duration_s'],900)
             self.assertFalse(Path(str(video)+'.part').exists())
 
     def test_archive_hour_extraction_occurs_inside_gpu_worker_only(self):

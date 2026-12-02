@@ -1,0 +1,178 @@
+{
+  "schema": "positive_quarters_v1",
+  "site": "Winter Park Rd Speed",
+  "intervals": [
+    {
+      "interval_start": "2019-09-25T05:00:00",
+      "interval_end": "2019-09-25T05:15:00",
+      "hour": "2019-09-25T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.006.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 27,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-25T07:45:00",
+      "interval_end": "2019-09-25T08:00:00",
+      "hour": "2019-09-25T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.008.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 38,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-25T18:15:00",
+      "interval_end": "2019-09-25T18:30:00",
+      "hour": "2019-09-25T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 80,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-25T18:30:00",
+      "interval_end": "2019-09-25T18:45:00",
+      "hour": "2019-09-25T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.019.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 81,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-25T19:00:00",
+      "interval_end": "2019-09-25T19:15:00",
+      "hour": "2019-09-25T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 83,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-25T19:15:00",
+      "interval_end": "2019-09-25T19:30:00",
+      "hour": "2019-09-25T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.020.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 84,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-26T03:00:00",
+      "interval_end": "2019-09-26T03:15:00",
+      "hour": "2019-09-26T03:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.028.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.028.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 115,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-26T15:00:00",
+      "interval_end": "2019-09-26T15:15:00",
+      "hour": "2019-09-26T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.040.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.040.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 163,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-26T16:00:00",
+      "interval_end": "2019-09-26T16:15:00",
+      "hour": "2019-09-26T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.041.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.041.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 167,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-26T17:00:00",
+      "interval_end": "2019-09-26T17:15:00",
+      "hour": "2019-09-26T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 171,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-26T17:30:00",
+      "interval_end": "2019-09-26T17:45:00",
+      "hour": "2019-09-26T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Winter Park/Standard_SCU8OG_2019-09-25_0000/Standard_SCU8OG_2019-09-25_0000.042.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 173,
+      "clock_alignment": "filename_inferred_not_verified"
+    }
+  ],
+  "total_study_bicycles": 11,
+  "source_sha256": {
+    "Bike Lane Study Counts/Winter_Park_Rd._Speed_701117_09-25-2019.xls": "0ff4210ec21b90f44cc9d1fe6af4733f7a46fe1587b3f8bd3ea7fa0b9d32c8e3",
+    "reports/cluster_returns/20261024/recording_lengths/per_source.csv": "274f967a648affa736e2a22304e316a307f0879aaafa51797090201547913001"
+  },
+  "scope": "Cyclist-positive 15-minute intervals only; not whole-recording recall or false-positive-rate evaluation.",
+  "clock_note": "Source filename nominal hour plus offset; visible camera clock not yet verified."
+}

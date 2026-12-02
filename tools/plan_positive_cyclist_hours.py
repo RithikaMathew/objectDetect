@@ -45,7 +45,8 @@ def bicycle_bins(workbook):
         counts=[int(x or 0) for x in row[1:len(directions)+1]]
         if any(x<0 for x in counts):raise ValueError('Negative count')
         bins.append(dict(start=start.isoformat(),end=(start+timedelta(minutes=15)).isoformat(),
-            hour=start.replace(minute=0).isoformat(),counts=dict(zip(directions,counts)),total=sum(counts),workbook_row=number))
+            hour=start.replace(minute=0).isoformat(),counts={direction:sum(n for d,n in zip(directions,counts) if d==direction) for direction in dict.fromkeys(directions)},
+            channel_counts=[dict(column=i+2,direction=d,count=n) for i,(d,n) in enumerate(zip(directions,counts))],total=sum(counts),workbook_row=number))
         previous=minute
     if not bins:raise ValueError('No bicycle intervals')
     return bins

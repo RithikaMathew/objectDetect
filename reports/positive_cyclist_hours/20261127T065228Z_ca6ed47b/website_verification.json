@@ -1,0 +1,33 @@
+{
+  "checked_at": "2026-11-27T06:55:28.591726+00:00",
+  "entries": 140,
+  "statuses": {
+    "processing": 2,
+    "queued": 138
+  },
+  "scheduler_states": {
+    "RUNNING": 2,
+    "PENDING": 138
+  },
+  "sites": [
+    {
+      "site": "West Orange Path",
+      "clips": 52,
+      "total_study_bicycles": 109,
+      "selected_bin_bicycles": 76,
+      "unavailable_bins": 21,
+      "unavailable_bicycles": 33
+    },
+    {
+      "site": "Rinehart Path",
+      "clips": 88,
+      "total_study_bicycles": 164,
+      "selected_bin_bicycles": 164,
+      "unavailable_bins": 0,
+      "unavailable_bicycles": 0
+    }
+  ],
+  "original_input_hashes_unchanged": true,
+  "pleasant_hill_skipped": true,
+  "daniels_not_resubmitted": true
+}

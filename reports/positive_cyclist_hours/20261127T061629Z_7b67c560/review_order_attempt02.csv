@@ -1,0 +1,38 @@
+location,interval_start,interval_end,excel_cyclists,website_job_id,source_hour,source_offset_s,clock_alignment
+Daniels Path,2019-10-23T13:15:00,2019-10-23T13:30:00,1,6f8608c813,2019-10-23T13:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-23T15:15:00,2019-10-23T15:30:00,1,c3894a6dd9,2019-10-23T15:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-23T18:15:00,2019-10-23T18:30:00,1,06c1b8aa28,2019-10-23T18:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T07:00:00,2019-10-24T07:15:00,1,b2c1046315,2019-10-24T07:00:00,0.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T08:30:00,2019-10-24T08:45:00,1,e321fe71c0,2019-10-24T08:00:00,1800.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T10:15:00,2019-10-24T10:30:00,2,2ceb236e7a,2019-10-24T10:00:00,900.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T11:00:00,2019-10-24T11:15:00,1,6a41b71744,2019-10-24T11:00:00,0.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T11:45:00,2019-10-24T12:00:00,1,182f7dea0b,2019-10-24T11:00:00,2700.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T14:00:00,2019-10-24T14:15:00,1,b53d719cf3,2019-10-24T14:00:00,0.0,filename_inferred_not_verified
+Daniels Path,2019-10-24T18:30:00,2019-10-24T18:45:00,1,f6b141e703,2019-10-24T18:00:00,1800.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-25T05:00:00,2019-09-25T05:15:00,1,50c9e39915,2019-09-25T05:00:00,0.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-25T07:45:00,2019-09-25T08:00:00,1,1aa633b454,2019-09-25T07:00:00,2700.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-25T18:15:00,2019-09-25T18:30:00,1,1b0803fd8d,2019-09-25T18:00:00,900.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-25T18:30:00,2019-09-25T18:45:00,1,4db433592d,2019-09-25T18:00:00,1800.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-25T19:00:00,2019-09-25T19:15:00,1,b18d0d2bc5,2019-09-25T19:00:00,0.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-25T19:15:00,2019-09-25T19:30:00,1,0e5b309674,2019-09-25T19:00:00,900.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-26T03:00:00,2019-09-26T03:15:00,1,c09e993092,2019-09-26T03:00:00,0.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-26T15:00:00,2019-09-26T15:15:00,1,64ce4d729b,2019-09-26T15:00:00,0.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-26T16:00:00,2019-09-26T16:15:00,1,45933d364c,2019-09-26T16:00:00,0.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-26T17:00:00,2019-09-26T17:15:00,1,1bcd5b719c,2019-09-26T17:00:00,0.0,filename_inferred_not_verified
+Winter Park Rd Speed,2019-09-26T17:30:00,2019-09-26T17:45:00,1,f93ec1df78,2019-09-26T17:00:00,1800.0,filename_inferred_not_verified
+Baxter,2019-09-18T04:15:00,2019-09-18T04:30:00,1,eddd194b61,2019-09-18T04:00:00,900.0,filename_inferred_not_verified
+Baxter,2019-09-18T05:00:00,2019-09-18T05:15:00,1,4a4f335c8d,2019-09-18T05:00:00,0.0,filename_inferred_not_verified
+Baxter,2019-09-18T05:30:00,2019-09-18T05:45:00,2,49f2107574,2019-09-18T05:00:00,1800.0,filename_inferred_not_verified
+Baxter,2019-09-18T06:45:00,2019-09-18T07:00:00,7,14d0230408,2019-09-18T06:00:00,2700.0,filename_inferred_not_verified
+Baxter,2019-09-18T13:30:00,2019-09-18T13:45:00,1,e1b67ab7f6,2019-09-18T13:00:00,1800.0,filename_inferred_not_verified
+Baxter,2019-09-19T05:30:00,2019-09-19T05:45:00,4,c842626de9,2019-09-19T05:00:00,1800.0,filename_inferred_not_verified
+Baxter,2019-09-19T05:45:00,2019-09-19T06:00:00,2,ba1184962b,2019-09-19T05:00:00,2700.0,filename_inferred_not_verified
+Baxter,2019-09-19T06:45:00,2019-09-19T07:00:00,9,fee181df0b,2019-09-19T06:00:00,2700.0,filename_inferred_not_verified
+Baxter,2019-09-19T07:00:00,2019-09-19T07:15:00,1,b0e6214262,2019-09-19T07:00:00,0.0,filename_inferred_not_verified
+Baxter,2019-09-19T08:45:00,2019-09-19T09:00:00,1,331458b7e5,2019-09-19T08:00:00,2700.0,filename_inferred_not_verified
+Baxter,2019-09-19T11:45:00,2019-09-19T12:00:00,1,96b5bfbac9,2019-09-19T11:00:00,2700.0,filename_inferred_not_verified
+Baxter,2019-09-19T13:00:00,2019-09-19T13:15:00,1,21a293e4a1,2019-09-19T13:00:00,0.0,filename_inferred_not_verified
+Baxter,2019-09-19T17:15:00,2019-09-19T17:30:00,1,81e35dd9c8,2019-09-19T17:00:00,900.0,filename_inferred_not_verified
+Baxter,2019-09-19T18:00:00,2019-09-19T18:15:00,1,511b1facd3,2019-09-19T18:00:00,0.0,filename_inferred_not_verified
+Baxter,2019-09-19T20:00:00,2019-09-19T20:15:00,1,c6f7a12238,2019-09-19T20:00:00,0.0,filename_inferred_not_verified
+Baxter,2019-09-19T22:15:00,2019-09-19T22:30:00,1,a9d0715e40,2019-09-19T22:00:00,900.0,filename_inferred_not_verified

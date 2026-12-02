@@ -1,0 +1,97 @@
+gis_id,name,latest_count_date,status,candidate_entry_ids,candidate_video_entry_ids,recorded_years,latest_count_date_listed,verified_physical_match
+96,Lakemont Ave.,2019-05-01,single_candidate_archive_group,"[""archive-143""]","[""archive-143""]","[""2019""]",True,False
+1,Winter Park Road,2019-05-01,single_candidate_archive_group,"[""archive-163"", ""archive-171"", ""archive-134""]","[""archive-163"", ""archive-171"", ""archive-134""]","[""2019"", ""2026""]",True,False
+2,Alafaya Trail,2019-04-17,single_candidate_archive_group,"[""archive-137"", ""archive-138""]","[""archive-137"", ""archive-138""]","[""2019""]",True,False
+3,University Blvd.,2019-04-17,single_candidate_archive_group,"[""archive-161"", ""archive-162"", ""archive-169"", ""archive-121"", ""archive-122"", ""archive-123""]","[""archive-161"", ""archive-162"", ""archive-169"", ""archive-121"", ""archive-122"", ""archive-123""]","[""2019"", ""2025""]",True,False
+4,Livingston St.,2019-05-22,single_candidate_archive_group,"[""archive-144"", ""archive-58""]","[""archive-144"", ""archive-58""]","[""2019"", ""2022""]",True,False
+5,Summerlin Ave.,2019-05-22,single_candidate_archive_group,"[""archive-160""]","[""archive-160""]","[""2019""]",True,False
+6,S. Orange Ave.,2019-05-15,single_candidate_archive_group,"[""archive-148""]","[""archive-148""]","[""2019""]",True,False
+7,Glenridge Way,2019-06-26,single_candidate_archive_group,"[""archive-142""]","[""archive-142""]","[""2019""]",True,False
+8,Kaley St.,2019-06-26,single_candidate_archive_group,"[""archive-155""]","[""archive-155""]","[""2019""]",True,False
+9,Curry Ford Rd.,2019-05-15,single_candidate_archive_group,"[""archive-27"", ""archive-28"", ""archive-154""]","[""archive-27"", ""archive-28"", ""archive-154""]","[""2019"", ""2022""]",True,False
+10,Colonial Dr.,2019-07-10,single_candidate_archive_group,"[""archive-139"", ""archive-129"", ""archive-130"", ""archive-127"", ""archive-128""]","[""archive-139"", ""archive-129"", ""archive-130"", ""archive-127"", ""archive-128""]","[""2019"", ""2022"", ""2025""]",True,False
+11,Lee Road,2019-07-10,single_candidate_archive_group,"[""archive-156""]","[""archive-156""]","[""2019""]",True,False
+12,Par Street,2019-07-24,single_candidate_archive_group,"[""archive-145""]","[""archive-145""]","[""2019""]",True,False
+13,Clay Ave.,2019-07-24,single_candidate_archive_group,"[""archive-153""]","[""archive-153""]","[""2019""]",True,False
+14,Edgewater Dr. S,2019-08-07,single_candidate_archive_group,"[""archive-141"", ""archive-149"", ""archive-39""]","[""archive-141"", ""archive-149"", ""archive-39""]","[""2019"", ""2025""]",True,False
+15,N. Orange Ave.,2019-08-07,single_candidate_archive_group,"[""archive-63"", ""archive-64"", ""archive-157""]","[""archive-63"", ""archive-64"", ""archive-157""]","[""2019"", ""2023""]",True,False
+16,Pine Hills Rd. S,2019-08-28,single_candidate_archive_group,"[""archive-146"", ""archive-147"", ""archive-75"", ""archive-76""]","[""archive-146"", ""archive-147"", ""archive-75"", ""archive-76""]","[""2019"", ""2025""]",True,False
+17,Pine Hills Rd. N,2019-08-28,single_candidate_archive_group,"[""archive-158"", ""archive-159"", ""archive-75"", ""archive-76"", ""archive-77"", ""archive-78""]","[""archive-158"", ""archive-159"", ""archive-75"", ""archive-76"", ""archive-77"", ""archive-78""]","[""2019"", ""2025""]",True,False
+18,Columbia Ave,2019-09-10,single_candidate_archive_group,"[""archive-140""]","[""archive-140""]","[""2019""]",True,False
+19,Carroll St.,2019-09-10,single_candidate_archive_group,"[""archive-152""]","[""archive-152""]","[""2019""]",True,False
+20,Baxter St.,2019-09-18,single_candidate_archive_group,"[""archive-170""]","[""archive-170""]","[""2019""]",True,False
+22,Cross Seminole Trail - Rinehart Rd.,2019-10-02,single_candidate_archive_group,"[""archive-85"", ""archive-86"", ""archive-166"", ""archive-167"", ""archive-168""]","[""archive-85"", ""archive-86"", ""archive-166"", ""archive-167"", ""archive-168""]","[""2019"", ""2025""]",True,False
+23,West Orange Trail - Park Ave.,2019-10-15,single_candidate_archive_group,"[""archive-172"", ""archive-173""]","[""archive-172"", ""archive-173""]","[""2019""]",True,False
+24,Daniels Rd. Path,2019-10-23,single_candidate_archive_group,"[""archive-150"", ""archive-151""]","[""archive-150"", ""archive-151""]","[""2019""]",True,False
+25,Cross Seminole Trail - Aloma,2019-10-30,single_candidate_archive_group,"[""archive-135"", ""archive-136""]","[""archive-135"", ""archive-136""]","[""2019""]",True,False
+26,Pleasant Hill Rd. Path,2019-11-12,single_candidate_archive_group,"[""archive-165""]","[""archive-165""]","[""2019""]",True,False
+27,Church Ave.,2023-04-05,single_candidate_archive_group,"[""archive-16"", ""archive-15""]","[""archive-16"", ""archive-15""]","[""2021"", ""2023""]",True,False
+28,Clarcona-Ocoee Rd.,2021-02-09,single_candidate_archive_group,"[""archive-18"", ""archive-19""]","[""archive-18"", ""archive-19""]","[""2021""]",True,False
+29,Division Ave.,2023-02-14,ambiguous_or_weak_archive_only,"[""archive-33"", ""archive-34"", ""archive-35""]","[""archive-33"", ""archive-34"", ""archive-35""]","[""2021"", ""2023""]",True,False
+30,Sligh Blvd.,2021-01-27,single_candidate_archive_group,"[""archive-109""]","[""archive-109""]","[""2021""]",True,False
+31,Robinson St.,2021-03-03,single_candidate_archive_group,"[""archive-89""]","[""archive-89""]","[""2021""]",True,False
+32,Virginia Dr. E,2021-03-17,single_candidate_archive_group,"[""archive-124"", ""archive-125""]","[""archive-124"", ""archive-125""]","[""2021""]",True,False
+33,Virginia Dr. W,2021-03-03,single_candidate_archive_group,"[""archive-126""]","[""archive-126""]","[""2021""]",True,False
+34,Corrine Dr.,2021-03-10,single_candidate_archive_group,"[""archive-21"", ""archive-22"", ""archive-23"", ""archive-24"", ""archive-25""]","[""archive-21"", ""archive-22"", ""archive-23"", ""archive-24"", ""archive-25""]","[""2021"", ""2022"", ""2025""]",True,False
+35,Princeton Packing District E.,2021-03-31,single_candidate_archive_group,"[""archive-83"", ""archive-84""]","[""archive-83"", ""archive-84""]","[""2021""]",True,False
+36,Dillard St.,2021-02-03,single_candidate_archive_group,"[""archive-31"", ""archive-32""]","[""archive-31"", ""archive-32""]","[""2021""]",True,False
+37,N. Orange Blossom Tr.,2021-01-13,single_candidate_archive_group,"[""archive-65"", ""archive-66""]","[""archive-65"", ""archive-66""]","[""2021""]",True,False
+38,Denning Dr.,2021-01-20,single_candidate_archive_group,"[""archive-29"", ""archive-30""]","[""archive-29"", ""archive-30""]","[""2021"", ""2025""]",True,False
+39,Fortune Rd.,2021-02-16,single_candidate_archive_group,"[""archive-45"", ""archive-46"", ""archive-43"", ""archive-44""]","[""archive-45"", ""archive-46"", ""archive-43"", ""archive-44""]","[""2021"", ""2026""]",True,False
+40,US 192,2021-02-24,single_candidate_archive_group,"[""archive-119"", ""archive-120""]","[""archive-119"", ""archive-120""]","[""2021""]",True,False
+41,Pine St.,2021-03-23,single_candidate_archive_group,"[""archive-81""]","[""archive-81""]","[""2021""]",True,False
+42,Sunset Dr.,2024-05-14,single_candidate_archive_group,"[""archive-114"", ""archive-113""]","[""archive-114"", ""archive-113""]","[""2021"", ""2024""]",True,False
+43,E.E. Williamson Rd.,2024-04-16,single_candidate_archive_group,"[""archive-38""]","[""archive-38""]","[""2021"", ""2024""]",True,False
+44,Celery Ave.,2021-04-06,single_candidate_archive_group,"[""archive-11""]","[""archive-11""]","[""2021""]",True,False
+45,Anderson St.,2023-04-18,single_candidate_archive_group,"[""archive-6"", ""archive-7""]","[""archive-6"", ""archive-7""]","[""2021"", ""2023""]",True,False
+46,South St.,2023-04-18,single_candidate_archive_group,"[""archive-110""]","[""archive-110""]","[""2021"", ""2023""]",True,False
+47,Gore St.,2021-04-21,single_candidate_archive_group,"[""archive-49""]","[""archive-49""]","[""2021""]",True,False
+48,Orange Blvd.,2021-04-21,single_candidate_archive_group,"[""archive-71""]","[""archive-71""]","[""2021""]",True,False
+49,Central Ave. N,2021-04-27,single_candidate_archive_group,"[""archive-13""]","[""archive-13""]","[""2021""]",True,False
+50,Central Ave. S,2021-04-27,single_candidate_archive_group,"[""archive-14""]","[""archive-14""]","[""2021""]",True,False
+51,Central Blvd.,2021-05-25,single_candidate_archive_group,"[""archive-12""]","[""archive-12""]","[""2021""]",True,False
+52,Little Econ Greenway,2021-05-25,single_candidate_archive_group,"[""archive-57""]","[""archive-57""]","[""2021""]",True,False
+53,US 17/92 Maitland,2021-12-14,no_saved_candidate,[],[],[],False,False
+54,Packwood Crossing,2021-12-01,single_candidate_archive_group,"[""archive-74""]","[""archive-74""]","[""2021""]",True,False
+55,Sandspur,2021-12-07,single_candidate_archive_group,"[""archive-98""]","[""archive-98""]","[""2021""]",True,False
+56,Maitland Ave. Crossing,2021-12-01,single_candidate_archive_group,"[""archive-59""]","[""archive-59""]","[""2021""]",True,False
+57,US 17/92 Maitland SunRail,2021-12-07,ambiguous_or_weak_archive_only,"[""archive-61""]","[""archive-61""]","[""2021""]",True,False
+58,Maitland SunRail Path,2021-12-07,ambiguous_or_weak_archive_only,"[""archive-61""]","[""archive-61""]","[""2021""]",True,False
+59,Conway Road North,2022-04-20,single_candidate_archive_group,"[""archive-20""]","[""archive-20""]","[""2022""]",True,False
+60,Washington St.,2022-04-20,single_candidate_archive_group,"[""archive-131""]","[""archive-131""]","[""2022""]",True,False
+61,Goldsboro Path,2022-04-26,single_candidate_archive_group,"[""archive-48""]","[""archive-48""]","[""2022""]",True,False
+62,Riverwalk,2022-04-26,single_candidate_archive_group,"[""archive-88""]","[""archive-88""]","[""2022""]",True,False
+63,SOBT,2024-05-07,single_candidate_archive_group,"[""archive-95"", ""archive-94""]","[""archive-95"", ""archive-94""]","[""2022"", ""2023"", ""2024""]",True,False
+64,Silver Star Road,2022-05-10,single_candidate_archive_group,"[""reference-Silver Star"", ""archive-106"", ""archive-107""]","[""archive-106"", ""archive-107""]","[""2022""]",True,False
+65,Westmoreland Ave.,2022-05-24,single_candidate_archive_group,"[""archive-133""]","[""archive-133""]","[""2022""]",True,False
+66,Emory Canal Path,2022-06-01,single_candidate_archive_group,"[""archive-40""]","[""archive-40""]","[""2022""]",True,False
+67,Neptune Road Path,2022-06-01,single_candidate_archive_group,"[""archive-67""]","[""archive-67""]","[""2022""]",True,False
+68,Shingle Creek Trail JYP,2022-06-08,no_saved_candidate,[],[],[],False,False
+69,Shingle Creek Trail Obama Pkwy,2022-06-21,no_saved_candidate,[],[],[],False,False
+70,Lake Fran Trail,2022-06-21,single_candidate_archive_group,"[""archive-56""]","[""archive-56""]","[""2022""]",True,False
+71,10th St. W.,2023-05-02,ambiguous_or_weak_archive_only,"[""archive-0"", ""archive-1""]","[""archive-0"", ""archive-1""]","[""2023""]",True,False
+72,10th St. E.,2023-05-02,ambiguous_or_weak_archive_only,"[""archive-0"", ""archive-1""]","[""archive-0"", ""archive-1""]","[""2023""]",True,False
+73,West Orange Trail - McCormick,2023-04-11,ambiguous_or_weak_archive_only,"[""archive-132""]","[""archive-132""]","[""2023""]",True,False
+74,Church St.,2023-04-11,single_candidate_archive_group,"[""archive-17""]","[""archive-17""]","[""2023""]",True,False
+75,Seminole-Wekiva Trail -- Orange Ave,2023-04-05,single_candidate_archive_group,"[""archive-99""]","[""archive-99""]","[""2023""]",True,False
+76,Buenaventura Blvd.,2023-03-22,single_candidate_archive_group,"[""archive-8"", ""archive-9""]","[""archive-8"", ""archive-9""]","[""2023""]",True,False
+77,Kirkman Road,2023-03-15,single_candidate_archive_group,"[""archive-52"", ""archive-53""]","[""archive-52"", ""archive-53""]","[""2023""]",True,False
+78,Mercy Dr.,2023-03-07,single_candidate_archive_group,"[""archive-62""]","[""archive-62""]","[""2023""]",True,False
+79,Powers Dr.,2023-03-07,single_candidate_archive_group,"[""archive-82""]","[""archive-82""]","[""2023""]",True,False
+80,Orange Ave. -- Spruce,2023-03-01,ambiguous_or_weak_archive_only,"[""archive-63"", ""archive-64""]","[""archive-63"", ""archive-64""]","[""2023""]",True,False
+81,Aloma Ave. E.,2023-02-21,single_candidate_archive_group,"[""archive-2"", ""archive-3""]","[""archive-2"", ""archive-3""]","[""2023""]",True,False
+82,Aloma Ave. W.,2023-02-08,single_candidate_archive_group,"[""archive-4"", ""archive-5""]","[""archive-4"", ""archive-5""]","[""2023""]",True,False
+83,Division Ave. N.,2023-02-14,ambiguous_or_weak_archive_only,"[""archive-33"", ""archive-34"", ""archive-35""]","[""archive-33"", ""archive-34"", ""archive-35""]","[""2021"", ""2023""]",True,False
+84,Silver Star Rd. E.,2023-02-01,single_candidate_archive_group,"[""archive-37"", ""reference-Silver Star""]","[""archive-37""]","[""2023""]",True,False
+85,Orange Ave. -- Wilkinson,2023-03-01,ambiguous_or_weak_archive_only,"[""archive-63"", ""archive-64""]","[""archive-63"", ""archive-64""]","[""2023""]",True,False
+86,Semoran Blvd.,2022-08-03,ambiguous_or_weak_archive_only,"[""archive-92"", ""archive-93"", ""archive-96"", ""archive-97"", ""archive-100"", ""archive-101""]","[""archive-92"", ""archive-93"", ""archive-96"", ""archive-97"", ""archive-100"", ""archive-101""]","[""2022"", ""2025""]",True,False
+89,Rio Grande Ave.,2024-01-10,single_candidate_archive_group,"[""archive-87""]","[""archive-87""]","[""2024""]",True,False
+91,Fern Creek Ave.N,2024-04-30,single_candidate_archive_group,"[""archive-41""]","[""archive-41""]","[""2024""]",True,False
+92,Fern Creek Ave. S,2024-04-30,single_candidate_archive_group,"[""archive-42""]","[""archive-42""]","[""2024""]",True,False
+93,North St. Phase 1,2024-05-14,single_candidate_archive_group,"[""archive-69"", ""archive-70""]","[""archive-69"", ""archive-70""]","[""2024"", ""2025""]",True,False
+94,Keller Road,2024-04-02,single_candidate_archive_group,"[""archive-51""]","[""archive-51""]","[""2024""]",True,False
+95,Ivey Lane,2024-03-26,single_candidate_archive_group,"[""archive-50""]","[""archive-50""]","[""2024""]",True,False
+98,Spring Lake Trail,2024-04-16,single_candidate_archive_group,"[""archive-111""]","[""archive-111""]","[""2024""]",True,False
+99,St. Andrews Blvd.,2024-04-24,single_candidate_archive_group,"[""archive-112""]","[""archive-112""]","[""2024""]",True,False
+100,US 17/92 Fern Park,,single_candidate_archive_group,"[""archive-117"", ""archive-118""]","[""archive-117"", ""archive-118""]","[""2024""]",False,False
+101,E. Colonial Dr.,,single_candidate_archive_group,"[""archive-36""]","[""archive-36""]","[""2023""]",False,False

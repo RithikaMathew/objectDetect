@@ -85,3 +85,6 @@ cyclescope/hipergator.local.json
 
 # Derived display-order timestamp cache for uncalibrated interaction analysis
 **/interaction_frame_times.json
+
+# Private shared-review login and Tailscale device keys
+cyclescope/.share/

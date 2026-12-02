@@ -47,11 +47,11 @@ def sha256(path):
         return digest.hexdigest()
 
 
-def extract(source,destination,start,end):
+def extract(source,destination,start,end,legacy_ffmpeg=False):
     # Content-verified selections survive an expired SSH login or remote retry.
     source,destination=Path(source),Path(destination)
     receipt=destination.with_suffix(destination.suffix+'.selection.json')
-    selection=dict(source_sha256=sha256(source),start_s=start,end_s=end,encoding_version=1)
+    selection=dict(source_sha256=sha256(source),start_s=start,end_s=end,encoding_version=2 if legacy_ffmpeg else 1)
     if destination.exists() and receipt.exists():
         try:
             saved=json.loads(receipt.read_text())
@@ -59,6 +59,6 @@ def extract(source,destination,start,end):
         except (ValueError,OSError):pass
     # Seek after decoding input for an exact selection, then reset the clip clock.
     execution.run(['ffmpeg','-v','error','-y','-i',str(source),'-ss',str(start),'-t',str(end-start),
-        '-an','-vf','setpts=PTS-STARTPTS','-fps_mode','passthrough','-c:v','libx264','-crf','18',
+        '-an','-vf','setpts=PTS-STARTPTS',*(['-vsync','0'] if legacy_ffmpeg else ['-fps_mode','passthrough']),'-c:v','libx264','-crf','18',
         '-pix_fmt','yuv420p','-movflags','+faststart',str(destination)],check=True,capture_output=True)
     receipt.write_text(json.dumps(dict(selection=selection,video_sha256=sha256(destination)),indent=2)+'\n')

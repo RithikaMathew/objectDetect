@@ -1,0 +1,854 @@
+{
+  "job_id": "16f2efafd3",
+  "source_sha256": "23a48402030209fd6adb9a2c8315814ee9efe9371ed724b4353dd1ee486ca176",
+  "mode": "existing kernels; cached timestamps; no writes to source",
+  "number_of_pairs": 22,
+  "all_raw_metrics_match_saved": true,
+  "ttc_status_counts": {
+    "insufficient_data": 17,
+    "no_predicted_collision": 2,
+    "no_temporal_overlap": 1,
+    "calculated": 2
+  },
+  "pairs_with_fewer_than_four_vehicle_observations": 13,
+  "missing_both_boxes_at_anchor": 1,
+  "missing_both_boxes_at_context_jump": 22,
+  "pairs": [
+    {
+      "key": "3-1277",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        194,
+        1
+      ],
+      "excluded_points": [
+        78,
+        0
+      ],
+      "span_s": [
+        7.107111000000032,
+        0.0
+      ],
+      "continuous_runs": [
+        11,
+        1
+      ],
+      "usable_velocity_fits": [
+        164,
+        0
+      ],
+      "simultaneous_observed_frames": 1,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 1.4437892636162108,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 34254,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "3-1280",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        194,
+        10
+      ],
+      "excluded_points": [
+        78,
+        0
+      ],
+      "span_s": [
+        7.107111000000032,
+        0.6005999999999858
+      ],
+      "continuous_runs": [
+        11,
+        5
+      ],
+      "usable_velocity_fits": [
+        164,
+        0
+      ],
+      "simultaneous_observed_frames": 10,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 0.3579059702067442,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 34316,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "6-2422",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        274,
+        2
+      ],
+      "excluded_points": [
+        77,
+        0
+      ],
+      "span_s": [
+        9.809811000000082,
+        0.03336699999999837
+      ],
+      "continuous_runs": [
+        10,
+        1
+      ],
+      "usable_velocity_fits": [
+        249,
+        0
+      ],
+      "simultaneous_observed_frames": 2,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 1.7948555229882195,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 64069,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "6-2426",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        274,
+        6
+      ],
+      "excluded_points": [
+        77,
+        0
+      ],
+      "span_s": [
+        9.809811000000082,
+        0.6673330000003261
+      ],
+      "continuous_runs": [
+        10,
+        3
+      ],
+      "usable_velocity_fits": [
+        249,
+        0
+      ],
+      "simultaneous_observed_frames": 6,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 1.1016936139271953,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 64184,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "7-2652",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        318,
+        2
+      ],
+      "excluded_points": [
+        79,
+        0
+      ],
+      "span_s": [
+        11.344677000000047,
+        0.03336600000011458
+      ],
+      "continuous_runs": [
+        10,
+        1
+      ],
+      "usable_velocity_fits": [
+        291,
+        0
+      ],
+      "simultaneous_observed_frames": 2,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 3.093536794021749,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 69307,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "7-2657",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        318,
+        5
+      ],
+      "excluded_points": [
+        79,
+        0
+      ],
+      "span_s": [
+        11.344677000000047,
+        0.16683300000022427
+      ],
+      "continuous_runs": [
+        10,
+        2
+      ],
+      "usable_velocity_fits": [
+        291,
+        0
+      ],
+      "simultaneous_observed_frames": 5,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 36.070033387675565,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 69374,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "8-2655",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        81,
+        5
+      ],
+      "excluded_points": [
+        87,
+        0
+      ],
+      "span_s": [
+        3.6703339999999116,
+        0.23356700000022101
+      ],
+      "continuous_runs": [
+        10,
+        3
+      ],
+      "usable_velocity_fits": [
+        58,
+        0
+      ],
+      "simultaneous_observed_frames": 5,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 25.892337674764594,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 69345,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "9-2652",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        21,
+        2
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        1.1010999999998603,
+        0.03336600000011458
+      ],
+      "continuous_runs": [
+        4,
+        1
+      ],
+      "usable_velocity_fits": [
+        9,
+        0
+      ],
+      "simultaneous_observed_frames": 2,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 67.68576683941836,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "insufficient_data",
+      "pet_value_s": null,
+      "pet_simultaneous_occupancy": null,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 69307,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "10-2757",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        93,
+        3
+      ],
+      "excluded_points": [
+        60,
+        0
+      ],
+      "span_s": [
+        3.2699330000000373,
+        0.06673300000011295
+      ],
+      "continuous_runs": [
+        3,
+        1
+      ],
+      "usable_velocity_fits": [
+        85,
+        0
+      ],
+      "simultaneous_observed_frames": 3,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 1.1142841651602158,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72380,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "10-2758",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        93,
+        4
+      ],
+      "excluded_points": [
+        60,
+        0
+      ],
+      "span_s": [
+        3.2699330000000373,
+        0.10010000000011132
+      ],
+      "continuous_runs": [
+        3,
+        1
+      ],
+      "usable_velocity_fits": [
+        85,
+        1
+      ],
+      "simultaneous_observed_frames": 4,
+      "simultaneous_fit_frames": 1,
+      "min_same_frame_center_separation_px": 202.90069289207725,
+      "ttc_status": "no_predicted_collision",
+      "ttc_value_s": null,
+      "ttc_rejection": "no_predicted_collision",
+      "pet_status": "calculated",
+      "pet_value_s": 0.4671335000000454,
+      "pet_simultaneous_occupancy": false,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72385,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "10-2760",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        93,
+        1
+      ],
+      "excluded_points": [
+        60,
+        0
+      ],
+      "span_s": [
+        3.2699330000000373,
+        0.0
+      ],
+      "continuous_runs": [
+        3,
+        1
+      ],
+      "usable_velocity_fits": [
+        85,
+        0
+      ],
+      "simultaneous_observed_frames": 1,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 190.41851724813085,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "insufficient_data",
+      "pet_value_s": null,
+      "pet_simultaneous_occupancy": null,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72388,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "10-2761",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        93,
+        3
+      ],
+      "excluded_points": [
+        60,
+        0
+      ],
+      "span_s": [
+        3.2699330000000373,
+        0.06673300000011295
+      ],
+      "continuous_runs": [
+        3,
+        1
+      ],
+      "usable_velocity_fits": [
+        85,
+        0
+      ],
+      "simultaneous_observed_frames": 3,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 413.83844202412996,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "insufficient_data",
+      "pet_value_s": null,
+      "pet_simultaneous_occupancy": null,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72390,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "10-2763",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        93,
+        1
+      ],
+      "excluded_points": [
+        60,
+        0
+      ],
+      "span_s": [
+        3.2699330000000373,
+        0.0
+      ],
+      "continuous_runs": [
+        3,
+        1
+      ],
+      "usable_velocity_fits": [
+        85,
+        0
+      ],
+      "simultaneous_observed_frames": 0,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": null,
+      "ttc_status": "no_temporal_overlap",
+      "ttc_value_s": null,
+      "ttc_rejection": "no_temporal_overlap",
+      "pet_status": "insufficient_data",
+      "pet_value_s": null,
+      "pet_simultaneous_occupancy": null,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72409,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "11-2758",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        87,
+        4
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        4.0373670000003585,
+        0.10010000000011132
+      ],
+      "continuous_runs": [
+        2,
+        1
+      ],
+      "usable_velocity_fits": [
+        82,
+        1
+      ],
+      "simultaneous_observed_frames": 4,
+      "simultaneous_fit_frames": 1,
+      "min_same_frame_center_separation_px": 218.02075207267833,
+      "ttc_status": "no_predicted_collision",
+      "ttc_value_s": null,
+      "ttc_rejection": "no_predicted_collision",
+      "pet_status": "calculated",
+      "pet_value_s": 0.5338664999997036,
+      "pet_simultaneous_occupancy": false,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72401,
+      "anchor_has_both_display_boxes": false,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "11-2761",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        87,
+        3
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        4.0373670000003585,
+        0.06673300000011295
+      ],
+      "continuous_runs": [
+        2,
+        1
+      ],
+      "usable_velocity_fits": [
+        82,
+        0
+      ],
+      "simultaneous_observed_frames": 3,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 0.2850323551618109,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72390,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "11-2763",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        87,
+        1
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        4.0373670000003585,
+        0.0
+      ],
+      "continuous_runs": [
+        2,
+        1
+      ],
+      "usable_velocity_fits": [
+        82,
+        0
+      ],
+      "simultaneous_observed_frames": 1,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 1.1436931419807013,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72409,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "11-2765",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        87,
+        3
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        4.0373670000003585,
+        0.13346599999977116
+      ],
+      "continuous_runs": [
+        2,
+        3
+      ],
+      "usable_velocity_fits": [
+        82,
+        0
+      ],
+      "simultaneous_observed_frames": 3,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 0.4425627680518548,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "insufficient_data",
+      "pet_value_s": null,
+      "pet_simultaneous_occupancy": null,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72433,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "12-2758",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        39,
+        4
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        2.235565999999835,
+        0.10010000000011132
+      ],
+      "continuous_runs": [
+        4,
+        1
+      ],
+      "usable_velocity_fits": [
+        33,
+        1
+      ],
+      "simultaneous_observed_frames": 4,
+      "simultaneous_fit_frames": 1,
+      "min_same_frame_center_separation_px": 0.4828793515388538,
+      "ttc_status": "calculated",
+      "ttc_value_s": 0.0,
+      "ttc_rejection": "predicted_in_zone_overlap",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72385,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "12-2760",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        39,
+        1
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        2.235565999999835,
+        0.0
+      ],
+      "continuous_runs": [
+        4,
+        1
+      ],
+      "usable_velocity_fits": [
+        33,
+        0
+      ],
+      "simultaneous_observed_frames": 1,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 1.7198422069864134,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72388,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "12-2763",
+      "subject_cls": "cyclist",
+      "other_cls": "car",
+      "observed_points": [
+        39,
+        1
+      ],
+      "excluded_points": [
+        59,
+        0
+      ],
+      "span_s": [
+        2.235565999999835,
+        0.0
+      ],
+      "continuous_runs": [
+        4,
+        1
+      ],
+      "usable_velocity_fits": [
+        33,
+        0
+      ],
+      "simultaneous_observed_frames": 1,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 255.7263644998529,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "insufficient_data",
+      "pet_value_s": null,
+      "pet_simultaneous_occupancy": null,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 72409,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "39-4126",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        19,
+        4
+      ],
+      "excluded_points": [
+        0,
+        0
+      ],
+      "span_s": [
+        0.6006000000002132,
+        0.1334670000001097
+      ],
+      "continuous_runs": [
+        1,
+        2
+      ],
+      "usable_velocity_fits": [
+        16,
+        0
+      ],
+      "simultaneous_observed_frames": 4,
+      "simultaneous_fit_frames": 0,
+      "min_same_frame_center_separation_px": 0.11593282849587845,
+      "ttc_status": "insufficient_data",
+      "ttc_value_s": null,
+      "ttc_rejection": "insufficient_velocity_fits",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 100094,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    },
+    {
+      "key": "47-4290",
+      "subject_cls": "person",
+      "other_cls": "car",
+      "observed_points": [
+        155,
+        23
+      ],
+      "excluded_points": [
+        192,
+        0
+      ],
+      "span_s": [
+        10.24357800000007,
+        0.9009000000000924
+      ],
+      "continuous_runs": [
+        23,
+        3
+      ],
+      "usable_velocity_fits": [
+        104,
+        17
+      ],
+      "simultaneous_observed_frames": 11,
+      "simultaneous_fit_frames": 6,
+      "min_same_frame_center_separation_px": 0.2104210320247745,
+      "ttc_status": "calculated",
+      "ttc_value_s": 0.0,
+      "ttc_rejection": "predicted_in_zone_overlap",
+      "pet_status": "calculated",
+      "pet_value_s": 0.0,
+      "pet_simultaneous_occupancy": true,
+      "raw_metrics_match_saved": true,
+      "anchor_frame": 103633,
+      "anchor_has_both_display_boxes": true,
+      "three_seconds_before_anchor_has_both_boxes": false
+    }
+  ]
+}

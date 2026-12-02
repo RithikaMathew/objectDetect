@@ -1,0 +1,136 @@
+{
+  "job_id": "aa375a3a2d",
+  "saved_scope": null,
+  "saved_interaction_status": "Choose an image review area in Pair types & review area; timing lines are optional for image-only interactions; no physical scale is inferred.",
+  "diagnostic_only_scope": "whole image; NOT saved or applied",
+  "tracks": [
+    {
+      "id": 11,
+      "cls": "cyclist",
+      "observed_points": 46,
+      "velocity_fits": 33,
+      "continuous_runs": 5,
+      "longest_run_points": 38,
+      "longest_run_s": 1.2,
+      "first_frame": 50,
+      "last_frame": 130,
+      "first_time_s": 1.416667,
+      "last_time_s": 3.891667,
+      "in_zone_points": 46,
+      "median_frame_interval_s": 0.03333300000000006,
+      "missing_frames": 35,
+      "gap_count": 4,
+      "gap_examples": [
+        {
+          "after_frame": 54,
+          "before_frame": 59,
+          "gap_s": 0.08333400000000002,
+          "missing_frames": 4
+        },
+        {
+          "after_frame": 96,
+          "before_frame": 113,
+          "gap_s": 0.5583330000000002,
+          "missing_frames": 16
+        },
+        {
+          "after_frame": 113,
+          "before_frame": 121,
+          "gap_s": 0.266667,
+          "missing_frames": 7
+        },
+        {
+          "after_frame": 121,
+          "before_frame": 130,
+          "gap_s": 0.2999999999999998,
+          "missing_frames": 8
+        }
+      ],
+      "excluded_observations": {
+        "coasted": 61
+      },
+      "short_track": false,
+      "fit_requirement": "At least 3 consecutive observed samples spanning 0.10 seconds within a 0.5-second history."
+    },
+    {
+      "id": 14,
+      "cls": "car",
+      "observed_points": 5,
+      "velocity_fits": 0,
+      "continuous_runs": 5,
+      "longest_run_points": 1,
+      "longest_run_s": 0.0,
+      "first_frame": 130,
+      "last_frame": 161,
+      "first_time_s": 3.891667,
+      "last_time_s": 4.925,
+      "in_zone_points": 5,
+      "median_frame_interval_s": null,
+      "missing_frames": 27,
+      "gap_count": 4,
+      "gap_examples": [
+        {
+          "after_frame": 130,
+          "before_frame": 134,
+          "gap_s": 0.14166599999999985,
+          "missing_frames": 3
+        },
+        {
+          "after_frame": 134,
+          "before_frame": 143,
+          "gap_s": 0.29166700000000034,
+          "missing_frames": 8
+        },
+        {
+          "after_frame": 143,
+          "before_frame": 149,
+          "gap_s": 0.20000000000000018,
+          "missing_frames": 5
+        },
+        {
+          "after_frame": 149,
+          "before_frame": 161,
+          "gap_s": 0.39999999999999947,
+          "missing_frames": 11
+        }
+      ],
+      "excluded_observations": {},
+      "short_track": false,
+      "fit_requirement": "At least 3 consecutive observed samples spanning 0.10 seconds within a 0.5-second history."
+    }
+  ],
+  "ttc": {
+    "status": "insufficient_data",
+    "value_s": null,
+    "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds.",
+    "eligible_samples": 0,
+    "sampling_gap_max_s": 0.04999999999999982,
+    "discontinuous_runs": [
+      5,
+      5
+    ],
+    "eligibility": {
+      "eligible": false,
+      "code": "insufficient_velocity_fits",
+      "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds."
+    }
+  },
+  "pet": {
+    "status": "insufficient_data",
+    "value_s": null,
+    "reason": "Shared-cell entry/exit is truncated or hidden by missing observations.",
+    "shared_cells": true,
+    "eligibility": {
+      "eligible": true,
+      "code": "shared_occupancy_within_window",
+      "cell": [
+        54,
+        56
+      ],
+      "frame": 143,
+      "time_s": 4.325,
+      "separation_s": 0.4333330000000002,
+      "reason": "Observed footprints occupy shared in-zone pixel cells within the existing 10-second window; entry/exit completeness is assessed separately."
+    }
+  }
+}

@@ -26,13 +26,14 @@ export default function Job({ id }) {
     return () => { stop = true; clearTimeout(timer); };
   }, [id]);
 
+  const resultRecovery=job?.processing_target==='hipergator'&&job?.remote?.job_id&&['completed','reconnecting','downloading'].includes(job?.remote?.phase);
   const reprocess = async () => {
-    try { await api.reprocess(id); location.reload(); }
+    try { await (resultRecovery?api.resumeResultImport(id):api.reprocess(id)); location.reload(); }
     catch(e){setErr(e.message);}
   };
   if (err) return <p className="error" role="alert">{err}</p>;
   if (!job) return <p className="muted">Loading…</p>;
-  if (job.status === "failed") return <section className="failure-card"><p className="eyebrow">PROCESSING INTERRUPTED</p><h1>Let’s get this video running.</h1><p>{job.name}</p><p className="muted">The upload is preserved. You can retry with the updated pipeline without uploading again.</p><div className="btns"><button className="btn primary" onClick={reprocess}>Retry processing</button><a className="btn" href="#/">Back to dashboard</a></div><details><summary>Technical error details</summary><pre>{job.error}</pre></details></section>;
+  if (job.status === "failed") return <section className="failure-card"><p className="eyebrow">PROCESSING INTERRUPTED</p><h1>{resultRecovery?'Reconnect saved GPU results':'Let’s get this video running.'}</h1><p>{job.name}</p><p className="muted">{resultRecovery?'Your submitted GPU job is retained. Retry result collection without running detection again.':'The upload is preserved. You can retry with the updated pipeline without uploading again.'}</p><div className="btns"><button className="btn primary" onClick={reprocess}>{resultRecovery?'Retry result collection':'Retry processing'}</button><a className="btn" href="#/">Back to dashboard</a></div><details><summary>Technical error details</summary><pre>{job.error}</pre></details></section>;
   if (job.status !== "ready")
     return (
       <div className="progress-wrap">

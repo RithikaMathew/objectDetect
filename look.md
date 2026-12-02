@@ -1,43 +1,63 @@
-I'm still seeing person #3 paired with cars #1249–1259, with TTC showing "insufficient data" and PET showing "no shared occupancy."
+Proceed with the practical implementation stages from PLAN.md and RESEARCH_BRIEFING.md.
 
-Your previous diagnostics confirmed that several of these pairs have no temporal overlap and are spatially separated.
+I want to improve the reliability of CycleScope's TTC and PET calculations using our existing single-camera historical CCTV footage. Do not unnecessarily redesign the website or replace the entire detection and tracking pipeline.
 
-Please investigate why these unrelated pairs are still appearing.
+**Phase 1 — Implement now**
 
-1. Verify whether the candidate-pairing fixes were actually implemented in the code currently running.
-2. Check whether the website is displaying old saved interaction results instead of recalculated results.
-3. Ensure TTC candidates require overlapping observation times and plausible spatial proximity.
-4. Ensure PET candidates require evidence of shared spatial occupancy, allowing sequential passage within the existing 10-second window.
-5. Exclude unrelated pairs from the displayed near-miss candidate list rather than showing them as unreviewed candidates.
-6. Verify that the website displays the correct object IDs, timestamps, and calculated results.
+- Provide specific reasons why TTC or PET cannot be calculated for each interaction, rather than displaying only "not enough observations."
+- Identify short tracks, missing frames, interrupted trajectories, insufficient velocity observations, and possible duplicate or fragmented tracking IDs.
+- Flag suspicious tracks for human review without automatically merging or deleting them.
+- Make the interaction review show the exact frame and timestamp responsible for the reported TTC or PET value.
+- Clearly distinguish TTC = 0 caused by overlapping estimated footprints from a verified physical collision.
+- Preserve the existing bulk review functionality.
+- Keep the website interface simple. Place technical diagnostics inside expandable details.
 
-Please test the actual Pleasant Hill 08:00 video and confirm whether person #3 is still paired with vehicles #1249–1259. Report exactly why any of these pairs remain.
+**Phase 2 — Improve PET reliability**
 
-Do not change the existing TTC/PET thresholds or invent missing tracking observations. Fix the candidate-generation or stale-results issue first, then verify the updated interface.
+- Investigate and test the proposed PET occupancy-episode aggregation method so that repeated occupancy of neighboring grid cells does not produce misleading results.
+- Fix the calibrated PET eligibility logic so that valid sequential passages can be evaluated even when the two objects are not visible simultaneously.
+- Test ordinary following, crossing paths, repeated passages, simultaneous overlap, missing observations, and unrelated objects.
+- Compare the proposed results against the existing implementation before making any new calculation method the default.
+- Preserve legacy results and identify which calculation version produced each result.
 
-Based on your diagnostics of all 9,931 Pleasant Hill comparisons, please implement the recommended fixes to the pixel-based TTC/PET pipeline.
+**Phase 3 — Controlled experiments only**
 
-1. **Fix candidate pairing first.** For TTC, require overlapping observation times and plausible spatial proximity within the yellow-line monitoring zone. For PET, allow sequential observations but require supported shared spatial occupancy within the existing 10-second window.
+Experiment with the following using existing saved trajectories and representative footage:
 
-2. Do not pair unrelated objects simply because they fall within neighboring 10-second buckets. Exclude pairs with no relevant spatial or temporal relationship from the interaction candidate list.
+- Trajectory smoothing to reduce noisy movement estimates.
+- More reliable ground-contact point estimation.
+- Alternative footprint sizes and geometry.
+- Velocity estimation for short or interrupted tracks.
+- Tracking improvements for fragmented or incorrect IDs.
 
-3. Separate TTC and PET eligibility. A pair that cannot support TTC may still support PET.
+Compare each experiment against the existing baseline independently. Do not automatically enable these changes in production.
 
-4. Improve status messages to distinguish:
-   - No temporal overlap
-   - Insufficient observations or velocity fits
-   - No predicted collision
-   - No shared conflict area
-   - Valid approximate TTC/PET
+Do not assume that smoother trajectories or more calculated TTC/PET values necessarily mean greater accuracy.
 
-5. Investigate fragmented vehicle tracks and short observation sequences. Do not merge IDs unless there is strong evidence they represent the same physical object.
+**Important restrictions**
 
-6. Review the velocity-fit continuity rule. Determine whether short observation gaps can be handled using real timestamps and observed positions without inventing intermediate frames.
+- Preserve all existing manual annotations, review decisions, and two-click speed corrections.
+- Do not change yellow-line speed calculations.
+- Do not invent camera calibration or physical distances.
+- Do not interpolate missing observations in the production calculations without validation.
+- Do not introduce arbitrary near-miss thresholds.
+- Do not classify image-space overlap as a confirmed physical collision.
+- Do not assume that findings from the 22 replayed pairs apply to every video.
+- Do not replace RT-DETR, ByteTrack, or X-CLIP at this stage.
 
-7. Preserve the current 8×8-pixel PET grid, footprint assumptions, five-second TTC horizon, and existing yellow-line geometry until they can be validated against genuine crossing examples.
+**Testing and reporting**
 
-8. Keep calibrated TTC/PET and the existing 25-foot speed calculation unchanged.
+Run the existing test suite and add regression tests for the new changes. Evaluate the changes across the available 14 Pleasant Hill videos where feasible using saved tracking data.
 
-After implementing, rerun the 14 Pleasant Hill videos and report the before-and-after candidate counts, valid TTC/PET results, and remaining rejection reasons. Include visual examples of genuine candidate interactions so we can verify that the filtering is not removing real near-misses.
+Report:
 
-Please run the relevant tests and verify the website displays the updated results.
+1. What was implemented.
+2. What was tested experimentally.
+3. Before-and-after TTC/PET results.
+4. Which interactions changed and why.
+5. Whether any existing annotations or speed results were affected.
+6. What still requires manual validation or camera calibration.
+
+Update HANDOFF.md and RESEARCH_BRIEFING.md with the findings.
+
+Proceed with implementation, not just another research plan. Stop before promoting any unvalidated experimental calculation into the default production pipeline.

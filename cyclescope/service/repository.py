@@ -1,5 +1,5 @@
 """Adapters to the repository's scientific code; no duplicate metric formulas."""
-from . import execution, site_inventory
+from . import execution, site_inventory, timing_evidence, coverage
 import csv
 import json
 import os
@@ -129,7 +129,8 @@ def dashboard():
     import hashlib
     paths=[reference_source,source,archive_source,'data/video_site_mapping.csv','manual/analysis/recording_durations.csv','manual/analysis/same_video_comparison.csv','data/all_videos.txt']
     manifest=[dict(path=path,sha256=hashlib.sha256((ROOT/path).read_bytes()).hexdigest()) for path in paths]
-    return dict(mapped_sites=site_inventory.read_inventory(), rows=sorted(rows,key=lambda r:(r['location'],r['year'],r['device'])), sessions=sessions,source_manifest=manifest,references=references,reference_source=reference_source,
+    mapped_sites=site_inventory.read_inventory()
+    return dict(coverage_audit=coverage.build(rows,mapped_sites,sessions,ROOT), timing_evidence=timing_evidence.inventory(ROOT), mapped_sites=mapped_sites, rows=sorted(rows,key=lambda r:(r['location'],r['year'],r['device'])), sessions=sessions,source_manifest=manifest,references=references,reference_source=reference_source,
                 source=source, archive_source=archive_source,
                 speed_source='manual/analysis/same_video_comparison.csv',
                 session_source='data/all_videos.txt (partial saved listing; not every audited video is listed)')
@@ -189,7 +190,10 @@ def run(video, progress, session_start=None, raw_capture=False):
 
 
 def import_run(log):
+    from . import model_evidence
     tracks = []
+    stats_path=Path(log.get('track_stats_csv',''))
+    vehicle_scores=model_evidence.vehicle_stats(stats_path.read_text()) if stats_path.is_file() else {}
     labels = {r['track_id']: r for r in read(log['tracks_csv'])}
     for stream, field in [('person', 'trajectories_csv'), ('vehicle', 'vehicle_trajectories_csv')]:
         groups = defaultdict(list)
@@ -204,7 +208,7 @@ def import_run(log):
                 boxes.append([int(r['frame']) - 1, x-w/2, y-h/2, x+w/2, y+h/2])
             tracks.append(dict(id=len(tracks)+1, pipeline_id=original_id, pipeline_stream=stream,
                 cls=cls, orig_cls=cls, source='repository', deleted=False, suppressed=False, reviewed=False,
-                conf=float(info.get('mean_conf', 0)), boxes=sorted(boxes), observations=rows,
+                conf=float(info.get('mean_conf', 0)), model_evidence=model_evidence.person(info) if stream=='person' else vehicle_scores.get(str(original_id),{}), boxes=sorted(boxes), observations=rows,
                 facility=info.get('facility', 'unassigned'), counted=info.get('counted', rows[0].get('counted'))))
     return dict(fps=log['fps'], width=log['resolution'][0], height=log['resolution'][1],
                 pipeline='xclip_overlay_v19_colonial.py', frames=log['frames_processed']), tracks
@@ -233,7 +237,9 @@ def homography(c):
     return H, cv2.convexHull(src.astype(np.float32))
 
 
-def _analyze(state):
+def _analyze(state,include_interactions=True):
+    from . import camera_regions
+    state=camera_regions.apply(ROOT,state)
     active = [t for t in state['tracks'] if not t['deleted'] and not t.get('suppressed')]
     counts = dict(Counter(t['cls'] for t in active))
     out = dict(counts=counts, speeds={}, speed_status={}, events=[], calibrated=False,
@@ -249,8 +255,20 @@ def _analyze(state):
         facilities[str(track['id'])]=Counter(hits).most_common(1)[0][0] if hits else track.get('facility','unassigned')
     out['facilities']=facilities
     def pixel_fallback(reason=None):
+        if not include_interactions:
+            out["interaction_status"]="Deferred during object editing"
+            return out
         from . import pixel_interactions
         out['events'],out['pixel_interactions']=pixel_interactions.analyze(ROOT,state)
+        from . import estimated_interactions
+        estimated_interactions.attach(ROOT,state,out)
+        for event in out['events']:
+            moment=state.get('interaction_review_moments',{}).get(event['key'])
+            if moment:
+                event['review_frame']=moment['frame']
+                times=pixel_interactions.frame_times(ROOT,state)
+                event['review_time_s']=times[moment['frame']] if moment['frame']<len(times) else None
+                event['review_moment_source']='manual_review'
         out['interaction_status']=out['pixel_interactions']['reason']
         out['provenance']['interactions']='pixel_interactions: approximate image-plane occupancy and swept footprints'
         if reason:out['pixel_interactions']['calibration_rejection']=reason
@@ -284,6 +302,7 @@ def _analyze(state):
         hit = [r.get('facility','unassigned') for r in rows if r['track_id']==tid]
         if hit: facilities[tid]['facility'] = Counter(hit).most_common(1)[0][0]
     out['facilities'] = {tid:r['facility'] for tid,r in facilities.items()}
+    if not include_interactions:return out
     paths = prepare(rows, H, hull, fps, facilities)
     try: axis = road_axis(paths)
     except ValueError as exc:
@@ -305,10 +324,12 @@ def _analyze(state):
     return out
 
 
-def analyze(state):
+def analyze(state,include_interactions=True):
     """Preserve computed evidence; reviewed values affect displayed speeds only."""
     import copy
-    out=_analyze(state)
+    out=_analyze(state) if include_interactions else _analyze(state,include_interactions=False)
+    from . import model_evidence
+    out['model_evidence']=model_evidence.for_state(ROOT,state)
     from . import gate_speed, count_comparison
     speed_ids={str(t['id']) for t in state['tracks'] if t['cls'] in gate_speed.SPEED_CLASSES and not t.get('deleted') and not t.get('suppressed')}
     out['speeds']={k:v for k,v in out['speeds'].items() if str(k) in speed_ids}

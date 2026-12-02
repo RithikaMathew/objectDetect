@@ -1,8 +1,131 @@
-# CycleScope: Codex task file (combined, 2026-11-18)
+# CycleScope: research plan (combined 2026-11-18; amended 2026-11-23)
 
 **One file for Codex.** Part A is the study design and rules (formerly v4). Part B is the findings from the first results and the next tasks (formerly v5).
 
-## Order of work (explicit; stop at each gate)
+## Latest implementation status — November 24, 2026
+
+The owner subsequently requested and authorized default assisted-path timing
+estimates across uncalibrated videos. The current implementation is documented in
+[the research briefing](docs/RESEARCH_BRIEFING.md#current-implementation--latest-november-24-update),
+which takes precedence over historical plans and display-only restrictions below.
+
+Implemented: whole-image fallback; optional scope under Advanced settings;
+manual/merged position correction; suppression of stale coasted display boxes;
+audited review bookmarks and manual possible-near-miss flags; separate default
+reconstructed paths and estimated TTC/PET. At least two usable anchors per object,
+2-second maximum interpolated gap, 0.5-second bounded continuation and retrospective
+secant velocity define this estimated layer. Original observation-only formulas,
+calibrated branch, human decisions and two-click physical-speed workflow remain.
+No reconstructed position is relabeled as a verified observation.
+
+#11/#14 estimated TTC is0.196854s; simultaneous image occupancy has zero gap,
+which is not sequential PET. Raw observation-only timings remain insufficient.
+These results are not physical validation. Current tests (298 passed) establish
+implementation behavior, not scientific accuracy on independently reviewed events.
+
+Research work still needed: independently evaluate reconstructed paths against
+held-out human positions; quantify sensitivity to anchors, continuation, gaps,
+perspective and footprints; test physical event interpretation before claiming
+calibrated TTC/PET, clearances or validated near-miss thresholds. Existing LK/MIL
+experiments did not reliably recover this cyclist. Never force a numeric result
+for nonconflicting or truncated paths, or treat two anchors as proof of identity
+or uninterrupted visibility. Do not overwrite original observations or corrections.
+
+## Implementation progress — November 23, 2026
+
+The owner subsequently authorized beginning implementation. Completed the first
+stage of the five-point amendment: separate simultaneous-overlap presentation from
+sequential PET; observed-span/duration-bound diagnostics; possible duplicate and
+fragmented-ID review flags (no auto-merges); stationary/temporal-neighborhood flags;
+scale-invariance/sensitivity tests; explicit GIS-calibration guidance in the UI.
+Two-click speed review remains unchanged. Raw speed and TTC/PET calculations,
+thresholds, candidate sets and saved annotations are preserved. The documentation-only
+scope below records the earlier amendment request, not the later implementation authorization.
+
+Fresh14-video audit:373 candidates unchanged;227 raw PET calculations separate into
+152 simultaneous overlaps and75 sequential PET.114 candidates flagged possible
+fragmentation,4 possible duplicate IDs,221 multi-vehicle temporal neighborhoods.
+These are unvalidated review flags and overlapping counts. Full audit and reproduction:
+[reports/interaction_review/20261123/REPORT.md](reports/interaction_review/20261123/REPORT.md).
+
+E.3 tests cover consistent uniform scaling, axis scaling of full rectangles, fixed-grid
+sensitivity and the existing calibrated estimator's fixed-footprint sensitivity.
+RTTC is unavailable; no estimator or physical geometry is declared universally
+scale-invariant. Optional conflict polygons, aerial landmark calibration and blinded
+research annotation/sampling remain pending; no ground truth has been invented.
+
+## Plain-language interaction review and optional scope — November 23
+
+The next implementation stage is complete: compact cards, one collapsed legend,
+clear Watch / Keep / Dismiss actions, comparison-category filters, both selected
+objects visible regardless of object filters, optional area overlay (off by default).
+Technical evidence, sampling bounds, footprint sensitivity, review flags and raw
+metric provenance remain available in collapsed details and full JSON exports.
+Keep means a close interaction worth review, not a confirmed near miss. Existing
+stored `confirmed` values remain compatible; exports now provide `kept_interactions`
+and explain the historical `near_misses` alias. New decisions have timestamped audits.
+
+Optional image-space scope: `PUT /api/jobs/{jid}/interaction-settings` accepts explicit
+pair types and an optional convex polygon (3–32 corners), clipped to the yellow-line
+strip. Defaults remain cyclist–vehicle and pedestrian–vehicle. Cyclist–cyclist and
+cyclist–pedestrian are opt-in; no self-pairs or duplicate reversed pairs. Polygon
+validation rejects nonfinite/outside/crossed/concave/empty outlines before changing
+state. Scope has per-video provenance/audit and is included in JSON exports. This
+endpoint rejects calibrated jobs; existing calibrated calculations are unchanged.
+Existing speed / two-click crossing calculations, pixel kernels and numerical
+thresholds remain unchanged. Saved annotations were not edited during verification.
+
+Fresh current-state audit:14 videos,373 candidates,152 simultaneous overlaps,
+75 sequential PET,125 insufficient PET and21 no shared occupancy. Default and
+explicit legacy scopes have identical raw results; all14 raw event arrays also
+match the prior audit. Some source-state hashes changed since the older audit,
+so new hashes are recorded rather than pretending the old snapshot is current.
+See [scope report](reports/interaction_review/20261123_scope/REPORT.md).
+A frozen30-pair sample (seed20261123) and metric-hidden CSV are prepared; zero
+new human labels, no measured candidate precision or near-miss rate. The sample
+is not a completed blinded experiment. Current-metric cards expose values.
+
+Remaining data-dependent phases: human candidate-category labels, an independent
+scan for missed interactions, continued rider/speed review, and matching measured
+same-plane landmarks for a calibration pilot. GIS points and the25-foot length
+cannot supply a full homography or lateral clearance. No inferred road widths,
+automatic ID merges, new model runs or HiPerGator submissions were made.
+
+## Documentation amendment — November 23, 2026 (owner approved)
+
+This amendment takes precedence over conflicting earlier requirements below.
+**Scope: research plan and documentation only.** Preserve the existing speed,
+calibrated TTC/PET, pixel fallback, thresholds, candidate eligibility and saved
+annotations. No implementation, test execution, inference or HiPerGator work is
+authorized by this amendment. Proposed tests and presentation changes below are
+specifications for a separately authorized implementation, not completed features.
+
+1. **Keep two-click speed review:** one selected front-tire ground-contact crossing
+   frame at each yellow line. Do not restore four before/after markings. Keep the
+   owner-confirmed workbook-distance correspondence and existing formula. Selection
+   allowances are not observed brackets. Historical P/M/C analyses remain historical;
+   two-click data is a distinct exploratory timing method, not retrospectively P/M.
+2. **Separate simultaneous overlap from sequential PET:** shared image occupancy
+   is an overlap diagnostic, not a sequential PET value or evidence of a collision.
+   Current code still returns numeric zero for this category; future presentation
+   and reporting must distinguish it without silently changing historical results.
+3. **Flag possible duplicate/fragmented tracking IDs:** preserve all IDs and pairs.
+   Proximity and timing alone do not authorize merging, lane assignment, event
+   collapse or leading-vehicle selection. Any merge remains an explicit human action.
+4. **Specify estimator-aware scale-invariance tests:** distinguish ideal geometric
+   invariance from changes caused by grids, footprint construction and fixed
+   thresholds. Tests are planned in E.3; no calculation changes or new tests now.
+5. **GIS points are location aids only:** they do not provide verified camera pose,
+   road widths, a homography or calibration. Same-plane matched image/ground
+   landmarks, projected coordinates and validation are still required (E.2).
+
+The current implementation and limitations are summarized in
+[docs/RESEARCH_BRIEFING.md](docs/RESEARCH_BRIEFING.md); operational results are in
+[HANDOFF.md](HANDOFF.md). Earlier stop gates describe earlier work, not authorization
+for new runs. This file must not be used to relabel existing exploratory results as
+validated, independently measured, or pre-specified after the fact.
+
+## Order of work (historical gates; new work requires its own authorization)
 1. **Reconnaissance: done (2026-11-18, read-only, no changes, no jobs).** Results are recorded in B.8.
 2. **Report missing evidence and stop: done (B.8.2).** Rithika reviews it and approves the next step.
 3. **After Rithika's approval, run T1 (B.8.3, revised after reconnaissance), report the matched and excluded riders, and stop again.** No new GPU processing and no HiPerGator jobs.
@@ -354,8 +477,8 @@ Motivation (Rithika): the goal right now is (1) to check whether our speeds agre
 - **Line:** a thin line across a lane, with an ID, a lane, a direction and an order along the direction of travel (L1, L2, ...).
 - **Gate:** the ordered set of lines for one camera/session, facility, lane and direction. **Gate identifier = `(site, camera/session, facility, lane, direction, gate)`**; any unresolved element is stored as `unknown`, never guessed. Each gate carries three separate fields: `line_identity` (are these the study's lines: `unknown` | `supported` | `confirmed_by_source`), `geometric_consistency` (`not_tested` | `consistent` | `inconsistent`, from ratio tests) and `absolute_distance` (value in feet, source, `entry_status`: `unknown` | `asserted_by_source` | `entry_confirmed_by_source`; and `measurement_status`: `unknown` | `method_undocumented` | `measured_by_source_method_documented` | `independently_measured_by_us`). **A source confirming the value it entered is not a confirmation that anyone physically measured it**; only a `measurement_status` of `measured_by_source_method_documented` or `independently_measured_by_us` counts as measured.
 - **Reference point:** the **ground-contact point of the front tire** (where the front wheel meets the pavement in the image). Use the same reference point at every line of a rider's passage.
-- **Crossing:** the moment the reference point reaches the line. Estimated by interpolation between the last frame before and the first frame after (C.3 step 5).
-- **Valid passage:** a rider who crosses at least two lines of the same gate with the same reference point visible at each, in one continuous passage (no stop, no U-turn, no leaving the lane between lines).
+- **Crossing:** the selected frame where the front-tire ground-contact point reaches the saved line. Current manual review stores one frame/contact per line, two total. Do not require before/after brackets. Automatic observed-segment interpolation remains unchanged and is a separate provenance.
+- **Comparable through-passage for research:** a rider crossing both lines with the same reference point, without a U-turn or leaving the target facility. Stops and detours must be flagged and analyzed separately; do not change the current estimator to discard them. Current average gate speed includes waiting, and detours/extended crossings retain equivalent-rate warnings.
 - **Rider cluster:** riders whose passages overlap in time in the same gate are one cluster for statistics.
 - **Why the front tire contact point:** it is on the ground (the lines are on the ground), it is visible on approach, and it matches the usual "front wheel reaches the line" convention. Handlebars and the rider's body are above the ground and appear to reach a ground line earlier because of perspective, so never mark them.
 - **Why consistency matters more than the choice:** a rigid bike moves the same distance whether you track the front or the rear contact point, so either gives the same speed **if used at both lines**. Mixing them (front at L1, rear at L2) adds or removes a wheelbase of about 1.1 m (assumed typical, not verified), which is about 14% of a 25 ft (7.62 m) gate. This also matters for Wilson's data: his timing convention is unknown, and a start-at-front, stop-at-rear convention would bias short zones low (see C.9 and the questions).
@@ -364,14 +487,16 @@ Motivation (Rithika): the goal right now is (1) to check whether our speeds agre
 1. **Set up the gates once per clip:** mark each line's two endpoints (candidate lines) and assign camera/session, facility, lane, direction and order, using `unknown` where not established. Enter a distance only if a source gives it (Wilson's workbook, Miovision, a measurement) and label it `asserted_by_source`.
 2. **Read the clock:** note the burned-in clock at the first frame and again at the last frame, and any jump.
 3. **Scan the whole clip window for passages, in order, with the frame stepper** (not only where boxes appear). Log every cyclist who enters a gate lane, including ones the detector missed. Record the scanned time intervals.
-4. **For each rider, pick the lane/direction, then for each line:** step to the last frame where the front tire contact point is still before the line, click it; step to the first frame where it is past the line, click it. The page interpolates the crossing time between the two frames.
-5. **Interpolation (an estimate, not an exact time):** with signed distance `d` of the contact point to the line in each of the two frames (negative before, positive after), crossing time = `t_before + (0 - d_before) / (d_after - d_before) × (t_after - t_before)`. Interpolation reduces frame-quantization error but not judgment error, motion blur, contact-point placement error or occlusion, and it assumes roughly constant velocity and a straight path across the bracket. **Store the bracket:** `t_before`, `t_after`, both frame numbers, `bracket_gap_frames`, both clicked contact points and the interpolated time. Require **adjacent usable frames** (`bracket_gap_frames = 1`). A wider bracket (for example an earlier coarse draft bracket) is flagged `coarse`, is not a precise crossing label, and is excluded from the primary analysis (report it separately).
-6. **Occlusion:** if the front contact point is hidden at a line, try the **rear** contact point for **both** lines of that rider (record `reference_point = rear`); if neither is visible at a line, mark `occluded` and do not guess. Never mix reference points within a passage.
+4. **For each rider, pick the gate/lane/direction, then mark two crossings:** select the frame where the front-tire ground-contact point reaches Line 1 and click that contact point; repeat once for Line 2. Both colored line labels and saved contact dots should remain visible while editing. Do not request four before/after points. Save, revisit, correct or delete either crossing separately.
+5. **Timing and uncertainty:** retain the selected frame and contact for each line. Current manual gate time is frame/reported FPS; the existing ±one-frame selection allowance per line is not a measured before/after interval or a complete confidence interval. Do not claim actual PTS gate timing without implementing and validating it separately. Do not fabricate `t_before`, `t_after` or bracket-gap quality from the two clicks. Automatic bracketing/interpolation is unchanged.
+6. **Occlusion:** if the front contact point cannot be identified at either line, leave it unfinished or mark cannot determine; do not guess or silently substitute a different reference point. A separate future rear-tire sensitivity study would require a distinct protocol and consistent rear contacts at both lines; it is not part of the two-click workflow.
 7. **Flag:** group riding (several riders at once), a rider who slows or stops between lines, wheel-less or wheelchair/scooter users (record the type), riders in the other lane, and any doubtful crossing. Use "cannot determine" instead of forcing a click.
 8. **Do not look up Wilson's speed for that site while annotating** (blinding).
 9. Save. The page computes crossing times, `Δt` per line pair and a speed labelled "conditional on asserted distance" (C.5).
 
-## C.4 More than two lines
+## C.4 More than two lines (optional future research, not required review)
+
+Current review uses one selected two-line gate and two clicks per rider. The ideas below require separate authorization and must not increase the current mandatory annotation burden.
 - Number lines per gate in travel order (for example `BAX-W-L1, BAX-W-L2, BAX-W-L3`). Each rider logs a crossing time at **every** line crossed.
 - Compute every consecutive segment's speed, not just first-to-last; large differences between segments flag a rider who accelerated or braked.
 - With three or more lines in one gate, `(t3 - t1) / (t2 - t1)` estimates `D13 / D12` for a rider at roughly constant speed, so **relative** line spacing can be checked from timing alone (C.5, test L4); this says nothing about the absolute distance.
@@ -391,12 +516,12 @@ Track **line identity**, **geometric consistency** and **absolute distance** sep
 - **Interpretation rule:** passing L1 to L4 supports identification and internal consistency; it does not make the distance verified. Speeds computed from a distance without a documented measurement are labelled "conditional on the asserted distance".
 
 ## C.6 Computation and error budget
-- **Gate speed (mph)** = `distance_ft / Δt_s × 0.681818`, per gate and per rider; `Δt` from interpolated crossings of the same reference point.
-- **Frame time** is 1/29.97 = 0.0334 s.
+- **Gate speed (mph)** = `distance_ft / Δt_s × 0.681818`, per gate and per rider; `Δt` from the two selected crossing frames for current manual review; existing automatic observed-segment interpolation remains separate.
+- **Frame time:** use the recording's reported FPS for the current gate implementation; 1/29.97 = 0.0334 s is an example, not a universal rate. Actual-PTS pixel TTC/PET timing is a separate path. Check variable-rate/discontinuous recordings before drawing precision conclusions.
 - **Error budget** [my calc]: if each crossing is judged within ±1 frame, worst-case `Δt` error is about ±0.067 s. On a 25 ft gate that is about ±3.5% at 9 mph (Δt about 1.9 s) and about ±7.8% at 20 mph (Δt about 0.85 s). Shorter gates and faster riders carry larger error. Report this beside every result.
 - **Bias from timing noise:** because speed is distance over time, timing noise adds a small upward bias to the mean speed (to first order the square of the relative timing error) [my calc]; report it with the error budget. Interpolation reduces quantization error only.
 - **Distance uncertainty** (a deployer-entered or workbook value, not measured truth) is a separate term; carry it as an interval until `measurement_status` is `measured_by_source_method_documented` or `independently_measured_by_us`.
-- **Reference-point sensitivity:** on a subset of at least 20 riders, annotate **both** front and rear contact points; report the difference in speed. A small difference confirms the convention does not matter when used consistently; the same subset shows the size of the error from mixing them.
+- **Reference-point sensitivity (optional future study):** separately authorize and pre-specify a small repeat-label subset before collecting extra labels. Do not add mandatory rear-tire or before/after clicks to the current two-click workflow. A small observed difference alone does not establish independent accuracy.
 
 ## C.7 Comparisons and allowed claims
 - **V-A:** Bland-Altman agreement (mean difference and limits of agreement) and the ratio of mapping speed to gate speed, per independent rider cluster, per gate. Allowed: "conditional on the asserted gate distance, the mapping speed differs by X% (limits Y)". Not allowed: a global scale factor; applying the ratio as a correction.
@@ -427,20 +552,21 @@ Track **line identity**, **geometric consistency** and **absolute distance** sep
 1. **Instructions on the page:** collapsible protocol text with a diagram of the front tire contact point, and the rules in C.3.
 2. **Gate manager:** create lines (ID, order), group them into gates keyed by `(site, camera/session, facility, lane, direction, gate)` (unknown allowed), and keep three separate fields per gate: `line_identity`, `geometric_consistency` and `absolute_distance` with its source, `entry_status` and `measurement_status` (C.2). Allow more than two lines per gate and several gates per clip.
 3. **Frame control:** previous/next frame, keyboard arrows, zoom, and a display of frame index, PTS and the burned-in clock (with a field to enter the clock at the first and last frame).
-4. **Passage workflow:** "New passage" → choose the gate → for each line, click the last-before and first-after frame points (adjacent frames), choose `reference_point` (front default), mark `occluded` or `cannot determine` as needed; store the bracket (frames, gap, clicked points) and flag a bracket wider than one frame as `coarse`; show a running `Δt` and speed labelled "conditional on asserted distance" unless the gate's `measurement_status` is `measured_by_source_method_documented` or `independently_measured_by_us`.
+4. **Passage workflow (two clicks only):** choose the gate and mark one front-tire ground-contact crossing frame per line. Keep line labels and saved dots visible; permit correction and individual deletion. Store the two selected frames/contacts and current annotation method. Retain existing speed and timing-allowance behavior. Do not reintroduce a four-point mode as a requirement or relabel the allowance as an observed bracket.
 5. **Enumeration:** a sweep mode that records which time intervals were scanned, so unscanned time is never treated as empty.
 6. **Detector overlay:** show boxes when detector output exists for the clip (with a confidence toggle); otherwise show "no detector output for this clip". Annotators must be able to log a rider even if no box exists.
 7. **Checks on save:** same reference point at every line of a passage; crossing times increase along the gate order; one passage per rider cluster entry; duplicates flagged.
 8. **Reliability mode:** hide earlier answers for repeat and second-annotator sets.
 9. **Blinding:** do not display Wilson's speeds on this page. Do not show the draft crossing brackets (B.8.1 item 6) to annotators; if they are shown, record `saw_draft = true` so assisted and independent labels stay separate.
-10. **Export:** one row per crossing (`clip, gate_id (site, camera/session, facility, lane, direction, gate), line, passage, reference_point, t_before, t_after, frame_before, frame_after, bracket_gap_frames, quality (precise|coarse), contact_xy_before, contact_xy_after, t_cross, occluded, annotator, ts`), one row per passage (`gate, rider cluster, valid, speed_mph, distance_ft, distance_status, Δt, flags`), plus the gate definitions and scan intervals.
+10. **Export specification (future documentation/schema work):** preserve original selected frame/contact per line, reference point, gate, distance provenance, annotation method, timing convention, existing allowance and reviewer exposure where known. Keep historical bracket records distinct and immutable; do not manufacture missing before/after observations from two clicks. No export/schema implementation is authorized now.
+
 
 ## C.11 Questions to resolve (Rithika)
 1. For Baxter, which lane in this view is East and which is West (or is the camera direction unknown)?
 2. Are there detector outputs for any Baxter clip, or only these inspection frames? (If only frames, a detector run is needed only for rider proposals.)
 3. Which clips (dates, bins) at Baxter and the other sites do you want annotated first, and are they in the 2019 speed-study set?
 4. Does the page have controls beyond the header and the frame shown (a screenshot of the full page would show what to rename or hide)?
-5. Do you want the front tire contact point to be the standard, or should it follow your earlier rear-tire manual clicks? (Either works if used consistently; the front is recommended here.)
+5. Resolved by current workflow: front-tire ground contact at both lines; two selected crossing frames only. Earlier rear-tire mapping experiments retain their original provenance.
 
 ## C.12 Do not
 Mark handlebars, rider body or bike frame instead of a tire contact point; mix front and rear contact points within one passage; average speeds across gates with different distances; treat an unverified or merely asserted gate distance as measured; treat a source's confirmation of an entered distance as a physical measurement; treat a ratio test as verifying an absolute distance; guess an unknown gate element; treat a wide bracket as a precise crossing; show Wilson's speeds to the annotator; treat unscanned time as empty; call any candidate a near miss.
@@ -449,7 +575,9 @@ Mark handlebars, rider body or bike frame instead of a tire contact point; mix f
 
 # Part D: Pre-specified analysis for the Pleasant Hill expansion and the Aloma check (added 2026-11-19; fixed before any new results are reviewed)
 
-Codex: do not change these rules after seeing results. Any deviation is reported as a deviation with its reason.
+**Historical pre-specification:** the original bracket-based design below is retained as a dated record, not rewritten as though the current workflow was pre-specified. The November 23 owner-approved amendment keeps two clicks per rider. Historical P/M/C tiers apply only to genuine before/after bracket data; current two-click annotations stay separately labeled exploratory and retain `primary_eligible=False`. Do not reuse bracket-based power/precision claims for two-click data. Any future primary analysis of two-click data needs a prospectively frozen amendment and repeat-annotation reliability assessment; no new analysis is authorized here.
+
+Codex: do not change historical rules after seeing results. Record deviations and their reasons explicitly.
 
 ## D.1 Status taken from the latest handoff (HANDOFF_6670e6)
 - T1 is complete: 62 facility labels (43 yes, 14 no, 5 cannot see); 21 manual and 21 automatic facility-matched speeds. **Facility matching does not remove the Aloma and University differences** (Aloma Path manual 19.37 mph, n = 3, vs Wilson 13.58, N = 26; University sidewalk 16.98, n = 4, vs 9.49, N = 78). Facility mismatch is therefore not the explanation.
@@ -463,7 +591,7 @@ Are gate speeds from the visible lines, with the workbook's 25 ft assumed, distr
 ## D.3 Population and enumeration
 All cyclists who traverse **both** lines on the path in the 14 hours, enumerated by human review of every 15-minute bin (the detector only proposes). Record exclusions with reasons (outside the path, one line not visible, stopped or turned back, non-bicycle). Riders in a group or overlapping in time form one cluster. Report the enumerated count per 15-minute bin next to Wilson's workbook count (count-level comparison only).
 
-## D.4 Timing tiers (fixed now)
+## D.4 Historical bracket timing tiers (not the current two-click workflow)
 - **P:** adjacent-frame brackets at both lines.
 - **M:** every bracket at most 7 frame intervals (about 0.23 s at 29.97 fps), the widest the owner has saved so far.
 - **C:** anything wider.
@@ -478,7 +606,7 @@ All cyclists who traverse **both** lines on the path in the 14 hours, enumerated
 ## D.6 The Aloma check (rider-matched discriminating test)
 For the three facility-matched Aloma riders (mapping mean 19.37 mph), mark the visible lines and crossing brackets if the lines are present, using Wilson's 25 ft for Aloma Path as an **assumed** distance. Pre-stated reading, all conditional on line identity and the assumed distance: gate speeds near the mapping speeds suggest the riders are genuinely fast (a different population from Wilson's); gate speeds near Wilson's Aloma mean (13.6 mph) suggest the mapping overestimates at that camera; anything in between is unresolved. Three riders cannot support a scale estimate; this only tells which explanation to pursue.
 
-## D.7 Page and data requirements
+## D.7 Historical bracket-page requirements (superseded for current two-click review)
 - The simplified Pleasant Hill timing page currently sets `saw_draft = true` for every annotation. That is correct for the two pilot riders (prior exposure unrecorded). For riders **with no AI-proposed brackets** the page must be able to record `saw_draft = false`, or the whole expansion is excluded from the independent analysis by default.
 - Store `bracket_gap_frames`, tier (P, M or C) and the Δt interval for every crossing.
 - Keep the workbook-assumed speed in its own field, labelled "conditional on the assumed 25 ft".
@@ -498,32 +626,41 @@ Their step: a perspective transform from image pixels to map (GPS) coordinates, 
 1. Use the GIS point for the site (Pleasant Hill GIS ID 26; Aloma GIS ID 25) only to find the scene in aerial imagery. The GIS points are study locations, not verified camera positions, and they do not create a homography by themselves.
 2. Rithika marks at least 4 non-collinear landmark pairs (ideally 6 or more, spread across the path area) on the **same plane** as the riders (the path, not the road or the sidewalk edge if the plane differs). Record every pair's provenance: imagery source, capture date, terms of use.
 3. Convert coordinates to a local projected system in metres (not raw degrees) and fit the homography. Report the fit residual in metres and a leave-one-out error.
-4. **Hold-out check:** measure a feature not used in the fit (for example a pavement-marking length or a crosswalk bar) through the mapping and compare with its aerial measurement. Without a passed hold-out check the mapping is not `independently_measured_by_us`.
+4. **Hold-out check:** measure a feature not used in the fit through the mapping and compare with its aerial measurement. Report residuals and imagery uncertainty. A feature from the same aerial image tests internal consistency, not independent physical accuracy. Passing alone does not justify `independently_measured_by_us`; document independent measurement evidence and its uncertainty before assigning that status.
 5. Project the saved yellow-line endpoints through this mapping and report their separation against Wilson's 25 ft (7.62 m) as a ratio with uncertainty. Interpretation as in C.5: agreement supports the lines and the assumed distance together; disagreement is ambiguous. Do not apply any correction.
 6. Report the same-plane extrapolation limit: no values outside the landmark hull unless flagged.
-Rithika does the landmark clicking in the website (the calibration tool already accepts arbitrary paired landmarks and facility polygons). Codex may add only a small helper to enter map coordinates and show residuals.
+GIS coordinates alone cannot provide camera calibration, road dimensions, camera orientation or a verified ground plane. The supplied study-site Z values are all zero, not measured elevation. A workbook length between two lines supplies one longitudinal distance, not a full homography or lateral scale.
 
-## E.3 Which near-miss measures need absolute scale (my reasoning; test it)
-- With a mapping that has the **right plane and shape** but the wrong overall size, **TTC, RTTC, PET and temporal gap are unchanged**, because distance and speed scale together. Add a unit test: multiply the mapping scale by 0.5, 0.75, 1.25 and 1.5 and confirm those values do not change; stretch one axis by plus or minus 20% to show how they do change (shape dependence).
-- **Spatial gap, lateral clearance and DRAC (deceleration needed to avoid a collision) need absolute scale.** They stay unavailable without verified scale.
-- The unverified part for our cyclists is the plane (path or sidewalk vs road), not just the size. Label any such result "scale-invariant, plane-dependent, exploratory".
+Rithika would mark landmarks only in a separately authorized pilot. The existing calibration tool accepts paired landmarks and facility polygons; any map-coordinate/residual helper remains a proposal. This amendment adds no helper and changes no calibration or metric code.
+
+## E.3 Planned scale-invariance and sensitivity tests (specification only)
+
+**No tests or calculations are added/executed by this amendment.** A future authorized test-only change must exercise the existing estimators without relaxing thresholds or correcting saved results. Separate the following questions:
+
+1. **Ideal geometric invariance:** for synthetic continuous trajectories, timestamps, conflict region and full footprints transformed consistently, test uniform factors 0.5, 0.75, 1.25 and 1.5. For geometric occupancy/constant-velocity overlap definitions, times should remain unchanged within a tolerance fixed before execution. Scale all spatial quantities consistently; fixed physical dimensions cannot be silently left unchanged. Check statuses and event identities as well as numeric times.
+2. **Affine shape test:** stretch either axis by 0.8 or 1.2. If positions, velocities, full footprints and region all undergo the same invertible affine transformation, overlap times can also remain invariant. Do not require a change as the expected result. Separately test a mapping-only distortion that leaves footprint assumptions fixed; report any differences as model sensitivity, not proof of real-world error.
+3. **Actual implementation:** run the calibrated and pixel branches separately, with current grid, footprint construction, hull, thresholds, continuity rules and horizon documented. Then distinguish consistently transformed spatial parameters from parameters intentionally held fixed. Pixel-grid quantization, axis-aligned footprint reconstruction, fixed thresholds and eligibility can change outputs even when ideal continuous geometry is invariant. Record changed candidate sets, statuses and values; do not force a pass by modifying the estimator.
+4. **Fixtures:** include crossing trajectories, parallel movement, sequential shared-area passage, simultaneous overlap, missing/discontinuous observations and no-conflict cases. Keep sequential PET separate from simultaneous occupancy. Retain actual timestamps and the original uncertainty/insufficient-data behavior. Where a metric such as RTTC is not implemented, mark the test unavailable rather than inventing an output.
+5. **Acceptance/reporting:** freeze expected ideal invariances and numerical tolerances before running. Report absolute timing differences, status changes and sensitivity to spatial discretization separately. Do not apply factors to saved speeds or use these tests to claim calibrated physical TTC/PET. Candidate and speed outputs must remain unchanged by test execution.
+
+Spatial gap, lateral clearance and DRAC need valid absolute scale and geometry; they remain unavailable without it. Timing measures are not automatically geometry-free: plane, contact, footprint and conflict-area assumptions remain material. Until invariance is demonstrated for the specific estimator, label results **approximate image-space / plane-dependent / exploratory**, not universally scale-invariant.
 
 ## E.4 UCF reporting categories (context only; not validated for cyclists)
-TTC or RTTC at most 1 s: serious; above 1 and up to 3 s: moderate; above 3 s: none; values above 10 s are not conflicts. DRAC at least 4 m/s2: serious; 2 to under 4: moderate. PET = (vehicle arrival at the conflict point) minus (pedestrian departure from it); zero means a collision. Use these only as labelled categories next to our values ("meets the UCF-style category X"). They were set for crossing and rear-end conflicts, not for same-direction cyclist passes, which need lateral clearance. They do not define a near miss for this project.
+TTC or RTTC at most 1 s: serious; above 1 and up to 3 s: moderate; above 3 s: none; values above 10 s are not conflicts. DRAC at least 4 m/s2: serious; 2 to under 4: moderate. Sequential PET = the time from one object's exit from a shared conflict area to the other's entry. Simultaneous image-proxy occupancy is a separate diagnostic; a numeric zero in our current output does not prove a physical collision. Use these only as labelled categories next to our values ("meets the UCF-style category X"). They were set for crossing and rear-end conflicts, not for same-direction cyclist passes, which need lateral clearance. They do not define a near miss for this project.
 
 ## E.5 Review of the "Interactions" page (from Rithika's screen, 2026-11-23)
 What the page shows, from the pasted text (about the first 10 of 22 candidates): every candidate visible has **PET = 0.000 s with sampling interval 0.000 to 0.000 s** and **TTC = "insufficient observations or velocity fits"**. Reading:
-1. **PET of exactly 0 is not a PET.** The design returns 0 when the two footprints occupy a shared image cell in the same frames (simultaneous proxy occupancy). In the literature PET = 0 means a collision. Here it can also come from perspective or occlusion, a pedestrian beside a stopped or queued car, or a duplicated identity. **Required change:** do not display "PET: 0.000 s". Show "simultaneous image-space overlap (not a PET value)" with its duration, and keep numeric PET only for sequential occupancy with observed boundaries.
+1. **Separate simultaneous image overlap from sequential PET.** Current code returns numeric zero with `simultaneous_occupancy=True` for overlapping shared-cell occupancy. Preserve that calculation and raw result for now. In a future authorized presentation/reporting change, display it as **“simultaneous image-space overlap — sequential PET not applicable”**, separately from numeric sequential PET with observed entry/exit boundaries. Report overlap duration only where supported by observations; missing boundaries mean unknown/truncated duration, never assumed zero. Preserve category counts and the original output for reproducibility. Neither overlap nor `[0,0]` sampling bounds prove a collision or zero physical uncertainty. Do not recode all zero values indiscriminately; use occupancy provenance and uncertainty.
 2. **The zone is not a conflict area.** It is the image region between two extended yellow lines and includes road and grass. A PET or overlap needs paths that cross in a defined conflict area. Add an optional user-drawn conflict polygon and record which zone was used.
-3. **Duplicate and clustered identities.** Persons #10, #11 and #12 are each paired with several cars (IDs 2757 to 2765) within about 2 seconds (40:15 to 40:17), and #3 pairs with cars #1277 and #1280 two seconds apart. This suggests identity fragmentation, a queue, or a group. UCF used only the **leading vehicle per lane** per interaction. **Required change:** cluster vehicle IDs by lane and a short time window into one event, show the cluster, and flag possible fragmented IDs (a new ID appearing where one ended).
+3. **Possible duplicate or fragmented identities — flags only.** Persons #10–#12 paired with nearby vehicle IDs and #3's neighboring vehicle pairs motivate review, not an identity conclusion. A future diagnostic may flag IDs whose observed end/start times, positions, class and appearance support possible fragmentation, retaining the evidence and uncertainty. Show original IDs and all original pair results. Do not automatically merge IDs, collapse nearby pairs into one event, infer lanes or select a leading vehicle. A queue, multiple genuine vehicles or group riding can produce similar patterns. Any merge is an explicit human decision with provenance; a future event-level/lane-level analysis needs its own validated lane assignment and pre-specified protocol.
 4. **Stationary vehicles.** Flag candidates whose vehicle is stationary or queued as a separate category.
 5. **Time labels** such as 19:02.9 are playback minutes and seconds, not camera clock time (unless a clock reading is stored).
 6. **Class check:** show both objects' classes (person, cyclist, vehicle) and allow reporting a misclassification.
 **Review protocol (no new detection run):** the reviewer, blind to any PET or TTC value, labels each candidate as `physically_close_interaction`, `perspective_or_occlusion_overlap`, `duplicate_or_fragmented_id`, `stationary_or_queued_vehicle`, `misclassification`, `cannot_tell`, or `confirmed_near_miss` (only once a definition exists). Sample 30 candidates at random (rule fixed beforehand); report each category's share with a Wilson 95% interval. This estimates how useful the list is as a screening list (candidate precision). To estimate misses, one person scans the same hour with the candidate list hidden and logs every close interaction. No near-miss rate or accuracy claim follows from either.
-**Read-only diagnostics to run first (CPU, no changes):** share of candidates with PET exactly 0; number of vehicle IDs per person within 2 s; cluster sizes; overlap durations; share involving stationary vehicles; counts per clip.
+**Proposed read-only diagnostics first (CPU; separate authorization):** distinguish sequential PET, simultaneous occupancy, uncertain ordering and insufficient data; count vehicle IDs per person within 2 s without deduplication; report possible-fragmentation flags and supporting observed gaps; report supported overlap durations and truncated boundaries; stationary/queued flags; counts per clip. Temporal groups are diagnostic neighborhoods only, not merged identities/events. No new diagnostics are run by this amendment.
 
 ## E.6 Future validation idea (not now)
 A drone flight alongside the cameras was used by the 2024 paper for validation. A comparable check here would be team-member rides with GPS bike computers past a fixed camera over a tape-measured distance, giving matched rider-level speed truth. It needs new recording and an IRB or lab check; do not assume it.
 
 ## E.7 Do not
-Cite these two papers as validation of any speed or tracking accuracy; treat PET = 0 as a crash or near miss; apply their thresholds to cyclist passes as a definition; use the GIS study points as camera positions; apply any aerial-derived correction to saved speeds.
+Cite these two papers as validation of any speed or tracking accuracy; treat PET = 0 as a crash or near miss; apply their thresholds to cyclist passes as a definition; use the GIS study points as camera positions; apply any aerial-derived correction to saved speeds; restore four required manual clicks; automatically merge or collapse flagged IDs; claim untested scale invariance; treat GIS site coordinates as sufficient calibration; change existing speed/TTC/PET calculations under this documentation-only amendment.

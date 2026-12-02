@@ -1,0 +1,1857 @@
+{
+  "date": "2026-11-24",
+  "authority": "docs/RESEARCH_BRIEFING.md, confirmed by owner",
+  "mode": "read-only source/saved-data inspection and synthetic current-function probes",
+  "source_hashes": {
+    "docs/RESEARCH_BRIEFING.md": "71c43813391f9f3c2d778920974a56314be1307b3e063c872873246a019923e4",
+    "cyclescope/service/manual_tracker.py": "0e34299facf5b64ed27f0f255ed8dad5d4e824e80c0131f7d7694419fe54a27a",
+    "cyclescope/service/interaction_settings.py": "f63882ef952ba1bddd5d8923f70c5e7ca4a0c65ff8bb1f99d08129655d05ff91",
+    "cyclescope/service/media.py": "030a5f61b7f954bd51419e6985b75eb2bab75f3f5ae49caa28264875e5e17cbe",
+    "cyclescope/service/execution.py": "ef2049bab5c93c99059b5349011c9aa08d2d3a36d17f4df42e97db89bdfacec0",
+    "cyclescope/service/library.py": "a4557783d0ab2e343cb60e056cc181c73fccb5cfbdd9c10ac7f7ed2aaa964381",
+    "cyclescope/service/timing_setup.py": "91ab3407305a05fe990f516d3be23780d7fb497df4cac1ff66ccb56980b8b2c6",
+    "cyclescope/service/pixel_interactions.py": "3fd5b11ba0c18ce29750576bedc1ab98f1f1ca543ca5936119a1b7d9b4079950",
+    "cyclescope/service/interaction_review.py": "735ec95ba51fbfdc44668c5b18e3ac60b6000cc24f330d6e03a02b448a63f011",
+    "cyclescope/service/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cyclescope/service/gates.py": "548940c0ea7f7e2da9032a1e6d7efa2558ab187a44b0912674ed59cd4e1fb6ad",
+    "cyclescope/service/coverage.py": "73c1fb6fcf39e1bcc752edece3a118bf7fb67b70062d3194f86072b6568cf93c",
+    "cyclescope/service/independent.py": "ecf3c8ff2246d21de3472b48b3f6cdac6fd72e509ef878a2be38147251225972",
+    "cyclescope/service/review.py": "c04447739500a7a2077462d190ddb3d0241fbe8aa6305f1b54cd6646a6eded51",
+    "cyclescope/service/timing_evidence.py": "a127237aedea0f3e04989fdfc95c78007590dc0e2f908e18cf14206e3415c20e",
+    "cyclescope/service/site_inventory.py": "295befd9934368b612d112c4d872c5a9d6be1e5a3fece294ef9cd03b14e13038",
+    "cyclescope/service/hipergator.py": "5d0553826f8e18e01c6de027afc780ef30f39e5c00e4ff763d40fa10801923fe",
+    "cyclescope/service/main.py": "ede2f136d343ff9aa5355f523be03136eccce3d5363d94434476905b964bd5db",
+    "cyclescope/service/repository.py": "624482a71281d25c30451dc7c0df20267de40b8a458786879e6bd711cfd9723b",
+    "cyclescope/service/help.py": "f670b1ee858667c6b7b041e2b06921bc47204b0fb47bd8e5a27cf592072004f2",
+    "cyclescope/service/quality.py": "4182b251428085e4ed139d29b304f8764f21ca8ac4ccb687687262ed9df3a731",
+    "cyclescope/service/gate_speed.py": "9a6701648bb816c768438f867007e29fb6cd38ff54a8bb18e6c6e6dcded4d8d0",
+    "cyclescope/service/count_comparison.py": "602a0101b1c10bac56271cb601816bc94bb1ea2c1bdbce3e3a2cf6ffce76696e",
+    "cyclescope/service/remote_worker.py": "9a0c05e0c4612635dc7f340e5746a3244ca07ceac7086aeddcc6f0c49d2a7b53",
+    "cyclescope/service/study.py": "807736b116ba3279bcc98335620d21ed2e231d7a1f398c9fa6a0c6bbae27196a",
+    "cyclescope/service/study_routes.py": "1b7e776d2486d2c6f365c5de5c131ae6efacc64074a9a9cdda613b696969053a",
+    "cyclescope/frontend/src/InteractionScope.jsx": "37766a3c5e668ff632c2d22635b4d7eba067de5df3d8459a63ff44ae96d139aa",
+    "cyclescope/frontend/src/TimingLineFrames.jsx": "5bce9083382896a228c5e65248633cd243e1d441006f61bd6b64979909f0a459",
+    "cyclescope/frontend/src/Quality.jsx": "bd68a2d6a7906464e3af7402df378283d9819da78177e3374f47b4f99a4814fc",
+    "cyclescope/frontend/src/CyclistClips.jsx": "d6a2c9267a9ce3bfa713bf51a407a7a4b355802c77d93ca29d75a63e129aef62",
+    "cyclescope/frontend/src/styles.css": "167f94f495ad3ab931540d301abb2cbc89a5393d0b9d7112fcb7da5e2fce3c8a",
+    "cyclescope/frontend/src/MappedSites.jsx": "7e9196101e8d371ae73688a0d9e7cb8f66851699ed63d5ed6937f7277bcc602d",
+    "cyclescope/frontend/src/Job.jsx": "22832b7976bde4789db9a6760955b1bb5e291ae50155cc89e41a9582c82d1db1",
+    "cyclescope/frontend/src/CoverageAudit.jsx": "8c771a1437c0fe1f7d72a512041e20318b1ab82be6a4a8c8799086842cbbcceb",
+    "cyclescope/frontend/src/Stage.jsx": "8ca9012dce45bb0e2085c09b40e3d00269ac4b88aba1a912ed95be81ecfebf58",
+    "cyclescope/frontend/src/TimingStudy.jsx": "8c4f277f53f481b095c626c70967e1fdddfc7ab21d56a4ca27e2322a00b54e4c",
+    "cyclescope/frontend/src/FacilityReview.jsx": "20fc9a5acb4e5833530adf8652aba92b5b3ba215e4996179c3a687495e5c2ad2",
+    "cyclescope/frontend/src/Independent.jsx": "2bd9a981d3606ba2b985867c6d5fa89c8d88e3849edd08f317f0809f2ff42bd9",
+    "cyclescope/frontend/src/ArchiveResearch.jsx": "c69fdf29f951bf0ffa181d7968e701ff20df9c281550a98dccc82cb8a852e4c3",
+    "cyclescope/frontend/src/UploadVideos.jsx": "df55311d2ef83f31761ba7d9a00fa67bb2bf728674b1af0cc8e4286742e34515",
+    "cyclescope/frontend/src/InteractionMetrics.jsx": "d4303ac8d18c703d2c085252cd910fb72e41e72e51862203f98e8ec0fa0cffc5",
+    "cyclescope/frontend/src/VideoLibrary.jsx": "7d93b324774b19fc10ce78529aef382ecbd27ced41b94fb10f830a1c937b3bd4",
+    "cyclescope/frontend/src/TimingSetup.jsx": "bc4a252349f57c21efbf3204ab3cc1108696a6c74583f9f6343bc8fb9ca41a50",
+    "cyclescope/frontend/src/timingOverlay.js": "252a24247fa378c845d21f278273f83da6673248309a72269937a8893d1ef60e",
+    "cyclescope/frontend/src/main.jsx": "6127128c1d0a91466ce52f81552d3f1ecf67cf1cf2e1b44b1b2400f7e79d1df7",
+    "cyclescope/frontend/src/StudyGuide.jsx": "8656958206a8724ec6cdff39a8eca5a09de468903dd8887db62f2339dd8648b8",
+    "cyclescope/frontend/src/Calibrate.jsx": "f7f627c67b7da079599c3d3e1c1f4e040151b776ad33ea4e8940532e0e995ce3",
+    "cyclescope/frontend/src/App.jsx": "40b21f968da37953bb9c6d2615bd53fd3a501eaa87450c236d1d1ced2eec5eaf",
+    "cyclescope/frontend/src/GateReview.jsx": "5481ae77b9ec8edd5a0eda9656b86ace8ab95f84d2beda8eb79f6aaad3303ae6",
+    "cyclescope/frontend/src/ArchiveExplorer.jsx": "61d66b04ce5d3db3187892825bdad19a5e2ba64557506b82b24c49bf79295fc3",
+    "cyclescope/frontend/src/api.js": "f3e314f713876c16e13506c0ee3adeef56bc6a973ec2df156bd55d5169904fa5",
+    "cyclescope/frontend/src/Review.jsx": "306e28074761cc2f4a41080003e92c95f813f54f93c2a548cbfb793cb812c1c6",
+    "cyclescope/frontend/src/SpeedEditor.jsx": "312c1eee90b8c18dc6be33fcbc817f1487edb816fc763b2db28f700d3f991c09",
+    "cyclescope/frontend/src/PleasantTiming.jsx": "172111dfcdb4cd62e68d8e7e74fd7659272aa5edb87423fa39be0ee915fbdfaf",
+    "cyclescope/frontend/src/Home.jsx": "481bfda54aff11e1638e1c3658287b7c3c2da36260b1bbeb7569c3ab1aebe537",
+    "cyclescope/frontend/src/CountComparison.jsx": "ed46375c1fab60f6019cc7b6b27c0831c31b783a5ae6739c72c292d4d81e2f5c",
+    "vision3/best/test_colonial/code/xclip_overlay_v19_colonial.py": "c1ee1749fe499dd947aef995ac26494e636dcb866d3968be9a6a0871c5d16d88",
+    "vision3/best/test_colonial/code/clearance_metrics.py": "66091fb1963d55071498657c36f4b5d6b79534582d09cba537cc8c130cb40c55",
+    "vision3/best/test_colonial/code/run_batch4.sh": "76a17d2442f4eb860ef237ebc27cfa411a06df45f2748001db29d794de139868"
+  },
+  "by_video": [
+    {
+      "job_id": "11c8f6e6cd",
+      "name": "Pleasant Hill \u00b7 2019-11-12 00:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "84a5be8548030b19c865295ad22dde3427464ff9c01b7a7f67a9b8dc789f15f0",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "13c0d9a70f",
+      "name": "Pleasant Hill noon-hour pilot 2019-11-12.mp4",
+      "source_sha256": "bb338eeffda980351e75a24d968620cb98ddfb024845014cdcbba817009b2b61",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "159ae3948b",
+      "name": "Pleasant Hill \u00b7 2019-11-12 13:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "2dff66cba6c10aea212524e934a5d51d4da13a60d99ae5c0851b6ace2d2322d3",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "16f2efafd3",
+      "name": "Pleasant Hill \u00b7 2019-11-12 08:00:00 \u00b7 6 study cyclists",
+      "source_sha256": "23a48402030209fd6adb9a2c8315814ee9efe9371ed724b4353dd1ee486ca176",
+      "matches_Nov23_state_hash": false,
+      "saved_candidates": 22,
+      "saved_decisions": {
+        "rejected": 22
+      },
+      "scope": null,
+      "merge_audits": 3,
+      "interaction_decision_audits": 22,
+      "timestamp_source": "existing cached presentation timestamps; no cache writes",
+      "cache_identity_matches_video": true,
+      "cached_frame_count": 107880,
+      "reported_fps": 29.97,
+      "checked_anchor_frames": 16,
+      "fps_midpoint_mapping_mismatches": 0,
+      "sampled_tracks": [
+        {
+          "id": 2,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 104,
+          "excluded_points": 142,
+          "span_s": 8.708710999999994,
+          "continuous_runs": 12,
+          "usable_fit_frames": 77,
+          "frame_interval_counts": {
+            "1": 92,
+            "3": 2,
+            "2": 5,
+            "118": 1,
+            "16": 1,
+            "13": 1,
+            "6": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 3,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 194,
+          "excluded_points": 78,
+          "span_s": 7.107111000000032,
+          "continuous_runs": 11,
+          "usable_fit_frames": 164,
+          "frame_interval_counts": {
+            "1": 183,
+            "2": 8,
+            "3": 1,
+            "11": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 6,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 274,
+          "excluded_points": 77,
+          "span_s": 9.809811000000082,
+          "continuous_runs": 10,
+          "usable_fit_frames": 249,
+          "frame_interval_counts": {
+            "1": 264,
+            "2": 5,
+            "3": 1,
+            "6": 2,
+            "5": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 7,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 318,
+          "excluded_points": 79,
+          "span_s": 11.344677000000047,
+          "continuous_runs": 10,
+          "usable_fit_frames": 291,
+          "frame_interval_counts": {
+            "1": 308,
+            "3": 1,
+            "2": 6,
+            "8": 1,
+            "9": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 8,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 81,
+          "excluded_points": 87,
+          "span_s": 3.6703339999999116,
+          "continuous_runs": 10,
+          "usable_fit_frames": 58,
+          "frame_interval_counts": {
+            "1": 71,
+            "2": 5,
+            "5": 2,
+            "3": 1,
+            "16": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 9,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 21,
+          "excluded_points": 59,
+          "span_s": 1.1010999999998603,
+          "continuous_runs": 4,
+          "usable_fit_frames": 9,
+          "frame_interval_counts": {
+            "1": 17,
+            "2": 1,
+            "3": 1,
+            "11": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 10,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 93,
+          "excluded_points": 60,
+          "span_s": 3.2699330000000373,
+          "continuous_runs": 3,
+          "usable_fit_frames": 85,
+          "frame_interval_counts": {
+            "1": 90,
+            "6": 1,
+            "2": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 11,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 87,
+          "excluded_points": 59,
+          "span_s": 4.0373670000003585,
+          "continuous_runs": 2,
+          "usable_fit_frames": 82,
+          "frame_interval_counts": {
+            "1": 85,
+            "36": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 12,
+          "cls": "cyclist",
+          "source": "merged",
+          "observed_points": 39,
+          "excluded_points": 59,
+          "span_s": 2.235565999999835,
+          "continuous_runs": 4,
+          "usable_fit_frames": 33,
+          "frame_interval_counts": {
+            "15": 2,
+            "2": 1,
+            "1": 35
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 2
+        },
+        {
+          "id": 16,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 375,
+          "excluded_points": 165,
+          "span_s": 16.750089000000116,
+          "continuous_runs": 42,
+          "usable_fit_frames": 274,
+          "frame_interval_counts": {
+            "1": 333,
+            "17": 1,
+            "2": 24,
+            "4": 5,
+            "3": 5,
+            "12": 1,
+            "8": 1,
+            "5": 1,
+            "10": 1,
+            "25": 1,
+            "9": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 39,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 19,
+          "excluded_points": 0,
+          "span_s": 0.6006000000002132,
+          "continuous_runs": 1,
+          "usable_fit_frames": 16,
+          "frame_interval_counts": {
+            "1": 18
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 45,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 59,
+          "excluded_points": 81,
+          "span_s": 2.902911000000131,
+          "continuous_runs": 10,
+          "usable_fit_frames": 39,
+          "frame_interval_counts": {
+            "1": 49,
+            "8": 1,
+            "2": 3,
+            "5": 1,
+            "3": 2,
+            "9": 1,
+            "4": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 2
+        },
+        {
+          "id": 47,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 155,
+          "excluded_points": 192,
+          "span_s": 10.24357800000007,
+          "continuous_runs": 23,
+          "usable_fit_frames": 104,
+          "frame_interval_counts": {
+            "1": 132,
+            "13": 1,
+            "2": 7,
+            "8": 1,
+            "17": 1,
+            "5": 2,
+            "20": 1,
+            "6": 1,
+            "3": 4,
+            "4": 2,
+            "45": 1,
+            "22": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 4562,
+          "cls": "cyclist",
+          "source": "manual",
+          "observed_points": 1,
+          "excluded_points": 0,
+          "span_s": 0.0,
+          "continuous_runs": 1,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {},
+          "median_interval_s": null,
+          "manual_crossing_clicks": 2
+        },
+        {
+          "id": 1277,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 1,
+          "excluded_points": 0,
+          "span_s": 0.0,
+          "continuous_runs": 1,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {},
+          "median_interval_s": null,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 1280,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 10,
+          "excluded_points": 0,
+          "span_s": 0.6005999999999858,
+          "continuous_runs": 5,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "1": 5,
+            "2": 3,
+            "7": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2422,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 2,
+          "excluded_points": 0,
+          "span_s": 0.03336699999999837,
+          "continuous_runs": 1,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "1": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2426,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 6,
+          "excluded_points": 0,
+          "span_s": 0.6673330000003261,
+          "continuous_runs": 3,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "2": 1,
+            "1": 3,
+            "15": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2652,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 2,
+          "excluded_points": 0,
+          "span_s": 0.03336600000011458,
+          "continuous_runs": 1,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "1": 1
+          },
+          "median_interval_s": 0.03336600000011458,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2655,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 5,
+          "excluded_points": 0,
+          "span_s": 0.23356700000022101,
+          "continuous_runs": 3,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "2": 1,
+            "3": 1,
+            "1": 2
+          },
+          "median_interval_s": 0.05005000000005566,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2657,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 5,
+          "excluded_points": 0,
+          "span_s": 0.16683300000022427,
+          "continuous_runs": 2,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "1": 3,
+            "2": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2757,
+          "cls": "car",
+          "source": "repository",
+          "observed_points": 3,
+          "excluded_points": 0,
+          "span_s": 0.06673300000011295,
+          "continuous_runs": 1,
+          "usable_fit_frames": 0,
+          "frame_interval_counts": {
+            "1": 2
+          },
+          "median_interval_s": 0.033366500000056476,
+          "manual_crossing_clicks": 0
+        }
+      ],
+      "vehicle_sampling": "first eight paired vehicle tracks in saved track order, diagnostic only"
+    },
+    {
+      "job_id": "3b65fdaa22",
+      "name": "Pleasant Hill \u00b7 2019-11-12 01:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "fffb6c10e24bd4b25af4ad5dbd3ab43c68f2f9073b8256e091cf25d937085afa",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "3ee3c416cb",
+      "name": "Pleasant Hill \u00b7 2019-11-12 21:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "fa068d6b93eb59f209e463287241992ef21175f3c255e5ecc5a85d0060cf5d86",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "54b848d73d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 16:00:00 \u00b7 15 study cyclists",
+      "source_sha256": "a46c6956e4702f0287293847ea9be8d57b185f57a3d50d3b8befc10973401cca",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0,
+      "timestamp_source": "existing cached presentation timestamps; no cache writes",
+      "cache_identity_matches_video": true,
+      "cached_frame_count": 107873,
+      "reported_fps": 29.97,
+      "checked_anchor_frames": 0,
+      "fps_midpoint_mapping_mismatches": 0,
+      "sampled_tracks": [
+        {
+          "id": 1,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 158,
+          "excluded_points": 109,
+          "span_s": 7.006999999999998,
+          "continuous_runs": 22,
+          "usable_fit_frames": 109,
+          "frame_interval_counts": {
+            "1": 136,
+            "4": 3,
+            "2": 11,
+            "7": 1,
+            "6": 2,
+            "3": 2,
+            "5": 1,
+            "10": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 2,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 21,
+          "excluded_points": 59,
+          "span_s": 0.7007000000000119,
+          "continuous_runs": 2,
+          "usable_fit_frames": 15,
+          "frame_interval_counts": {
+            "1": 19,
+            "2": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 4,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 73,
+          "excluded_points": 59,
+          "span_s": 2.4691329999999994,
+          "continuous_runs": 2,
+          "usable_fit_frames": 67,
+          "frame_interval_counts": {
+            "1": 71,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 5,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 19,
+          "excluded_points": 0,
+          "span_s": 0.7340669999999818,
+          "continuous_runs": 4,
+          "usable_fit_frames": 11,
+          "frame_interval_counts": {
+            "1": 15,
+            "3": 1,
+            "2": 2
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 6,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 136,
+          "excluded_points": 109,
+          "span_s": 6.706699999999955,
+          "continuous_runs": 27,
+          "usable_fit_frames": 78,
+          "frame_interval_counts": {
+            "6": 3,
+            "1": 109,
+            "10": 2,
+            "2": 13,
+            "3": 7,
+            "7": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 13,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 67,
+          "excluded_points": 105,
+          "span_s": 4.137467000000015,
+          "continuous_runs": 17,
+          "usable_fit_frames": 32,
+          "frame_interval_counts": {
+            "1": 50,
+            "2": 5,
+            "6": 1,
+            "3": 4,
+            "7": 2,
+            "11": 1,
+            "8": 1,
+            "9": 1,
+            "4": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 14,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 15,
+          "excluded_points": 0,
+          "span_s": 0.9009000000000924,
+          "continuous_runs": 5,
+          "usable_fit_frames": 3,
+          "frame_interval_counts": {
+            "1": 10,
+            "3": 2,
+            "6": 1,
+            "5": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 16,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 143,
+          "excluded_points": 61,
+          "span_s": 5.4054000000001,
+          "continuous_runs": 7,
+          "usable_fit_frames": 128,
+          "frame_interval_counts": {
+            "1": 136,
+            "2": 2,
+            "6": 1,
+            "10": 1,
+            "3": 2
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 17,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 10,
+          "excluded_points": 0,
+          "span_s": 0.6339669999999842,
+          "continuous_runs": 2,
+          "usable_fit_frames": 6,
+          "frame_interval_counts": {
+            "11": 1,
+            "1": 8
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 19,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 140,
+          "excluded_points": 201,
+          "span_s": 9.476143999999977,
+          "continuous_runs": 33,
+          "usable_fit_frames": 75,
+          "frame_interval_counts": {
+            "1": 107,
+            "4": 4,
+            "8": 2,
+            "2": 12,
+            "5": 2,
+            "3": 5,
+            "6": 2,
+            "7": 2,
+            "28": 1,
+            "32": 1,
+            "10": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 20,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 148,
+          "excluded_points": 62,
+          "span_s": 5.004999999999882,
+          "continuous_runs": 4,
+          "usable_fit_frames": 136,
+          "frame_interval_counts": {
+            "1": 144,
+            "2": 3
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 21,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 185,
+          "excluded_points": 75,
+          "span_s": 6.873545000000149,
+          "continuous_runs": 11,
+          "usable_fit_frames": 156,
+          "frame_interval_counts": {
+            "1": 174,
+            "3": 5,
+            "4": 2,
+            "2": 2,
+            "5": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 22,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 14,
+          "excluded_points": 0,
+          "span_s": 0.7674340000000939,
+          "continuous_runs": 6,
+          "usable_fit_frames": 3,
+          "frame_interval_counts": {
+            "1": 8,
+            "3": 1,
+            "2": 2,
+            "4": 2
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 23,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 73,
+          "excluded_points": 66,
+          "span_s": 2.6359659999998257,
+          "continuous_runs": 7,
+          "usable_fit_frames": 54,
+          "frame_interval_counts": {
+            "1": 66,
+            "2": 5,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 24,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 109,
+          "excluded_points": 69,
+          "span_s": 4.104111000000103,
+          "continuous_runs": 6,
+          "usable_fit_frames": 98,
+          "frame_interval_counts": {
+            "2": 2,
+            "1": 103,
+            "5": 1,
+            "3": 1,
+            "8": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 26,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 118,
+          "excluded_points": 86,
+          "span_s": 5.20521100000019,
+          "continuous_runs": 23,
+          "usable_fit_frames": 62,
+          "frame_interval_counts": {
+            "7": 1,
+            "1": 95,
+            "2": 15,
+            "3": 3,
+            "4": 1,
+            "5": 1,
+            "6": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 27,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 53,
+          "excluded_points": 85,
+          "span_s": 4.371044000000211,
+          "continuous_runs": 15,
+          "usable_fit_frames": 25,
+          "frame_interval_counts": {
+            "1": 38,
+            "2": 7,
+            "17": 1,
+            "6": 1,
+            "4": 1,
+            "27": 1,
+            "5": 1,
+            "8": 1,
+            "12": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 28,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 75,
+          "excluded_points": 81,
+          "span_s": 3.2031999999999243,
+          "continuous_runs": 8,
+          "usable_fit_frames": 60,
+          "frame_interval_counts": {
+            "1": 67,
+            "2": 3,
+            "8": 1,
+            "3": 1,
+            "7": 1,
+            "5": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 29,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 230,
+          "excluded_points": 133,
+          "span_s": 10.377044000000069,
+          "continuous_runs": 33,
+          "usable_fit_frames": 156,
+          "frame_interval_counts": {
+            "7": 2,
+            "1": 197,
+            "2": 20,
+            "6": 2,
+            "21": 1,
+            "3": 6,
+            "9": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 31,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 98,
+          "excluded_points": 78,
+          "span_s": 3.870544999999993,
+          "continuous_runs": 10,
+          "usable_fit_frames": 75,
+          "frame_interval_counts": {
+            "1": 88,
+            "2": 7,
+            "11": 1,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 32,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 81,
+          "excluded_points": 63,
+          "span_s": 2.8028110000000197,
+          "continuous_runs": 3,
+          "usable_fit_frames": 76,
+          "frame_interval_counts": {
+            "1": 78,
+            "3": 2
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 34,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 85,
+          "excluded_points": 73,
+          "span_s": 3.3033000000000357,
+          "continuous_runs": 8,
+          "usable_fit_frames": 64,
+          "frame_interval_counts": {
+            "1": 77,
+            "2": 5,
+            "9": 1,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 35,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 58,
+          "excluded_points": 99,
+          "span_s": 3.336665999999923,
+          "continuous_runs": 10,
+          "usable_fit_frames": 33,
+          "frame_interval_counts": {
+            "1": 48,
+            "2": 7,
+            "7": 1,
+            "31": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 36,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 220,
+          "excluded_points": 136,
+          "span_s": 10.076743999999962,
+          "continuous_runs": 28,
+          "usable_fit_frames": 153,
+          "frame_interval_counts": {
+            "1": 192,
+            "2": 13,
+            "4": 4,
+            "3": 6,
+            "8": 1,
+            "9": 1,
+            "14": 1,
+            "19": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 37,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 42,
+          "excluded_points": 123,
+          "span_s": 3.8705439999998816,
+          "continuous_runs": 15,
+          "usable_fit_frames": 14,
+          "frame_interval_counts": {
+            "1": 27,
+            "5": 1,
+            "3": 2,
+            "2": 7,
+            "11": 2,
+            "4": 1,
+            "38": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 38,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 115,
+          "excluded_points": 126,
+          "span_s": 6.2729340000000775,
+          "continuous_runs": 30,
+          "usable_fit_frames": 53,
+          "frame_interval_counts": {
+            "1": 85,
+            "2": 14,
+            "3": 6,
+            "8": 1,
+            "4": 2,
+            "5": 3,
+            "9": 1,
+            "10": 1,
+            "7": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 39,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 155,
+          "excluded_points": 170,
+          "span_s": 9.075745000000097,
+          "continuous_runs": 35,
+          "usable_fit_frames": 78,
+          "frame_interval_counts": {
+            "1": 120,
+            "2": 22,
+            "4": 3,
+            "3": 3,
+            "6": 1,
+            "24": 1,
+            "40": 1,
+            "5": 2,
+            "7": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 40,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 85,
+          "excluded_points": 116,
+          "span_s": 5.605599999999868,
+          "continuous_runs": 24,
+          "usable_fit_frames": 33,
+          "frame_interval_counts": {
+            "1": 61,
+            "2": 7,
+            "10": 1,
+            "6": 3,
+            "4": 3,
+            "3": 6,
+            "15": 1,
+            "9": 1,
+            "11": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 41,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 43,
+          "excluded_points": 122,
+          "span_s": 6.67334400000027,
+          "continuous_runs": 13,
+          "usable_fit_frames": 21,
+          "frame_interval_counts": {
+            "2": 3,
+            "3": 3,
+            "14": 1,
+            "1": 30,
+            "4": 3,
+            "12": 1,
+            "117": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 42,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 59,
+          "excluded_points": 87,
+          "span_s": 3.0030000000001564,
+          "continuous_runs": 18,
+          "usable_fit_frames": 21,
+          "frame_interval_counts": {
+            "1": 41,
+            "2": 10,
+            "3": 5,
+            "7": 2
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 43,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 169,
+          "excluded_points": 209,
+          "span_s": 11.111111000000164,
+          "continuous_runs": 42,
+          "usable_fit_frames": 78,
+          "frame_interval_counts": {
+            "3": 5,
+            "1": 127,
+            "2": 21,
+            "11": 1,
+            "7": 2,
+            "9": 2,
+            "6": 2,
+            "4": 4,
+            "26": 1,
+            "14": 1,
+            "28": 1,
+            "10": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 44,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 40,
+          "excluded_points": 86,
+          "span_s": 2.3356669999998303,
+          "continuous_runs": 9,
+          "usable_fit_frames": 21,
+          "frame_interval_counts": {
+            "1": 31,
+            "5": 1,
+            "2": 3,
+            "3": 1,
+            "9": 1,
+            "4": 1,
+            "12": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 45,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 234,
+          "excluded_points": 86,
+          "span_s": 8.975644999999986,
+          "continuous_runs": 13,
+          "usable_fit_frames": 202,
+          "frame_interval_counts": {
+            "1": 221,
+            "2": 6,
+            "9": 1,
+            "4": 2,
+            "8": 2,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 46,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 23,
+          "excluded_points": 61,
+          "span_s": 1.1344670000003134,
+          "continuous_runs": 8,
+          "usable_fit_frames": 8,
+          "frame_interval_counts": {
+            "1": 15,
+            "4": 1,
+            "2": 5,
+            "5": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 47,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 93,
+          "excluded_points": 92,
+          "span_s": 4.3043109999998705,
+          "continuous_runs": 17,
+          "usable_fit_frames": 53,
+          "frame_interval_counts": {
+            "1": 76,
+            "3": 2,
+            "2": 13,
+            "21": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 49,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 100,
+          "excluded_points": 90,
+          "span_s": 4.704710999999861,
+          "continuous_runs": 16,
+          "usable_fit_frames": 64,
+          "frame_interval_counts": {
+            "1": 84,
+            "7": 1,
+            "2": 7,
+            "5": 2,
+            "4": 1,
+            "6": 1,
+            "3": 2,
+            "10": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 50,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 52,
+          "excluded_points": 63,
+          "span_s": 2.0020110000000386,
+          "continuous_runs": 7,
+          "usable_fit_frames": 35,
+          "frame_interval_counts": {
+            "1": 45,
+            "2": 4,
+            "4": 1,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 52,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 407,
+          "excluded_points": 219,
+          "span_s": 19.01902199999995,
+          "continuous_runs": 58,
+          "usable_fit_frames": 283,
+          "frame_interval_counts": {
+            "1": 349,
+            "2": 29,
+            "3": 8,
+            "7": 7,
+            "4": 7,
+            "27": 1,
+            "5": 3,
+            "8": 1,
+            "12": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 53,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 225,
+          "excluded_points": 281,
+          "span_s": 17.11712200000011,
+          "continuous_runs": 26,
+          "usable_fit_frames": 168,
+          "frame_interval_counts": {
+            "1": 199,
+            "2": 11,
+            "6": 3,
+            "13": 2,
+            "8": 1,
+            "88": 1,
+            "99": 1,
+            "5": 1,
+            "4": 2,
+            "19": 1,
+            "3": 1,
+            "18": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 54,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 8,
+          "excluded_points": 0,
+          "span_s": 0.26693399999976464,
+          "continuous_runs": 2,
+          "usable_fit_frames": 2,
+          "frame_interval_counts": {
+            "1": 6,
+            "2": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 55,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 12,
+          "excluded_points": 0,
+          "span_s": 0.5005000000001019,
+          "continuous_runs": 2,
+          "usable_fit_frames": 7,
+          "frame_interval_counts": {
+            "1": 10,
+            "5": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 56,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 187,
+          "excluded_points": 266,
+          "span_s": 13.580245000000104,
+          "continuous_runs": 39,
+          "usable_fit_frames": 104,
+          "frame_interval_counts": {
+            "3": 8,
+            "1": 148,
+            "2": 16,
+            "8": 3,
+            "4": 3,
+            "5": 2,
+            "56": 1,
+            "35": 1,
+            "26": 1,
+            "9": 1,
+            "14": 1,
+            "17": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 58,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 243,
+          "excluded_points": 203,
+          "span_s": 12.879545000000235,
+          "continuous_runs": 42,
+          "usable_fit_frames": 145,
+          "frame_interval_counts": {
+            "1": 201,
+            "2": 26,
+            "4": 5,
+            "10": 1,
+            "3": 2,
+            "5": 2,
+            "8": 1,
+            "52": 1,
+            "6": 2,
+            "15": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 59,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 198,
+          "excluded_points": 147,
+          "span_s": 9.44277800000009,
+          "continuous_runs": 20,
+          "usable_fit_frames": 144,
+          "frame_interval_counts": {
+            "1": 178,
+            "3": 4,
+            "2": 9,
+            "8": 1,
+            "10": 1,
+            "6": 1,
+            "33": 1,
+            "4": 1,
+            "14": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 60,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 78,
+          "excluded_points": 73,
+          "span_s": 3.470143999999891,
+          "continuous_runs": 13,
+          "usable_fit_frames": 52,
+          "frame_interval_counts": {
+            "1": 65,
+            "13": 1,
+            "2": 8,
+            "4": 1,
+            "3": 2
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 62,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 18,
+          "excluded_points": 0,
+          "span_s": 1.6349660000000767,
+          "continuous_runs": 9,
+          "usable_fit_frames": 3,
+          "frame_interval_counts": {
+            "1": 9,
+            "3": 3,
+            "4": 3,
+            "17": 1,
+            "2": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 63,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 179,
+          "excluded_points": 203,
+          "span_s": 12.145488999999998,
+          "continuous_runs": 33,
+          "usable_fit_frames": 104,
+          "frame_interval_counts": {
+            "1": 146,
+            "3": 6,
+            "14": 1,
+            "24": 1,
+            "2": 11,
+            "21": 1,
+            "16": 1,
+            "5": 3,
+            "6": 1,
+            "19": 1,
+            "7": 2,
+            "9": 2,
+            "27": 1,
+            "4": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 64,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 191,
+          "excluded_points": 315,
+          "span_s": 15.081744000000072,
+          "continuous_runs": 38,
+          "usable_fit_frames": 101,
+          "frame_interval_counts": {
+            "1": 153,
+            "4": 4,
+            "2": 13,
+            "3": 9,
+            "58": 1,
+            "7": 1,
+            "12": 1,
+            "54": 1,
+            "23": 1,
+            "5": 1,
+            "10": 1,
+            "14": 2,
+            "24": 1,
+            "9": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 65,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 196,
+          "excluded_points": 171,
+          "span_s": 10.276945000000069,
+          "continuous_runs": 25,
+          "usable_fit_frames": 132,
+          "frame_interval_counts": {
+            "1": 171,
+            "2": 14,
+            "10": 1,
+            "5": 1,
+            "6": 1,
+            "3": 3,
+            "4": 2,
+            "11": 1,
+            "60": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 66,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 102,
+          "excluded_points": 148,
+          "span_s": 6.606600000000071,
+          "continuous_runs": 30,
+          "usable_fit_frames": 43,
+          "frame_interval_counts": {
+            "1": 72,
+            "7": 2,
+            "2": 13,
+            "5": 2,
+            "3": 3,
+            "4": 3,
+            "13": 1,
+            "6": 2,
+            "12": 1,
+            "8": 1,
+            "10": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 67,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 21,
+          "excluded_points": 59,
+          "span_s": 1.1344669999998587,
+          "continuous_runs": 4,
+          "usable_fit_frames": 9,
+          "frame_interval_counts": {
+            "1": 17,
+            "8": 1,
+            "2": 1,
+            "7": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 69,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 369,
+          "excluded_points": 86,
+          "span_s": 14.314322000000175,
+          "continuous_runs": 18,
+          "usable_fit_frames": 322,
+          "frame_interval_counts": {
+            "1": 351,
+            "24": 1,
+            "5": 1,
+            "8": 1,
+            "3": 4,
+            "4": 1,
+            "2": 8,
+            "9": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 70,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 81,
+          "excluded_points": 59,
+          "span_s": 2.8695440000001327,
+          "continuous_runs": 3,
+          "usable_fit_frames": 74,
+          "frame_interval_counts": {
+            "5": 1,
+            "1": 78,
+            "3": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 71,
+          "cls": "cyclist",
+          "source": "repository",
+          "observed_points": 9,
+          "excluded_points": 0,
+          "span_s": 0.6006000000002132,
+          "continuous_runs": 5,
+          "usable_fit_frames": 1,
+          "frame_interval_counts": {
+            "1": 4,
+            "3": 3,
+            "5": 1
+          },
+          "median_interval_s": 0.06673350000005485,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 78,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 20,
+          "excluded_points": 0,
+          "span_s": 0.6339670000002116,
+          "continuous_runs": 1,
+          "usable_fit_frames": 17,
+          "frame_interval_counts": {
+            "1": 19
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        },
+        {
+          "id": 82,
+          "cls": "person",
+          "source": "repository",
+          "observed_points": 100,
+          "excluded_points": 61,
+          "span_s": 3.5034999999998035,
+          "continuous_runs": 5,
+          "usable_fit_frames": 87,
+          "frame_interval_counts": {
+            "1": 95,
+            "2": 3,
+            "4": 1
+          },
+          "median_interval_s": 0.03336699999999837,
+          "manual_crossing_clicks": 0
+        }
+      ],
+      "vehicle_sampling": "first eight paired vehicle tracks in saved track order, diagnostic only"
+    },
+    {
+      "job_id": "5688d75391",
+      "name": "Pleasant Hill \u00b7 2019-11-12 06:00:00 \u00b7 2 study cyclists",
+      "source_sha256": "990706af75c2e15a479a2f09bd7984701097f524e4e5dabaad77161a073d4dc7",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "5e5fd6466d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 07:00:00 \u00b7 6 study cyclists",
+      "source_sha256": "eba1ab0d0c97df4278b41d5216208a288ac4ac7f4a1759041035ad058bb50673",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "85aedb7b01",
+      "name": "Pleasant Hill \u00b7 2019-11-12 15:00:00 \u00b7 3 study cyclists",
+      "source_sha256": "5165fa438d88e1210847056988c07cb73a4976387fd64617f29e95ca86adada1",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "a5ae4ba78a",
+      "name": "Pleasant Hill \u00b7 2019-11-12 14:00:00 \u00b7 4 study cyclists",
+      "source_sha256": "aa148bc3428af18427889232cbcdc5a5943baa53c356f7aa58bbd0240fc0ac6d",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "d01631903d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 17:00:00 \u00b7 3 study cyclists",
+      "source_sha256": "e1a171ac49f5f4d7353789d6d7b94600f80bd0957180a3db09be083ee6c99d98",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "f3c566b1c6",
+      "name": "Pleasant Hill \u00b7 2019-11-12 10:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "06154dc706a7c8826ca50c2a804ad305dbba1114e22aed279ebff39ace2c9db1",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    },
+    {
+      "job_id": "fb2a07a08f",
+      "name": "Pleasant Hill \u00b7 2019-11-12 09:00:00 \u00b7 10 study cyclists",
+      "source_sha256": "f35783194804e58444c8ad9e15234a7878c996e35268489cd92957b52576e9ae",
+      "matches_Nov23_state_hash": true,
+      "saved_candidates": 0,
+      "saved_decisions": {},
+      "scope": null,
+      "merge_audits": 0,
+      "interaction_decision_audits": 0
+    }
+  ],
+  "synthetic_probes": {
+    "pet_masking": {
+      "combined": {
+        "status": "insufficient_data",
+        "value_s": null,
+        "interval_s": [
+          -0.1,
+          0.1
+        ],
+        "frame": 2,
+        "time_s": 0.2,
+        "cell": [
+          1,
+          1
+        ],
+        "simultaneous_occupancy": false,
+        "reason": "Entry/exit sampling intervals overlap; occupancy ordering is uncertain."
+      },
+      "supported_other_episode": {
+        "status": "calculated",
+        "value_s": 0.39999999999999997,
+        "interval_s": [
+          0.29999999999999993,
+          0.5
+        ],
+        "frame": 10,
+        "time_s": 1.0,
+        "cell": [
+          2,
+          2
+        ],
+        "simultaneous_occupancy": false,
+        "reason": "Approximate shared-cell occupancy timing; interval includes frame sampling, not geometry error."
+      }
+    },
+    "coarse_cell_overlap_without_rectangle_overlap": {
+      "status": "calculated",
+      "value_s": 0.0,
+      "interval_s": [
+        0.0,
+        0.0
+      ],
+      "frame": 0,
+      "time_s": 0.0,
+      "cell": [
+        0,
+        0
+      ],
+      "simultaneous_occupancy": true,
+      "reason": "Approximate shared-cell occupancy timing; interval includes frame sampling, not geometry error."
+    },
+    "parallel_expected": {
+      "ttc": "no_predicted_collision",
+      "pet": "no_shared_occupancy"
+    },
+    "mixed_merge_point_sources": [
+      "manual_keyframe",
+      null
+    ],
+    "notes": "Per-row manual tag survives merge; detector observations lack an explicit origin tag. No production merge was performed.",
+    "mixed_merge_point_sources_note": "Manual origin survives in point_source; absent detector origin tags are a provenance completeness issue, not lost manual annotations."
+  },
+  "historical_results_reference": "reports/interaction_review/20261123_scope/summary.json",
+  "caution": "Saved candidate fields are not a fresh analysis run; current review decisions may differ from the frozen report. Historical manual examples are assisted, not independently validated ground truth.",
+  "protected_sources_and_14_states_unchanged": true,
+  "local_package_versions": {
+    "supervision": "0.25.0",
+    "ultralytics": "8.4.215",
+    "numpy": "2.5.5",
+    "opencv-python": "4.11.0.86"
+  },
+  "remote_package_versions": "Not verified; local versions do not prove the producing HiPerGator environment",
+  "saved_candidate_count_note": "Only one audited state persists current pixel candidates. Other disk states have older/empty analysis; this does not imply no eligible interactions. The 373 figure remains the frozen Nov23 derived report, not a new 14-video calculation.",
+  "visual_diagnostic": {
+    "job_id": "16f2efafd3",
+    "requested_frame": 72385,
+    "requested_pts_s": 2415.248578,
+    "method": "ffmpeg fast seek by cached PTS; raw video frame extracted, no drawn boxes or edits",
+    "review_type": "assistant visual inspection, not independent human ground truth",
+    "image": "pleasant_hill_anchor_72385.png",
+    "cyclist_12_box": [
+      406.8,
+      257.55,
+      496.0,
+      314.65
+    ],
+    "car_2758_box": [
+      405.9237976074219,
+      254.30096435546875,
+      497.27117919921875,
+      315.5947265625
+    ],
+    "finding": "Both saved boxes cover the central cyclist in the inspected frame; a visibly separate road car is elsewhere. Strong evidence of cross-stream duplicate/class-confused proposal, requiring human confirmation."
+  }
+}

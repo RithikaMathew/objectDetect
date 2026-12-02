@@ -1,0 +1,14 @@
+{
+  "ready_job_count": 41,
+  "changed_ready_states": [],
+  "batch_jobs": 140,
+  "receipt_mismatches": [],
+  "tests": "321 passed full suite; focused 19 passed after final guards",
+  "frontend_build": "passed",
+  "browser_pin_release": "passed (mocked writes)",
+  "live_range": "206, bytes 0-1023, existing clip",
+  "hpg_connection": "reconnected; actual uncached download and checksum verified",
+  "existing_files_deleted": false,
+  "remote_transfer_evidence": "remote_download_verification.json",
+  "api_pid": 92238
+}

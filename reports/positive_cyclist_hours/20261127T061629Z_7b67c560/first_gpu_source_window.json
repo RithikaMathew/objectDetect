@@ -1,0 +1,13 @@
+{
+  "window": {
+    "start_s": 900.0,
+    "end_s": 1800.0
+  },
+  "selected_start_s": 900.0,
+  "selected_end_s": 1800.0,
+  "truncated_end_s": 0.0,
+  "source_sha256": "a9b1da6e3a2ef2dc7ddf5b53a0d4e20ea281fa64fe23a88bfec32720872c75d9",
+  "source_duration_s": 3598.598589,
+  "clip_duration_s": 899.9991,
+  "clip_sha256": "bc51079b3210c20e7101820830f64cdafa0d2f5dc0fe4322b6eb6a8ea9cebd0e"
+}

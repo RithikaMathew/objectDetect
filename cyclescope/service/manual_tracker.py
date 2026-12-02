@@ -3,7 +3,8 @@ import cv2
 import numpy as np
 
 
-def follow(path,frame,box,fps,seconds):
+def follow(path,frame,box,fps,seconds,direction=1):
+    if direction not in (-1,1):raise ValueError("Direction must be -1 or 1")
     cap=cv2.VideoCapture(str(path));results=[];reason='Requested interval finished'
     try:
         cap.set(cv2.CAP_PROP_POS_FRAMES,frame);ok,image=cap.read()
@@ -17,6 +18,9 @@ def follow(path,frame,box,fps,seconds):
         points=features(gray,box)
         for step in range(1,int(fps*seconds)+1):
             if points is None or len(points)<6:reason='Not enough visible object detail; add another box';break
+            if direction==-1:
+                if frame-step<0:reason="Start of video";break
+                cap.set(cv2.CAP_PROP_POS_FRAMES,frame-step)
             ok,image=cap.read()
             if not ok:reason='End of video';break
             nxt=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY)
@@ -36,17 +40,17 @@ def follow(path,frame,box,fps,seconds):
             proposal=np.r_[warped.min(axis=0),warped.max(axis=0)]
             proposal[[0,2]]=np.clip(proposal[[0,2]],0,width);proposal[[1,3]]=np.clip(proposal[[1,3]],0,height)
             if min(proposal[2:]-proposal[:2])<4:reason='Object left the image';break
-            results.append([frame+step,*np.round(proposal,2).tolist()]);box=proposal;gray=nxt
+            results.append([frame+direction*step,*np.round(proposal,2).tolist()]);box=proposal;gray=nxt
             points=b[inliers.ravel()==1].reshape(-1,1,2)
             if step%5==0 or len(points)<20:points=features(gray,box)
         return results,reason
     finally:cap.release()
 
 
-def apply(track,path,meta,seconds):
-    if track['source']!='manual':raise ValueError('Assisted tracking starts from a manually added object')
+def apply(track,path,meta,seconds,start_frame=None):
+    if track['source'] not in ('manual','merged'):raise ValueError('Add a manual correction before assisted tracking')
     if not track.get('keys'):raise ValueError('Add a starting box first')
-    start=max(int(f)for f in track['keys']);box=track['keys'][str(start)]
+    start=max(int(f)for f in track['keys']) if start_frame is None else int(start_frame);box=track['keys'][str(start)]
     boxes,reason=follow(path,start,box,meta['fps'],seconds)
     if not boxes:raise ValueError(reason)
     existing={b[0]:b for b in track.get('tracking_boxes',[]) if b[0]<start}
@@ -59,6 +63,22 @@ def apply(track,path,meta,seconds):
 
 def update_display(track,fps):
     from .repository import boxes_from_keys
+    if track['source']=='merged':
+        track.setdefault('correction_base_boxes',[list(b) for b in track['boxes']])
     boxes={b[0]:b for b in track.get('tracking_boxes',[])}
     boxes.update({b[0]:b for b in boxes_from_keys(track['keys'],fps)})
+    if track['source']=='merged':
+        track['manual_display_frames']=sorted(f for f in boxes if str(f) not in track['keys'])
+        # A correction must not fall back to stale coasted predictions afterward.
+        first=min(map(int,track['keys']))
+        predicted={int(r['frame'])-1 for r in track.get('observations',[])
+                   if any(str(r.get(k,0)).lower() in ('1','true','yes') for k in ('coasted','predicted','interpolated'))}
+        track['superseded_prediction_frames']=sorted(f for f in predicted if f>=first)
+        base={b[0]:b for b in track['correction_base_boxes'] if not (b[0]>=first and b[0] in predicted)}
+        base.update(boxes);boxes=base
+        from .gate_speed import observed
+        corrections=observed(dict(source='manual',keys=track['keys']))
+        rows={int(r['frame']):r for r in track.get('observations',[])}
+        rows.update({int(r['frame']):r for r in corrections})
+        track['observations']=sorted(rows.values(),key=lambda r:int(r['frame']))
     track['boxes']=sorted(boxes.values(),key=lambda b:b[0])

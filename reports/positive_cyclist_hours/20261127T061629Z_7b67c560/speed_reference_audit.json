@@ -1,0 +1,43 @@
+{
+  "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+  "sites": [
+    {
+      "site": "Daniels Path",
+      "study_bicycles": 11,
+      "reference_street": "Daniels",
+      "reference_facility": "Path",
+      "speed_records": 11,
+      "distance_candidates_feet": [
+        27.0
+      ],
+      "source_mean_mph": 11.953307860934816,
+      "limitations": "Aggregate reference samples; not individually linked to the counted riders. Timing lines must be marked for each unchanged camera view; conflicting distances must be resolved before assigning a gate scale."
+    },
+    {
+      "site": "Winter Park Rd Speed",
+      "study_bicycles": 11,
+      "reference_street": "Winter Park",
+      "reference_facility": "Travel Lane",
+      "speed_records": 13,
+      "distance_candidates_feet": [
+        32.0,
+        67.0
+      ],
+      "source_mean_mph": 16.084227871840472,
+      "limitations": "Aggregate reference samples; not individually linked to the counted riders. Timing lines must be marked for each unchanged camera view; conflicting distances must be resolved before assigning a gate scale."
+    },
+    {
+      "site": "Baxter",
+      "study_bicycles": 35,
+      "reference_street": "Baxter",
+      "reference_facility": "Travel Lane",
+      "speed_records": 14,
+      "distance_candidates_feet": [
+        25.0,
+        48.0
+      ],
+      "source_mean_mph": 16.77228266390154,
+      "limitations": "Aggregate reference samples; not individually linked to the counted riders. Timing lines must be marked for each unchanged camera view; conflicting distances must be resolved before assigning a gate scale."
+    }
+  ]
+}

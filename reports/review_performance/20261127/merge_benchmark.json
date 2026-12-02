@@ -1,0 +1,11 @@
+{
+  "job": "16f2efafd3",
+  "source_id": 8,
+  "target_id": 10,
+  "original_state_bytes": 65989689,
+  "compact_response_bytes": 93577,
+  "merge_s": 0.004596167244017124,
+  "targeted_analysis_s": 0.09128300007432699,
+  "interaction_analysis_deferred": true,
+  "original_state_unchanged": true
+}

@@ -1,0 +1,179 @@
+{
+  "intervals": [
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T12:15:00",
+      "interval_end": "2019-10-16T12:30:00",
+      "study_bicycles": 2,
+      "reason": "Requested interval starts after the source video ends",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.037.mp4",
+      "source_duration_s": 463.296622,
+      "workbook_row": 152
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T12:30:00",
+      "interval_end": "2019-10-16T12:45:00",
+      "study_bicycles": 2,
+      "reason": "Requested interval starts after the source video ends",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.037.mp4",
+      "source_duration_s": 463.296622,
+      "workbook_row": 153
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T12:45:00",
+      "interval_end": "2019-10-16T13:00:00",
+      "study_bicycles": 1,
+      "reason": "Requested interval starts after the source video ends",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000/Standard_SCU8OG_2019-10-15_0000.037.mp4",
+      "source_duration_s": 463.296622,
+      "workbook_row": 154
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T13:15:00",
+      "interval_end": "2019-10-16T13:30:00",
+      "study_bicycles": 2,
+      "reason": "No unique matching source video",
+      "workbook_row": 156
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T14:30:00",
+      "interval_end": "2019-10-16T14:45:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 161
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T14:45:00",
+      "interval_end": "2019-10-16T15:00:00",
+      "study_bicycles": 2,
+      "reason": "No unique matching source video",
+      "workbook_row": 162
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T15:15:00",
+      "interval_end": "2019-10-16T15:30:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 164
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T15:45:00",
+      "interval_end": "2019-10-16T16:00:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 166
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T16:00:00",
+      "interval_end": "2019-10-16T16:15:00",
+      "study_bicycles": 3,
+      "reason": "No unique matching source video",
+      "workbook_row": 167
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T16:15:00",
+      "interval_end": "2019-10-16T16:30:00",
+      "study_bicycles": 2,
+      "reason": "No unique matching source video",
+      "workbook_row": 168
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T16:45:00",
+      "interval_end": "2019-10-16T17:00:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 170
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T17:30:00",
+      "interval_end": "2019-10-16T17:45:00",
+      "study_bicycles": 2,
+      "reason": "No unique matching source video",
+      "workbook_row": 173
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T17:45:00",
+      "interval_end": "2019-10-16T18:00:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 174
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T19:00:00",
+      "interval_end": "2019-10-16T19:15:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 179
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T19:30:00",
+      "interval_end": "2019-10-16T19:45:00",
+      "study_bicycles": 2,
+      "reason": "No unique matching source video",
+      "workbook_row": 181
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T20:00:00",
+      "interval_end": "2019-10-16T20:15:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 183
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T20:45:00",
+      "interval_end": "2019-10-16T21:00:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 186
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T21:00:00",
+      "interval_end": "2019-10-16T21:15:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 187
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T22:15:00",
+      "interval_end": "2019-10-16T22:30:00",
+      "study_bicycles": 3,
+      "reason": "No unique matching source video",
+      "workbook_row": 192
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T22:30:00",
+      "interval_end": "2019-10-16T22:45:00",
+      "study_bicycles": 2,
+      "reason": "No unique matching source video",
+      "workbook_row": 193
+    },
+    {
+      "site": "West Orange Path",
+      "interval_start": "2019-10-16T23:00:00",
+      "interval_end": "2019-10-16T23:15:00",
+      "study_bicycles": 1,
+      "reason": "No unique matching source video",
+      "workbook_row": 195
+    }
+  ],
+  "policy": "No missing counts redistributed or invented."
+}

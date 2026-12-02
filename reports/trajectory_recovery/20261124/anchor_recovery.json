@@ -1,0 +1,176 @@
+{
+  "source_state_sha256": "47f3d4c487a44cac7f51e775ccf2540f294144600cb6f5464edf5db29232f105",
+  "tracks": {
+    "11": {
+      "clipped_anchors": [],
+      "method": "existing LK + forward/backward feature consistency + RANSAC, independently seeded at both manual anchors",
+      "screening_iou": 0.5,
+      "measurement_eligible": false,
+      "spans": [
+        {
+          "first": 113,
+          "last": 121,
+          "forward_frames": 4,
+          "backward_frames": 0,
+          "forward_stop": "Tracking became uncertain; add another box",
+          "backward_stop": "Tracking became uncertain; add another box",
+          "agreement_iou": {},
+          "screened_frames": 0
+        },
+        {
+          "first": 121,
+          "last": 130,
+          "forward_frames": 2,
+          "backward_frames": 0,
+          "forward_stop": "Tracking became uncertain; add another box",
+          "backward_stop": "Tracking became uncertain; add another box",
+          "agreement_iou": {},
+          "screened_frames": 0
+        }
+      ],
+      "boxes": [],
+      "usable_original_points": 46,
+      "experimental_velocity_fits": 33
+    },
+    "14": {
+      "clipped_anchors": [
+        {
+          "frame": 130,
+          "original": [
+            1723.9,
+            879.7,
+            2432.8,
+            1285.3
+          ],
+          "tracking_only_clipped": [
+            1723.9,
+            879.7,
+            2396.0,
+            1285.3
+          ]
+        }
+      ],
+      "method": "existing LK + forward/backward feature consistency + RANSAC, independently seeded at both manual anchors",
+      "screening_iou": 0.5,
+      "measurement_eligible": false,
+      "spans": [
+        {
+          "first": 130,
+          "last": 134,
+          "forward_frames": 1,
+          "backward_frames": 2,
+          "forward_stop": "Tracking became uncertain; add another box",
+          "backward_stop": "Tracking became uncertain; add another box",
+          "agreement_iou": {},
+          "screened_frames": 0
+        },
+        {
+          "first": 134,
+          "last": 143,
+          "forward_frames": 1,
+          "backward_frames": 2,
+          "forward_stop": "Tracking became uncertain; add another box",
+          "backward_stop": "Tracking became uncertain; add another box",
+          "agreement_iou": {},
+          "screened_frames": 0
+        },
+        {
+          "first": 143,
+          "last": 149,
+          "forward_frames": 1,
+          "backward_frames": 2,
+          "forward_stop": "Tracking became uncertain; add another box",
+          "backward_stop": "Tracking became uncertain; add another box",
+          "agreement_iou": {},
+          "screened_frames": 0
+        },
+        {
+          "first": 149,
+          "last": 161,
+          "forward_frames": 0,
+          "backward_frames": 12,
+          "forward_stop": "Tracking became uncertain; add another box",
+          "backward_stop": "Requested interval finished",
+          "agreement_iou": {},
+          "screened_frames": 0
+        }
+      ],
+      "boxes": [],
+      "usable_original_points": 5,
+      "experimental_velocity_fits": 0
+    }
+  },
+  "original_metrics": [
+    {
+      "status": "insufficient_data",
+      "value_s": null,
+      "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds.",
+      "eligible_samples": 0,
+      "sampling_gap_max_s": 0.04999999999999982,
+      "discontinuous_runs": [
+        5,
+        5
+      ],
+      "eligibility": {
+        "eligible": false,
+        "code": "insufficient_velocity_fits",
+        "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds."
+      }
+    },
+    {
+      "status": "insufficient_data",
+      "value_s": null,
+      "reason": "Shared-cell entry/exit is truncated or hidden by missing observations.",
+      "shared_cells": true,
+      "eligibility": {
+        "eligible": true,
+        "code": "shared_occupancy_within_window",
+        "cell": [
+          54,
+          56
+        ],
+        "frame": 143,
+        "time_s": 4.325,
+        "separation_s": 0.4333330000000002,
+        "reason": "Observed footprints occupy shared in-zone pixel cells within the existing 10-second window; entry/exit completeness is assessed separately."
+      }
+    }
+  ],
+  "experimental_only_metrics": [
+    {
+      "status": "insufficient_data",
+      "value_s": null,
+      "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds.",
+      "eligible_samples": 0,
+      "sampling_gap_max_s": 0.04999999999999982,
+      "discontinuous_runs": [
+        5,
+        5
+      ],
+      "eligibility": {
+        "eligible": false,
+        "code": "insufficient_velocity_fits",
+        "reason": "Observed time ranges overlap, but there are no simultaneous usable velocity fits. Fits require real continuous observations spanning 0.10 seconds."
+      }
+    },
+    {
+      "status": "insufficient_data",
+      "value_s": null,
+      "reason": "Shared-cell entry/exit is truncated or hidden by missing observations.",
+      "shared_cells": true,
+      "eligibility": {
+        "eligible": true,
+        "code": "shared_occupancy_within_window",
+        "cell": [
+          54,
+          56
+        ],
+        "frame": 143,
+        "time_s": 4.325,
+        "separation_s": 0.4333330000000002,
+        "reason": "Observed footprints occupy shared in-zone pixel cells within the existing 10-second window; entry/exit completeness is assessed separately."
+      }
+    }
+  ],
+  "warning": "Two-direction agreement is not ground truth. Reconstructions are not promoted to observed evidence. Screening does not validate metric reliability."
+}

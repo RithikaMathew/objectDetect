@@ -45,7 +45,7 @@ def test_mixed_merge_preserves_real_observations_kept_overlap_and_undo():
         review.merge(s,source['id'],target['id']);merged=s['tracks'][1]
         assert merged['source']=='merged'
         rows=gate_speed.observed(merged);assert len(rows)==3
-        assert next(r for r in rows if int(r['frame'])==2)['foot_x']==(5 if target['source']=='repository' else 1)
+        assert next(r for r in rows if int(r['frame'])==2)['foot_x']==1
         review.undo(s,s['track_merge_history'][0]['id']);assert s['tracks']==before
 
 

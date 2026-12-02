@@ -17,6 +17,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
+from . import video_cache
+from . import interaction_settings
 from . import repository, media, hipergator, execution, independent, review, library, gate_speed, timing_setup, manual_tracker, quality, help as project_help
 
 DATA = Path(os.getenv("DATA_DIR", str(Path(__file__).resolve().parents[1] / "data/jobs")))
@@ -35,6 +37,8 @@ def enqueue(jid):
     return future
 
 app = FastAPI(title="CycleScope")
+from .access import install as install_access
+install_access(app)
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173").split(","),
                    allow_methods=["*"], allow_headers=["*"])
 
@@ -57,7 +61,8 @@ def load(jid: str) -> dict:
     for track in state.get('tracks',[]):
         if 'speed_contacts' in track:
             track['speed_contacts']={k:v for k,v in track['speed_contacts'].items() if k in ('0_crossing','1_crossing')}
-    return state
+    from . import camera_regions
+    return camera_regions.apply(repository.ROOT,state)
 
 
 def save(jid: str, state: dict):
@@ -71,10 +76,13 @@ def save(jid: str, state: dict):
         library.remember(p,state)
 
 
-def refresh(jid: str, state: dict) -> dict:
+def refresh(jid: str, state: dict, invalidate_review=True) -> dict:
     """Recompute speeds + near misses from the (possibly corrected) tracks, then persist."""
-    state.pop("review_completion",None)
+    if invalidate_review:state.pop("review_completion",None)
+    state["review_revision"]=uuid.uuid4().hex
+    state["edit_version"]=int(state.get("edit_version",0))+1
     state["analysis"] = repository.analyze(state)
+    state.pop("analysis_pending_interactions",None)
     save(jid, state)
     # Inherited camera lines belong in every review response, without pinning them on disk.
     return {**state, "timing_gate": gate_speed.config(repository.ROOT,state)}
@@ -135,7 +143,7 @@ def _process(jid: str):
             meta, tracks = pipeline.run(str(out if clipped else raw), progress, clip_clock, **({'raw_capture':True} if s.get('research_raw_capture') else {}))
         execution.checkpoint()
         if remote_source:
-            info=media.probe(out);end=info['duration_s']
+            info=s.get('source_media') or media.probe(out);end=info['duration_s']
             s.update(source_media=info,clip_start_s=0,clip_end_s=end)
         meta.update(source_offset_s=start, selected_duration_s=end-start, source_duration_s=info['duration_s'],
                     clip_camera_clock=clip_clock, clock_source=s.get('session_start_source','reviewer_supplied') if clip_clock else 'unknown')
@@ -189,6 +197,12 @@ class TrackPatch(BaseModel):
 
 
 
+class BulkTracks(BaseModel):
+    track_ids: list[int] = Field(min_length=1, max_length=10000)
+    action: Literal['delete','set_class']
+    cls: Optional[Literal['cyclist','person','car','truck','bus','motorcycle']] = None
+
+
 class Regions(BaseModel):
     regions: list[dict]
 
@@ -198,8 +212,17 @@ class SpeedOverride(BaseModel):
     reason: str = ""
 
 
+class InteractionSettings(BaseModel):
+    pair_types: list[Literal['cyclist_vehicle','person_vehicle','cyclist_cyclist','cyclist_person']] = Field(min_length=1,max_length=4)
+    conflict_polygon_px: Optional[list[list[float]]] = None
+
+
 class EventDecision(BaseModel):
     status: Literal["auto", "confirmed", "rejected"]
+
+
+class BulkEventDecision(EventDecision):
+    event_keys: list[str] = Field(min_length=1,max_length=2000)
 
 
 class HelpQuestion(BaseModel):
@@ -239,16 +262,33 @@ def config():
 @app.on_event("startup")
 def resume_remote_jobs():
     shutdown.clear()
+    pending=[]
     for directory in DATA.iterdir():
         if (directory/'state.json').exists():
             state=library.read(directory/'state.json')
             if state.get('processing_target')=='hipergator' and state.get('status') in ('queued','processing'):
-                enqueue(directory.name)
+                pending.append((directory,state))
+    # Collect older completed GPU results before waiting on later dependent jobs.
+    for directory,state in sorted(pending,key=lambda item:int(item[1].get('remote',{}).get('job_id') or 0)):
+        enqueue(directory.name)
 
 
 @app.on_event("shutdown")
 def pause_remote_polling():
     shutdown.set()
+    # Leave queued state/Slurm receipts intact; do not drain 140 jobs during shutdown.
+    with execution.registry_lock:
+        for control in execution.controls.values():
+            if control.future: control.future.cancel()
+
+
+@app.get('/api/runtime-status')
+def runtime_status():
+    import socket
+    try:
+        with socket.create_connection(('127.0.0.1',8765),timeout=.3):shared=True
+    except OSError:shared=False
+    return dict(website_active=True,public_sharing_active=shared)
 
 
 @app.get('/api/hipergator/status')
@@ -268,6 +308,18 @@ def cancel_remote(jid: str):
         hipergator.ssh(remote['config'],'scancel '+str(remote['job_id']))
     except Exception as exc:raise HTTPException(502,str(exc))
     return {'message':'Cancellation requested. Slurm status will update shortly.'}
+
+
+@app.get('/api/current-speed-comparison')
+def current_speed_comparison(location: str):
+    from . import current_speed_comparison as current
+    return current.collect(repository.ROOT,DATA,location)
+
+
+@app.get('/api/location-review-results')
+def location_review_results(location: str):
+    from . import location_results
+    return location_results.collect(repository.ROOT,DATA,location)
 
 
 @app.get("/api/dashboard")
@@ -310,6 +362,11 @@ def reprocess(jid: str, bg: BackgroundTasks):
         s = load(jid)
         if s['status'] in ('queued', 'processing', 'cancelling'):
             raise HTTPException(409, 'Video is already processing')
+        if s.get('research_purpose')=='positive_cyclist_quarter':
+            from tools.queue_positive_cyclist_quarters import eligibility
+            try:allowed=eligibility(s.get('camera_view_name'))
+            except (OSError,ValueError,KeyError):raise HTTPException(422,'Cannot verify yellow lines and a unique reference distance; no GPU job submitted')
+            if not allowed['eligible']:raise HTTPException(422,'Not submitted: '+allowed['reason'])
         if any(t.get('reviewed') or t.get('source') == 'manual' for t in s['tracks']):
             raise HTTPException(409, 'This video has review edits. Upload a new copy to preserve those edits.')
         # Retain an audit snapshot; analysis is never silently carried across models.
@@ -321,6 +378,36 @@ def reprocess(jid: str, bg: BackgroundTasks):
         save(jid, s)
     bg.add_task(enqueue, jid)
     return s
+
+
+@app.post('/api/jobs/{jid}/resume-result-import')
+def resume_result_import(jid: str, bg: BackgroundTasks):
+    # This endpoint cannot submit a fresh Slurm job or reset review data.
+    with lock:
+        state=load(jid)
+        if state.get('status')=='ready':return {'id':jid,'status':'ready'}
+        if state.get('status') in ('queued','processing','cancelling'):raise HTTPException(409,'Result collection is already active')
+        remote=state.get('remote',{})
+        if state.get('processing_target')!='hipergator' or not remote.get('prepared') or not remote.get('job_id') or not remote.get('directory'):
+            raise HTTPException(409,'No existing submitted GPU job to import')
+        if remote.get('phase') in ('failed','cancelled','timeout','out_of_memory','node_fail','boot_fail','deadline','preempted','revoked'):
+            raise HTTPException(409,'This GPU job did not complete; result-only recovery is unavailable')
+        if any(t.get('reviewed') or t.get('source')=='manual' or t.get('keys') for t in state.get('tracks',[])) or state.get('speed_audit') or state.get('review_audit') or state.get('interaction_decision_audit') or state.get('track_merge_history') or state.get('speed_contact_audit'):
+            raise HTTPException(409,'Review edits exist; preserved without reimporting original tracks')
+        revision=state.get('review_revision');receipt=remote['job_id']
+    try:status=hipergator.scheduler_state(remote.get('config') or hipergator.settings(),receipt)
+    except Exception as exc:raise HTTPException(503,'Reconnect HiPerGator to collect results. '+str(exc))
+    if status!='COMPLETED':raise HTTPException(409,'Existing GPU job state is '+status+'; not importing')
+    with lock:
+        latest=load(jid)
+        if latest.get('status')!=state.get('status') or latest.get('review_revision')!=revision:raise HTTPException(409,'Video changed; retry after refreshing')
+        (jdir(jid)/('before_import_resume_'+uuid.uuid4().hex+'.json')).write_text(json.dumps(latest))
+        latest.setdefault('result_import_audit',[]).append({'saved':datetime.now(timezone.utc).isoformat(),'slurm_job_id':receipt,'previous_status':latest['status'],'previous_error':latest.get('error'),'scheduler_state':'COMPLETED'})
+        latest.update(status='queued',progress=0)
+        latest.pop('error',None)
+        save(jid,latest)
+    bg.add_task(enqueue,jid)
+    return {'id':jid,'status':'queued','slurm_job_id':receipt,'result_import_only':True}
 
 
 @app.post("/api/jobs")
@@ -355,12 +442,27 @@ def create_job(bg: BackgroundTasks, file: UploadFile = File(...), session_start:
 
 
 @app.get("/api/jobs/{jid}")
-def get_job(jid: str):
+def get_job(jid: str, compact: bool = False):
     s = load(jid)
+    if compact:
+        from .review_payload import payload
+        return payload(s,gate_speed.config(repository.ROOT,s))
     if s.get('status') == 'ready' and not s.get('research_label_only'):
         s['analysis'] = repository.analyze(s)
+        s['analysis']['interactions_pending']=False
         s['timing_gate'] = gate_speed.config(repository.ROOT,s)
     return s
+
+
+@app.get('/api/jobs/{jid}/review-geometry')
+def review_geometry(jid: str, classes: str = 'car,truck,bus,motorcycle'):
+    from .review_payload import payload
+    selected=set(classes.split(','))
+    if not selected <= {'cyclist','person','car','truck','bus','motorcycle'}:raise HTTPException(422,'Unknown object class')
+    state=load(jid)
+    subset={**state,'tracks':[t for t in state['tracks'] if t.get('cls') in selected]}
+    projected=payload(subset,None,selected)
+    return {k:projected.get(k) for k in ('id','review_revision','edit_version','tracks','analysis','review_payload_version')}
 
 
 
@@ -370,21 +472,76 @@ class VideoReview(BaseModel):
 
 
 @app.put('/api/jobs/{jid}/review-completion')
-def complete_review(jid: str, body: VideoReview):
+def complete_review(jid: str, body: VideoReview, compact: bool=False):
     with lock:
         s=load(jid)
         if s.get('status')!='ready':raise HTTPException(409,'Wait until processing finishes')
         if body.complete:
             s['review_completion']={'saved':datetime.now(timezone.utc).isoformat(),'method':'owner_finished_video_review','classes':body.classes}
         else:s.pop('review_completion',None)
+        # Completion is a review marker, not a change to scientific inputs.
+        s['review_revision']=uuid.uuid4().hex
+        s['edit_version']=int(s.get('edit_version',0))+1
         save(jid,s)
-        s['analysis']=repository.analyze(s)
-        s['timing_gate']=gate_speed.config(repository.ROOT,s)
+        if compact:
+            return dict(id=s['id'],compact_edit=True,review_completion=s.get('review_completion'),
+                        review_revision=s['review_revision'],edit_version=s['edit_version'])
         return s
+
+@app.get('/api/jobs/{jid}/interaction-analysis')
+def fresh_interaction_analysis(jid: str):
+    # Snapshot under the write lock; expensive computation never holds that lock.
+    with lock:
+        state=load(jid)
+        revision=state.get('review_revision')
+    analysis=repository.analyze(state)
+    analysis['interactions_pending']=False
+    with lock:
+        latest=load(jid)
+        if latest.get('review_revision')==revision:
+            latest['analysis']=analysis
+            latest.pop('analysis_pending_interactions',None)
+            save(jid,latest)
+    return dict(id=jid,analysis=analysis,review_revision=revision)
+
+
+@app.get('/api/jobs/{jid}/interaction-frame-times')
+def interaction_frame_times(jid: str):
+    from . import pixel_interactions
+    state=load(jid)
+    import math
+    try:times=[float(t) for t in pixel_interactions.frame_times(repository.ROOT,state)]
+    except (ValueError,TypeError):times=[]
+    if any(not math.isfinite(t) for t in times) or any(b<=a for a,b in zip(times,times[1:])):times=[]
+    return {'times':times}
+
+
+@app.get('/api/reference-videos/colonial-1708/clean')
+def colonial_clean_video():
+    path=repository.ROOT/'reports/near_miss/inputs/colonial_1708_pedestrian_car.mp4'
+    if not path.is_file():raise HTTPException(404,'Clean reference clip is not installed')
+    return FileResponse(path,media_type='video/mp4',filename='colonial_1708_pedestrian_car_clean.mp4')
+
 
 @app.get("/api/jobs/{jid}/video")
 def get_video(jid: str):
-    return FileResponse(jdir(jid) / "video.mp4", media_type="video/mp4")  # Starlette serves Range requests
+    try:
+        directory=jdir(jid)
+        path=video_cache.ensure(directory, {} if (directory/'video.mp4').is_file() else load(jid))
+    except (RuntimeError,OSError,subprocess.TimeoutExpired) as exc: raise HTTPException(503, 'Video download unavailable. Reconnect HiPerGator and retry. '+str(exc))
+    return FileResponse(path, media_type="video/mp4")  # Range requests supported
+
+
+@app.get('/api/jobs/{jid}/video-storage')
+def video_storage(jid: str):
+    return video_cache.status(jdir(jid))
+
+
+@app.put('/api/jobs/{jid}/video-storage')
+def pin_video(jid: str, pinned: bool = True):
+    try: video_cache.ensure(jdir(jid), load(jid), pinned=pinned)
+    except (RuntimeError,OSError,subprocess.TimeoutExpired) as exc: raise HTTPException(503,str(exc))
+    return video_cache.status(jdir(jid))
 
 
 def validate_regions(regions):
@@ -396,12 +553,29 @@ def validate_regions(regions):
             raise ValueError('Each named region needs at least three points forming a valid polygon')
 
 
+@app.put('/api/jobs/{jid}/camera-regions')
+def set_camera_regions(jid: str, body: Regions):
+    from . import camera_regions
+    try:validate_regions(body.regions)
+    except (ValueError,TypeError,KeyError) as exc:raise HTTPException(422,str(exc))
+    with lock:
+        state=load(jid)
+        width,height=state['meta']['width'],state['meta']['height']
+        if any(not (0<=x<=width and 0<=y<=height) for r in body.regions for x,y in r['points']):
+            raise HTTPException(422,'Region points must be inside the image')
+        entry=camera_regions.store(repository.ROOT,state,body.regions)
+    return dict(regions=entry['regions'],profile={k:v for k,v in entry.items() if k!='regions'})
+
+
 @app.put("/api/jobs/{jid}/regions")
 def set_regions(jid: str, body: Regions):
     try: validate_regions(body.regions)
     except (ValueError,TypeError,KeyError) as exc:raise HTTPException(422,str(exc))
     with lock:
         s=load(jid);s['regions']=body.regions
+        if s.get('region_profile'):
+            from . import camera_regions
+            camera_regions.store(repository.ROOT,s,body.regions)
         if s.get('calibration'):s['calibration']['regions']=body.regions
         return refresh(jid,s)
 
@@ -435,7 +609,7 @@ def add_track(jid: str, body: NewTrack):
                             "suppressed": False, "reviewed": True, "conf": 1.0, "keys": keys,
                             "boxes": repository.boxes_from_keys(keys, s["meta"]["fps"])})
         if body.track_forward_seconds:
-            try:manual_tracker.apply(s['tracks'][-1],jdir(jid)/'video.mp4',s['meta'],body.track_forward_seconds)
+            try:manual_tracker.apply(s['tracks'][-1],video_cache.ensure(jdir(jid),s),s['meta'],body.track_forward_seconds)
             except ValueError as exc:s['tracks'][-1]['tracking_proposal']={'needs_review':True,'stop_reason':str(exc),'frames':0}
         return refresh(jid, s)
 
@@ -445,13 +619,17 @@ def add_keyframe(jid: str, tid: int, body: KeyBox):
     with lock:
         s = load(jid)
         t = get_track(s, tid)
-        if t["source"] != "manual":
+        if t["source"] not in ("manual","merged"):
             raise HTTPException(400, "Keyframes can only be added to manual objects")
+        s.setdefault("manual_box_audit",[]).append(dict(track_id=tid,frame=body.frame,before=t.get("keys",{}).get(str(body.frame)),after=body.box,saved=datetime.now(timezone.utc).isoformat()))
+        if t.get("assisted_path"):
+            from . import assisted_path
+            assisted_path.apply(s,tid,[],clear=True)
         t["keys"][str(body.frame)] = body.box
         t['tracking_boxes']=[b for b in t.get('tracking_boxes',[]) if b[0]<body.frame]
         t.pop('tracking_proposal',None)
         if body.track_forward_seconds:
-            try:manual_tracker.apply(t,jdir(jid)/'video.mp4',s['meta'],body.track_forward_seconds)
+            try:manual_tracker.apply(t,video_cache.ensure(jdir(jid),s),s['meta'],body.track_forward_seconds,start_frame=body.frame)
             except ValueError as exc:t['tracking_proposal']={'needs_review':True,'stop_reason':str(exc),'frames':0}
         manual_tracker.update_display(t,s["meta"]["fps"])
         return refresh(jid, s)
@@ -468,7 +646,7 @@ class SpeedContact(BaseModel):
 
 
 @app.put('/api/jobs/{jid}/tracks/{tid}/speed-contact')
-def save_speed_contact(jid: str,tid: int,body: SpeedContact):
+def save_speed_contact(jid: str,tid: int,body: SpeedContact,compact: bool=False):
     import math
     with lock:
         s=load(jid);track=get_track(s,tid)
@@ -487,6 +665,11 @@ def save_speed_contact(jid: str,tid: int,body: SpeedContact):
         else:
             track.setdefault('speed_contacts',{})[f'{body.line}_crossing']=dict(frame=body.frame,point=body.point,saved=datetime.now(timezone.utc).isoformat())
         s.setdefault('speed_contact_audit',[]).append(dict(track_id=tid,before=before,after=track.get('speed_contacts',{}).copy(),saved=datetime.now(timezone.utc).isoformat(),source='owner_assisted_speed_contact'))
+        if compact:
+            from . import review_fast
+            s.pop('review_completion',None)
+            result=review_fast.response(s,track,dict(speed_contacts=track.get('speed_contacts',{})),recompute_speed=True)
+            save(jid,s);return result
         return refresh(jid,s)
 
 
@@ -499,12 +682,12 @@ class TrackingRequest(BaseModel):
 def follow_manual(jid: str,tid: int,body: TrackingRequest):
     with lock:
         s=load(jid);track=get_track(s,tid)
-        if track['source']!='manual' or track.get('deleted'):raise HTTPException(422,'Choose an active manually added object')
+        if track['source'] not in ('manual','merged') or track.get('deleted'):raise HTTPException(422,'Choose an active manually added object')
         if body.clear:
             track.pop('tracking_boxes',None);track.pop('tracking_proposal',None)
             manual_tracker.update_display(track,s['meta']['fps'])
         else:
-            try:manual_tracker.apply(track,jdir(jid)/'video.mp4',s['meta'],body.seconds)
+            try:manual_tracker.apply(track,video_cache.ensure(jdir(jid),s),s['meta'],body.seconds)
             except ValueError as exc:raise HTTPException(422,str(exc))
         return refresh(jid,s)
 
@@ -517,21 +700,119 @@ class TimingSetup(BaseModel):
     distance_note: str = Field(default='',max_length=500)
 
 
+def camera_setup_payload(state):
+    from . import location_results
+    references=location_results.references(repository.ROOT,library.location(state))
+    facilities=sorted({facility for ref in references for facility in ref.get('facilities',[]) if facility and facility!='Unknown'})
+    return {**{key:state.get(key) for key in ('id','name','meta','regions','region_profile')},
+            'workbook_facilities':facilities,
+            'timing_gate':gate_speed.config(repository.ROOT,state),
+            'timing_setup_info':timing_setup.options(repository.ROOT,state)}
+
+
+@app.get('/api/jobs/{jid}/camera-setup')
+def camera_setup_metadata(jid: str):
+    return camera_setup_payload(load(jid))
+
+
+@app.get('/api/jobs/{jid}/camera-still.jpg')
+def camera_picture(jid: str):
+    from . import camera_still
+    folder=jdir(jid);cached=folder/'camera-still-v1.jpg'
+    try:path=cached if cached.is_file() else camera_still.ensure(folder,load(jid))
+    except (RuntimeError,OSError,subprocess.TimeoutExpired) as exc:
+        raise HTTPException(503,'Camera picture unavailable. Reconnect HiPerGator if needed, then retry. '+str(exc))
+    return FileResponse(path,media_type='image/jpeg')
+
+
 @app.get('/api/jobs/{jid}/timing-setup')
 def timing_setup_options(jid: str):return timing_setup.options(repository.ROOT,load(jid))
 
 
 @app.put('/api/jobs/{jid}/timing-setup')
-def save_timing_setup(jid: str,body: TimingSetup):
+def save_timing_setup(jid: str,body: TimingSetup,setup_only: bool=False):
     with lock:
         s=load(jid)
         try:timing_setup.save(repository.ROOT,s,body)
         except ValueError as exc:raise HTTPException(422,str(exc))
+        if setup_only:
+            s.pop('review_completion',None)
+            s['review_revision']=uuid.uuid4().hex
+            s['edit_version']=int(s.get('edit_version',0))+1
+            s['analysis_pending_interactions']=True
+            s.setdefault('analysis',{})['interactions_pending']=True
+            save(jid,s)
+            return camera_setup_payload(s)
         return refresh(jid,s)
 
 
+@app.post('/api/jobs/{jid}/tracks/bulk')
+def bulk_tracks(jid: str, body: BulkTracks):
+    with lock:
+        state=load(jid)
+        try:review.bulk_edit(state,body.track_ids,body.action,body.cls)
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        return refresh(jid,state)
+
+
+class SelectedMerge(BaseModel):
+    track_ids: list[int] = Field(min_length=2,max_length=50)
+    keep_id: int
+    estimate_gaps: bool = True
+    max_gap_s: float = Field(default=2.,gt=0,le=10)
+
+
+class DisplayGaps(BaseModel):
+    max_gap_s: float = Field(default=2.,gt=0,le=10)
+    clear: bool = False
+
+
+@app.post('/api/jobs/{jid}/merge-selected')
+def merge_selected(jid: str,body: SelectedMerge,compact: bool=False):
+    from . import gap_preview,pixel_interactions
+    with lock:
+        state=load(jid)
+        times=pixel_interactions.frame_times(repository.ROOT,state) if body.estimate_gaps else None
+        if body.estimate_gaps and not times:raise HTTPException(422,'Recorded timestamps unavailable; uncheck estimated display gaps to merge observations only')
+        try:gap_preview.merge_selected(state,body.track_ids,body.keep_id,times,body.max_gap_s)
+        except (ValueError,KeyError,TypeError) as exc:raise HTTPException(422,str(exc))
+        if compact:
+            from .review_fast import merged_response
+            result=merged_response(state,body.track_ids);save(jid,state);return result
+        return refresh(jid,state)
+
+
+class AssistedPath(BaseModel):
+    clear: bool = False
+    max_gap_s: float = Field(default=2.,gt=0,le=10)
+    extrapolate_s: float = Field(default=.5,ge=0,le=1)
+
+
+@app.post('/api/jobs/{jid}/tracks/{tid}/assisted-path')
+def infer_assisted_path(jid: str,tid: int,body: AssistedPath):
+    from . import assisted_path,pixel_interactions
+    with lock:
+        state=load(jid)
+        times=[] if body.clear else pixel_interactions.frame_times(repository.ROOT,state)
+        try:assisted_path.apply(state,tid,times,**body.model_dump())
+        except (ValueError,KeyError,TypeError) as exc:raise HTTPException(422,str(exc))
+        return refresh(jid,state,invalidate_review=False)
+
+
+@app.post('/api/jobs/{jid}/tracks/{tid}/display-gaps')
+def display_gaps(jid: str,tid: int,body: DisplayGaps):
+    from . import gap_preview,pixel_interactions
+    with lock:
+        state=load(jid)
+        times=[] if body.clear else pixel_interactions.frame_times(repository.ROOT,state)
+        if not body.clear and not times:raise HTTPException(422,'Recorded timestamps unavailable')
+        try:gap_preview.apply(state,tid,times,body.max_gap_s,body.clear)
+        except (ValueError,KeyError,TypeError) as exc:raise HTTPException(422,str(exc))
+        return refresh(jid,state,invalidate_review=False)
+
+
 @app.patch("/api/jobs/{jid}/tracks/{tid}")
-def patch_track(jid: str, tid: int, body: TrackPatch):
+def patch_track(jid: str, tid: int, body: TrackPatch,compact: bool=False):
     with lock:
         s = load(jid)
         t = get_track(s, tid)
@@ -544,26 +825,40 @@ def patch_track(jid: str, tid: int, body: TrackPatch):
             s.setdefault('review_audit',[]).append(dict(id=uuid.uuid4().hex,track_id=tid,before=previous,after=changes,saved=datetime.now(timezone.utc).isoformat()))
         if body.cls or body.deleted is not None:
             t["reviewed"] = True
+        if compact:
+            from . import review_fast
+            scientific_change=any(k in changes and previous[k]!=changes[k] for k in ('cls','deleted','suppressed'))
+            if scientific_change:s.pop('review_completion',None)
+            patch={**changes,'reviewed':t.get('reviewed',False)}
+            result=review_fast.response(s,t,patch,recompute_speed=scientific_change,interactions_changed=scientific_change)
+            save(jid,s);return result
         return refresh(jid, s)
 
 
 
 
 @app.post('/api/jobs/{jid}/tracks/{tid}/merge')
-def merge_track(jid: str,tid: int,body: MergeTrack):
+def merge_track(jid: str,tid: int,body: MergeTrack,compact: bool=False):
     with lock:
         s=load(jid)
         try:review.merge(s,tid,body.target_id)
         except ValueError as exc:raise HTTPException(422,str(exc))
+        if compact:
+            from .review_fast import merged_response
+            result=merged_response(s,[tid,body.target_id]);save(jid,s);return result
         return refresh(jid,s)
 
 
 @app.post('/api/jobs/{jid}/merges/{merge_id}/undo')
-def undo_merge(jid: str,merge_id: str):
+def undo_merge(jid: str,merge_id: str,compact: bool=False):
     with lock:
         s=load(jid)
         try:review.undo(s,merge_id)
         except ValueError as exc:raise HTTPException(422,str(exc))
+        if compact:
+            from .review_fast import merged_response
+            record=next(r for r in s['track_merge_history'] if r['id']==merge_id)
+            result=merged_response(s,[record['source_id'],record['target_id']]);save(jid,s);return result
         return refresh(jid,s)
 
 
@@ -609,11 +904,92 @@ def set_speed(jid: str, tid: int, body: SpeedOverride):
         return refresh(jid,s)
 
 
+@app.put('/api/jobs/{jid}/interaction-settings')
+def set_interaction_settings(jid: str, body: InteractionSettings):
+    with lock:
+        state=load(jid)
+        if state.get('analysis',{}).get('calibrated'):
+            raise HTTPException(422,'These options apply to image-space interactions only; calibrated calculations are unchanged')
+        settings=body.model_dump()
+        settings['pair_types']=list(dict.fromkeys(settings['pair_types']))
+        gate=gate_speed.config(repository.ROOT,state)
+        from .pixel_interactions import zone_polygon
+        try:
+            meta=state['meta']
+            interaction_settings.review_zone(gate,settings,meta['width'],meta['height'])
+        except (ValueError,KeyError,TypeError) as exc:raise HTTPException(422,str(exc))
+        previous=state.get('interaction_settings')
+        if previous!=settings:
+            state.setdefault('interaction_settings_audit',[]).append(dict(before=previous,after=settings,saved=datetime.now(timezone.utc).isoformat()))
+            state['interaction_settings']=settings
+        return refresh(jid,state)
+
+
+class ReviewMoment(BaseModel):
+    frame: int = Field(ge=0)
+
+
+@app.put('/api/jobs/{jid}/interaction-moments/{key}')
+def set_review_moment(jid: str,key: str,body: ReviewMoment):
+    with lock:
+        state=load(jid)
+        if body.frame>=state['meta']['frames']:raise HTTPException(422,'Frame outside video')
+        analysis=repository.analyze(state)
+        if not any(e['key']==key for e in analysis['events']):raise HTTPException(422,'Choose an existing pair')
+        before=state.setdefault('interaction_review_moments',{}).get(key)
+        after=dict(frame=body.frame,source='manual_review',saved=datetime.now(timezone.utc).isoformat())
+        state['interaction_review_moments'][key]=after
+        state.setdefault('interaction_moment_audit',[]).append(dict(key=key,before=before,after=after))
+        return refresh(jid,state,invalidate_review=False)
+
+
+class PossibleNearMiss(BaseModel):
+    subject_id: int
+    other_id: int
+    frame: int = Field(ge=0)
+    note: str = Field(default='',max_length=2000)
+
+
+@app.post('/api/jobs/{jid}/possible-near-misses')
+def flag_possible_near_miss(jid: str, body: PossibleNearMiss):
+    with lock:
+        state=load(jid)
+        a,b=get_track(state,body.subject_id),get_track(state,body.other_id)
+        if a['id']==b['id'] or any(t.get('deleted') or t.get('suppressed') for t in (a,b)):
+            raise HTTPException(422,'Choose two different active objects')
+        if body.frame>=state['meta']['frames']:raise HTTPException(422,'Frame outside video')
+        record=dict(id=uuid.uuid4().hex,**body.model_dump(),classification='possible_near_miss',
+            source='manual_review',metrics=None,saved=datetime.now(timezone.utc).isoformat())
+        state.setdefault('manual_encounters',[]).append(record)
+        state.setdefault('manual_encounter_audit',[]).append(dict(action='flag',record=dict(record)))
+        return refresh(jid,state,invalidate_review=False)
+
+
+@app.put('/api/jobs/{jid}/events/bulk')
+def bulk_event_decision(jid: str, body: BulkEventDecision):
+    with lock:
+        state=load(jid)
+        analysis=repository.analyze(state)
+        try:review.bulk_decide_events(state,body.event_keys,body.status,analysis['events'])
+        except ValueError as exc:raise HTTPException(422,str(exc))
+        # Decisions change review labels, not trajectories or metric values.
+        # Reuse this fresh analysis instead of calculating it again per pair.
+        state['analysis']=analysis
+        state.pop('review_completion',None)
+        save(jid,state)
+        return {**state,'timing_gate':gate_speed.config(repository.ROOT,state)}
+
+
 @app.put("/api/jobs/{jid}/events/{key}")
 def set_event(jid: str, key: str, body: EventDecision):
     with lock:
         s = load(jid)
-        s["decisions"][key] = body.status
+        before=s.get('decisions',{}).get(key,'auto')
+        if before!=body.status:
+            s.setdefault('interaction_decision_audit',[]).append(dict(key=key,before=before,after=body.status,
+                meaning='keep_close_interaction' if body.status=='confirmed' else 'dismiss_unrelated' if body.status=='rejected' else 'unreviewed',
+                saved=datetime.now(timezone.utc).isoformat()))
+        s.setdefault('decisions',{})[key] = body.status
         return refresh(jid, s)
 
 
@@ -637,7 +1013,14 @@ def export(jid: str, fmt: Literal["json", "csv"]):
                 "tracks": keep, "speeds": a["speeds"], "computed_speeds":a["computed_speeds"], "trajectory_speeds":a.get("trajectory_speeds",{}),
                 "review_audit":s.get("review_audit",[]), "speed_audit":s.get('speed_audit',[]), "speed_contact_audit":s.get("speed_contact_audit",[]), "speed_diagnostics":a.get("speed_diagnostics",{}), "track_merge_history":s.get("track_merge_history",[]), "clip_range":{k:s.get(k) for k in ('clip_start_s','clip_end_s','session_start')},
                 "provenance": a["provenance"],
-                "count_comparison":a.get("count_comparison"), "interaction_candidates": a["events"], "pixel_interactions":a.get("pixel_interactions"),
+                "count_comparison":a.get("count_comparison"), "interaction_candidates": a["events"], "pixel_interactions":a.get("pixel_interactions"),"estimated_interactions":a.get("estimated_interactions"),
+                "interaction_settings":s.get('interaction_settings'),"interaction_settings_audit":s.get('interaction_settings_audit',[]),
+                "interaction_decision_audit":s.get('interaction_decision_audit',[]),
+                "interaction_review_moments":s.get("interaction_review_moments",{}),"interaction_moment_audit":s.get("interaction_moment_audit",[]),
+                "assisted_path_audit":s.get("assisted_path_audit",[]),
+                "manual_encounters":s.get("manual_encounters",[]),"manual_encounter_audit":s.get("manual_encounter_audit",[]),
+                "kept_interactions":[e for e in a['events'] if e['status']=='confirmed'],
+                "near_misses_note":"Legacy alias for reviewer-kept interactions; not validated near misses or a near-miss count.",
                 "near_misses": [e for e in a["events"] if e["status"] == "confirmed"]}
     buf = io.StringIO()
     fields = ["type", "object_id", "other_id", "other_class", "time_s", "median_mph", "fit_windows", "speed_source", "computed_mph", "speed_reason",
@@ -656,15 +1039,6 @@ def export(jid: str, fmt: Literal["json", "csv"]):
             pet_interval_low_s=(m.get('pet',{}).get('interval_s') or [None,None])[0],
             pet_interval_high_s=(m.get('pet',{}).get('interval_s') or [None,None])[1]))
     return PlainTextResponse(buf.getvalue(), media_type="text/csv")
-
-
-# Optional single-port hosting on an allocated HiPerGator compute node.
-if os.getenv('CYCLESCOPE_SERVE_FRONTEND') == '1':
-    from fastapi.staticfiles import StaticFiles
-    frontend=Path(__file__).resolve().parents[1]/'frontend/dist'
-    if not (frontend/'index.html').is_file():
-        raise RuntimeError('Build the frontend before starting: cd cyclescope/frontend && npm run build')
-    app.mount('/',StaticFiles(directory=frontend,html=True),name='frontend')
 
 
 # Independent evaluation uses its own append-only storage, never assisted tracks.
@@ -806,3 +1180,12 @@ def gate_review_frame(run_id: str,clip_id: str,frame: int):
             result=subprocess.run(['ffmpeg','-v','error','-i',str(source),'-vf',f'select=eq(n\\,{frame})','-frames:v','1',str(path)],capture_output=True)
             if result.returncode or not path.exists():raise HTTPException(500,'Cannot decode review frame')
     return FileResponse(path,media_type='image/png')
+
+
+# Optional single-port hosting on an allocated HiPerGator compute node.
+if os.getenv('CYCLESCOPE_SERVE_FRONTEND') == '1':
+    from fastapi.staticfiles import StaticFiles
+    frontend=Path(__file__).resolve().parents[1]/'frontend/dist'
+    if not (frontend/'index.html').is_file():
+        raise RuntimeError('Build the frontend before starting: cd cyclescope/frontend && npm run build')
+    app.mount('/',StaticFiles(directory=frontend,html=True),name='frontend')

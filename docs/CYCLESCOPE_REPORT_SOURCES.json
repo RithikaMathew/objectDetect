@@ -1,0 +1,120 @@
+{
+  "report_date": "2026-11-24",
+  "timezone": "America/New_York",
+  "kind": "Dated methodology/documentation snapshot; not a new experiment",
+  "git_head": "65d23f7cfb0cca6a161a1178bc79bff454f7a0f1",
+  "working_tree_note": "Source fingerprints identify the inspected working files; HEAD alone does not include uncommitted work.",
+  "numerical_results_dates": {
+    "interactions": "2026-11-23 local report; stored UTC timestamp retained in source",
+    "historical_speed_facility_export": "2026-11-19"
+  },
+  "inputs": [
+    {
+      "path": "docs/CYCLESCOPE_METHODS_RESULTS.tex",
+      "bytes": 21058,
+      "sha256": "5c132a83a50f3d3a01cb59fb0e7aa0396bc4d26d06425a630150431570a0fdb8"
+    },
+    {
+      "path": "docs/RESEARCH_BRIEFING.md",
+      "bytes": 66656,
+      "sha256": "78e370a1b218c4e44887479ea5f592fe2ea21a1abecce95f7037ee679d6d28a7"
+    },
+    {
+      "path": "cyclescope/service/repository.py",
+      "bytes": 21223,
+      "sha256": "624482a71281d25c30451dc7c0df20267de40b8a458786879e6bd711cfd9723b"
+    },
+    {
+      "path": "cyclescope/service/gate_speed.py",
+      "bytes": 13689,
+      "sha256": "9a6701648bb816c768438f867007e29fb6cd38ff54a8bb18e6c6e6dcded4d8d0"
+    },
+    {
+      "path": "cyclescope/service/pixel_interactions.py",
+      "bytes": 22602,
+      "sha256": "3fd5b11ba0c18ce29750576bedc1ab98f1f1ca543ca5936119a1b7d9b4079950"
+    },
+    {
+      "path": "cyclescope/service/interaction_settings.py",
+      "bytes": 1498,
+      "sha256": "f63882ef952ba1bddd5d8923f70c5e7ca4a0c65ff8bb1f99d08129655d05ff91"
+    },
+    {
+      "path": "cyclescope/service/interaction_review.py",
+      "bytes": 7851,
+      "sha256": "735ec95ba51fbfdc44668c5b18e3ac60b6000cc24f330d6e03a02b448a63f011"
+    },
+    {
+      "path": "cyclescope/service/quality.py",
+      "bytes": 8488,
+      "sha256": "4182b251428085e4ed139d29b304f8764f21ca8ac4ccb687687262ed9df3a731"
+    },
+    {
+      "path": "cyclescope/service/main.py",
+      "bytes": 40255,
+      "sha256": "e94af0adc7ac3a0fafb60b75a28a37aaa302529bae331b9d064bd12573ad7d3a"
+    },
+    {
+      "path": "cyclescope/frontend/src/Quality.jsx",
+      "bytes": 4963,
+      "sha256": "bd68a2d6a7906464e3af7402df378283d9819da78177e3374f47b4f99a4814fc"
+    },
+    {
+      "path": "cyclescope/frontend/src/Review.jsx",
+      "bytes": 31958,
+      "sha256": "707e8e3d4d0ebbf4ee9a5cfd75720b02e6457efdc3308b0e6130f1439f066f6b"
+    },
+    {
+      "path": "cyclescope/frontend/src/Stage.jsx",
+      "bytes": 5008,
+      "sha256": "8ca9012dce45bb0e2085c09b40e3d00269ac4b88aba1a912ed95be81ecfebf58"
+    },
+    {
+      "path": "cyclescope/frontend/src/SpeedEditor.jsx",
+      "bytes": 4579,
+      "sha256": "312c1eee90b8c18dc6be33fcbc817f1487edb816fc763b2db28f700d3f991c09"
+    },
+    {
+      "path": "vision3/best/test_colonial/code/clearance_metrics.py",
+      "bytes": 19280,
+      "sha256": "66091fb1963d55071498657c36f4b5d6b79534582d09cba537cc8c130cb40c55"
+    },
+    {
+      "path": "reports/interaction_review/20261123_scope/summary.json",
+      "bytes": 462,
+      "sha256": "3ebf6cc84937a89369ec205e8f433b48fd2c31505b2f7a6ecfd072c1b039f44a"
+    },
+    {
+      "path": "reports/interaction_review/20261123_scope/results.json",
+      "bytes": 817763,
+      "sha256": "a45ff30a6c87ad456c7c9af6db9cad5f5354c5404a462afa9771ff2e210449db"
+    },
+    {
+      "path": "reports/interaction_review/20261123_scope/sample_manifest.json",
+      "bytes": 11759,
+      "sha256": "888276592e8dc5705e78eda76a13570ad621b6c0309fd590d9609afb93df5956"
+    },
+    {
+      "path": "vision3/best/test_colonial/exp_results/scale_validation/20261119T033403Z_17875715/facility_review.csv",
+      "bytes": 135331,
+      "sha256": "b91ae1ac72ecfc43d1e76feeea8827dfcb5420c5618e4d6f519a73fbf583cf69"
+    },
+    {
+      "path": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+      "bytes": 44014,
+      "sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4"
+    }
+  ],
+  "artifact": {
+    "path": "output/pdf/CYCLESCOPE_METHODS_RESULTS.pdf",
+    "bytes": 72567,
+    "sha256": "2c397da36c8f198f87a3b192a87dfb2aff8e0bb7c169a5ed8bcd69e7b128c9ef"
+  },
+  "verification": {
+    "latex_compiled_without_warnings": true,
+    "pdf_pages": 7,
+    "all_pages_visually_reviewed": true,
+    "page_bounds_numbers_and_links_checked": true
+  },
+  "rebuild": "tectonic --outdir output/pdf docs/CYCLESCOPE_METHODS_RESULTS.tex"
+}

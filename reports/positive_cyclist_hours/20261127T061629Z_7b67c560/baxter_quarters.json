@@ -1,0 +1,253 @@
+{
+  "schema": "positive_quarters_v1",
+  "site": "Baxter",
+  "intervals": [
+    {
+      "interval_start": "2019-09-18T04:15:00",
+      "interval_end": "2019-09-18T04:30:00",
+      "hour": "2019-09-18T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.005.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 24,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-18T05:00:00",
+      "interval_end": "2019-09-18T05:15:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 27,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-18T05:30:00",
+      "interval_end": "2019-09-18T05:45:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 29,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-18T06:45:00",
+      "interval_end": "2019-09-18T07:00:00",
+      "hour": "2019-09-18T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.007.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 7,
+      "study_interval_count": 1,
+      "workbook_row": 34,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-18T13:30:00",
+      "interval_end": "2019-09-18T13:45:00",
+      "hour": "2019-09-18T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.014.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 61,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T05:30:00",
+      "interval_end": "2019-09-19T05:45:00",
+      "hour": "2019-09-19T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 125,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T05:45:00",
+      "interval_end": "2019-09-19T06:00:00",
+      "hour": "2019-09-19T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.030.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 126,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T06:45:00",
+      "interval_end": "2019-09-19T07:00:00",
+      "hour": "2019-09-19T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.031.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 9,
+      "study_interval_count": 1,
+      "workbook_row": 130,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T07:00:00",
+      "interval_end": "2019-09-19T07:15:00",
+      "hour": "2019-09-19T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.032.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 131,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T08:45:00",
+      "interval_end": "2019-09-19T09:00:00",
+      "hour": "2019-09-19T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.033.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 138,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T11:45:00",
+      "interval_end": "2019-09-19T12:00:00",
+      "hour": "2019-09-19T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.036.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.036.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 150,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T13:00:00",
+      "interval_end": "2019-09-19T13:15:00",
+      "hour": "2019-09-19T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.038.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.038.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 155,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T17:15:00",
+      "interval_end": "2019-09-19T17:30:00",
+      "hour": "2019-09-19T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.042.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 172,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T18:00:00",
+      "interval_end": "2019-09-19T18:15:00",
+      "hour": "2019-09-19T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.043.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.043.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 175,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T20:00:00",
+      "interval_end": "2019-09-19T20:15:00",
+      "hour": "2019-09-19T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.045.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.045.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 183,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "interval_start": "2019-09-19T22:15:00",
+      "interval_end": "2019-09-19T22:30:00",
+      "hour": "2019-09-19T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.047.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000/Standard_SCU8PM_2019-09-18_0000.047.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 192,
+      "clock_alignment": "filename_inferred_not_verified"
+    }
+  ],
+  "total_study_bicycles": 35,
+  "source_sha256": {
+    "Bike Lane Study Counts/Baxter_697165_09-18-2019.xls": "dc2c6abb8961fcf4543f4f7898a4982b87f5b845e7779273741ea8faeac2b364",
+    "reports/cluster_returns/20261024/recording_lengths/per_source.csv": "274f967a648affa736e2a22304e316a307f0879aaafa51797090201547913001"
+  },
+  "scope": "Cyclist-positive 15-minute intervals only; not whole-recording recall or false-positive-rate evaluation.",
+  "clock_note": "Source filename nominal hour plus offset; visible camera clock not yet verified."
+}

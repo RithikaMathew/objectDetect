@@ -10,3 +10,6 @@ supervision==0.25.0
 torch
 torchvision
 Pillow
+
+# Streaming authenticated shared-review entrance
+httpx>=0.28,<1

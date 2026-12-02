@@ -1,0 +1,338 @@
+{
+  "calculation_versions": {
+    "production": "pixel_pairing_v2_legacy_metrics",
+    "experimental": "pet_episodes_experimental_v1"
+  },
+  "videos": [
+    {
+      "job_id": "11c8f6e6cd",
+      "name": "Pleasant Hill \u00b7 2019-11-12 00:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "84a5be8548030b19c865295ad22dde3427464ff9c01b7a7f67a9b8dc789f15f0",
+      "candidates": 1,
+      "counts": {
+        "ttc:calculated": 1,
+        "pet:calculated": 1,
+        "experimental_episode:uncertain": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_cross_class_duplicate": 1
+      }
+    },
+    {
+      "job_id": "13c0d9a70f",
+      "name": "Pleasant Hill noon-hour pilot 2019-11-12.mp4",
+      "source_sha256": "bb338eeffda980351e75a24d968620cb98ddfb024845014cdcbba817009b2b61",
+      "candidates": 1,
+      "counts": {
+        "ttc:no_predicted_collision": 1,
+        "pet:calculated": 1,
+        "experimental_episode:uncertain": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {}
+    },
+    {
+      "job_id": "159ae3948b",
+      "name": "Pleasant Hill \u00b7 2019-11-12 13:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "2dff66cba6c10aea212524e934a5d51d4da13a60d99ae5c0851b6ace2d2322d3",
+      "candidates": 1,
+      "counts": {
+        "ttc:no_temporal_overlap": 1,
+        "pet:calculated": 1,
+        "experimental_episode:sequential_pet": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_fragmented_id": 1
+      }
+    },
+    {
+      "job_id": "16f2efafd3",
+      "name": "Pleasant Hill \u00b7 2019-11-12 08:00:00 \u00b7 6 study cyclists",
+      "source_sha256": "23a48402030209fd6adb9a2c8315814ee9efe9371ed724b4353dd1ee486ca176",
+      "candidates": 22,
+      "counts": {
+        "ttc:insufficient_data": 17,
+        "pet:calculated": 16,
+        "experimental_episode:uncertain": 20,
+        "pet:insufficient_data": 6,
+        "experimental_episode:simultaneous_image_overlap": 2,
+        "ttc:no_predicted_collision": 2,
+        "ttc:no_temporal_overlap": 1,
+        "ttc:calculated": 2
+      },
+      "same_snapshot_as_Nov23": false,
+      "raw_events_equal_to_Nov23": false,
+      "review_flags": {
+        "possible_cross_class_duplicate": 2,
+        "multiple_vehicle_neighborhood": 12,
+        "possible_fragmented_id": 5
+      }
+    },
+    {
+      "job_id": "3b65fdaa22",
+      "name": "Pleasant Hill \u00b7 2019-11-12 01:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "fffb6c10e24bd4b25af4ad5dbd3ab43c68f2f9073b8256e091cf25d937085afa",
+      "candidates": 1,
+      "counts": {
+        "ttc:insufficient_data": 1,
+        "pet:calculated": 1,
+        "experimental_episode:uncertain": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {}
+    },
+    {
+      "job_id": "3ee3c416cb",
+      "name": "Pleasant Hill \u00b7 2019-11-12 21:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "fa068d6b93eb59f209e463287241992ef21175f3c255e5ecc5a85d0060cf5d86",
+      "candidates": 1,
+      "counts": {
+        "ttc:calculated": 1,
+        "pet:calculated": 1,
+        "experimental_episode:uncertain": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_cross_class_duplicate": 1
+      }
+    },
+    {
+      "job_id": "54b848d73d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 16:00:00 \u00b7 15 study cyclists",
+      "source_sha256": "a46c6956e4702f0287293847ea9be8d57b185f57a3d50d3b8befc10973401cca",
+      "candidates": 224,
+      "counts": {
+        "ttc:insufficient_data": 103,
+        "pet:calculated": 126,
+        "experimental_episode:uncertain": 200,
+        "experimental_episode:simultaneous_image_overlap": 8,
+        "pet:insufficient_data": 83,
+        "ttc:calculated": 45,
+        "ttc:no_temporal_overlap": 52,
+        "ttc:no_predicted_collision": 24,
+        "pet:no_shared_occupancy": 15,
+        "experimental_episode:no_shared_occupancy": 15,
+        "experimental_episode:sequential_pet": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_fragmented_id": 77,
+        "multiple_vehicle_neighborhood": 143,
+        "possible_cross_class_duplicate": 16,
+        "possible_duplicate_id": 4
+      }
+    },
+    {
+      "job_id": "5688d75391",
+      "name": "Pleasant Hill \u00b7 2019-11-12 06:00:00 \u00b7 2 study cyclists",
+      "source_sha256": "990706af75c2e15a479a2f09bd7984701097f524e4e5dabaad77161a073d4dc7",
+      "candidates": 0,
+      "counts": {},
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {}
+    },
+    {
+      "job_id": "5e5fd6466d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 07:00:00 \u00b7 6 study cyclists",
+      "source_sha256": "eba1ab0d0c97df4278b41d5216208a288ac4ac7f4a1759041035ad058bb50673",
+      "candidates": 8,
+      "counts": {
+        "ttc:insufficient_data": 5,
+        "pet:calculated": 8,
+        "experimental_episode:uncertain": 4,
+        "experimental_episode:simultaneous_image_overlap": 4,
+        "ttc:calculated": 3
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "multiple_vehicle_neighborhood": 3,
+        "possible_fragmented_id": 2
+      }
+    },
+    {
+      "job_id": "85aedb7b01",
+      "name": "Pleasant Hill \u00b7 2019-11-12 15:00:00 \u00b7 3 study cyclists",
+      "source_sha256": "5165fa438d88e1210847056988c07cb73a4976387fd64617f29e95ca86adada1",
+      "candidates": 8,
+      "counts": {
+        "ttc:calculated": 8,
+        "pet:calculated": 7,
+        "experimental_episode:uncertain": 6,
+        "experimental_episode:simultaneous_image_overlap": 2,
+        "pet:insufficient_data": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_fragmented_id": 3,
+        "possible_cross_class_duplicate": 5
+      }
+    },
+    {
+      "job_id": "a5ae4ba78a",
+      "name": "Pleasant Hill \u00b7 2019-11-12 14:00:00 \u00b7 4 study cyclists",
+      "source_sha256": "aa148bc3428af18427889232cbcdc5a5943baa53c356f7aa58bbd0240fc0ac6d",
+      "candidates": 8,
+      "counts": {
+        "ttc:no_predicted_collision": 1,
+        "pet:insufficient_data": 2,
+        "experimental_episode:uncertain": 8,
+        "ttc:insufficient_data": 3,
+        "pet:calculated": 6,
+        "ttc:calculated": 1,
+        "ttc:no_temporal_overlap": 3
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_fragmented_id": 3,
+        "multiple_vehicle_neighborhood": 4
+      }
+    },
+    {
+      "job_id": "d01631903d",
+      "name": "Pleasant Hill \u00b7 2019-11-12 17:00:00 \u00b7 3 study cyclists",
+      "source_sha256": "e1a171ac49f5f4d7353789d6d7b94600f80bd0957180a3db09be083ee6c99d98",
+      "candidates": 69,
+      "counts": {
+        "ttc:calculated": 20,
+        "pet:no_shared_occupancy": 5,
+        "experimental_episode:no_shared_occupancy": 5,
+        "ttc:insufficient_data": 21,
+        "pet:calculated": 41,
+        "experimental_episode:uncertain": 60,
+        "ttc:no_predicted_collision": 11,
+        "pet:insufficient_data": 23,
+        "experimental_episode:simultaneous_image_overlap": 3,
+        "ttc:no_temporal_overlap": 17,
+        "experimental_episode:sequential_pet": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "multiple_vehicle_neighborhood": 54,
+        "possible_fragmented_id": 19,
+        "possible_cross_class_duplicate": 6
+      }
+    },
+    {
+      "job_id": "f3c566b1c6",
+      "name": "Pleasant Hill \u00b7 2019-11-12 10:00:00 \u00b7 1 study cyclists",
+      "source_sha256": "06154dc706a7c8826ca50c2a804ad305dbba1114e22aed279ebff39ace2c9db1",
+      "candidates": 6,
+      "counts": {
+        "ttc:no_temporal_overlap": 3,
+        "pet:insufficient_data": 3,
+        "experimental_episode:uncertain": 5,
+        "ttc:calculated": 2,
+        "pet:calculated": 2,
+        "ttc:insufficient_data": 1,
+        "pet:no_shared_occupancy": 1,
+        "experimental_episode:no_shared_occupancy": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {}
+    },
+    {
+      "job_id": "fb2a07a08f",
+      "name": "Pleasant Hill \u00b7 2019-11-12 09:00:00 \u00b7 10 study cyclists",
+      "source_sha256": "f35783194804e58444c8ad9e15234a7878c996e35268489cd92957b52576e9ae",
+      "candidates": 23,
+      "counts": {
+        "ttc:insufficient_data": 13,
+        "pet:insufficient_data": 7,
+        "experimental_episode:uncertain": 22,
+        "ttc:no_temporal_overlap": 4,
+        "ttc:calculated": 5,
+        "pet:calculated": 16,
+        "experimental_episode:simultaneous_image_overlap": 1,
+        "ttc:no_predicted_collision": 1
+      },
+      "same_snapshot_as_Nov23": true,
+      "raw_events_equal_to_Nov23": true,
+      "review_flags": {
+        "possible_cross_class_duplicate": 5,
+        "possible_fragmented_id": 2,
+        "multiple_vehicle_neighborhood": 5
+      }
+    }
+  ],
+  "total_candidates": 373,
+  "counts": {
+    "ttc:calculated": 88,
+    "pet:calculated": 227,
+    "experimental_episode:uncertain": 329,
+    "ttc:no_predicted_collision": 40,
+    "ttc:no_temporal_overlap": 81,
+    "experimental_episode:sequential_pet": 3,
+    "ttc:insufficient_data": 164,
+    "pet:insufficient_data": 125,
+    "experimental_episode:simultaneous_image_overlap": 20,
+    "pet:no_shared_occupancy": 21,
+    "experimental_episode:no_shared_occupancy": 21
+  },
+  "variant_counts": {
+    "footprint_0.75": {
+      "ttc:calculated": 82,
+      "pet:calculated": 215,
+      "ttc:no_predicted_collision": 46,
+      "ttc:no_temporal_overlap": 81,
+      "ttc:insufficient_data": 164,
+      "pet:insufficient_data": 108,
+      "pet:no_shared_occupancy": 50
+    },
+    "footprint_1.25": {
+      "ttc:calculated": 91,
+      "pet:calculated": 239,
+      "ttc:no_predicted_collision": 37,
+      "ttc:no_temporal_overlap": 81,
+      "ttc:insufficient_data": 164,
+      "pet:insufficient_data": 114,
+      "pet:no_shared_occupancy": 20
+    },
+    "contact_up_5pct_height": {
+      "ttc:calculated": 87,
+      "pet:calculated": 227,
+      "ttc:no_predicted_collision": 41,
+      "ttc:no_temporal_overlap": 81,
+      "ttc:insufficient_data": 164,
+      "pet:insufficient_data": 115,
+      "pet:no_shared_occupancy": 31
+    },
+    "offline_local_linear_smoothed": {
+      "ttc:calculated": 82,
+      "pet:calculated": 223,
+      "ttc:no_predicted_collision": 46,
+      "ttc:no_temporal_overlap": 81,
+      "ttc:insufficient_data": 164,
+      "pet:no_shared_occupancy": 30,
+      "pet:insufficient_data": 120
+    },
+    "two_observation_secant": {
+      "ttc:calculated": 147,
+      "pet:calculated": 227,
+      "ttc:no_temporal_overlap": 81,
+      "ttc:insufficient_data": 91,
+      "ttc:no_predicted_collision": 54,
+      "pet:insufficient_data": 125,
+      "pet:no_shared_occupancy": 21
+    }
+  },
+  "changed_experimental_pair_variants": 522,
+  "production_metrics_unchanged": true,
+  "all_14_source_states_unchanged": true,
+  "speed_and_calibrated_metric_sources_unchanged": true,
+  "experiments_promoted": false,
+  "independent_accuracy_validation": false
+}

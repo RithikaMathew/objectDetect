@@ -1,9 +1,27 @@
 # CycleScope
 
+**Share the same workspace with your professor:** [simple shared-review instructions](../docs/CYCLESCOPE_SHARED_REVIEW.md).
+
+Video storage, offline clips and professor access: [deployment guide](../docs/CYCLESCOPE_HOSTING.md).
+
 Review UI for this repository's RT-DETR + X-CLIP pipeline. The old `backend/`
 implementation and its duplicate speed/near-miss formulas have been removed.
 `service/` provides storage and HTTP transport; scientific calculations import the
 existing repository modules directly.
+
+Current methodology and results: [research briefing](../docs/RESEARCH_BRIEFING.md)
+(read its latest current-implementation section first). Operational history:
+[HANDOFF.md](../HANDOFF.md).
+
+Interaction review now defaults to the whole image when no timing lines or saved
+outline exist. Scope controls are optional Advanced settings. Assisted image paths
+and **estimated TTC/PET** run automatically with at least two usable anchors per
+object; inferred boxes are dashed. Estimates remain separate from observation-only
+results, calibrated calculations and manual review decisions. No conflict or missing
+passage boundaries can still prevent a numeric value. Simultaneous image overlap is
+not sequential PET. These estimates do not provide physical speed or a validated
+near-miss probability. Crossing speeds retain the existing two-click workflow and
+require a supported physical line separation.
 
 Run from the repository root (existing environment):
 
@@ -112,10 +130,11 @@ Restore calculated speed removes the active override. Overrides never alter the
 observed trajectory, TTC/PET or clearance calculations. Reprocessing reviewed
 objects requires a new upload so review values cannot migrate to unrelated IDs.
 
-The interaction panel explains center distance, assumed-footprint clearance,
-collision TTC and sampled occupancy PET, with missing eligibility reasons and
-explicit confirm/reject status. These are screening/review candidates, not
-validated automatic near-miss labels.
+The interaction panel separates observation-only timings from reconstructed
+estimates, with Keep/Dismiss decisions and a manual possible-near-miss flag.
+Calibrated center distance/clearance are available only when supported. Estimated
+image-space TTC/PET never supplies physical clearance or speed. These are
+screening/review candidates, not validated automatic near-miss labels.
 
 Ground X/Y are measured metre coordinates in a reviewer-chosen ground coordinate
 system, not image pixels. The first landmark defaults to the arbitrary origin

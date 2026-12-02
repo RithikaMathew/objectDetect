@@ -1,0 +1,108 @@
+{
+  "review_date": "2026-11-17",
+  "reviewer": "repository owner",
+  "source": "User visual review in conversation",
+  "source_statement": "they all have the yellow line except the silver star, caroll, colonial, columbia, lee, university",
+  "scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+  "interpretation": "Visibility is not confirmation of timing-gate purpose, separation, workbook endpoint correspondence, or metric calibration.",
+  "sites": [
+    {
+      "site": "Aloma",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Baxter",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Carroll",
+      "status": "not_observed",
+      "label": "Owner review: yellow lines not observed in reviewed material",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Colonial",
+      "status": "not_observed",
+      "label": "Owner review: yellow lines not observed in reviewed material",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Columbia",
+      "status": "not_observed",
+      "label": "Owner review: yellow lines not observed in reviewed material",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Daniels",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Edgewater",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Lee",
+      "status": "not_observed",
+      "label": "Owner review: yellow lines not observed in reviewed material",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Pleasant Hill",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Rinehart/CST",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Silver Star",
+      "status": "not_observed",
+      "label": "Owner review: yellow lines not observed in reviewed material",
+      "distance_confirmed": false,
+      "caveat": "Only 2022 north/south stills were supplied for Silver Star; speed-study camera/session correspondence unverified."
+    },
+    {
+      "site": "University",
+      "status": "not_observed",
+      "label": "Owner review: yellow lines not observed in reviewed material",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "West Orange/Park",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    },
+    {
+      "site": "Winter Park",
+      "status": "visible",
+      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "distance_confirmed": false,
+      "caveat": "Same-camera timing-zone correspondence not confirmed."
+    }
+  ]
+}

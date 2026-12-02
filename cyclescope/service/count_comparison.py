@@ -1,8 +1,11 @@
 """Source-linked workbook hour counts versus current active cyclist tracks."""
 import hashlib
 import json
+import math
 from functools import lru_cache
 from pathlib import Path
+
+QUARTER_SHORTFALL_TOLERANCE_S=2.0
 
 ROOT=Path(__file__).resolve().parents[2]
 
@@ -29,15 +32,40 @@ def summarize(state):
         if not path.resolve().is_relative_to((ROOT/'reports/positive_cyclist_hours').resolve()):raise ValueError('Unrecognized count source')
         stat=path.stat();data,digest=manifest(str(path),stat.st_mtime_ns,stat.st_size)
         if remote.get('manifest_sha256') and digest!=remote['manifest_sha256']:raise ValueError('Count manifest fingerprint does not match the saved source')
-        matches=[r for r in data['hours'] if r.get('source_path')==remote.get('path') and r.get('hour')==remote.get('hour')]
-        if len(matches)!=1:raise ValueError('No unique source-and-hour match in the count manifest')
-        row=matches[0];expected=int(row['study_bicycles'])
-        if expected<0 or row.get('study_interval_count')!=4:raise ValueError('Complete nonnegative hourly count unavailable')
-        out.update(expected_cyclists=expected,interval_start=row['hour'],workbook_sources=[p for p in data.get('source_sha256',{}) if p.lower().endswith(('.xls','.xlsx'))],clock_alignment=remote.get('clock_alignment','unverified'))
+        quarter=data.get('schema')=='positive_quarters_v1'
+        if quarter:
+            matches=[r for r in data['intervals'] if r.get('source_path')==remote.get('path') and r.get('interval_start')==remote.get('interval_start') and r.get('interval_end')==remote.get('interval_end')]
+        else:
+            matches=[r for r in data['hours'] if r.get('source_path')==remote.get('path') and r.get('hour')==remote.get('hour')]
+        if len(matches)!=1:raise ValueError('No unique source-and-interval match in the count manifest')
+        row=matches[0];expected=int(row['study_bicycles']);minutes=15 if quarter else 60
+        if expected<0 or row.get('study_interval_count')!=(1 if quarter else 4):raise ValueError('Complete nonnegative interval count unavailable')
+        if quarter:
+            from datetime import datetime
+            span=(datetime.fromisoformat(row['interval_end'])-datetime.fromisoformat(row['interval_start'])).total_seconds()
+            if span!=900 or row.get('source_window')!=remote.get('source_window'):raise ValueError('Quarter-hour source selection mismatch')
+        out.update(expected_cyclists=expected,interval_start=row['interval_start'] if quarter else row['hour'],interval_minutes=minutes,workbook_sources=[p for p in data.get('source_sha256',{}) if p.lower().endswith(('.xls','.xlsx'))],clock_alignment=remote.get('clock_alignment','unverified'))
         duration=(state.get('meta') or {}).get('selected_duration_s')
         if duration is None and state.get('clip_end_s') is not None:duration=state['clip_end_s']-state.get('clip_start_s',0)
-        out['comparable']=state.get('status')=='ready' and float(state.get('clip_start_s') or 0)==0 and duration is not None and abs(float(duration)-3600)<=60
+        duration=float(duration) if duration is not None else None
+        truncated=float(((state.get('meta') or {}).get('source_window') or {}).get('truncated_end_s',0))
+        if duration is not None and (not math.isfinite(duration) or duration<=0):raise ValueError('Video duration is invalid; Excel count exists but coverage cannot be checked.')
+        if not math.isfinite(truncated) or truncated<0:raise ValueError('Video coverage metadata is invalid; Excel count exists but coverage cannot be checked.')
+        shortfall=max(0.,minutes*60-duration,truncated) if duration is not None else None
+        tolerance=QUARTER_SHORTFALL_TOLERANCE_S if quarter else 60
+        out.update(coverage_shortfall_s=shortfall,coverage_tolerance_s=tolerance,coverage_warning=None)
+        out['comparable']=state.get('status')=='ready' and float(state.get('clip_start_s') or 0)==0 and duration is not None and shortfall<=tolerance and duration-minutes*60<=(1 if quarter else 60)
         out['difference']=len(cyclists)-expected if out['comparable'] else None
-        out['reason']='Excel hour matched by source file and nominal recording hour; camera clock alignment remains unverified.' if out['comparable'] else 'Excel count covers the full hour; this video is incomplete, shorter, or still processing. No proportional count is invented.'
+        label='15-minute interval' if quarter else 'hour'
+        if out['comparable']:
+            out['reason']=f'Excel {label} matched by source file and nominal recording time; camera clock alignment remains unverified.'
+            if shortfall>0:
+                out['coverage_warning']=f'Video coverage is {shortfall:.3f} seconds short of the Excel {label}. Compared within the {tolerance:g}-second coverage tolerance; an event in the missing time could affect the count. Counts are not prorated.'
+        elif state.get('status')!='ready':out['reason']='Excel count available; video processing is not complete.'
+        elif duration is None:out['reason']='Excel count available; video duration is unknown, so coverage cannot be checked.'
+        elif float(state.get('clip_start_s') or 0)!=0:out['reason']='Excel count available; this video starts inside the study interval, so the full-interval count difference is withheld.'
+        elif shortfall>tolerance:out['reason']=f'Excel count available; video coverage is {shortfall:.3f} seconds short of the {label}, exceeding the {tolerance:g}-second tolerance. Count difference is withheld.'
+        else:out['reason']=f'Excel count available; video duration exceeds the matched {label}. Count difference is withheld.'
+
     except (OSError,ValueError,KeyError,TypeError) as exc:out['reason']=str(exc)
     return out

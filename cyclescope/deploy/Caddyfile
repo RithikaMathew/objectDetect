@@ -1,0 +1,5 @@
+# Run on an always-on host with DNS pointing here. Caddy handles HTTPS.
+{$CYCLESCOPE_DOMAIN} {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:8000
+}

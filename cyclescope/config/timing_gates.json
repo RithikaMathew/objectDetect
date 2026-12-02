@@ -1,5 +1,83 @@
 [
   {
+    "id": "camera_9da07b1b9288",
+    "name": "West Orange Path",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          118.31065570032078,
+          252.719436272833
+        ],
+        [
+          28.640406221019504,
+          387.92638708353286
+        ]
+      ],
+      [
+        [
+          566.6619030968271,
+          259.7249777656154
+        ],
+        [
+          632.513492558189,
+          415.9485530546624
+        ]
+      ]
+    ],
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+    "distance_feet": 29.0,
+    "assumption": "User marked timing lines; supplied distance is assumed to equal their separation. Reuse assumes an unchanged camera view. Automatic speeds use box-bottom contact proxy; not independently validated.",
+    "provenance": {
+      "job_id": "0366a8a1e5",
+      "saved": "2026-12-02T01:08:39.758409+00:00",
+      "source": "owner_camera_timing_setup",
+      "distance_note": "Confirmed matching workbook timing zone (owner)"
+    }
+  },
+  {
+    "id": "camera_d89eed360104",
+    "name": "Rinehart Path",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          60.16510330358636,
+          247.81555722788534
+        ],
+        [
+          8.32449032336531,
+          357.1020045152904
+        ]
+      ],
+      [
+        [
+          558.9558660321997,
+          261.8266402134501
+        ],
+        [
+          598.8871490034511,
+          406.14079496476705
+        ]
+      ]
+    ],
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+    "distance_feet": 30.0,
+    "assumption": "User marked timing lines; supplied distance is assumed to equal their separation. Reuse assumes an unchanged camera view. Automatic speeds use box-bottom contact proxy; not independently validated.",
+    "provenance": {
+      "job_id": "274144ce23",
+      "saved": "2026-12-02T01:07:46.122711+00:00",
+      "source": "owner_camera_timing_setup",
+      "distance_note": "Confirmed matching workbook timing zone (owner)"
+    }
+  },
+  {
     "id": "pleasant_1795061114281",
     "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000",
     "image_size": [

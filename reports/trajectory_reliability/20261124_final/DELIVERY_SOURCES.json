@@ -1,0 +1,14 @@
+{
+  "cyclescope/service/interaction_review.py": "909921ca6f411b044f14969dc969d65418447ef10f417a39f76b3eca84249d5f",
+  "cyclescope/service/interaction_experiments.py": "c99ff4e187c75ab4edce0fa37164c143fad4da2af7944e2dfeee202db5299a55",
+  "cyclescope/service/pixel_interactions.py": "359bfc0ef5f549d7a24441d91ae87124dc18f4453d8a2d81bb08ff11451c62d1",
+  "cyclescope/service/main.py": "d6bd7e48a8c154d57669ba64121d784148b58b58c319294f016344399a4c29a5",
+  "cyclescope/service/gate_speed.py": "9a6701648bb816c768438f867007e29fb6cd38ff54a8bb18e6c6e6dcded4d8d0",
+  "vision3/best/test_colonial/code/clearance_metrics.py": "66091fb1963d55071498657c36f4b5d6b79534582d09cba537cc8c130cb40c55",
+  "cyclescope/frontend/src/InteractionMetrics.jsx": "68ef71d816e0f8d31178e28f99a2a5a92006f143958bb336666cc4c87f9d0c1e",
+  "cyclescope/frontend/src/Review.jsx": "259ffed9c9b806435633e8478c4ee7dd949a150f377d12a1865cc0de70ddf3cf",
+  "cyclescope/frontend/src/Stage.jsx": "3826b7eecd3d9a712ac82ffd78140a3b5c754fdcfd80a0871783b4455a4f28db",
+  "cyclescope/frontend/src/frameTiming.js": "95cbf94df6521716d2aadd3baaca1bbd138a347d103a9d9ca6421e19b057714a",
+  "tools/compare_interaction_reliability.py": "0b8816246c11b555466877c6c53449b0c17ca2a48872f48195a1c86997d9b8fc",
+  "tests/test_interaction_reliability.py": "4cd9696569edfa8197f009e20761fa229f59f4abdf8b01fd1b8642c648214426"
+}

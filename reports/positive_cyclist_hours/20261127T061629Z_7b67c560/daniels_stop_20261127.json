@@ -1,0 +1,17 @@
+{
+  "owner_reason": "Only one yellow line visible",
+  "slurm_ids": [
+    "52989811",
+    "52989815",
+    "52989817",
+    "52989819",
+    "52989835",
+    "52989836",
+    "52989840",
+    "52989841",
+    "52989844",
+    "52989845"
+  ],
+  "all_remote_ids_inactive": true,
+  "replacement_jobs_submitted": false
+}

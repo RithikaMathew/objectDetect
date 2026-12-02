@@ -1,0 +1,842 @@
+{
+  "5f6b60084e": {
+    "status": "ready",
+    "slurm_job_id": "52991162",
+    "phase": "completed",
+    "error": null
+  },
+  "aa64d19a76": {
+    "status": "ready",
+    "slurm_job_id": "52991163",
+    "phase": "completed",
+    "error": null
+  },
+  "06417bbef1": {
+    "status": "ready",
+    "slurm_job_id": "52991164",
+    "phase": "completed",
+    "error": null
+  },
+  "43b526fee0": {
+    "status": "ready",
+    "slurm_job_id": "52991165",
+    "phase": "completed",
+    "error": null
+  },
+  "83fd17b4cc": {
+    "status": "ready",
+    "slurm_job_id": "52991166",
+    "phase": "completed",
+    "error": null
+  },
+  "48ab20c30b": {
+    "status": "ready",
+    "slurm_job_id": "52991167",
+    "phase": "completed",
+    "error": null
+  },
+  "d6e0f64834": {
+    "status": "ready",
+    "slurm_job_id": "52991168",
+    "phase": "completed",
+    "error": null
+  },
+  "4ff86993fe": {
+    "status": "ready",
+    "slurm_job_id": "52991169",
+    "phase": "completed",
+    "error": null
+  },
+  "96f50873ef": {
+    "status": "ready",
+    "slurm_job_id": "52991170",
+    "phase": "completed",
+    "error": null
+  },
+  "17425844b2": {
+    "status": "ready",
+    "slurm_job_id": "52991171",
+    "phase": "completed",
+    "error": null
+  },
+  "65326144f0": {
+    "status": "ready",
+    "slurm_job_id": "52991172",
+    "phase": "completed",
+    "error": null
+  },
+  "593d78bcae": {
+    "status": "ready",
+    "slurm_job_id": "52991173",
+    "phase": "completed",
+    "error": null
+  },
+  "c1742f9a71": {
+    "status": "ready",
+    "slurm_job_id": "52991174",
+    "phase": "completed",
+    "error": null
+  },
+  "f86a103d27": {
+    "status": "ready",
+    "slurm_job_id": "52991175",
+    "phase": "completed",
+    "error": null
+  },
+  "1adeea04e4": {
+    "status": "ready",
+    "slurm_job_id": "52991176",
+    "phase": "completed",
+    "error": null
+  },
+  "981007a464": {
+    "status": "ready",
+    "slurm_job_id": "52991177",
+    "phase": "completed",
+    "error": null
+  },
+  "9fbf299e62": {
+    "status": "ready",
+    "slurm_job_id": "52991178",
+    "phase": "completed",
+    "error": null
+  },
+  "b13b4a833d": {
+    "status": "ready",
+    "slurm_job_id": "52991179",
+    "phase": "completed",
+    "error": null
+  },
+  "2c2200c4c0": {
+    "status": "ready",
+    "slurm_job_id": "52991180",
+    "phase": "completed",
+    "error": null
+  },
+  "21b7f81a6b": {
+    "status": "ready",
+    "slurm_job_id": "52991181",
+    "phase": "completed",
+    "error": null
+  },
+  "8be1ad2411": {
+    "status": "ready",
+    "slurm_job_id": "52991182",
+    "phase": "completed",
+    "error": null
+  },
+  "0b819a462b": {
+    "status": "failed",
+    "slurm_job_id": "52991183",
+    "phase": "completed",
+    "error": "[Errno 17] File exists: '/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/0b819a462b/research/remote_capture/inference/3583edd76c564e5abfd20e36fdc11d6d/provenance.json'"
+  },
+  "106f56e8a1": {
+    "status": "ready",
+    "slurm_job_id": "52991184",
+    "phase": "completed",
+    "error": null
+  },
+  "953ccbcaf0": {
+    "status": "ready",
+    "slurm_job_id": "52991185",
+    "phase": "completed",
+    "error": null
+  },
+  "212773d5f0": {
+    "status": "ready",
+    "slurm_job_id": "52991186",
+    "phase": "completed",
+    "error": null
+  },
+  "9dca3bbe47": {
+    "status": "ready",
+    "slurm_job_id": "52991187",
+    "phase": "completed",
+    "error": null
+  },
+  "b69ee4e971": {
+    "status": "ready",
+    "slurm_job_id": "52991188",
+    "phase": "completed",
+    "error": null
+  },
+  "29c0c05c4e": {
+    "status": "ready",
+    "slurm_job_id": "52991189",
+    "phase": "completed",
+    "error": null
+  },
+  "2888888b33": {
+    "status": "failed",
+    "slurm_job_id": "52991190",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "e377a69141": {
+    "status": "ready",
+    "slurm_job_id": "52991191",
+    "phase": "completed",
+    "error": null
+  },
+  "ba7bcdbead": {
+    "status": "failed",
+    "slurm_job_id": "52991192",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0321cfc27c": {
+    "status": "failed",
+    "slurm_job_id": "52991193",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "227d83a680": {
+    "status": "failed",
+    "slurm_job_id": "52991194",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "a3f40cedbc": {
+    "status": "failed",
+    "slurm_job_id": "52991195",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "c39696c7f7": {
+    "status": "failed",
+    "slurm_job_id": "52991196",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "a46a183a77": {
+    "status": "failed",
+    "slurm_job_id": "52991197",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0366a8a1e5": {
+    "status": "failed",
+    "slurm_job_id": "52991198",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "d7e3f8b65d": {
+    "status": "failed",
+    "slurm_job_id": "52991199",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "51db950afa": {
+    "status": "failed",
+    "slurm_job_id": "52991200",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "274144ce23": {
+    "status": "failed",
+    "slurm_job_id": "52991201",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "36779e7785": {
+    "status": "failed",
+    "slurm_job_id": "52991202",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "bf676158f5": {
+    "status": "failed",
+    "slurm_job_id": "52991203",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0941e3c860": {
+    "status": "failed",
+    "slurm_job_id": "52991204",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0057923696": {
+    "status": "failed",
+    "slurm_job_id": "52991205",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "f73ad9b258": {
+    "status": "failed",
+    "slurm_job_id": "52991206",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "c56e915d02": {
+    "status": "failed",
+    "slurm_job_id": "52991207",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "3b4752f35d": {
+    "status": "failed",
+    "slurm_job_id": "52991208",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "9ba4e221b8": {
+    "status": "failed",
+    "slurm_job_id": "52991209",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "1a33dc44d5": {
+    "status": "failed",
+    "slurm_job_id": "52991210",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "082603bec6": {
+    "status": "failed",
+    "slurm_job_id": "52991211",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "757b743546": {
+    "status": "failed",
+    "slurm_job_id": "52991212",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "223a46d739": {
+    "status": "failed",
+    "slurm_job_id": "52991213",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "4fb0305859": {
+    "status": "failed",
+    "slurm_job_id": "52991214",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0544e16ae1": {
+    "status": "failed",
+    "slurm_job_id": "52991215",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "4d393ae72b": {
+    "status": "failed",
+    "slurm_job_id": "52991216",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "f51abe9b0a": {
+    "status": "failed",
+    "slurm_job_id": "52991217",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0dc412a745": {
+    "status": "failed",
+    "slurm_job_id": "52991218",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "1d6c49a945": {
+    "status": "failed",
+    "slurm_job_id": "52991219",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "cb77082704": {
+    "status": "failed",
+    "slurm_job_id": "52991220",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "fef52c6494": {
+    "status": "failed",
+    "slurm_job_id": "52991221",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "bfbd4f0f1e": {
+    "status": "failed",
+    "slurm_job_id": "52991222",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "d97e2cb478": {
+    "status": "failed",
+    "slurm_job_id": "52991223",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "2fc551d7ac": {
+    "status": "failed",
+    "slurm_job_id": "52991224",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "dfff3cf94b": {
+    "status": "failed",
+    "slurm_job_id": "52991225",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "c90e166927": {
+    "status": "failed",
+    "slurm_job_id": "52991226",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "440d790852": {
+    "status": "failed",
+    "slurm_job_id": "52991227",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "96067652c4": {
+    "status": "failed",
+    "slurm_job_id": "52991228",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "78696495c7": {
+    "status": "failed",
+    "slurm_job_id": "52991229",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "16f958a74b": {
+    "status": "failed",
+    "slurm_job_id": "52991230",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "ce5dca2d43": {
+    "status": "failed",
+    "slurm_job_id": "52991231",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0b2859e1f4": {
+    "status": "failed",
+    "slurm_job_id": "52991232",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "ca55ae466b": {
+    "status": "failed",
+    "slurm_job_id": "52991233",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "0e2a80d83d": {
+    "status": "failed",
+    "slurm_job_id": "52991234",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "25872f6e54": {
+    "status": "failed",
+    "slurm_job_id": "52991235",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "f17cdd0ecc": {
+    "status": "failed",
+    "slurm_job_id": "52991236",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "58289c7906": {
+    "status": "failed",
+    "slurm_job_id": "52991237",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "6e0937e749": {
+    "status": "failed",
+    "slurm_job_id": "52991238",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "6d3aa8edf1": {
+    "status": "failed",
+    "slurm_job_id": "52991239",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "a1f55e1b49": {
+    "status": "failed",
+    "slurm_job_id": "52991240",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "99927af08f": {
+    "status": "failed",
+    "slurm_job_id": "52991241",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "e0d4b2bf07": {
+    "status": "failed",
+    "slurm_job_id": "52991242",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "899c257896": {
+    "status": "failed",
+    "slurm_job_id": "52991243",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "cc09b3bfae": {
+    "status": "failed",
+    "slurm_job_id": "52991244",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "02fbc969bc": {
+    "status": "failed",
+    "slurm_job_id": "52991245",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "581af49912": {
+    "status": "failed",
+    "slurm_job_id": "52991246",
+    "phase": "reconnecting",
+    "error": "SSH unavailable for an hour. Remote job retained; retry to reconnect without resubmitting."
+  },
+  "e7bbe8c614": {
+    "status": "ready",
+    "slurm_job_id": "52991247",
+    "phase": "completed",
+    "error": null
+  },
+  "088a64a5b9": {
+    "status": "ready",
+    "slurm_job_id": "52991248",
+    "phase": "completed",
+    "error": null
+  },
+  "7551f9cd0e": {
+    "status": "ready",
+    "slurm_job_id": "52991249",
+    "phase": "completed",
+    "error": null
+  },
+  "2769948800": {
+    "status": "ready",
+    "slurm_job_id": "52991250",
+    "phase": "completed",
+    "error": null
+  },
+  "51796bbea4": {
+    "status": "ready",
+    "slurm_job_id": "52991251",
+    "phase": "completed",
+    "error": null
+  },
+  "44a9cdab1b": {
+    "status": "ready",
+    "slurm_job_id": "52991252",
+    "phase": "completed",
+    "error": null
+  },
+  "1c842c0277": {
+    "status": "ready",
+    "slurm_job_id": "52991253",
+    "phase": "completed",
+    "error": null
+  },
+  "d35d82d1d2": {
+    "status": "ready",
+    "slurm_job_id": "52991254",
+    "phase": "completed",
+    "error": null
+  },
+  "70fa5dc53d": {
+    "status": "ready",
+    "slurm_job_id": "52991255",
+    "phase": "completed",
+    "error": null
+  },
+  "f4280f0f76": {
+    "status": "ready",
+    "slurm_job_id": "52991256",
+    "phase": "completed",
+    "error": null
+  },
+  "50f0edf966": {
+    "status": "ready",
+    "slurm_job_id": "52991257",
+    "phase": "completed",
+    "error": null
+  },
+  "0faaff3388": {
+    "status": "ready",
+    "slurm_job_id": "52991258",
+    "phase": "completed",
+    "error": null
+  },
+  "bf6b984d9d": {
+    "status": "ready",
+    "slurm_job_id": "52991259",
+    "phase": "completed",
+    "error": null
+  },
+  "8cf29bf06d": {
+    "status": "ready",
+    "slurm_job_id": "52991260",
+    "phase": "completed",
+    "error": null
+  },
+  "9cd1987d01": {
+    "status": "ready",
+    "slurm_job_id": "52991261",
+    "phase": "completed",
+    "error": null
+  },
+  "d9e18c5806": {
+    "status": "ready",
+    "slurm_job_id": "52991262",
+    "phase": "completed",
+    "error": null
+  },
+  "93309a5d80": {
+    "status": "ready",
+    "slurm_job_id": "52991263",
+    "phase": "completed",
+    "error": null
+  },
+  "3e07e8f6e3": {
+    "status": "ready",
+    "slurm_job_id": "52991264",
+    "phase": "completed",
+    "error": null
+  },
+  "30d6c305c6": {
+    "status": "ready",
+    "slurm_job_id": "52991265",
+    "phase": "completed",
+    "error": null
+  },
+  "eaa6b9cbc7": {
+    "status": "ready",
+    "slurm_job_id": "52991266",
+    "phase": "completed",
+    "error": null
+  },
+  "3e01893319": {
+    "status": "ready",
+    "slurm_job_id": "52991267",
+    "phase": "completed",
+    "error": null
+  },
+  "64c1071e31": {
+    "status": "ready",
+    "slurm_job_id": "52991268",
+    "phase": "completed",
+    "error": null
+  },
+  "594ec64546": {
+    "status": "ready",
+    "slurm_job_id": "52991269",
+    "phase": "completed",
+    "error": null
+  },
+  "bde071e3a5": {
+    "status": "ready",
+    "slurm_job_id": "52991270",
+    "phase": "completed",
+    "error": null
+  },
+  "9cec4f7bb8": {
+    "status": "ready",
+    "slurm_job_id": "52991271",
+    "phase": "completed",
+    "error": null
+  },
+  "5da20e2df8": {
+    "status": "ready",
+    "slurm_job_id": "52991272",
+    "phase": "completed",
+    "error": null
+  },
+  "0d4f91eab1": {
+    "status": "ready",
+    "slurm_job_id": "52991273",
+    "phase": "completed",
+    "error": null
+  },
+  "01b7c3f03b": {
+    "status": "ready",
+    "slurm_job_id": "52991274",
+    "phase": "completed",
+    "error": null
+  },
+  "4796df1516": {
+    "status": "ready",
+    "slurm_job_id": "52991275",
+    "phase": "completed",
+    "error": null
+  },
+  "8d8a7f7ee1": {
+    "status": "ready",
+    "slurm_job_id": "52991276",
+    "phase": "completed",
+    "error": null
+  },
+  "2cffedb30c": {
+    "status": "processing",
+    "slurm_job_id": "52991277",
+    "phase": "downloading",
+    "error": null
+  },
+  "6f5ceba6d0": {
+    "status": "processing",
+    "slurm_job_id": "52991278",
+    "phase": "downloading",
+    "error": null
+  },
+  "4241e87133": {
+    "status": "queued",
+    "slurm_job_id": "52991279",
+    "phase": "pending",
+    "error": null
+  },
+  "5183935748": {
+    "status": "queued",
+    "slurm_job_id": "52991280",
+    "phase": "pending",
+    "error": null
+  },
+  "abc38b9a60": {
+    "status": "queued",
+    "slurm_job_id": "52991281",
+    "phase": "pending",
+    "error": null
+  },
+  "e2d0ce3632": {
+    "status": "queued",
+    "slurm_job_id": "52991282",
+    "phase": "pending",
+    "error": null
+  },
+  "8c9e99e247": {
+    "status": "queued",
+    "slurm_job_id": "52991283",
+    "phase": "pending",
+    "error": null
+  },
+  "eccdb06372": {
+    "status": "queued",
+    "slurm_job_id": "52991284",
+    "phase": "pending",
+    "error": null
+  },
+  "a8bb3729ce": {
+    "status": "queued",
+    "slurm_job_id": "52991285",
+    "phase": "pending",
+    "error": null
+  },
+  "3ef202d709": {
+    "status": "queued",
+    "slurm_job_id": "52991286",
+    "phase": "pending",
+    "error": null
+  },
+  "2c64be1ac6": {
+    "status": "queued",
+    "slurm_job_id": "52991287",
+    "phase": "pending",
+    "error": null
+  },
+  "e4a6197bd6": {
+    "status": "queued",
+    "slurm_job_id": "52991288",
+    "phase": "pending",
+    "error": null
+  },
+  "7773ecf05f": {
+    "status": "queued",
+    "slurm_job_id": "52991289",
+    "phase": "pending",
+    "error": null
+  },
+  "ce0e73fe7f": {
+    "status": "queued",
+    "slurm_job_id": "52991290",
+    "phase": "pending",
+    "error": null
+  },
+  "4b07d88cec": {
+    "status": "queued",
+    "slurm_job_id": "52991291",
+    "phase": "pending",
+    "error": null
+  },
+  "68da73c295": {
+    "status": "queued",
+    "slurm_job_id": "52991292",
+    "phase": "pending",
+    "error": null
+  },
+  "70c1e4163c": {
+    "status": "queued",
+    "slurm_job_id": "52991293",
+    "phase": "pending",
+    "error": null
+  },
+  "2fae2e6042": {
+    "status": "queued",
+    "slurm_job_id": "52991294",
+    "phase": "pending",
+    "error": null
+  },
+  "ba60337466": {
+    "status": "queued",
+    "slurm_job_id": "52991295",
+    "phase": "pending",
+    "error": null
+  },
+  "b3b30b356e": {
+    "status": "queued",
+    "slurm_job_id": "52991296",
+    "phase": "pending",
+    "error": null
+  },
+  "b52088ad55": {
+    "status": "processing",
+    "slurm_job_id": "52991297",
+    "phase": "reconnecting",
+    "error": null
+  },
+  "ddeee83755": {
+    "status": "queued",
+    "slurm_job_id": "52991298",
+    "phase": "pending",
+    "error": null
+  },
+  "eda207209a": {
+    "status": "queued",
+    "slurm_job_id": "52991299",
+    "phase": "pending",
+    "error": null
+  },
+  "bb623ca62f": {
+    "status": "queued",
+    "slurm_job_id": "52991300",
+    "phase": "pending",
+    "error": null
+  },
+  "0a3e2a3019": {
+    "status": "queued",
+    "slurm_job_id": "52991301",
+    "phase": "pending",
+    "error": null
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "window": {
+    "start_s": 900,
+    "end_s": 903
+  },
+  "source_sha256": "a9b1da6e3a2ef2dc7ddf5b53a0d4e20ea281fa64fe23a88bfec32720872c75d9",
+  "source_duration_s": 3598.598589,
+  "clip_duration_s": 3.003,
+  "clip_sha256": "d72214ec6799d7f35018858b7787f35d8ff6cdb489e18d9c100c0486fcd4bb83"
+}

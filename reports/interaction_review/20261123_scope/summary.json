@@ -1,0 +1,18 @@
+{
+  "created": "2026-11-24T04:53:49.771360+00:00",
+  "videos": 14,
+  "candidates": 373,
+  "pet_categories": {
+    "simultaneous_image_overlap": 152,
+    "sequential_pet": 75,
+    "insufficient_data": 125,
+    "no_shared_occupancy": 21
+  },
+  "default_scope_equivalent": true,
+  "source_states_unchanged": true,
+  "sample_size": 30,
+  "seed": 20261123,
+  "human_labels": 0,
+  "near_miss_count": null,
+  "raw_event_results_identical_to_previous_audit_videos": 14
+}

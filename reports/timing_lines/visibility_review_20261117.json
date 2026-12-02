@@ -11,7 +11,10 @@
       "status": "visible",
       "label": "Owner review: yellow lines visible; separation unconfirmed",
       "distance_confirmed": false,
-      "caveat": "Same-camera timing-zone correspondence not confirmed."
+      "caveat": "Same-camera timing-zone correspondence not confirmed.",
+      "visible_line_count": 2,
+      "paired_line_evidence": "cyclescope/data/jobs/2ad1277c46/research/frames/399.png",
+      "paired_line_scope": "Two yellow boundaries visible in the saved reviewed sample; not a guarantee for other camera views or years."
     },
     {
       "site": "Baxter",
@@ -43,10 +46,11 @@
     },
     {
       "site": "Daniels",
-      "status": "visible",
-      "label": "Owner review: yellow lines visible; separation unconfirmed",
+      "status": "one_line_observed",
+      "label": "Owner correction: only one yellow line visible; do not submit",
       "distance_confirmed": false,
-      "caveat": "Same-camera timing-zone correspondence not confirmed."
+      "caveat": "November 27 owner correction supersedes the earlier broad visible-lines label. A second clear timing boundary is not established.",
+      "visible_line_count": 1
     },
     {
       "site": "Edgewater",
@@ -67,14 +71,20 @@
       "status": "visible",
       "label": "Owner review: yellow lines visible; separation unconfirmed",
       "distance_confirmed": false,
-      "caveat": "Same-camera timing-zone correspondence not confirmed."
+      "caveat": "Same-camera timing-zone correspondence not confirmed.",
+      "visible_line_count": 2,
+      "paired_line_evidence": "cyclescope/config/timing_gates.json",
+      "paired_line_scope": "Two yellow boundaries visible in the saved reviewed sample; not a guarantee for other camera views or years."
     },
     {
       "site": "Rinehart/CST",
       "status": "visible",
       "label": "Owner review: yellow lines visible; separation unconfirmed",
       "distance_confirmed": false,
-      "caveat": "Same-camera timing-zone correspondence not confirmed."
+      "caveat": "Same-camera timing-zone correspondence not confirmed.",
+      "visible_line_count": 2,
+      "paired_line_evidence": "cyclescope/data/jobs/e16c76cd8d/research/frames/399.png",
+      "paired_line_scope": "Two yellow boundaries visible in the saved reviewed sample; not a guarantee for other camera views or years."
     },
     {
       "site": "Silver Star",
@@ -95,7 +105,10 @@
       "status": "visible",
       "label": "Owner review: yellow lines visible; separation unconfirmed",
       "distance_confirmed": false,
-      "caveat": "Same-camera timing-zone correspondence not confirmed."
+      "caveat": "Same-camera timing-zone correspondence not confirmed.",
+      "visible_line_count": 2,
+      "paired_line_evidence": "cyclescope/data/jobs/cf744b9c5a/research/frames/0.png",
+      "paired_line_scope": "Two yellow boundaries visible in the saved reviewed sample; not a guarantee for other camera views or years."
     },
     {
       "site": "Winter Park",
@@ -104,5 +117,14 @@
       "distance_confirmed": false,
       "caveat": "Same-camera timing-zone correspondence not confirmed."
     }
-  ]
+  ],
+  "amendments": [
+    {
+      "date": "2026-11-27",
+      "source": "Owner report: stop Daniels Path because only one yellow line is visible; assistant inspected saved samples for alternatives",
+      "original_review_snapshot": "reports/timing_lines/visibility_review_20261117_before_20261127.json",
+      "changes": "Daniels excluded (one line); paired-line sample evidence recorded for Aloma, Rinehart/CST, West Orange/Park and Pleasant Hill."
+    }
+  ],
+  "latest_update": "2026-11-27"
 }

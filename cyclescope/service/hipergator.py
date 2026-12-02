@@ -71,7 +71,9 @@ def check(cfg=None):
 
 
 def bundle(path):
-    files=[ROOT/'cyclescope/service/repository.py',ROOT/'cyclescope/service/remote_worker.py',ROOT/'cyclescope/service/execution.py']
+    # Ship the complete service module dependency set; repository imports evolve.
+    # Source code only: no job data, local config, SSH material or weights.
+    files=sorted((ROOT/'cyclescope/service').glob('*.py'))
     files += [p for p in (ROOT/'vision3/best/test_colonial/code').iterdir() if p.suffix in ('.py','.sh')]
     with zipfile.ZipFile(path,'w',zipfile.ZIP_DEFLATED) as z:
         for p in files:z.write(p,p.relative_to(ROOT))
@@ -135,8 +137,12 @@ def run(video, clock, state, persist, wait=time.sleep):
                 raise ValueError('Remote source must be an existing pilot_clips archive file')
             ssh(cfg,f'if test -r {shlex.quote(source_path)}; then ln -sfn {shlex.quote(source_path)} {shlex.quote(remote+"/video.mp4")}; else test -r /orange/xiangyan/rithika/vision/MioVision_Data.zip; fi')
         (local/'remote-request.json').write_text(json.dumps(dict(session_start=clock,raw_capture=bool(state.get("research_raw_capture")),
-            **(dict(source_archive="/orange/xiangyan/rithika/vision/MioVision_Data.zip",source_archive_member=source["path"].split("/pilot_clips/",1)[1]) if source else {}))))
-        (local/'job.slurm').write_text(script(cfg,remote))
+            **(dict(source_archive="/orange/xiangyan/rithika/vision/MioVision_Data.zip",source_archive_member=source["path"].split("/pilot_clips/",1)[1]) if source else {}),
+            **(dict(source_window=source['source_window'],legacy_ffmpeg=True) if source and source.get('source_window') else {}))))
+        slurm=script(cfg,remote)
+        if source and source.get('source_window'):
+            slurm=slurm.replace('set -euo pipefail','set -euo pipefail\nmodule load ffmpeg/4.3.1',1)
+        (local/'job.slurm').write_text(slurm)
         for source,name in ([] if state.get('remote_source') else [(Path(video),'video.mp4')])+[(local/'remote-code.zip','code.zip'),
                             (local/'remote-request.json','request.json'),(local/'job.slurm','job.slurm')]:
             copy(cfg,str(source),remote+'/'+name)
@@ -172,12 +178,27 @@ def run(video, clock, state, persist, wait=time.sleep):
     result=json.loads((local/'remote-result.json').read_text())
     if result.get('meta',{}).get('device')!='cuda':raise RuntimeError('Remote result did not confirm CUDA execution')
     expected=result.get('meta',{}).get('input_video_sha256')
-    if state.get('remote_source') and (not Path(video).exists() or (expected and sha(video)!=expected)):
-        copy(cfg,remote+'/video.mp4',str(video)+'.part',download=True)
-        incoming=Path(str(video)+'.part')
-        if expected and sha(incoming)!=expected:raise RuntimeError('Downloaded source video hash differs from inference input')
-        if Path(video).exists():Path(video).rename(local/('before_remote_source_'+uuid.uuid4().hex+'.mp4'))
-        incoming.replace(video)
+    if state.get('remote_source'):
+        if Path(video).is_file() and expected and sha(video) != expected:
+            # A prior full-hour/source selection is not the new inference input.
+            Path(video).rename(local/('before_remote_source_'+uuid.uuid4().hex+'.mp4'))
+            (local/'video-cache.json').unlink(missing_ok=True)
+        # Results remain local; review video is fetched lazily and hash verified.
+        from .video_cache import remote_media
+        try:
+            state['source_media'] = remote_media(remote_info)
+        except (RuntimeError, OSError, ValueError, subprocess.TimeoutExpired):
+            # A metadata transport problem must not discard completed GPU output.
+            from .video_cache import ensure
+            from . import media
+            state['source_media'] = media.probe(ensure(local, {**state, 'meta': result['meta']}))
+        timestamps = state['source_media'].pop('frame_timestamps_s', [])
+        if timestamps:
+            result['meta']['frame_timestamps_s'] = timestamps
+        else:
+            # Preserve timestamp-dependent calculations when remote probing fails.
+            from .video_cache import ensure
+            ensure(local, {**state, 'meta': result['meta']})
     remote_info['phase']='completed';persist()
     return result['meta'],result['tracks']
 

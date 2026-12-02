@@ -1,0 +1,22 @@
+{
+  "url": "https://cyclescope-review.tail130b41.ts.net",
+  "checks": {
+    "/": {
+      "status": 200,
+      "bytes": 549,
+      "elapsed_s": 0.4
+    },
+    "/api/jobs": {
+      "status": 200,
+      "bytes": 295354,
+      "elapsed_s": 0.813
+    },
+    "/api/jobs/c1742f9a71/video": {
+      "status": 206,
+      "bytes": 1024,
+      "elapsed_s": 0.389
+    },
+    "unauthenticated_status": 401,
+    "same_origin_invalid_edit_status": 404
+  }
+}

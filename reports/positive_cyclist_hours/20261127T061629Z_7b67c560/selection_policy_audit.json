@@ -1,0 +1,56 @@
+{
+  "owner_instruction": "Only submit jobs with clear yellow lines and exactly one reference distance",
+  "eligible_sites": [
+    "Daniels Path"
+  ],
+  "blocked_sites": [
+    "Winter Park Rd Speed",
+    "Baxter"
+  ],
+  "eligible_jobs": 10,
+  "blocked_jobs": 27,
+  "previous_jobs_cancelled": true,
+  "site_rules": {
+    "Daniels Path": {
+      "eligible": true,
+      "site": "Daniels Path",
+      "yellow_lines_reviewed_visible": true,
+      "distance_candidates_feet": [
+        27.0
+      ],
+      "reason": "Reviewed yellow lines and one facility reference distance",
+      "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+      "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+      "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+      "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+    },
+    "Winter Park Rd Speed": {
+      "eligible": false,
+      "site": "Winter Park Rd Speed",
+      "yellow_lines_reviewed_visible": true,
+      "distance_candidates_feet": [
+        32.0,
+        67.0
+      ],
+      "reason": "Missing or multiple reference distances",
+      "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+      "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+      "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+      "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+    },
+    "Baxter": {
+      "eligible": false,
+      "site": "Baxter",
+      "yellow_lines_reviewed_visible": true,
+      "distance_candidates_feet": [
+        25.0,
+        48.0
+      ],
+      "reason": "Missing or multiple reference distances",
+      "visibility_source": "reports/timing_lines/visibility_review_20261117.json",
+      "reference_source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+      "visibility_scope": "Reviewed frames/videos; exact frames not specified by owner. Not a claim about every recording or year.",
+      "policy": "Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances."
+    }
+  }
+}

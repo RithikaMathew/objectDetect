@@ -1,0 +1,21 @@
+{
+  "public_library_counts": {
+    "ready": 140
+  },
+  "site_counts": {
+    "West Orange Path": {
+      "ready": 52
+    },
+    "Rinehart Path": {
+      "ready": 88
+    }
+  },
+  "original_slurm_receipt_mismatches": [],
+  "invalid_ready_records": [],
+  "preexisting_ready_states_verified": 58,
+  "preexisting_ready_states_changed": [],
+  "python_tests": 328,
+  "frontend_build": "passed",
+  "browser_retry": "passed; writes mocked",
+  "new_gpu_submissions": 0
+}

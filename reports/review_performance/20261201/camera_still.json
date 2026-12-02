@@ -1,0 +1,14 @@
+[
+  {
+    "endpoint": "/api/jobs/159ae3948b/camera-setup",
+    "bytes": 3760,
+    "seconds": 0.5843,
+    "status": 200
+  },
+  {
+    "endpoint": "/api/jobs/159ae3948b/camera-still.jpg",
+    "bytes": 55212,
+    "seconds": 0.0031,
+    "status": 200
+  }
+]

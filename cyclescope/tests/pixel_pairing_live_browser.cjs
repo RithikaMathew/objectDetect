@@ -18,13 +18,13 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await select.selectOption(candidate.key);
  const label=await select.locator('option:checked').textContent();
  const clock=s=>`${Math.floor(s/60)}:${(s%60).toFixed(1).padStart(4,'0')}`;
- assert.ok(label.includes(`#${candidate.cyclist_id} with #${candidate.other_id}`)&&label.includes(clock(candidate.time_s)));
- const row=page.locator('li.event').filter({has:page.getByRole('button',{name:new RegExp(`${candidate.subject_cls} #${candidate.cyclist_id} and ${candidate.other_cls} #${candidate.other_id}\\b`)})});
+ assert.ok(label.includes(`#${candidate.cyclist_id} + #${candidate.other_id}`)&&label.includes(clock(candidate.time_s)));
+ const row=page.locator('li.event').filter({has:page.getByRole('button',{name:new RegExp(`${candidate.subject_cls==='person'?'Pedestrian':candidate.subject_cls} #${candidate.cyclist_id} \\+ ${candidate.other_cls} #${candidate.other_id}\\b`)})});
  await row.waitFor();
- for(const kind of ['ttc','pet'])if(candidate.metrics[kind].status==='calculated')assert.ok((await row.textContent()).includes(candidate.metrics[kind].value_s.toFixed(3)+' s'));
+ for(const kind of ['ttc','pet'])if(candidate.metrics[kind].status==='calculated'&&!candidate.metrics[kind].simultaneous_occupancy)assert.ok((await row.textContent()).includes(candidate.metrics[kind].value_s.toFixed(2)+' s'));
  await page.waitForFunction(()=>document.querySelector('video')?.readyState>=2,null,{timeout:20000});
- await page.getByRole('button',{name:'Go to interaction',exact:true}).click();
- await page.waitForFunction(expected=>Math.abs(document.querySelector('video').currentTime-expected)<.1,candidate.time_s,{timeout:15000});
+ await page.getByRole('button',{name:'Watch moment',exact:true}).click();
+ await page.waitForFunction(expected=>Math.abs(document.querySelector('video').currentTime-expected)<.1,(Math.max(0,candidate.frame-Math.round(state.meta.fps*3))+.5)/state.meta.fps,{timeout:15000});
  const expectedFrames=JSON.parse(fs.readFileSync('cyclescope/data/jobs/16f2efafd3/interaction_frame_times.json','utf8')).times;
  assert.ok(Math.abs(expectedFrames[candidate.frame]-candidate.time_s)<1e-6);
  const nextResponse=page.waitForResponse(r=>new URL(r.url()).pathname==='/api/jobs/16f2efafd3'&&r.status()===200);

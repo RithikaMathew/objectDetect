@@ -1,0 +1,14 @@
+const assert=require('node:assert/strict');
+(async()=>{const {applyJobEdit}=await import('../frontend/src/jobEdit.js');const {frameIndex}=await import('../frontend/src/frameIndex.js');
+ const boxes=[[0,0,0,10,10]],observations=[{frame:1}];const job={id:'x',tracks:[{id:1,cls:'cyclist',boxes,observations},{id:2,cls:'car'}],analysis:{speeds:{1:{mph:5},2:{mph:8}},events:[]}};
+ const patch=(id,version,changes)=>({id:'x',compact_edit:true,edit_version:version,review_revision:String(version),track_patch:{id,changes},analysis_patch:{},analysis_map_patch:{}});
+ let next=applyJobEdit(job,patch(1,2,{cls:'person'}));assert.equal(next.tracks[0].boxes,boxes);assert.equal(next.tracks[0].observations,observations);assert.equal(next.tracks[1],job.tracks[1]);
+ next=applyJobEdit(next,patch(1,1,{cls:'cyclist'}));assert.equal(next.tracks[0].cls,'person');assert.equal(next.review_revision,'2');
+ next=applyJobEdit(next,patch(2,1,{reviewed:true}));assert.equal(next.tracks[1].reviewed,true);assert.equal(next.review_revision,'2');
+ assert.equal(frameIndex(boxes),frameIndex(boxes));assert.equal(frameIndex(observations,'frame').get(1),observations[0]);
+ const merged=applyJobEdit(next,{id:'x',compact_edit:true,edit_version:3,review_revision:'3',track_patches:[{id:1,replace:true,changes:{id:1,cls:'person',boxes:[[0,0,0,10,10],[2,2,0,12,10]]}},{id:2,changes:{deleted:true,merged_into:1}}],analysis_map_patch:{assisted_paths:{1:null,2:null}},analysis_patch:{events:[],interactions_pending:true},merge_history_patch:[{id:'merge1',source_id:2,target_id:1,undone:false,saved:'2026-11-27'}]});
+ assert.equal(merged.tracks[0].boxes.length,2);assert.equal(merged.tracks[1].merged_into,1);assert.equal(merged.track_merge_history[0].id,'merge1');assert.equal(merged.analysis.interactions_pending,true);
+ const undone=applyJobEdit(merged,{id:'x',compact_edit:true,edit_version:4,track_patches:[{id:1,replace:true,changes:job.tracks[0]},{id:2,replace:true,changes:job.tracks[1]}],merge_history_patch:[{id:'merge1',source_id:2,target_id:1,undone:true}]});
+ assert.equal(undone.tracks[1].merged_into,undefined);assert.equal(undone.tracks[0].boxes,boxes);assert.equal(undone.track_merge_history[0].undone,true);
+ console.log('Compact edit merge, trajectory reference preservation, out-of-order responses and frame indexes passed.');
+})().catch(e=>{console.error(e);process.exit(1)});

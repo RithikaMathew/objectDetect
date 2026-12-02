@@ -8,10 +8,10 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),fs=r
  await page.route('**/api/**',async route=>{const req=route.request(),path=new URL(req.url()).pathname;assert.equal(req.method(),'GET');return route.fulfill(path.endsWith('/video')?{contentType:'video/mp4',body:fs.readFileSync('/tmp/cyclescope-review-fixture.mp4')}:path.endsWith('/timing-measurements')?{json:[]}:{json:state});});
  await page.goto('http://localhost:5173/#/job/fixture123');await page.getByRole('button',{name:'Interactions (2)',exact:true}).click();
  assert.equal(await page.getByRole('button',{name:'Independent labels',exact:true}).count(),0);
- await page.getByText('Approximate image-space TTC/PET.',{exact:true}).waitFor();
- await page.getByText(/1.200 s. Approximate prediction/).waitFor();
- await page.getByText(/No predicted collision. No overlap/).waitFor();
- await page.getByText(/Insufficient entry\/exit observations. Exit hidden/).waitFor();
+ await page.getByText('Possible interactions',{exact:true}).waitFor();
+ const first=page.locator('li.event').first();assert.ok((await first.innerText()).includes('TTC 1.20 s'));assert.ok((await first.innerText()).includes('PET 0.80 s'));
+ const second=page.locator('li.event').nth(1);assert.ok((await second.innerText()).includes('No predicted overlap'));assert.ok((await second.innerText()).includes('Not enough observations'));
+ await first.getByText('Evidence & limitations',{exact:true}).click();await first.getByText(/Sampling interval: 0.700 to 0.900 s/).waitFor();
  assert.equal(await page.getByText(/null m closest/).count(),0);
  assert.deepEqual(errors,[]);console.log('Pixel TTC/PET statuses, sampling interval and approximate labels passed. No writes.');
 }finally{await browser.close();}})().catch(e=>{console.error(e);process.exit(1)});

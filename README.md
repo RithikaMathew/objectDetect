@@ -4,9 +4,12 @@ CycleScope reviews videos with the repository RT-DETR + X-CLIP pipeline.
 Run `bash cyclescope/start.sh` from this directory, then open http://localhost:5173.
 See [CycleScope setup and workflow](cyclescope/README.md) for fresh-checkout setup.
 
-Current research evidence covers two reviewed cyclist passes and one close pedestrian
-crossing. Physical clearance and near-miss classification remain unvalidated;
-occupancy-based PET is unavailable. No new HiPerGator job is pending.
+Current image-space review includes separate observation-only and reconstructed
+TTC/PET results. Assisted paths and estimated timing run by default with at least
+two usable anchors per object; simultaneous image overlap is distinct from
+sequential PET. Physical clearance and near-miss classification remain unvalidated.
+Read the latest current-implementation section of the
+[research briefing](docs/RESEARCH_BRIEFING.md) for calculations, results and limits.
 
 ## Results
 
@@ -14,7 +17,7 @@ occupancy-based PET is unavailable. No new HiPerGator job is pending.
 
 - [Current handoff: speed, clearance and near misses](HANDOFF.md).
 
-- [Latest video-only review and corrected results](reports/near_miss_next/README.md).
+- [Historical video-only review and corrected results](reports/near_miss_next/README.md).
 - [Historical clearance pilot: short summary](reports/clearance_pilot/final_review_20261109/START_HERE.md) · [Illustrated review](reports/clearance_pilot/final_review_20261109/review.html).
 - [Count and speed results](manual/README.md): original manual annotations, same-video comparisons and limitations.
 - [MioVision archive summary](docs/MIOVISION_CONTENTS_SUMMARY_README.md) · [Study camera inventory](docs/BIKE_LANE_STUDY_INVENTORY_README.md) · [Full archive inventory](docs/MIOVISION_ARCHIVE_INVENTORY_README.md).

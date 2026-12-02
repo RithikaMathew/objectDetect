@@ -1,0 +1,324 @@
+{
+  "job_id": "fce6fd82f4",
+  "source_state_sha256": "0132cbff75ae26c54f9158e0d18e62fa7513d2ef2d7072d24371e4959c80dd11",
+  "before": {
+    "events": 0,
+    "gate": null,
+    "calibration": null,
+    "reason": "No configured timing-line zone or image ROI; calculation stopped before pair evaluation."
+  },
+  "after": {
+    "events": 12,
+    "zone": {
+      "polygon_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          720.0,
+          0.0
+        ],
+        [
+          720.0,
+          480.0
+        ],
+        [
+          0.0,
+          480.0
+        ]
+      ],
+      "gate_id": null,
+      "reference_distance_feet": null,
+      "definition": "Explicit image-only review outline; no timing lines or physical scale.",
+      "source": "user_image_roi"
+    },
+    "event": {
+      "key": "1-76",
+      "cyclist_id": 1,
+      "subject_cls": "person",
+      "other_id": 76,
+      "other_cls": "car",
+      "frame": 1389,
+      "time_s": 46.3463,
+      "min_dist_m": null,
+      "min_ttc_s": 0.29378269538943197,
+      "calculation_version": "pixel_pairing_v2_legacy_metrics",
+      "mode": "pixel_approximate",
+      "severity": "exploratory image-space comparison",
+      "status": "auto",
+      "metrics": {
+        "ttc": {
+          "status": "calculated",
+          "value_s": 0.29378269538943197,
+          "frame": 1389,
+          "time_s": 46.3463,
+          "footprint_sensitivity_s": [
+            0.31169802280399383,
+            0.29378269538943197,
+            0.2758673679748701
+          ],
+          "fit_rmse_px": 2.6895070326497943,
+          "reason": "Approximate constant pixel-velocity footprint overlap inside the monitoring zone; five-second horizon.",
+          "eligible_samples": 113,
+          "sampling_gap_max_s": 0.033367000000005476,
+          "discontinuous_runs": [
+            5,
+            3
+          ],
+          "eligibility": {
+            "eligible": true,
+            "code": "predicted_in_zone_overlap",
+            "frame": 1389,
+            "time_s": 46.3463,
+            "reason": "Simultaneous observed velocity fits predict footprint overlap inside the monitoring zone within five seconds."
+          }
+        },
+        "pet": {
+          "status": "insufficient_data",
+          "value_s": null,
+          "reason": "Shared-cell entry/exit is truncated or hidden by missing observations.",
+          "shared_cells": true,
+          "eligibility": {
+            "eligible": true,
+            "code": "shared_occupancy_within_window",
+            "cell": [
+              52,
+              28
+            ],
+            "frame": 1398,
+            "time_s": 46.6466,
+            "separation_s": 1.1011000000000024,
+            "reason": "Observed footprints occupy shared in-zone pixel cells within the existing 10-second window; entry/exit completeness is assessed separately."
+          }
+        },
+        "min_sampled_clearance_m": null,
+        "sampled_occupancy_pet_s": null,
+        "coordinate_units": "pixels",
+        "primary_eligible": false
+      },
+      "pair_type": "person_vehicle",
+      "review_diagnostics": {
+        "pet": {
+          "kind": "insufficient_data",
+          "sequential_pet_applicable": false
+        },
+        "flags": [],
+        "identities_merged": false,
+        "support": {
+          "tracks": [
+            {
+              "id": 1,
+              "cls": "person",
+              "observed_points": 1785,
+              "velocity_fits": 1772,
+              "continuous_runs": 5,
+              "longest_run_points": 1391,
+              "longest_run_s": 46.379667,
+              "first_frame": 0,
+              "last_frame": 1798,
+              "first_time_s": 0.0,
+              "last_time_s": 59.993267,
+              "in_zone_points": 1785,
+              "median_frame_interval_s": 0.03336699999999837,
+              "missing_frames": 14,
+              "gap_count": 4,
+              "gap_examples": [
+                {
+                  "after_frame": 1390,
+                  "before_frame": 1393,
+                  "gap_s": 0.10010000000000474,
+                  "missing_frames": 2
+                },
+                {
+                  "after_frame": 1393,
+                  "before_frame": 1403,
+                  "gap_s": 0.3336660000000009,
+                  "missing_frames": 9
+                },
+                {
+                  "after_frame": 1741,
+                  "before_frame": 1743,
+                  "gap_s": 0.06673299999999927,
+                  "missing_frames": 1
+                },
+                {
+                  "after_frame": 1771,
+                  "before_frame": 1774,
+                  "gap_s": 0.10009999999999764,
+                  "missing_frames": 2
+                }
+              ],
+              "excluded_observations": {
+                "coasted": 14
+              },
+              "short_track": false,
+              "fit_requirement": "At least 3 consecutive observed samples spanning 0.10 seconds within a 0.5-second history."
+            },
+            {
+              "id": 76,
+              "cls": "car",
+              "observed_points": 121,
+              "velocity_fits": 114,
+              "continuous_runs": 3,
+              "longest_run_points": 116,
+              "longest_run_s": 3.837167000000001,
+              "first_frame": 1274,
+              "last_frame": 1398,
+              "first_time_s": 42.509133,
+              "last_time_s": 46.6466,
+              "in_zone_points": 121,
+              "median_frame_interval_s": 0.03336699999999837,
+              "missing_frames": 4,
+              "gap_count": 2,
+              "gap_examples": [
+                {
+                  "after_frame": 1389,
+                  "before_frame": 1392,
+                  "gap_s": 0.10009999999999764,
+                  "missing_frames": 2
+                },
+                {
+                  "after_frame": 1395,
+                  "before_frame": 1398,
+                  "gap_s": 0.10009999999999764,
+                  "missing_frames": 2
+                }
+              ],
+              "excluded_observations": {},
+              "short_track": false,
+              "fit_requirement": "At least 3 consecutive observed samples spanning 0.10 seconds within a 0.5-second history."
+            }
+          ],
+          "simultaneous_observed_frames": 117,
+          "simultaneous_velocity_fits": 113,
+          "ttc_explanation": "Approximate constant pixel-velocity footprint overlap inside the monitoring zone; five-second horizon.",
+          "pet_explanation": "Shared-cell entry/exit is truncated or hidden by missing observations. Shared-cell boundary evidence: missing entry observation: 23, missing exit observation: 35. Counts describe cell passages, not distinct encounters.",
+          "shared_cells": 39,
+          "pet_boundary_counts": {
+            "missing_entry_observation": 23,
+            "missing_exit_observation": 35
+          },
+          "pet_boundary_examples": [
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                52,
+                28
+              ],
+              "exit_frame": 1365,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                53,
+                28
+              ],
+              "exit_frame": 1368,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                53,
+                28
+              ],
+              "exit_frame": 1370,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                53,
+                28
+              ],
+              "exit_frame": 1376,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                54,
+                28
+              ],
+              "exit_frame": 1377,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                55,
+                27
+              ],
+              "exit_frame": 1379,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                55,
+                28
+              ],
+              "exit_frame": 1379,
+              "entry_frame": 1398
+            },
+            {
+              "code": "missing_entry_observation",
+              "cell": [
+                56,
+                26
+              ],
+              "exit_frame": 1380,
+              "entry_frame": 1398
+            }
+          ],
+          "anchors": {
+            "ttc": {
+              "frame": 1389,
+              "source_frame": 1390,
+              "time_s": 46.3463,
+              "observed_ids": [
+                1,
+                76
+              ],
+              "predicted_overlap_time_s": 46.64008269538943
+            }
+          },
+          "ttc_zero_image_overlap": false,
+          "collision_verified": false
+        }
+      }
+    }
+  },
+  "settings_audit": {
+    "before": null,
+    "after": {
+      "pair_types": [
+        "cyclist_vehicle",
+        "person_vehicle"
+      ],
+      "conflict_polygon_px": [
+        [
+          0.0,
+          0.0
+        ],
+        [
+          720.0,
+          0.0
+        ],
+        [
+          720.0,
+          480.0
+        ],
+        [
+          0.0,
+          480.0
+        ]
+      ]
+    },
+    "saved": "2026-11-24T16:34:19.494636+00:00"
+  },
+  "near_miss_probability": null,
+  "warning": "Approximate image-space candidate; no confirmed near-miss label or physical collision probability."
+}

@@ -2,6 +2,8 @@
 import hashlib
 import json
 import math
+import os
+import shutil
 from pathlib import Path
 import random
 import uuid
@@ -19,6 +21,21 @@ def exclusive(path,value):
     with Path(path).open('x') as f:json.dump(value,f,indent=2,allow_nan=False)
     Path(path).chmod(0o444)
 
+def capture_evidence(dest, source):
+    """Retry-safe immutable extraction; existing bytes must match exactly."""
+    dest=Path(dest);temp=dest.with_name(dest.name+'.'+uuid.uuid4().hex+'.import')
+    try:
+        with temp.open('xb') as output:shutil.copyfileobj(source,output,1024*1024)
+        digest=sha(temp)
+        temp.chmod(0o444)
+        try:os.link(temp,dest)
+        except FileExistsError:
+            if dest.is_symlink() or sha(dest)!=digest:
+                raise ValueError('Conflicting original evidence retained: '+str(dest))
+        return digest
+    finally:temp.unlink(missing_ok=True)
+
+
 def snapshot(folder,state):
     """Append-only, content-verified original pipeline output; never call after edits."""
     folder=Path(folder);out=folder/'research'/'snapshots';out.mkdir(parents=True,exist_ok=True)
@@ -34,9 +51,8 @@ def snapshot(folder,state):
                     dest=folder/'research'/'remote_capture'/name
                     if Path(name).is_absolute() or '..' in Path(name).parts:raise ValueError('Unsafe evidence path')
                     dest.parent.mkdir(parents=True,exist_ok=True)
-                    with dest.open('xb') as f:f.write(z.read(name))
-                    dest.chmod(0o444)
-                    if name.endswith('raw_detections.jsonl'):raw.append(dict(path=str(dest.relative_to(folder)),sha256=sha(dest)))
+                    with z.open(name) as source:digest=capture_evidence(dest,source)
+                    if name.endswith('raw_detections.jsonl'):raw.append(dict(path=str(dest.relative_to(folder)),sha256=digest))
     provenance=[]
     for base in (folder/'inference',folder/'research'/'remote_capture'):
         for p in base.rglob('provenance.json'):

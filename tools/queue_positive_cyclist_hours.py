@@ -22,7 +22,7 @@ def persist(path,value):
     tmp=path.with_suffix('.tmp');tmp.write_text(json.dumps(value,indent=2)+'\n');tmp.replace(path)
 
 
-def launch(folder):
+def launch(folder,limit=None):
     plan=json.loads((folder/'plan.json').read_text());cfg=plan['config']
     ready=hpg.check(cfg)
     if not ready['connected']:raise RuntimeError(ready['message'])
@@ -33,18 +33,32 @@ def launch(folder):
     if not plan.get('code_uploaded'):
         hpg.copy(cfg,str(folder/'code.zip'),remote_batch+'/code.zip')
         plan['code_uploaded']=True;plan['code_sha256']=sha(folder/'code.zip');persist(folder/'plan.json',plan)
+    eligible_jobs=[]
+    for item in plan['jobs']:
+        if item.get('source_window'):
+            from tools.queue_positive_cyclist_quarters import eligibility
+            item['eligibility']=eligibility(item.get('site'))
+            if not item['eligibility']['eligible']:
+                item['excluded_by_policy']=True
+                continue
+        eligible_jobs.append(item)
+    persist(folder/'plan.json',plan)
     dependencies=[plan['pilot_slurm_job_id'],None]
-    for index,item in enumerate(plan['jobs']):
+    for index,item in enumerate(eligible_jobs):
+        if limit is not None and index>=limit:break
         jid=item['website_job_id'];local=DATA/jid;remote=item['remote_directory']
         state=json.loads((local/'state.json').read_text())
         dep=dependencies[index%2]
         if not item.get('slurm_job_id'):
             script=hpg.script(cfg,remote)
+            if item.get('source_window'):
+                script=script.replace('set -euo pipefail','set -euo pipefail\nmodule load ffmpeg/4.3.1\ncommand -v ffmpeg >/dev/null\ncommand -v ffprobe >/dev/null',1)
             if dep:script=script.replace('set -euo pipefail',f'#SBATCH --dependency=afterany:{dep}\nset -euo pipefail',1)
             (local/'job.slurm').write_text(script)
             (local/'remote-request.json').write_text(json.dumps(dict(session_start=item.get('session_start',item['hour']).replace('T',' '),raw_capture=True,
                 clock_source='filename_inferred_not_verified',source_path=item['source_path'],manifest_sha256=plan['manifest_sha256'],
-                source_archive='/orange/xiangyan/rithika/vision/MioVision_Data.zip',source_archive_member=item['source_archive_path'])))
+                source_archive='/orange/xiangyan/rithika/vision/MioVision_Data.zip',source_archive_member=item['source_archive_path'],
+                **({'source_window':item['source_window'],'legacy_ffmpeg':True} if item.get('source_window') else {}))))
             hpg.ssh(cfg,f'mkdir -p {q(remote)} && if test -r {q(item["source_path"])}; then ln -sfn {q(item["source_path"])} {q(remote+"/video.mp4")}; else test -r /orange/xiangyan/rithika/vision/MioVision_Data.zip; fi && ln -sfn {q(remote_batch+"/code.zip")} {q(remote+"/code.zip")}')
             hpg.copy(cfg,str(local/'job.slurm'),remote+'/job.slurm')
             hpg.copy(cfg,str(local/'remote-request.json'),remote+'/request.json')
@@ -60,7 +74,8 @@ def launch(folder):
                 urllib.request.urlopen(urllib.request.Request(f'http://localhost:8000/api/jobs/{jid}/reprocess',method='POST')).read()
             item['registered']=True;persist(folder/'plan.json',plan)
         print(json.dumps(item),flush=True)
-    (folder/'_SUBMITTED').write_text(json.dumps(dict(jobs=len(plan['jobs']),slurm_ids=[x['slurm_job_id'] for x in plan['jobs']],
+    if not all(x.get('slurm_job_id') and x.get('registered') for x in eligible_jobs):return
+    (folder/'_SUBMITTED').write_text(json.dumps(dict(jobs=len(eligible_jobs),slurm_ids=[x['slurm_job_id'] for x in eligible_jobs],excluded_jobs=[x['website_job_id'] for x in plan['jobs'] if x.get('excluded_by_policy')],
         code_sha256=plan['code_sha256'],manifest_sha256=plan['manifest_sha256'],concurrency_limit=2))+'\n')
 
 

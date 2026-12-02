@@ -1,0 +1,15 @@
+{
+  "/": {
+    "status": 200,
+    "bytes": 549
+  },
+  "/api/jobs": {
+    "status": 200,
+    "bytes": 296194
+  },
+  "/api/jobs/c1742f9a71/video": {
+    "status": 206,
+    "bytes": 1024
+  },
+  "anonymous_invalid_edit_status": 404
+}

@@ -1,0 +1,6 @@
+{
+  "slurm_job_id": "52988904",
+  "remote_directory": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/retry02/encoding_check",
+  "source": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T061629Z_7b67c560/6f8608c813/video.mp4",
+  "purpose": "CPU-only actual-source H.264 trim compatibility check; no inference"
+}

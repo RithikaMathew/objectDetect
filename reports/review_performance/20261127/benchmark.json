@@ -1,0 +1,26 @@
+{
+  "job": "16f2efafd3",
+  "state_bytes": 65989689,
+  "source_sha256": "8eb08c7f38cd1cac2ca085774aac5d7211ef00910c8835f21fa61c2ac81602b0",
+  "state_load_s": 0.366583707742393,
+  "review_flag": {
+    "compute_s": 7.979199290275574e-05,
+    "response_bytes": 1133,
+    "state_serialize_s": 0.46561270765960217
+  },
+  "speed_contact": {
+    "compute_s": 0.20708187483251095,
+    "response_bytes": 6991,
+    "state_serialize_s": 0.4178167497739196
+  },
+  "class_change": {
+    "compute_s": 0.0023231669329106808,
+    "response_bytes": 1912,
+    "state_serialize_s": 0.3941807080991566
+  },
+  "legacy_full_analysis": {
+    "completed": true,
+    "elapsed_s": 4.332176917232573,
+    "error": null
+  }
+}

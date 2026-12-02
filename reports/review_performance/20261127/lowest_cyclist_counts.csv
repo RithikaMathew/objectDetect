@@ -1,0 +1,42 @@
+study_group,bicycles,dates,facilities,scope
+Daniels Path,11,2019-10-23,path,Excel extracted totals; not exposure-normalized
+Winter Park Rd Speed,11,2019-09-25,travel_lane,Excel extracted totals; not exposure-normalized
+Daniels Sidewalk,12,2019-10-23,sidewalk,Excel extracted totals; not exposure-normalized
+Aloma Sidewalk,19,2019-10-30,sidewalk,Excel extracted totals; not exposure-normalized
+S Orange NB,25,2019-05-15,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Clay Ave,26,2019-07-31,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Carroll NBL,31,2019-09-10,travel_lane,Excel extracted totals; not exposure-normalized
+Baxter,35,2019-09-18,travel_lane,Excel extracted totals; not exposure-normalized
+Kaley,36,2019-06-26,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Rinehart Sidewalk,42,2019-10-02,sidewalk,Excel extracted totals; not exposure-normalized
+Par Street,45,2019-07-24,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+West Orange Sidewalk,47,2019-10-15,sidewalk,Excel extracted totals; not exposure-normalized
+S Orange SB,54,2019-05-08,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Pleasant Hill Path,56,2019-11-12,path,Excel extracted totals; not exposure-normalized
+Curry Ford South,62,2019-05-08,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Pine Hills BL,70,2019-08-21,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Pine Hills NBL,88,2019-08-21,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Colonial North,89,2019-07-10,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+University North,95,2019-04-24,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+West Orange Path,109,2019-10-15,path,Excel extracted totals; not exposure-normalized
+Curry Ford North,124,2019-05-15,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Colonial South,127,2019-07-16,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+N Orange,130,2019-08-07,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Lee Road South,135,2019-07-16,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Pine Hills BL E,137,2019-08-28,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Glenridge,151,2019-06-26,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Winter Park Road,155,2019-05-01,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Rinehart Path,164,2019-10-02,path,Excel extracted totals; not exposure-normalized
+Summerlin,169,2019-05-22,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Livingston,170,2019-05-22,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Aloma Path,191,2019-10-30,path,Excel extracted totals; not exposure-normalized
+Edgewater N,200,2019-09-18,bike_lane,Excel extracted totals; not exposure-normalized
+Lee Road N,209,2019-07-10,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Edgewater,228,2019-08-07,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Lakemont Pathway,238,2019-05-01,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Columbia Ave,243,2019-09-10,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+Alafaya East,245,2019-04-24,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+University South,248,2019-04-17,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
+Alafaya West,251,2019-04-17,bike_lane; sidewalk,Excel extracted totals; not exposure-normalized
+University SW Speed,258,2019-09-25,sidewalk,Excel extracted totals; not exposure-normalized
+Pine Hils NBL E,317,2019-08-28,sidewalk; travel_lane,Excel extracted totals; not exposure-normalized
