@@ -317,9 +317,10 @@ def current_speed_comparison(location: str):
 
 
 @app.get('/api/location-review-results')
-def location_review_results(location: str):
+def location_review_results(location: str, time_of_day: str = 'all', segment: str | None = None):
     from . import location_results
-    return location_results.collect(repository.ROOT,DATA,location)
+    if time_of_day not in ('all','day','night'):raise HTTPException(422,'time_of_day must be all, day or night')
+    return location_results.collect(repository.ROOT,DATA,location,time_of_day,segment)
 
 
 @app.get("/api/dashboard")

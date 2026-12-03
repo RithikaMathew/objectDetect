@@ -281,7 +281,7 @@ def build(repo,out,annotation_path=None,config_path=None):
         if active_config['adopted_'+key+'_s'] is not None:active_config['sweep_'+key+'_s']=sorted(set(vals+[active_config['adopted_'+key+'_s']]))
     previous=repo/'reports/near_miss'
     preserved=[p for base in (previous,repo/BATCH,repo/FINAL) for p in base.rglob('*') if p.is_file()]
-    preserved += [repo/'HANDOFF.md',repo/'clearance_edge_annotations_completed.csv',repo/'manual_occlusion_points.csv']
+    preserved += [repo/'README.md',repo/'clearance_edge_annotations_completed.csv',repo/'manual_occlusion_points.csv']
     before={str(p):digest(p) for p in preserved}
     events,defaults,coverage,timing,videos=make_events(repo)
     annotations=annotation_input if annotation_input is not None else defaults

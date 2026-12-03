@@ -115,11 +115,15 @@ export default function Review({ job, setJob, onCalibrate }) {
   const run = async (p) => { setSaving(true); try { setErr(""); const result=await p;setJob(current=>applyJobEdit(current,result)); return true; } catch (e) { setErr(e.message); return false; } finally { setSaving(false); } };
   const t = sel != null ? byId.get(sel) : null;
   useEffect(()=>{if(t&&!speedEligible(t)&&objectTool==='speed'){setObjectTool('review');setMode('view');}},[t?.cls,objectTool]);
+  const suggestedContacts=analysis.speed_diagnostics?.[t?.id]?.suggested_crossings;
+  const crossingContacts={...suggestedContacts,...t?.speed_contacts};
   const hasSavedContacts=speedEligible(t)&&CONTACTS.some(([key])=>t?.speed_contacts?.[key]);
-  const timingVisible=mode==='contact'||showTimingLines||hasSavedContacts||(tab==='objects'&&objectTool==='speed'&&!!t);
+  const hasCrossingContacts=speedEligible(t)&&CONTACTS.some(([key])=>crossingContacts[key]);
+  const speedTabVisible=tab==='objects'&&objectTool==='speed'&&speedEligible(t);
+  const timingVisible=mode==='contact'||showTimingLines||hasSavedContacts||speedTabVisible;
   const reviewContact=index=>{
     setContactPhase(index);setMode('contact');setShowTimingLines(true);setLastContact(null);
-    const saved=t?.speed_contacts?.[CONTACTS[index][0]];
+    const saved=crossingContacts[CONTACTS[index][0]];
     if(saved)jump(saved.frame);
   };
   const selectTrack=id=>{if(saving)return;if(mode==='contact'&&id!==sel)setMode('view');setSel(id);if(id!=null){setTab('objects');const track=byId.get(id);const key=`${job.id}:${id}`;if(autoReview&&!track.reviewed&&!autoReviewPending.current.has(key)){autoReviewPending.current.add(key);api.patchTrack(job.id,id,{reviewed:true,review_method:'opened_auto'}).then(result=>setJob(current=>applyJobEdit(current,result))).catch(e=>setErr(e.message)).finally(()=>autoReviewPending.current.delete(key));}}};
@@ -151,8 +155,11 @@ export default function Review({ job, setJob, onCalibrate }) {
     ctx.globalAlpha = 1; ctx.setLineDash([]);
     if(timingVisible&&job.timing_gate){
       drawTimingLines(ctx,job.timing_gate.lines,sx,sy,meta.width,meta.height,mode==='contact'?contactPhase:null);
-      Object.entries(t?.speed_contacts||{}).filter(([key,c])=>key.endsWith('_crossing')&&c.frame===frame).forEach(([key,c])=>{
-        drawContact(ctx,c.point,sx,sy,`Line ${Number(key[0])+1} ${key.endsWith('crossing')?'crossing':key.endsWith('before')?'before':'after'} · saved`);
+      CONTACTS.forEach(([key],index)=>{
+        const contact=crossingContacts[key];
+        if(!contact||(!speedTabVisible&&contact.frame!==frame))return;
+        const status=t.speed_contacts?.[key]?'corrected':contact.coarse?'gap estimate':'estimated';
+        drawContact(ctx,contact.point,sx,sy,`L${index+1} · frame ${contact.frame} · ${status}`);
       });
       if(lastContact?.trackId===sel&&lastContact.frame===frame&&lastContact.status!=='saved'){
         drawContact(ctx,lastContact.point,sx,sy,`Line ${lastContact.line+1} ${lastContact.side} · ${lastContact.status}`);
@@ -228,11 +235,11 @@ export default function Review({ job, setJob, onCalibrate }) {
         {err && <p className="error" role="alert">{err}</p>}
         {geometryLoading&&<p className="muted" role="status">Loading additional object tracks…</p>}
         <Stage src={api.videoUrl(job.id)} fps={meta.fps} render={render} mode={saving ? "view" : mode} onPoint={pick} onBox={onBox} onFrame={setCurrentFrame} seekTo={seekTo} frameTimes={tab==='events'?interactionTimes:null} />
-        {t&&(mode==='contact'||hasSavedContacts)&&<section className="saved-speed-contacts" aria-label="Saved speed contact clicks">
-          <h3>Your two crossing clicks · object #{t.id}</h3>
-          <p>Review any saved click to return to its frame and red dot. Click the correct tire contact on the video to replace only that point; it saves automatically.</p>
+        {t&&(mode==='contact'||hasSavedContacts||(speedTabVisible&&hasCrossingContacts))&&<section className="saved-speed-contacts" aria-label="Speed crossings">
+          <h3>Speed crossings · object #{t.id}</h3>
+          <p>Select a crossing to jump to its red dot. To adjust it, choose the correct frame and click where the tire meets the ground. Your correction saves automatically.</p>
           <table><thead><tr><th>Click</th><th>Frame / time</th><th>Image X, Y</th><th/></tr></thead><tbody>{CONTACTS.map(([key,label],i)=>{
-            const saved=t.speed_contacts?.[key];return <tr key={key}><th scope="row">{saved?'✓ ':''}{label}</th><td>{saved?<>Frame {saved.frame}<small className="facility">{(saved.frame/meta.fps).toFixed(3)} s</small></>:'Not marked'}</td><td>{saved?`${saved.point[0].toFixed(1)}, ${saved.point[1].toFixed(1)} px`:'—'}</td><td><button className="btn" disabled={saving} onClick={()=>reviewContact(i)} aria-label={`${saved?'Review / correct':'Mark'} ${label}`}>{saved?'Review / correct':'Mark point'}</button>{saved&&<button className="btn danger" disabled={saving} aria-label={`Delete Line ${i+1} crossing`} onClick={()=>run(api.speedContact(job.id,t.id,{line:i,side:'crossing',frame:0,point:[0,0],clear_line:true})).then(ok=>{if(ok){setLastContact(null);setContactPhase(i);}})}>Delete</button>}</td></tr>;
+            const corrected=t.speed_contacts?.[key],saved=crossingContacts[key];return <tr key={key}><th scope="row">{label}{saved&&<small className="facility">{corrected?'Corrected':saved.coarse?'Estimated across gap':'Estimated'}</small>}</th><td>{saved?<>Frame {saved.frame}<small className="facility">{(saved.frame/meta.fps).toFixed(3)} s</small></>:'Not marked'}</td><td>{saved?`${saved.point[0].toFixed(1)}, ${saved.point[1].toFixed(1)} px`:'—'}</td><td><button className="btn" disabled={saving} onClick={()=>reviewContact(i)} aria-label={`${saved?'Review / correct':'Mark'} ${label}`}>{saved?'Review / correct':'Mark point'}</button>{corrected&&<button className="btn danger" disabled={saving} aria-label={`Delete Line ${i+1} crossing`} onClick={()=>run(api.speedContact(job.id,t.id,{line:i,side:'crossing',frame:0,point:[0,0],clear_line:true})).then(ok=>{if(ok){setLastContact(null);setContactPhase(i);}})}>Delete</button>}</td></tr>;
           })}</tbody></table>
         </section>}
 
@@ -286,7 +293,7 @@ export default function Review({ job, setJob, onCalibrate }) {
                 {['manual','merged'].includes(t.source)&&<div className="manual-follow"><button className="btn primary" disabled={saving} onClick={()=>{setExtend(true);setNewCls(t.cls);setMode('draw');}}>Add correction box to #{t.id}</button><p className="muted">Pause at a later visible position and draw one correction. Boxes between your corrections are estimated for display; tracking can stop when uncertain.</p><button className="btn" disabled={saving} onClick={()=>run(api.follow(job.id,t.id,trackSeconds))}>Track forward {trackSeconds}s</button>{t.tracking_proposal&&<><p role="status">{t.tracking_proposal.frames||0} assisted frames · {t.tracking_proposal.stop_reason}. Check that the box follows the same object; add a new keyframe if it drifts.</p><button className="link" disabled={saving} onClick={()=>run(api.follow(job.id,t.id,trackSeconds,true))}>Clear assisted tracking</button></>}</div>}
                 {t.suppressed && <p className="muted">Auto-hidden: this person is riding a bicycle.</p>}                  </>}
                   {objectTool==='speed'&&speedEligible(t)&&<><h4>Speed measurement</h4>
-                <SpeedEditor markLine={reviewContact} measure={job.timing_gate?()=>{setMode('contact');setContactPhase(Math.max(0,CONTACTS.findIndex(([key])=>!t.speed_contacts?.[key])));}:null} jump={f=>{setShowTimingLines(true);jump(f);}} measurements={measurements} bind={id=>run(api.linkTiming(job.id,t.id,id))} key={t.id} track={t} analysis={analysis} busy={saving} save={body=>run(api.setSpeed(job.id,t.id,body))}/>
+                <SpeedEditor markLine={reviewContact} measure={job.timing_gate?()=>reviewContact(Math.max(0,CONTACTS.findIndex(([key])=>!t.speed_contacts?.[key]))):null} jump={f=>{setShowTimingLines(true);jump(f);}} measurements={measurements} bind={id=>run(api.linkTiming(job.id,t.id,id))} key={t.id} track={t} analysis={analysis} busy={saving} save={body=>run(api.setSpeed(job.id,t.id,body))}/>
                   </>}
                   {objectTool==='identity'&&<>
                 <div className="identity-form"><h4>Merge duplicate tracks</h4><p>Keep one existing ID for the same road user. Both tracks must have the same class. Manual and detector tracks can be combined. Manual correction boxes take priority; otherwise the kept object wins on overlapping frames. Missing observations stay unfilled; optional display estimates can bridge short gaps.</p><label>Keep ID<input aria-label="Keep tracking ID" type="number" min="1" value={mergeTarget} onChange={e=>setMergeTarget(e.target.value)}/></label><button disabled={saving||!mergeTarget||Number(mergeTarget)===t.id} onClick={async()=>{const target=Number(mergeTarget);const sourceId=t.id;const kept=byId.get(target);if(await run(api.mergeTrack(job.id,sourceId,target))){setSel(target);setObjectTool('review');setMode('view');setBulkIds([]);setBulkMessage('');setClassFilter(values=>values.includes(t.cls)?values:[...values,t.cls]);setMergeNotice({source:sourceId,target});jump(Math.min(t.boxes[0][0],kept?.boxes?.[0]?.[0]??t.boxes[0][0]));}}}>Merge #{t.id} into #{mergeTarget||'…'}</button></div>
@@ -306,7 +313,7 @@ export default function Review({ job, setJob, onCalibrate }) {
                       <i style={{ background: COLORS[x.cls] }} />
                       <span>#{x.id} {x.cls}<small className="facility">{analysis.facilities?.[x.id] || x.facility || "unassigned"}</small>{speedEligible(x)&&!sp&&<small className="speed-unavailable-reason">{analysis.speed_status?.[x.id]||"No eligible measurement yet. Select this object for measurement options."}</small>}{sp?.coarse_timing&&sp.timing_bound_mph&&<small className="speed-unavailable-reason">Timing range {sp.timing_bound_mph[0].toFixed(1)}–{sp.timing_bound_mph[1].toFixed(1)} mph · gap {sp.maximum_crossing_gap_s.toFixed(2)} s</small>}{sp?.equivalent_rate&&<small className="speed-unavailable-reason">Outside marked corridor: assumed-distance rate; actual detour speed unknown.</small>}</span>
                       <span className="meta" title={analysis.speed_status?.[x.id] || "Calibration and sufficient observed samples required"}>
-                        {sp ? `${Number(sp.median_mph).toFixed(1)} mph${sp.source==='reviewed_override'?' · reviewed':sp.equivalent_rate?' equiv. · extended/detour':sp.coarse_timing?' · coarse estimate':sp.source==='reviewed_gate_contacts'?' · contact timing':sp.source==='automatic_gate'?' · line estimate':''}` : speedEligible(x)?"Speed unavailable":""}{x.source === "manual" ? " manual" : ""}
+                        {sp ? `${Number(sp.median_mph).toFixed(1)} mph${sp.source==='reviewed_override'?' · reviewed':sp.equivalent_rate?' equiv. · extended/detour':sp.coarse_timing?' · coarse estimate':sp.source==='reviewed_gate_contacts'?' · contact timing':sp.source==='manual_path_gate'?' · box estimate':sp.source==='mixed_gate_contacts'?' · one corrected crossing':sp.source==='automatic_gate'?' · line estimate':''}` : speedEligible(x)?"Speed unavailable":""}{x.source === "manual" ? " manual" : ""}
                         {hidden(x) ? " hidden" : ""}{x.reviewed ? " ✓" : ""}
                       </span>
                     </button>

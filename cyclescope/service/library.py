@@ -35,7 +35,7 @@ def summary(state):
 def remember(path,state):
     path=Path(path)
     with _guard:
-        stat=path.stat();row=summary(state);row['uploaded_at']=getattr(path.parent.stat(),'st_birthtime',path.parent.stat().st_mtime);_cache[str(path)]=((stat.st_mtime_ns,stat.st_size),row)
+        stat=path.stat();row=summary(state);row['modified_at']=stat.st_mtime;row['uploaded_at']=getattr(path.parent.stat(),'st_birthtime',path.parent.stat().st_mtime);_cache[str(path)]=((stat.st_mtime_ns,stat.st_size),row)
         return row
 
 

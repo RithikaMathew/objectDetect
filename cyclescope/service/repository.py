@@ -117,7 +117,20 @@ def dashboard():
         for r in matches:
             r.setdefault('references',[]).append(ref)
             r['notes'].append('Workbook-to-camera association is a candidate alias, not verified person-level validation.')
-    for r in rows:r.setdefault('references',[])
+    gate_path=ROOT/'cyclescope/config/timing_gates.json'
+    saved_gate_locations=set()
+    saved_gate_cameras=set()
+    if gate_path.exists():
+        for gate in json.loads(gate_path.read_text()):
+            if len(gate.get('lines',[]))!=2:continue
+            source_directory=gate.get('source_directory')
+            camera=classify(source_directory+'/clip.mp4') if source_directory else None
+            if camera:saved_gate_cameras.add((camera['collection'],camera['site_folder'],camera['device']))
+            elif gate.get('name'):saved_gate_locations.add(gate['name'].casefold())
+    for row in rows:
+        row.setdefault('references',[])
+        camera_key=(row['collection'],row['location'],row['device'])
+        row['yellow_lines_saved']=camera_key in saved_gate_cameras or bool(row['videos'] and row['location'].casefold() in saved_gate_locations)
     sessions=recording_sessions()
     for session in sessions:
         g=by_key.get((session['collection'],session['location'],session['device']))
@@ -215,7 +228,7 @@ def import_run(log):
 
 
 def boxes_from_keys(keys, fps):
-    """Interpolation is for display only; metric estimates use explicit keyframes."""
+    """Interpolate display boxes between manually drawn keyframes."""
     keys = sorted((int(f), b) for f, b in keys.items())
     if len(keys) == 1: return [[keys[0][0], *keys[0][1]]]
     out = []

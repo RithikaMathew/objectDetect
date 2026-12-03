@@ -58,7 +58,7 @@ def apply(track,path,meta,seconds,start_frame=None):
     update_display(track,meta['fps'])
     track['tracking_proposal']=dict(start_frame=start,end_frame=boxes[-1][0],frames=len(boxes),stop_reason=reason,
         method='LK forward/backward consistency + RANSAC affine',needs_review=True,
-        note='Assisted boxes can drift; only explicit human keyframes are used for speed measurements.')
+        note='Assisted boxes can drift; review estimated line crossings before relying on them.')
 
 
 def update_display(track,fps):

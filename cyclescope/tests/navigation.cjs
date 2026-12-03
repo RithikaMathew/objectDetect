@@ -12,10 +12,11 @@ const assert=require('node:assert/strict');
    await route.fulfill({json:body});
   });
   const nav=page.getByRole('navigation',{name:'Main navigation'});
-  const check=async(label,id)=>{
+    const check=async(label,id)=>{
    await nav.getByRole('link',{name:label,exact:true}).click();
-   await page.waitForFunction(id=>id==='overview'?window.scrollY===0:document.getElementById(id)?.getBoundingClientRect().top<innerHeight,id);
-   await nav.locator('a[aria-current=location]').filter({hasText:label}).waitFor();
+     await page.waitForFunction(()=>window.scrollY===0);
+     await nav.locator('a[aria-current=page]').filter({hasText:label}).waitFor();
+     await page.getByRole('heading',{name:id==='overview'?'CycleScope':id==='analyze'?'Analyze videos':id==='library'?'Video library':'How it works',exact:true}).waitFor();
   };
   await page.goto('http://localhost:5173');
   await check('Analyze','analyze');await check('Video library','library');await check('Overview','overview');
@@ -25,13 +26,12 @@ const assert=require('node:assert/strict');
    await check(label,id);
   }
   await page.evaluate(()=>scrollTo(0,900));await check('Overview','overview');
-  await page.goto('http://localhost:5173/#analyze');await page.getByRole('heading',{name:'Analyze a video',exact:true}).waitFor();
-  await page.waitForFunction(()=>document.getElementById('analyze').getBoundingClientRect().top<innerHeight);
+    await page.goto('http://localhost:5173/#analyze');await page.getByRole('heading',{name:'Analyze videos',exact:true}).waitFor();
   await page.setViewportSize({width:390,height:844});
   assert.equal(await nav.getByRole('link',{name:'Video library'}).isVisible(),true);
   await check('Video library','library');
-  await page.getByRole('button',{name:'? Ask CycleScope',exact:true}).click();
-  await page.getByText('Fixed answers from project notes · no LLM or external API',{exact:true}).waitFor();
+    await nav.getByRole('link',{name:'How it works',exact:true}).click();
+    await page.getByRole('heading',{name:'How it works',exact:true}).waitFor();
   assert.deepEqual(errors,[]);console.log('Navigation passed: home, video page, repeated Overview, deep link, mobile, guide disclosure; no JS errors.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

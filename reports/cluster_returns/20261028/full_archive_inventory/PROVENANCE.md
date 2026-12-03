@@ -1,3 +1,0 @@
-# Full-archive inventory and measured duration return
-
-Owner supplied the central-directory year/count scan and subsequently the completed duration audit in sofar.md on October28,2026. All9,085files/179site-view-devicegroups were reported measured. Parsed camera/year/count keys cross-check exactly against the previous scan. Original pasted output retained in completed_duration_terminal_output.txt; full per-video measurement evidence remains on HiPerGator. These are summed playback hours, not proof of distinct content, gap-free coverage or unique physical camera sites. The earlier1,919file study/count-workbook mapping is a subset of the2,279Bike Lane Study archive videos. No native speed-export contents were included in this return.

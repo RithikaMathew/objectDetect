@@ -6,26 +6,54 @@ from collections import Counter
 from datetime import datetime
 from statistics import mean, median
 from pathlib import Path
-from . import library, current_speed_comparison, quality
+from . import camera_regions, coverage, gate_speed, library, current_speed_comparison, quality, site_inventory
 
 _cache = {}
 _guard = threading.RLock()
 
 
+def cyclist_segments(root, state, cyclists):
+    import cv2
+    import numpy as np
+
+    state = camera_regions.apply(root, state)
+    regions = state.get('regions', (state.get('calibration') or {}).get('regions', [])) or []
+    polygons = [(region['name'], np.asarray(region['points'], np.float32)) for region in regions]
+    memberships = {name: set() for name, _ in polygons}
+    for track in cyclists:
+        points = [(float(row['foot_x']), float(row['foot_y']))
+                  for row in gate_speed.speed_positions(track, state['meta']['fps'])
+                  if not int(row.get('coasted', 0))]
+        facility = track.get('facility')
+        if facility and facility.casefold() not in ('unknown', 'unassigned'):
+            saved_name = next((name for name in memberships if name.casefold() == facility.casefold()), facility)
+            memberships.setdefault(saved_name, set()).add(track['id'])
+        for name, polygon in polygons:
+            if any(cv2.pointPolygonTest(polygon, point, False) >= 0 for point in points):
+                memberships[name].add(track['id'])
+    return {name: sorted(ids) for name, ids in memberships.items()}
+
+
 def video_result(root, path):
     stat = path.stat()
-    token = (stat.st_mtime_ns, stat.st_size, str(root))
+    region_file = camera_regions.path(root)
+    region_revision = region_file.stat().st_mtime_ns if region_file.exists() else None
+    token = (stat.st_mtime_ns, stat.st_size, str(root), region_revision)
     with _guard:
         old = _cache.get(str(path))
         if old and old[0] == token:
             return old[1]
     state = json.loads(path.read_text())
     active = [t for t in state.get('tracks', []) if not t.get('deleted') and not t.get('suppressed')]
+    cyclists = [t for t in active if t['cls']=='cyclist']
     score = quality.scorecard(path.parent, state)
+    excel = library.summary(state)['count_comparison']
     row = dict(id=state['id'], name=state.get('name', state['id']),
-               counts=dict(Counter(t['cls'] for t in active)),
+               counts=dict(cyclist=len(cyclists)),
+               segments=cyclist_segments(root,state,cyclists),
+               cyclist_review=score.get('counts',{}).get('cyclist',{}),
                speeds=current_speed_comparison.summarize(root, state),
-               excel=library.summary(state)['count_comparison'],
+               excel=excel, interval_start=excel.get('interval_start'),
                decisions=dict(Counter(state.get('decisions', {}).values())),
                interactions_pending=bool(state.get('analysis', {}).get('interactions_pending', True)),
                quality=score.get('review_scores'), quality_reason=score.get('baseline_reason', score.get('pending_reason')),
@@ -36,8 +64,30 @@ def video_result(root, path):
     return row
 
 
-def collect(root, data, location):
-    paths=[]; ready=0; pending=0
+def matches_time_of_day(brief, time_of_day):
+    if time_of_day == 'all':return True
+    value=(brief.get('count_comparison') or {}).get('interval_start')
+    if not value:return False
+    try:hour=datetime.fromisoformat(value.replace('Z','+00:00')).hour
+    except (ValueError,TypeError):return False
+    return (8<=hour<18) if time_of_day=='day' else (hour<8 or hour>=18)
+
+
+def gis_sites(root, location):
+    """Use the study crosswalk and keep GIS points distinct from camera positions."""
+    ids = {site_id for site_id, names in coverage.STUDY_SITES.items() if location in names}
+    aliases = Path(root) / coverage.ALIASES
+    if aliases.exists():
+        ids.update(json.loads(aliases.read_text())['aliases'].get(location, []))
+    if not ids:
+        return []
+    return [dict(id=site['attributes']['ID'], name=site['attributes']['Name'], **site['coordinates'])
+            for site in site_inventory.read_inventory(root)['sites']
+            if site['attributes']['ID'] in ids and site['coordinates']]
+
+
+def collect(root, data, location, time_of_day='all', segment=None):
+    paths=[]; ready=0; pending=0; reviewed=0
     for path in sorted(Path(data).glob('*/state.json')):
         brief=library.read(path)
         if brief['location'] != location or brief.get('research_label_only'):
@@ -47,12 +97,50 @@ def collect(root, data, location):
             continue
         ready += 1
         if brief['review_complete']:
-            paths.append(path)
+            reviewed+=1
+            if matches_time_of_day(brief,time_of_day):paths.append(path)
     rows=[video_result(root, path) for path in paths]
-    return dict(location=location, reviewed=len(rows), ready=ready, processing_or_failed=pending,
-                aggregate=aggregate(rows), speed_references=references(root,location),
+    segment_counts=Counter()
+    region_file=camera_regions.path(root)
+    if region_file.exists():
+        seen_views=set()
+        for entry in json.loads(region_file.read_text()):
+            camera=entry['camera']
+            view=tuple(camera.get('image_size', []))
+            if camera.get('location')==location and view not in seen_views:
+                seen_views.add(view)
+                segment_counts.update({region['name']: 0 for region in entry['regions']})
+    for row in rows:
+        for name, ids in row['segments'].items():
+            segment_counts[name] += len(ids)
+    cyclist_quality = [row for row in rows if row['quality'] and 'cyclist' in row['quality']['per_class']]
+    agreement = None
+    if cyclist_quality:
+        scores = [row['quality']['per_class']['cyclist'] for row in cyclist_quality]
+        agreement = dict(quality.rate(**{key: sum(score[key] for score in scores) for key in ('tp','fp','fn')}),
+                         videos=len(scores),
+                         **{key: sum(row['cyclist_review'].get(key,0) for row in cyclist_quality)
+                            for key in ('manually_added_active','removed','merged_away','reclassified_from','reclassified_to')})
+    if segment:
+        rows=[segment_result(row, segment) for row in rows]
+    summary=aggregate(rows)
+    if segment:
+        rows=[row for row in rows if row['counts']['cyclist']]
+    return dict(segments=[dict(name=name, cyclists=count) for name,count in sorted(segment_counts.items())],
+                cyclist_agreement=agreement, selected_segment=segment,location=location,gis_sites=gis_sites(root,location), reviewed=reviewed, filtered_reviewed=len(rows), ready=ready, processing_or_failed=pending,
+                aggregate=summary, speed_references=references(root,location),
                 videos=rows, scope='Aggregates include complete source-linked study intervals without overlapping times. Counts sum reviewed identities; riders spanning adjacent clips can still appear twice.',
                 quality_note='Assisted pipeline agreement with your edits, not independent detector accuracy or mAP.')
+
+
+def segment_result(row, segment):
+    ids=set(row['segments'].get(segment, []))
+    measurements=[measurement for measurement in row['speeds']['measurements'] if measurement['track_id'] in ids]
+    speeds=dict(measurements=measurements, mean_mph=mean(m['mph'] for m in measurements) if measurements else None,
+                speed_sample=len(measurements), without_speed=len(ids)-len(measurements),
+                sources=dict(Counter(m['source'] for m in measurements)))
+    return {**row, 'counts': {'cyclist': len(ids)}, 'speeds': speeds}
+
 
 
 def aggregate(rows):

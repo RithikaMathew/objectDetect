@@ -1,0 +1,274 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,longtable,tabularx,array,xurl,xcolor}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\src}[1]{\texttt{#1}}
+\title{CycleScope Technical Manual\\\large Detection, review, measurement, and deployment}
+\author{CycleScope research project}
+\date{2 December 2026}
+\begin{document}
+\maketitle
+\tableofcontents
+
+\section{Pipeline and project architecture}
+CycleScope applies a fine-tuned frame detector, tracks objects across frames, classifies person tracks from time-series crops, and applies counting rules. The original model evidence and human edits are stored separately. The location results report cyclist-only counts, speeds, and model agreement.
+
+Three uses of geometry are distinct. Pipeline motion rules use trajectories in pixels and normalize motion by apparent box height. Yellow-line speed uses pixels and trajectories to locate crossing times; the physical distance comes from a workbook. A calibrated trajectory maps contact pixels through a homography into metres. Image-space interaction screening also uses pixel trajectories, with different eligibility, geometry and timing.
+
+The React/Vite frontend under \path{cyclescope/frontend} talks to the FastAPI service. Vite serves port 5173 and proxies to port 8000. The shared gateway serves the built UI and streams API and video requests to the same API. Workspace data defaults to \path{cyclescope/data/jobs}, with \path{DATA_DIR} as an override. The API serializes mutations. Run one writer process per workspace. A job directory can contain \path{state.json}, media or a remote reference, logs, immutable original model evidence and review artifacts.
+
+FFmpeg and FFprobe inspect and prepare the chosen elapsed interval. The browser can use a compatible derivative. The inference path uses the prepared source clip. Distinguish original recording clock, original file offset, clip-relative time, and decoded presentation timestamps (PTS). The detector exports one-based frames, and imported observation frame $k$ is UI frame $k-1$.
+
+Local and HiPerGator inference use \path{vision3/best/test_colonial/code/xclip_overlay_v19_colonial.py}, launched from \path{cyclescope/service/repository.py}. The wrapper uses chunk index 1 for normalized uploaded filenames, a supplied recording clock when available, and the profile parsed from \path{vision3/best/test_colonial/code/run_batch4.sh}. The v19 CLI supplies remaining defaults. The run command, pipeline log, provenance hashes for the input, weights and pipeline, and original snapshot identify the effective settings. Historical command lines and older imports can differ.
+
+\section{RT-DETR frame detection}
+RT-DETR extracts multiscale image features with a backbone, processes them with a hybrid encoder, and uses transformer object queries to predict boxes and class scores. The application consumes Ultralytics \src{xyxy}, confidence, and class arrays. The default checkpoint is \path{vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt}. Set \path{DETECTOR_WEIGHTS} to use an explicit checkpoint. Missing weights stop inference. The local run name \src{rtdetr\_v3} is a project identifier. Input class IDs are obtained from checkpoint class names. Person and cyclist proposals use the person tracker. Cars, buses, trucks and other vehicles use the vehicle branch. Vehicle filters include default mean confidence 0.45, aspect ratio 0.35--4.5, minimum 15 observations, 40 px displacement, and straightness of at least 0.35.
+
+\subsection{The deployed fine-tuning run}
+The project fine-tuned \textbf{RT-DETR-L}, initialized from \path{vision3/weights/rtdetr-l.pt} on HiPerGator. The website's X-CLIP model is the pretrained \texttt{microsoft/xclip-base-patch32} model used for prompt scoring at inference. The inspected runtime does not train or fine-tune X-CLIP.
+
+The deployed \path{rtdetr_v3/weights/best.pt} contains \texttt{train\_args}, \texttt{train\_metrics}, and per-epoch \texttt{train\_results}. We inspected the stored metadata without executing the model or unpickling executable objects. The following values identify the downloaded checkpoint, independently of the folder names of other experiments:
+\begin{itemize}
+\item Checkpoint SHA-256: \path{eeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff}. Embedded run name \texttt{rtdetr\_v3}, reported Ultralytics version 8.4.146.
+\item Dataset YAML: \path{/orange/xiangyan/rithika/vision/dataset_frames/roboflow_split_v1/data.yaml}. Stored class IDs in order 0--5: bus, car, cyclist, other vehicle, person, truck. The local six-class label export is under \path{vision2.v1-six-class-corrected-v1.yolov8_extracted}. The exact split manifests and frame overlap checks require the original cluster dataset.
+\item Requested 100 epochs, patience 20, batch 8, training image size 640, GPU device index 0, eight data workers, seed 42, deterministic mode and automatic mixed precision. The saved history has 38 epochs. The best recorded mAP50--95 occurs at epoch 18. The saved checkpoint has stripped optimizer state and an epoch field of $-1$; the epoch history supplies the training timeline.
+\item Optimizer selection was \texttt{auto}. The stored configuration fields include \texttt{lr0}=0.01, \texttt{lrf}=0.01, momentum 0.937, weight decay 0.0005 and a three-epoch warm-up. Automatic optimizer selection can override configured learning-rate or momentum defaults; identify the effective optimizer and initial learning rate from the original training log.
+\item Stored augmentation configuration: mosaic 1.0 with closing window 10 epochs, mixup 0, horizontal flip 0.5, vertical flip 0, translation 0.1, scale 0.5, and HSV hue/saturation/value 0.015/0.7/0.4. These describe the recorded configuration. Actual transforms and their interaction with the RT-DETR trainer are governed by the installed training implementation.
+\end{itemize}
+
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Saved validation result & Precision & Recall & mAP50 & mAP50--95 \\
+\midrule
+Deployed v3 checkpoint & .66474 & .68138 & .62117 & .53207 \\
+\bottomrule
+\end{tabularx}
+
+These metrics refer to validation boxes across classes, not the website's cyclist track confusion matrix. mAP50 averages class average precision at intersection-over-union 0.50. mAP50--95 averages it over IoU thresholds from 0.50 to 0.95 in 0.05 increments. The checkpoint contains validation GIoU, classification, and L1 losses of 0.27326, 0.45735, and 0.06875 respectively. The embedded record does not give a separate held-out test result or per-class v3 AP. In particular, the local \path{vision3/finetune_runs/rtdetr_v2_overtriggers/finetune_summary.json} internally names \texttt{rtdetr\_v1}. Its numbers must not be attributed to v3.
+
+The training wrapper in \path{vision3/training/finetune_rtdetr.py} loads the starting weights, calls Ultralytics \texttt{train} with the chosen data and run arguments, then can load \texttt{best.pt} and explicitly evaluate the \texttt{test} split. The Slurm launcher is \path{vision3/training/run_finetune.slurm}. The checkpoint identifies the deployed run's configuration independently of whether the current wrapper was the exact entry point. Reproducing the training also requires the original YAML and image/label splits, resolved package versions and optimizer log. Fitting RT-DETR on a dataset, choosing a 0.25 runtime threshold, and applying X-CLIP fusion are separate operations.
+
+A historical Colonial four-clip comparison in \path{vision3/best/test_colonial/exp_results/classifier_comparison_20261020/summary.json} matched by time rather than verified whole-track identity. On its 21 labeled cases the detector-side track label agreed on 16 and the weighted X-CLIP label on 14. The legacy scoring folds one motorcycle into the cyclist group. These development figures describe classification on those selected encounters; they do not serve as independent test performance, current cyclist-only location agreement, or a score for fine-tuned X-CLIP.
+
+\begin{longtable}{@{}p{.27\textwidth}p{.66\textwidth}@{}}
+\toprule
+Setting & Reference behavior \\ \midrule
+\endhead
+Detector confidence 0.25 & The frame predictor receives \path{--det-conf 0.25}. It filters RT-DETR candidates before tracking. A separate night threshold defaults to the same value. \\
+ByteTrack activation 0.25 & \path{--track-thr 0.25} is a separate tracker parameter. Supervision ByteTrack also receives a matching threshold of 0.8 and a lost-track buffer computed as $\lfloor3F\rfloor$, with the default three seconds and reported frame rate $F$. \\
+Full frame and slices & The full-frame input size is 1280. The reference enables SAHI-style inference with 640 px slices and 20\% overlap. Slice predictions are limited to the person/cyclist classes by default and map back to full frame coordinates. \\
+Overlap filters & Greedy score-sorted fusion drops same-class duplicate boxes when intersection over smaller area is at least 0.6 and intersection over union (IoU) is at least 0.3. The person branch additionally uses a 0.7 containment filter and suppresses overlapping person candidates at IoU greater than 0.4. \\
+Optional switches & TTA, low-light enhancement, an auxiliary vehicle detector, and motion diagnostics exist in v19. The usual website launch omits these switches. \\
+\bottomrule
+\end{longtable}
+The 0.25 values are operating thresholds. They are separate from X-CLIP's probabilities and from the final track decision. Optional raw detector JSONL is captured after confidence filtering and tile merging, before the person branch's suppression, tracking, X-CLIP, and label rules.
+
+Separate ByteTrack instances link detections across time. Person ID stitching can attach a new raw ID to the closest inactive canonical track when the gap is positive and no more than five seconds and the centre is within $\max(150,2\max(w,h))$ original image pixels at defaults. These associations can occasionally combine two different people or split one person. Observed bottom-centre trajectory points are $(c_x,c_y+h/2)$, where image $y$ increases downward. The overlay smooths the display box with an EMA weight of 0.5. Optical-flow coasting can continue a mature track for up to 2 s after lost detections, with a minimum 0.7 s track history. Coasted rows carry an explicit flag and are excluded from observation-only calculations.
+
+\section{X-CLIP and final class fusion}
+The pretrained video-text model is \texttt{microsoft/xclip-base-patch32}. v19 takes a square crop of side $\max(1.6\max(w,h),48)$ pixels centred on the current observed box, clips it at the image boundary, resizes it to $224\times224$ with cubic interpolation, and converts BGR to RGB. The buffer holds up to 30 crops. A scoring update requires at least eight crops, with a minimum stride of three decoded frames. Eight positions sampled evenly across the current buffer form the video input. Four prompts are scored in order:
+\begin{enumerate}
+\item \emph{a person riding a bicycle}
+\item \emph{a person riding a bike on the road}
+\item \emph{a person walking}
+\item \emph{a person standing still}
+\end{enumerate}
+For update $i$, the video-text logits $z_{ij}$ are softmax-normalized over the four prompts. Sum the two bicycle probabilities into $B_i$ and the two walking/standing probabilities into $P_i$:
+\[
+ p_{ij}=\frac{e^{z_{ij}}}{\sum_{k=1}^4 e^{z_{ik}}}, \quad
+ B_i=p_{i1}+p_{i2},\quad P_i=p_{i3}+p_{i4}.
+\]
+The track aggregates these raw probabilities using the box height as the weight, $w_i=\max(h_i,1)$:
+\[
+ \bar B=\frac{\sum_i w_iB_i}{\sum_iw_i},\qquad
+ \bar P=\frac{\sum_i w_iP_i}{\sum_iw_i}.
+\]
+Closer or larger crop observations can carry more weight. A separate EMA of each update uses $\alpha=0.5$, initialized to the first prediction, and the code records the label streak. The final track class starts with the argmax of the height-weighted raw probabilities.
+
+For $N_d$ detector observations, the displayed original detector mean is $\sum_i c_i/N_d$, where $c_i$ is the original frame detector confidence. The detector-side voting percentage is $q=100N_b/N_d$, where $N_b$ counts detector observations classed as cyclist. The final output is a rule-based class and eligibility decision. There is no weighted arithmetic blend of RT-DETR confidence and X-CLIP probabilities.
+\begin{enumerate}
+\item Start with the X-CLIP argmax. With at least 20 detector observations, the saved detector veto turns an initial cyclist label into pedestrian when $q<15$. A configurable promotion can reverse an initial pedestrian label if $q$ reaches its threshold. Promotion is disabled in the reference.
+\item Motion can revise the post-veto label. The algorithm uses a centred moving average of roughly half a second with odd window length and edge padding. It sums Euclidean steps of the smoothed contact points, divides by the first-to-last observation time, then divides by mean box height. Net displacement under 30 px means static for the direction test. The reference requires lateral motion and at least 1.5 s of evidence. It changes a cyclist to pedestrian below 0.8 body heights/s if $q<50$, and a pedestrian to cyclist above 2.0 heights/s if $q\ge50$. Perspective and box height affect the result. These values have no mph interpretation.
+\item The default person-track count minimum is 3 s. With a supplied real camera clock, the 21:00--06:00 period is selected by track midpoint. A final cyclist can pass the short-night rule at 0.3 s with $q\ge90$ and $\bar B\ge0.90$. This exception is not available when the clock is unknown. The enabled static filter rejects a track spanning at least 3 s when net displacement is below 5 px and normalized path speed below 0.05 heights/s. Optional additional person displacement, box-height and mean-confidence cutoffs default to zero.
+\end{enumerate}
+The original track CSV exposes the detector mean and class vote, the weighted X-CLIP values and final label. The review UI reads original evidence rather than inventing a score for human additions. Merged objects can show multiple original members. Inspect \src{det\_info}, \src{wmean}, \src{speed\_vote}, \src{label\_of}, \src{short\_vote} and \src{person\_ok} in v19 and \path{cyclescope/service/model_evidence.py}.
+
+\section{Review and study results}
+A reviewer can add a missed object, change a box or class, soft-delete or suppress false objects, and explicitly merge detections of one identity. The original snapshot and changes are retained. Opening an object may mark it reviewed, whereas explicit completion attests to reviewing the video. Scientific edits reopen completion.
+
+Manual display boxes interpolate corresponding coordinates between keyframes. Track forward uses sparse pyramidal Lucas--Kanade flow inside a box, with round-trip error below 1.5 px, at least six surviving features and at least half the original features retained. A RANSAC partial affine fit uses a 2 px reprojection allowance, at least six inliers and a 60\% inlier fraction. Accepted frame-to-frame scales are strictly between 0.9 and 1.1. The process stops on loss of evidence, frame boundaries or the requested duration. Keyframes and their interpolation take priority in the display. See \path{cyclescope/service/manual_tracker.py} and \path{cyclescope/service/review.py}.
+
+Named facility polygons are saved in source pixels for the camera identity and matching image size. Their coordinates label where a cyclist travelled and do not establish metric scale. Location results combine cyclist contact points intersecting those polygons with available saved track facility labels. One cyclist may occupy multiple segments. The dropdown lists occupied segments for the selected time, while all saved names are shown. Selecting a segment projects the review onto cyclist IDs in that segment; whole-location Excel reference values stay fixed. The difference is the filtered review value minus the whole Excel reference.
+
+Count comparison uses the original source and nominal recording interval, including the coverage tolerance, without prorating. Comparable disjoint intervals define the denominator; overlaps and unmatched intervals are excluded. See \path{cyclescope/service/count_comparison.py} and \path{cyclescope/service/location_results.py}. The 15-minute comparison accepts a shortfall of up to 2 s and excess coverage up to 1 s. The hourly comparison allows 60 s in either direction. Comparison requires a ready job with clip offset zero and known duration. The count inputs include \path{Bike Lane Study Counts/ground_truth_bicycle_counts_v2.csv} and \path{data/video_site_mapping.csv}. Archive file counts use returned inventory, not a count of completed site reviews. Overview distinguishes detected visibility of yellow markings at a study group from a saved camera-specific gate. Its speed filter identifies linked workbook or historical comparison data.
+
+The speed workbook extract is \path{vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv}. Workbook references use candidate site aliases and may cover different riders and periods. At the checked West Orange Path snapshot, the app had $N=71$ usable reviewed speeds across comparable intervals, Excel counted 75 cyclists in those intervals, and the separate West Orange/Park path speed sheet contained 25 measurements. Those samples cannot be matched rider by rider from the current records. The workbook reference average uses distance/time recomputed with exact unit conversion.
+
+\section{Crossing speed and calibrated trajectory speed}
+\subsection{Yellow lines: pixel positions establish crossing times}
+Two lines are saved in source image coordinates. A separate physical separation is supplied from the corresponding workbook for that camera: 25 ft at Pleasant Hill Path, 30 ft at Rinehart Path, and 29 ft at West Orange Path. The image separation is never converted from pixels into feet by this method. It also does not sum the cyclist's travelled pixel distance.
+
+For line through image points $A,B$, write $s(P)=(B-A)\times(P-A)$. A crossing occurs when usable positions $P_0,P_1$ bracket the line. The intersection fraction is $\alpha=s(P_0)/(s(P_0)-s(P_1))$. The crossing point is $P_0+\alpha(P_1-P_0)$ and the crossing frame is $f_0+\alpha(f_1-f_0)$. Normal pipeline crossings use observed noncoasted bottom centres. A manual track can use its saved display boxes, including interpolated and assisted positions. For a merged track, corrected display frames supplement the observations. A crossing can be estimated across missing frames when the timing support is adequate. Coarse timing is rejected if any crossing bracket exceeds 1 s, if the brackets overlap or leave no positive lower travel time, or if the combined widths exceed half the estimated elapsed time. An ambiguous uncorrected line with repeated crossings needs review.
+
+A red marker appears for each unambiguous crossing, with the estimated review frame rounded up to the next decoded frame as needed. Keeping those markers visible during playback does not change either time. A reviewer can replace a line's estimate by choosing the initial front-tire contact frame and clicking the ground-contact point. Editing one line leaves the other usable estimate in place. An estimate based on a first box already crossing the line has less direct timing evidence than a visible tire touch.
+
+For zero-based crossing frames $f_1,f_2$ and reported rate $F$:
+\[
+ t_i=f_i/F,\qquad \Delta t=|t_2-t_1|,\qquad
+ v_{\mathrm{mph}}=\frac{D_{\mathrm{ft}}}{\Delta t}\frac{3600}{5280}.
+\]
+One frame of separation or less is rejected. When a crossing has before/after support, the separation bounds use the last crossing's earliest/latest frame minus the first crossing's latest/earliest frame. Manual marks use a one-frame allowance at each line. These are timing-only bounds, not confidence intervals including scale, position, or clock error. A stop between the lines contributes to elapsed time. The reported value is average speed through the gate. It is independent of crossing direction. For extension crossings or a detour outside the marked corridor, the result is an equivalent rate using the nominal gate distance; actual ground distance along the detour is unknown.
+
+Saved manual line clicks take precedence over automatic crossing estimates for their respective lines. A numeric reviewed speed takes precedence over calculated mph while preserving the computed estimate. The interaction velocity calculation remains independent of those edits to speed values. See \path{cyclescope/service/gate_speed.py}, \path{cyclescope/service/review_fast.py}, \path{cyclescope/service/current_speed_comparison.py}, and \path{cyclescope/frontend/src/Review.jsx}.
+
+\subsection{Calibrated trajectory: image pixels become ground metres}
+With at least four nondegenerate measured image/ground landmark pairs, OpenCV fits a homography $H$. A pixel $[x,y,1]^\mathsf{T}$ maps to ground $[X,Y]$ by dividing the first two entries of $H[x,y,1]^\mathsf{T}$ by the third. Measured ground inputs are in metres. Points outside the image convex hull of the calibration pairs are excluded. The fit assumes a fixed view and common plane. A different viewpoint, raised surface, slope, or poor landmark geometry can invalidate it. A facility polygon, GIS point, or one longitudinal timing distance cannot by itself provide a homography.
+
+\path{vision3/best/test_colonial/code/metric_trajectory_speed.py} excludes coasted samples and stops a continuous segment at an out-of-support point or a gap above 0.5 s. It requires five points and a segment span of at least 1.5 s. It fits velocity by least squares in centred one-second windows with at least five points and 0.6 s of observed coverage. The median norm of fitted velocity is converted from m/s with $2.2369362921$ mph per m/s. Window spread is reported as median absolute deviation. In video review a usable gate speed supersedes the trajectory estimate, which is retained separately. The location speed summary uses current gate speeds and numeric overrides.
+
+\section{Uncalibrated TTC: predicted image-footprint overlap}
+\textbf{Inputs.} The pixel fallback uses observed contact proxies, detected box dimensions and actual video presentation timestamps. Predicted, interpolated/coasted and invalid observations are excluded. Missing observed frames split continuous runs; so do time gaps above 0.20 s. Missing timestamps are not replaced with FPS-derived timing.
+
+\textbf{Footprint assumption.} Each observed object is represented by an axis-aligned image rectangle centred at its bottom-contact proxy, with width $w$ and height $0.15h$, where $w,h$ are its detection-box dimensions. These rectangles are not recovered physical ground surfaces.
+
+\textbf{Velocity estimation.} At observation time $t_0$, a causal fit over the preceding 0.5 s estimates
+\begin{equation}
+(\widehat{\mathbf a},\widehat{\mathbf v})
+=\arg\min_{\mathbf a,\mathbf v}\sum_k
+\|\mathbf p_k-\mathbf a-\mathbf v(t_k-t_0)\|^2.
+\end{equation}
+At least three observations spanning 0.10 s within the same run are required. Both objects must have a usable fit at the same observed frame. The current observed position is used as the projection origin; the fitted slope supplies velocity.
+
+\textbf{Swept-rectangle test.} Define relative position $\mathbf r=\mathbf p_B-\mathbf p_A$, relative velocity $\mathbf u=\mathbf v_B-\mathbf v_A$ and summed half-extents $\mathbf H$. For each axis $j\in\{x,y\}$, solve
+\begin{equation}
+|r_j+u_j\tau|\le H_j,\qquad 0\le\tau\le5\ \mathrm{s}.
+\end{equation}
+For $u_j\ne0$, the two endpoints are $(-H_j-r_j)/u_j$ and $(H_j-r_j)/u_j$. Their sorted interval is intersected with the other axis and the horizon. A static separated axis rejects collision. TTC is the earliest supported overlap inside the monitoring region. If overlap starts outside the region, the exceptional zone-entry check uses 0.05 s steps.
+
+The pair summary retains the minimum TTC across eligible observations. Consequently, a later already-overlapping proxy can reduce an earlier positive TTC to zero. A displayed 0.00 can also be a small positive number rounded to two decimals. Neither establishes a physical crash.
+
+\textbf{Parallel travel.} A faster follower can have TTC while travelling parallel to the leader. Side-by-side movement with sufficient lateral separation has no predicted collision. The algorithm tests footprint overlap, not intersection of infinitely thin centre lines.
+
+\textbf{Sources:} \src{pixel\_interactions.motion()}, \src{swept()}, \src{evaluate\_pair()}, \src{ttc\_support()} in \path{cyclescope/service/pixel_interactions.py}. TTC uses no occupancy grid.
+
+\section{PET, candidate scope and the calibrated branch}
+\textbf{Pixel PET.} Observed rectangles are rasterized into square cells of side
+\begin{equation}
+c=\max\left(2,\frac{\min(W,H)}{60}\right)\ \mathrm{pixels}.
+\end{equation}
+For $720\times480$ video, $c=8$ pixels. This is a spatial discretization choice, not a danger-distance threshold. Sharing a cell does not imply touching or occupying identical pixels.
+
+For a shared cell, split occupancy into continuous episodes and compare passages up to 10 s apart. Let $e^-$ be the first object's last occupied sample, $e^+$ its next observed sample, $i^-$ the second object's preceding sample and $i^+$ its first occupied sample. The code forms
+\begin{equation}
+L=i^- - e^+,\quad U=i^+ - e^-,\quad
+\widehat{PET}=(L+U)/2\quad\text{for accepted }L\ge0.
+\end{equation}
+Missing boundary samples or uncertain ordering yield insufficient data. The code selects the smallest candidate first; a selected negative lower bound is rejected rather than searching again for a different accepted episode. PET does not require simultaneous observations or velocity fits.
+
+\textbf{Simultaneous occupancy.} Overlapping episode spans produce raw PET zero. The provenance flag is \src{simultaneous\_occupancy=true}. The UI reports \emph{image overlap}, separately from sequential PET. Raw zero and sampling bounds remain provenance; they do not capture geometry error or establish physical collision.
+
+\textbf{Scope and eligibility.} With saved gates, the default region is the image-clipped strip between extended yellow lines, including adjacent road/grass. Without a gate or saved outline the image is the fallback scope. An optional convex conflict outline restricts it. A candidate needs predicted in-zone overlap and/or shared occupancy within the PET search window; time proximity alone is insufficient. Default pairs are cyclist--vehicle and pedestrian--vehicle; cyclist--cyclist and cyclist--pedestrian are opt-in. No universal near-miss threshold is adopted.
+
+\textbf{Calibrated branch.} A valid paired-landmark homography maps contacts to ground coordinates. The existing default branch uses frame/FPS timestamps, centred local line fits and assumed road-aligned physical rectangles (e.g., cyclist length 1.8 m, default width 0.8 m; car 4.5 by 1.8 m). TTC uses the same interval-overlap principle; PET uses 0.5 m occupancy cells. It requires at least three common fitted frames before calculating either metric, and a broad 20 m observed-centre cutoff limits candidate work. At least two moving vehicle paths are required to estimate road direction. These restrictions differ from the pixel branch; calibration does not automatically validate dimensions or timing.
+
+\textbf{Sources:} Pixel functions: \src{occupancy()}, \src{pet\_result()}, \src{analyze()}.
+
+Calibrated functions include \src{prepare()}, \src{local\_motion()}, \src{collision\_ttc()}, \src{pet\_cells()}, and \src{pair\_metrics()} in \path{vision3/best/test_colonial/code/clearance_metrics.py}.
+
+\subsection{Assisted motion is shown separately}
+Reconstructed image paths can supply separate estimated TTC/PET when a track has enough anchors. The implementation uses bounded gap interpolation and short continuation: the displayed default permits anchor gaps up to 2 s and up to 0.5 s continuation. Its retrospective velocity uses a two-position secant on the timestamped reconstructed path, where the observed-only branch uses a causal fit. Its timing, support flags and reconstructed boxes are descriptive and have separate provenance from observed-only metrics. Some pairs still lack a shared conflict area or sufficient passage boundaries. Keep/Dismiss applies to the reviewed candidate and does not establish an independently verified near miss.
+
+In calibration mode, footprint dimensions and a road axis are assumptions. Reported centre distance is the ground-plane Euclidean distance between projected contacts. Clearance uses the gap between the assumed oriented footprints, not directly measured vehicle or cyclist edges. In image mode, any image separation or overlap remains pixel geometry, affected by perspective. The approach does not convert a pixel TTC/PET disambiguation into a physical clearance, or use yellow-line mph as a trajectory velocity input.
+
+\section{Model agreement and independent validation}
+The app compares the hash-verified original pipeline snapshot with reviewed final identities. It grants at most one same-class original track per retained identity. Thus a matched original cyclist is a true positive (TP), an unmatched original cyclist proposal is a false positive (FP), and a reviewed cyclist without a matching original cyclist is a false negative (FN). Duplicate IDs merged into one cyclist can add FP. A relabel from person into cyclist can add FN, and a cyclist relabeled out of the class can add FP. Manual changes are also reported as additions, removals, merges and relabels. A reviewed cyclist can have required edits and still match an original cyclist identity, so those counts answer a different question from TP, FP, and FN.
+
+Aggregate cyclist agreement sums TP, FP and FN across scored videos before computing metrics:
+\[
+ \mathrm{Precision}=\frac{TP}{TP+FP},\qquad
+ \mathrm{Recall}=\frac{TP}{TP+FN},\qquad
+ F_1=\frac{2TP}{2TP+FP+FN}.
+\]
+A zero denominator makes its metric unavailable. The matrix cannot count a meaningful number of true-negative identities, so conventional accuracy and a false-positive rate with a true-negative denominator are unavailable. The website displays matrix scenarios and the actual operands used. For example, the inspected West Orange results had 65 TP, 64 FP and 7 FN. In location summaries the segment filter leaves model agreement at the selected time's all-segment scope because false detections do not necessarily have a defensible segment.
+
+These are assisted pipeline agreement scores after tracking, classification and rules. They do not establish independent frame-detector accuracy. Independent evaluation requires a pre-edit raw detector capture, a complete independently annotated sample with verified frame indices and class/box labels, recorded sampling design, and a separate matching/evaluation procedure. \path{cyclescope/service/independent.py} captures the snapshot/design and \path{cyclescope/service/quality.py} computes agreement and checks evaluation eligibility. Historical detector comparison, motion fusion probes, and calibration sensitivity results are specific to their source runs. Compare their configuration and matched input coverage before generalizing. The workspace stores original and edited identities, timing contacts, speed and merge audits separately for this reason.
+
+\section{Running and handing off the site}
+\subsection{Existing shared workspace}
+The current Mac is the host. A reviewer opens \url{https://cyclescope-review.tail130b41.ts.net/} and uses the browser. Bash belongs on the hosting machine. An authorized operator with terminal access to the same account and workspace can start it even when the original operator is away. From the repository root run the first command, wait for the local API, then run the second in a separate terminal:
+\begin{verbatim}
+bash cyclescope/start.sh
+bash cyclescope/share.sh
+\end{verbatim}
+The local UI is at \url{http://localhost:5173}. The launcher reuses matching services and reports conflicting listeners without stopping an unrelated app. The development API allows a five-second graceful drain on reload. The share script checks the local API, builds the UI when absent, starts the loopback gateway on port 8765, and registers the existing private userspace Tailscale node for Funnel. Build explicitly after frontend edits with \path{npm run build --prefix cyclescope/frontend}. Sharing settings, device state, and credentials live in the private ignored \path{cyclescope/.share} directory. Review access depends on the gateway settings on that host. The Mac must remain running, awake and online. Stop the sharing session with \path{bash cyclescope/share.sh stop}. Restart the two commands after host shutdown, as needed.
+
+\subsection{Professor hosting a separate instance}
+A fresh checkout and Bash on the professor's own machine start a different workspace. To host existing reviews independently, provision Python, Node/npm, FFmpeg/FFprobe, frontend dependencies, the same code revision, needed study inputs and configuration, the job states and required media. Use a consistent workspace copy and one active writer if retaining the same review record. Local cached clips are portable with their job artifacts; remote-backed footage still needs authorized source access or materialized copies. Use dedicated credentials and a hosting endpoint the professor controls. The current Funnel session configuration can allow anonymous review and edits, so treat the URL as shared access to the live data and enable gateway login when that is required. The original Tailscale hostname does not move automatically. For continuous access while the Mac is down, deploy the app and persistent state on an agreed always-on host with HTTPS and access control. A second installation alone does not synchronize edits.
+
+\begin{verbatim}
+python3 -m venv cyclescope/.venv
+cyclescope/.venv/bin/python -m pip install -r cyclescope/requirements.txt
+npm ci --prefix cyclescope/frontend
+bash cyclescope/start.sh
+\end{verbatim}
+For local analysis provide the matching checkpoint, Torch and model cache, with \path{PIPELINE_PYTHON} available for a separate compatible inference environment. A read-only review of imported jobs does not require running the detector. Capture versions side by side with the invocation; the app requirements include OpenCV 4.11.0.86, Transformers 4.49.0 and Supervision 0.25.0.
+
+For HiPerGator, configure \path{cyclescope/hipergator.local.json} from the example using the operator's own host, account, workspace, Python and checkpoint paths. Run \path{bash cyclescope/connect_hipergator.sh} in a terminal and complete SSH authentication locally. Select HiPerGator GPU in the upload UI. The server stages the selected clip and runner code, submits through Slurm, tracks job receipts, and pulls completed artifacts into the original local workspace. Software reloads can resume polling submitted jobs. An archive listing alone does not provide source footage; managed cache and pinned clips are detailed in \path{cyclescope/service/video_cache.py}. Keep offline marks media on the host, not on the browser client. For a public production front end, see \path{cyclescope/deploy/start-public.sh}, \path{cyclescope/deploy/Caddyfile}, and \path{cyclescope/scripts/hosting_bundle.py}. Service supervision and a persistent workspace are hosting responsibilities. Do not distribute local SSH credentials or share device state.
+
+\section{Storage map and video retrieval}
+\subsection{Local workspace and JSON ownership}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\toprule
+Path relative to project root & Contents and role \\ \midrule
+\endhead
+\path{cyclescope/data/jobs/<job-id>/state.json} & Canonical editable state. Contains clip interval and source clock, source identifiers, remote receipt and status, meta including dimensions, FPS and input hash, track IDs, boxes and observations, saved speed contacts and overrides, merge history, review completion, interaction decisions, analysis, and audit fields. The API writes a temporary sibling and atomically renames it over the previous state. Later changes recompute or defer derived calculations. \\
+\path{cyclescope/data/jobs/<job-id>/upload} & Original locally uploaded bytes. May be the only local original. The normalized playback or selected clip is \texttt{video.mp4}. A full local analysis can use original upload bytes while the browser plays the compatible derivative. \\
+\path{cyclescope/data/jobs/<job-id>/video-cache.json} & Managed remote video verification, access and pin state. It describes the adjacent \texttt{video.mp4}. The original upload and manually pinned video are treated differently from evictable remote cache. \\
+\path{cyclescope/data/jobs/<job-id>/inference/<run-id>/} & Local detector command, provenance, log, optional pre-tracker raw detections, and original per-track/trajectory run outputs. Run folders distinguish reruns. \\
+\path{cyclescope/data/jobs/<job-id>/remote-result.json} and \path{remote-evidence.zip} & Returned HiPerGator result and inference evidence. They support import, comparison and recovery. The current human annotations are saved in \texttt{state.json}. \\
+\path{cyclescope/data/jobs/<job-id>/research/} & Original model snapshots with sibling \path{.sha256.json} files, captured remote evidence, and independent review designs and per-frame annotation events. Snapshot hashes support assisted scoring. \\
+\path{cyclescope/config/timing_gates.json} and \path{cyclescope/config/camera_regions.json} & Reusable timing lines with distance and camera provenance, and named image polygons with revisions. Some jobs also have a per-job geometry or calibration record in their state. \\
+\path{cyclescope/data/research-frames/} and \path{cyclescope/data/gate-review-frames/} & Rendered review frame stores for the research and timing views. These are separate from the primary job states and original video archive. \\
+\path{cyclescope/hipergator.local.json} and \path{cyclescope/.share/} & Per-host HiPerGator configuration and private Tailscale sharing state. They are environment-specific and not portable reviewer artifacts. \\
+\bottomrule
+\end{longtable}
+If \path{DATA_DIR} is set, the job root changes and the frame stores sit beside that root. Source workbooks, GIS shapefile, inventory, crosswalk and comparison files are repository inputs. For instance, \path{miovision_locations_09302024/} contains the GIS shapefile and DBF, \path{data/site_crosswalk/recording_gis_candidates.json} links archive labels to possible GIS sites, and \path{manual/analysis/} contains earlier reference comparisons. Those inputs are distinct from live JSON files.
+
+\subsection{How the GPU job finds the bytes}
+\begin{enumerate}
+\item For an upload, CycleScope probes the original locally and creates the selected \texttt{video.mp4}. The GPU path uses SCP to transfer that selected clip and the runner payload. For an archive-backed job, the persisted \texttt{remote\_source} stores an allowlisted archive-derived path, and can include the archive member, source interval and selection manifest.
+\item The default remote job root is \path{/orange/xiangyan/rithika/vision/cyclescope_jobs}. An individual job state stores the actual remote UUID directory and Slurm submission ID. Initial files include \texttt{request.json}, \texttt{job.slurm}, and \texttt{code.zip}, extracted into \texttt{workspace/}. The launcher uses \texttt{slurm.id} and a lock to avoid submitting a duplicate after an interrupted SSH response.
+\item For media already extracted under \path{/orange/xiangyan/rithika/vision/pilot_clips/}, the job may point \texttt{video.mp4} at it with a symlink. If the extracted source is absent, the Slurm worker reads the selected member of \path{/orange/xiangyan/rithika/vision/MioVision_Data.zip} inside its allocation. It extracts only that member and uses temporary files before committing the result. A requested quarter-hour window is trimmed in the worker, with requested/selected offsets, duration, shortfall and hashes saved in \texttt{source-window.json}. Replacing a job symlink with a prepared clip does not overwrite the archive media.
+\item The worker requires CUDA in a Slurm allocation. It writes \texttt{inference/}, \texttt{result.json}, \texttt{evidence.zip}, and terminal \texttt{\_SUCCESS} or \texttt{\_FAILED} receipts. The submit script writes \texttt{slurm.log}. The Mac polls \texttt{squeue} and \texttt{sacct}, downloads the result and evidence, verifies that inference used CUDA, and imports tracks into the local editable state. For archive-backed jobs it tries to retrieve metadata and presentation timestamps remotely before resorting to a full media download. Specialized batch tools may share a staged code archive across multiple job directories; check symlink targets before moving any job artifacts.
+\end{enumerate}
+
+\subsection{What happens when a reviewer presses Play}
+The browser sends a video request to the host API, including byte ranges as needed. It never connects directly to HiPerGator. For an existing local \texttt{video.mp4}, the API serves the file. On a cache miss, it needs a persisted remote directory and an expected inference-input hash. It uses the host's authenticated SSH/SCP session to fetch that job's remote \texttt{video.mp4} into a temporary file. The file is published locally only after the SHA-256 matches. A missing session, missing remote bytes, or hash mismatch prevents playback and surfaces a retryable error.
+
+The normal media limit is 8 GiB, controlled by \path{CYCLESCOPE_VIDEO_CACHE_GB}. Eviction runs for managed cache entries as part of media access, keeps the current clip, and skips pinned videos and entries touched within the last hour. Original uploads and legacy clips outside the managed cache are not pruned by that mechanism. Pinning copies to the hosting machine, so it helps when SSH is down, provided the local file and host remain available. A view can continue to display its saved counts or annotations when its source video is unavailable. The primary source files are \path{cyclescope/service/hipergator.py}, \path{cyclescope/service/remote_worker.py}, \path{cyclescope/service/video_cache.py}, and the video endpoint in \path{cyclescope/service/main.py}.
+
+\subsection{Retention and cleanup boundaries}
+Before archiving remote files, match remote job directories and symlink targets to current local \texttt{state.json} and check active Slurm jobs. A downloaded result JSON does not guarantee a downloaded video. In the local audit on 2 December 2026, 138 archive-backed job states had no local playback file. Removing the remote prepared clip can break first-open playback and subsequent cache misses. Keep the source archive, deployed checkpoint and training evidence, original annotations, and recovery receipts. Separate regenerable cache, exact duplicate exports, portable bundles and historical research artifacts by checking size, hashes and consumers. Deleting tracked historical files only removes working copies; it does not immediately remove the blobs from Git object storage.
+
+As of the local audit on 2 December 2026, \path{reports/} used approximately 382 MiB on disk. The 170 MiB Pleasant Hill pilot source clip was the largest file. The 44 MiB pixel-pairing verification folder and 20 MiB earlier diagnostic folder contain byte-identical copies of three baseline CSVs (roughly 18 MiB in total). The University pilot has a repeated 3.3 MiB track export. Four checked duplicates were converted to APFS shared-block copies, retaining their independent paths and contents. The clearance ZIP is a deliberately portable copy with included video. Preserve a usable archive or canonical source before dropping it. On HiPerGator, the cleanup retired 192 derived annotated overlay files (33.95 GiB) from 153 finished and reviewed jobs after matching the input provenance and imported model evidence. Their playback videos, result JSON files and evidence ZIPs were retained. The remote \path{archive/cyclescope-storage/} holds the removal receipt and the archived preflight run. A later duplicate-media pass replaced 84 historical clip copies on the Mac with relative links to byte-identical originals. One duplicate live playback file instead uses shared APFS blocks so each job can retain and evict its own path. In the historical HiPerGator media folders, replacing 116 byte-identical copies with verified relative links removed 9.13 GiB of duplicate allocated data. The previous preflight path remains a compatibility symlink.
+ 
+\section{Code and evidence map}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Subsystem & Primary evidence \\
+\midrule
+Frame inference and tracking & v19 overlay script, \path{run_batch4.sh}, command and provenance logs, track and trajectory CSVs.\\
+App and storage & \path{cyclescope/service/main.py}, \path{repository.py}, \path{review_payload.py}, \path{library.py}; frontend \path{App.jsx}, \path{Home.jsx}, \path{Job.jsx}, \path{Review.jsx}.\\
+Timing and regions & \path{cyclescope/config/timing_gates.json}, \path{camera_regions.json}, \path{gate_speed.py}, \path{timing_setup.py}, and per-job timing/review audit records.\\
+Study sources & \path{Bike Lane Study Counts/}, \path{data/video_site_mapping.csv}, \path{reports/cluster_returns/}, \path{manual/analysis/}, speed reference rows and source-cell mappings.\\
+Scoring and interactions & \path{quality.py}, \path{independent.py}, \path{pixel_interactions.py}, \path{estimated_interactions.py}, \path{clearance_metrics.py}, and saved candidate evidence.\\
+\bottomrule
+\end{tabularx}
+
+Previous Markdown files and dated LaTeX report sources can be read in Git revision \path{e77aab76bbc1329202a455bbadba35d4df65d3f5}. To reproduce a dated research artifact, use its source revision and associated data and manifest. This manual describes current implementation and does not rerun historical inference or independently validate physical outcomes.
+
+\end{document}

@@ -12,8 +12,7 @@ def build(destination):
     for folder in ['cyclescope/service','cyclescope/frontend/dist','vision3/best/test_colonial/code']:
         files += [p for p in (ROOT/folder).rglob('*') if p.is_file() and '__pycache__' not in p.parts and p.suffix not in ('.pyc','.pt')]
     for rel in ['cyclescope/requirements.txt','cyclescope/host_hipergator.slurm',
-        'cyclescope/README.md','cyclescope/HIPERGATOR_NEXT_STEPS.md',
-        'docs/MIOVISION_ARCHIVE_INVENTORY_README.md','docs/SPEED_WORKFLOWS.md',
+        'README.md','technical/CycleScope.tex',
         'reports/cluster_returns/20261028/full_archive_inventory/camera_years_hours.csv',
         'Bike Lane Study Counts/ground_truth_bicycle_counts_v2.csv',
         'data/video_site_mapping.csv','data/all_videos.txt',

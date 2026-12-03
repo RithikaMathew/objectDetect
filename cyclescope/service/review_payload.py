@@ -32,7 +32,7 @@ def payload(state,gate,geometry_classes=('cyclist','person')):
         result['tracks'].append(item)
     saved=state.get('analysis') or {}
     from . import repository
-    selected=[t for t in state.get('tracks',[]) if t.get('cls') in geometry_classes]
+    selected=[t for t in state.get('tracks',[]) if t.get('cls') in geometry_classes or (t.get('source') in ('manual','merged') and t.get('keys'))]
     partial=repository.analyze({**state,'tracks':selected},include_interactions=False) if selected and state.get('meta') else {}
     refreshed={}
     ids={str(t['id']) for t in selected}
@@ -43,7 +43,7 @@ def payload(state,gate,geometry_classes=('cyclist','person')):
     # These are saved values, not newly recomputed interaction results.
     analysis={k:v for k,v in saved.items() if k not in ('events','estimated_interactions','assisted_paths','speed_diagnostics')}
     analysis.setdefault('counts',{});analysis.setdefault('speeds',{});analysis.setdefault('facilities',{})
-    analysis['speed_diagnostics']={key:{k:v for k,v in value.items() if k in ('reason','action','status')} for key,value in saved.get('speed_diagnostics',{}).items()}
+    analysis['speed_diagnostics']={key:{k:v for k,v in value.items() if k in ('reason','action','status','suggested_crossings')} for key,value in saved.get('speed_diagnostics',{}).items()}
     loaded_ids={str(t['id']) for t in result['tracks'] if t['geometry_loaded']}
     analysis['assisted_paths']={key:path_payload(value) for key,value in saved.get('assisted_paths',{}).items() if str(key) in loaded_ids}
     analysis['events']=[];analysis['interactions_pending']=True

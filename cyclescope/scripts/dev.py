@@ -34,7 +34,8 @@ def main():
     owned=[]
     try:
         for port,label,match,command,cwd in [
-            (8000,'API',existing_api,[sys.executable,'-m','uvicorn','cyclescope.service.main:app','--reload','--port','8000'],ROOT),
+            (8000,'API',existing_api,[sys.executable,'-m','uvicorn','cyclescope.service.main:app',
+                '--reload','--port','8000','--timeout-graceful-shutdown','5'],ROOT),
             (5173,'frontend',existing_frontend,['npm','run','dev','--','--host','localhost','--strictPort'],ROOT/'cyclescope/frontend')]:
             if listening(port):
                 if not match():raise RuntimeError(f'Port {port} belongs to another service. Stop that service or change ports explicitly.')

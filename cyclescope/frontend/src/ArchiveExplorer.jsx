@@ -1,90 +1,156 @@
 import {useEffect,useMemo,useRef,useState} from 'react';
-import ArchiveResearch from './ArchiveResearch';
-const number=(v,digits=0)=>v==null?'—':Number(v).toLocaleString(undefined,{maximumFractionDigits:digits});
-const date=v=>v?new Date(v+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Date not established';
+
+const number=(value,digits=0)=>value==null?'—':Number(value).toLocaleString(undefined,{maximumFractionDigits:digits});
 const TIMING_GROUP={1:'Winter Park',3:'University',10:'Colonial',11:'Lee',14:'Edgewater',18:'Columbia',19:'Carroll',20:'Baxter',22:'Rinehart/CST',23:'West Orange/Park',24:'Daniels',25:'Aloma',26:'Pleasant Hill',64:'Silver Star'};
-const download=(data,name)=>{const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
-const SpeedValue=({samples,field})=>samples.length?<>{samples.map(s=><span className="evidence-speed-value" key={s.camera}>{number(s[field],1)}</span>)}</>:<>—</>;
+const facilityLabel=value=>value.replaceAll('_',' ').replace(/\b\w/g,letter=>letter.toUpperCase());
+const hasSpeed=row=>row.references?.some(ref=>ref.mean_mph!=null)||row.speeds?.some(speed=>speed.automatic_mean_mph!=null||speed.manual_mean_mph!=null);
+
+function download(data,name){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+ const link=document.createElement('a');
+ link.href=url;
+ link.download=name;
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function downloadSites(inventory){
+ const features=(inventory.records||inventory.sites).map(({attributes,coordinates,flags})=>({
+  type:'Feature',
+  geometry:coordinates?{type:'Point',coordinates:[coordinates.longitude,coordinates.latitude]}:null,
+  properties:{...attributes,source_z:coordinates?.source_z,quality_flags:flags}
+ }));
+ download({type:'FeatureCollection',features},'miovision-study-sites.geojson');
+}
+
+function overviewRows(data){
+ const sites=data?.mapped_sites?.sites||[];
+ const bySite=new Map(sites.map(site=>[site.attributes.ID,site]));
+ const links=new Map((data?.coverage_audit?.crosswalk?.entries||[]).map(entry=>[entry.entry_id,entry]));
+ const visibleGroups=new Set((data?.timing_evidence?.sites||[]).filter(site=>site.visibility==='visible').map(site=>site.site));
+ const linkedSites=new Set();
+ const rows=(data?.rows||[]).map(row=>{
+  const link=links.get(row.id);
+  const mapped=(link?.gis_candidates||[]).map(candidate=>bySite.get(candidate.id)).filter(Boolean);
+  mapped.forEach(site=>linkedSites.add(site.attributes.ID));
+  return {...row,mapped,link,linesSeen:mapped.some(site=>visibleGroups.has(TIMING_GROUP[site.attributes.ID]))};
+ });
+ for(const site of sites){
+  const a=site.attributes;
+  if(!linkedSites.has(a.ID))rows.push({
+   id:'gis-'+a.ID,location:a.Name,collection:'GIS site only',years:[],
+   mapped:[site],gisOnly:true,linesSeen:visibleGroups.has(TIMING_GROUP[a.ID])
+  });
+ }
+ return rows.sort((a,b)=>a.location.localeCompare(b.location));
+}
 
 export default function ArchiveExplorer({data,error}){
- const [view,setView]=useState('locations'),[query,setQuery]=useState(''),[year,setYear]=useState('all'),[countsOnly,setCountsOnly]=useState(false),[page,setPage]=useState(0),[detail,setDetail]=useState(null),[researchOpen,setResearchOpen]=useState(false),[researchView,setResearchView]=useState('recordings');
- const researchRef=useRef(null);
- useEffect(()=>{setPage(0);},[view,query,year,countsOnly]);
- const sites=[...(data?.mapped_sites?.sites||[])].sort((a,b)=>a.attributes.Name.localeCompare(b.attributes.Name)),recordings=data?.rows||[],crosswalk=data?.coverage_audit?.crosswalk;
- const speeds=useMemo(()=>(data?.references||[]).map(ref=>{const unique=new Map();for(const r of data.rows||[])if(r.references?.some(v=>v.location===ref.location))for(const s of r.speeds||[])unique.set(s.camera,s);return {ref,samples:[...unique.values()]};}),[data]);
- const filtered=view==='locations'?sites.filter(s=>(year==='all'||(s.attributes.Most_Recen?.slice(0,4)||'unknown')===year)&&(!countsOnly||(!!s.attributes.Most_Recen&&s.attributes.Total_Bicy>0))&&`${s.attributes.Name} ${s.attributes.Street_Nam||''} ${s.attributes.Path_Name||''}`.toLowerCase().includes(query.toLowerCase())):view==='recordings'?recordings.filter(r=>(year==='all'||(year==='unknown'?!r.years.length:r.years.includes(year)))&&(!countsOnly||r.bicycles!=null)&&[r.location,...r.study_sites].join(' ').toLowerCase().includes(query.toLowerCase())):speeds.filter(r=>r.ref.location.toLowerCase().includes(query.toLowerCase()));
+ const [query,setQuery]=useState(''),[year,setYear]=useState('all'),[facility,setFacility]=useState('all');
+ const [countsOnly,setCountsOnly]=useState(false),[linesOnly,setLinesOnly]=useState(false),[speedOnly,setSpeedOnly]=useState(false);
+ const [page,setPage]=useState(0),[detail,setDetail]=useState(null);
+ const rows=useMemo(()=>overviewRows(data),[data]);
+ const recordings=data?.rows||[];
+ const labelsFor=row=>[...Object.keys(row.facilities||{}),...(row.references||[]).flatMap(ref=>ref.facilities||[])];
+ const facilityOptions=[...new Map(rows.flatMap(labelsFor).map(value=>[value.toLowerCase(),value])).values()].sort();
+ const years=[...new Set(recordings.flatMap(row=>row.years||[]))].sort();
+ const filtered=rows.filter(row=>{
+  const names=[row.location,row.device,...(row.study_sites||[]),...row.mapped.flatMap(({attributes:a})=>[a.Name,a.Street_Nam,a.Path_Name])];
+  return names.join(' ').toLowerCase().includes(query.trim().toLowerCase())
+   &&(year==='all'||(year==='unknown'?!row.years.length:row.years.includes(year)))
+   &&(facility==='all'||labelsFor(row).some(value=>value.toLowerCase()===facility.toLowerCase()))
+   &&(!countsOnly||row.bicycles!=null)
+   &&(!linesOnly||row.yellow_lines_saved||row.linesSeen)
+   &&(!speedOnly||hasSpeed(row));
+ });
  const pages=Math.max(1,Math.ceil(filtered.length/12)),current=Math.min(page,pages-1),shown=filtered.slice(current*12,current*12+12);
- const years=view==='locations'?[...new Set(sites.map(s=>s.attributes.Most_Recen?.slice(0,4)).filter(Boolean))].sort():[...new Set(recordings.flatMap(r=>r.years))].sort();
- const switchView=next=>{setView(next);setYear('all');setCountsOnly(false);setQuery('');};
- const openResearch=(which='recordings')=>{setDetail(null);setResearchView(which);setResearchOpen(true);requestAnimationFrame(()=>researchRef.current?.scrollIntoView({block:'start',behavior:'smooth'}));};
- const linksFor=id=>(crosswalk?.entries||[]).filter(r=>r.gis_candidates.some(g=>g.id===id)&&r.videos);
+ useEffect(()=>setPage(0),[query,year,facility,countsOnly,linesOnly,speedOnly]);
+ const clearFilters=()=>{setQuery('');setYear('all');setFacility('all');setCountsOnly(false);setLinesOnly(false);setSpeedOnly(false);};
  return <>
- <div className="evidence-overview-stats" aria-label="Archive summary">
-  <div><span>Study locations</span><strong>{data?.mapped_sites?.named_sites??'—'}</strong><small>Named locations in the study map</small></div>
-  <div><span>Archive videos</span><strong>{data?number(recordings.reduce((n,r)=>n+(r.videos||0),0)):'—'}</strong><small>Across all recording years</small></div>
-  <div><span>Hours of footage</span><strong>{data?number(recordings.reduce((n,r)=>n+(r.hours||0),0)):'—'}</strong><small>Combined video playback time</small></div>
- </div>
- <section className="archive-section evidence-explorer" aria-labelledby="archive-explorer-title">
-  <div className="section-heading"><div><p className="eyebrow">EXPLORE THE STUDY</p><h2 id="archive-explorer-title">Archive and study evidence</h2><p className="muted">Start with a location, or browse recordings and speed comparisons.</p></div></div>
-  <div className="evidence-navigation" role="tablist" aria-label="Explore study evidence">{[['locations','Locations'],['recordings','Recordings'],['speeds','Speed comparisons']].map(([key,label])=><button role="tab" id={`evidence-tab-${key}`} aria-selected={view===key} aria-controls="evidence-browse-panel" tabIndex={view===key?0:-1} key={key} onKeyDown={e=>{const order=['locations','recordings','speeds'];const i=order.indexOf(key);const next=e.key==='ArrowRight'?order[(i+1)%3]:e.key==='ArrowLeft'?order[(i+2)%3]:e.key==='Home'?order[0]:e.key==='End'?order[2]:null;if(next){e.preventDefault();switchView(next);document.getElementById(`evidence-tab-${next}`)?.focus();}}} onClick={()=>switchView(key)}>{label}</button>)}</div>
-  <div id="evidence-browse-panel" role="tabpanel" aria-labelledby={`evidence-tab-${view}`}>
-   <div className="evidence-search"><label className="evidence-search-main">Search {view==='recordings'?'recordings':'locations'}<input aria-label="Search study evidence" placeholder={view==='recordings'?'Find a recording location…':'Try Pleasant Hill or Lakemont…'} value={query} onChange={e=>setQuery(e.target.value)}/></label>
-    {view!=='speeds'&&<><label>{view==='locations'?'Study count year':'Recording year'}<select aria-label={view==='locations'?'Study count year':'Recording year'} value={year} onChange={e=>setYear(e.target.value)}><option value="all">All years</option>{years.map(y=><option key={y}>{y}</option>)}<option value="unknown">Year unknown</option></select></label><label className="evidence-checkbox"><input type="checkbox" checked={countsOnly} onChange={e=>setCountsOnly(e.target.checked)}/> With bicycle counts</label></>}
-   </div>
-   <p className="evidence-context">{view==='locations'?'Study counts come from source records. Recording links are proposed matches that need verification.':view==='recordings'?'Each group represents a location, camera or view. Available counts may cover a smaller period than the footage.':'Historical clip estimates and Excel references may involve different riders. These comparisons are exploratory, not accuracy scores. — means no result is available.'}</p>
-   {!data?<p className="evidence-empty" role="status">{error?'Study evidence could not be loaded. Refresh the page to try again.':'Loading study evidence…'}</p>:!filtered.length?<div className="evidence-empty"><h3>No {view==='locations'?'locations':view==='recordings'?'recordings':'comparisons'} found</h3><p>Try another name or clear the filters.</p><button className="btn" onClick={()=>{setQuery('');setYear('all');setCountsOnly(false);}}>Clear filters</button>{view==='locations'&&!sites.length&&<button className="btn" onClick={()=>switchView('recordings')}>Browse recordings</button>}</div>:<div className="evidence-list-wrap"><table className={`evidence-browse-table evidence-${view}`}>
-    <thead><tr>{(view==='locations'?['Location','Study counts','Recording links','']:view==='recordings'?['Recording group','Footage','Study bicycle count','']:['Location','Excel reference (mph)','Historical automatic (mph)','Historical reviewed (mph)','']).map((label,i)=><th key={i} scope="col">{label||<span className="sr-only">Details</span>}</th>)}</tr></thead>
-    <tbody>{shown.map(item=>view==='locations'?<tr key={item.attributes.ID}><td><strong>{item.attributes.Name}</strong><small>{date(item.attributes.Most_Recen)}</small></td><td>{item.attributes.Most_Recen?<><span>{number(item.attributes.Total_Bicy)} bicycles</span><small>{number(item.attributes.Total_Pede)} pedestrians</small></>:<span className="muted">Not established</span>}</td><td>{linksFor(item.attributes.ID).length?<span className="evidence-badge">{linksFor(item.attributes.ID).length} possible {linksFor(item.attributes.ID).length===1?'match':'matches'}</span>:<span className="muted">No link established</span>}</td><td><button className="evidence-open" aria-label={`View ${item.attributes.Name}`} onClick={()=>setDetail({kind:'site',item})}>View location <span aria-hidden="true">→</span></button></td></tr>:view==='recordings'?<tr key={item.id}><td><strong>{item.location}</strong><small>{item.years.join(', ')||'Year unknown'}</small></td><td>{item.videos==null?<span className="muted">Reference only</span>:<><span>{number(item.videos)} videos</span><small>{number(item.hours,1)} hours</small></>}</td><td>{item.bicycles==null?<span className="muted">Not available</span>:number(item.bicycles)}</td><td><button className="evidence-open" aria-label={`View recording ${item.location} ${item.device}`} onClick={()=>setDetail({kind:'recording',item})}>View group <span aria-hidden="true">→</span></button></td></tr>:<tr key={item.ref.location}><td><strong>{item.ref.location}</strong></td><td>{number(item.ref.mean_mph,1)}</td><td><SpeedValue samples={item.samples} field="automatic_mean_mph"/></td><td><SpeedValue samples={item.samples} field="manual_mean_mph"/></td><td><button className="evidence-open" aria-label={`Compare ${item.ref.location} speeds`} onClick={()=>setDetail({kind:'speed',item})}>View comparison <span aria-hidden="true">→</span></button></td></tr>)}</tbody>
-   </table></div>}
-   {data&&filtered.length>0&&<div className="evidence-pagination"><span aria-live="polite">{current*12+1}–{Math.min((current+1)*12,filtered.length)} of {filtered.length} {view==='recordings'?'groups':view==='locations'?'locations':'comparisons'}</span><div><button className="btn" disabled={current===0} onClick={()=>setPage(current-1)}>Previous</button><button className="btn" disabled={current>=pages-1} onClick={()=>setPage(current+1)}>Next</button></div></div>}
+  <div className="evidence-overview-stats" aria-label="Archive summary">
+   <div><span>GIS study sites</span><strong>{data?.mapped_sites?.named_sites??'—'}</strong></div>
+   <div><span>Archive videos</span><strong>{data?number(recordings.reduce((n,r)=>n+(r.videos||0),0)):'—'}</strong></div>
+   <div><span>Hours of footage</span><strong>{data?number(recordings.reduce((n,r)=>n+(r.hours||0),0)):'—'}</strong></div>
   </div>
- </section>
- <details className="research-disclosure" ref={researchRef} open={researchOpen} onToggle={e=>setResearchOpen(e.currentTarget.open)}>
-  <summary><span><strong>Research data &amp; downloads</strong><small>Full tables, coverage audits, hourly counts and source records</small></span><span aria-hidden="true">＋</span></summary>
-  {researchOpen&&<div className="research-content"><div className="research-intro"><p>The complete research record is available here, including source limitations and unresolved differences.</p><button className="btn" onClick={()=>download(data,'cyclescope-study-evidence.json')} disabled={!data}>Download all study evidence</button></div><ArchiveResearch key={researchView} data={data} initialView={researchView}/></div>}
- </details>
- {detail&&<EvidenceDialog detail={detail} data={data} linksFor={linksFor} onClose={()=>setDetail(null)} onSelect={setDetail} onResearch={openResearch}/>}
+  <section className="archive-section evidence-explorer" aria-labelledby="archive-explorer-title">
+   <div className="section-heading">
+    <h2 id="archive-explorer-title">Recordings and speed references</h2>
+    <details className="evidence-downloads"><summary>Sources and downloads</summary>
+     <p>GIS source: <code>miovision_locations_09302024</code>, the supplied shapefile bundle.</p>
+     <div className="btns">
+      <button className="btn" onClick={()=>downloadSites(data.mapped_sites)} disabled={!data?.mapped_sites?.sites?.length}>Download GIS points (GeoJSON)</button>
+      <button className="btn" onClick={()=>download(data,'cyclescope-study-evidence.json')} disabled={!data}>Download study data (JSON)</button>
+     </div>
+    </details>
+   </div>
+   <div className="evidence-search unified-filters">
+    <label className="evidence-search-main">Search<input aria-label="Search study evidence" placeholder="Location, GIS site, or device" value={query} onChange={e=>setQuery(e.target.value)}/></label>
+    <label>Year<select aria-label="Recording year" value={year} onChange={e=>setYear(e.target.value)}><option value="all">All years</option>{years.map(y=><option key={y}>{y}</option>)}<option value="unknown">Unknown</option></select></label>
+    <label>Facility<select aria-label="Facility" value={facility} onChange={e=>setFacility(e.target.value)}><option value="all">All facilities</option>{facilityOptions.map(value=><option key={value} value={value}>{facilityLabel(value)}</option>)}</select></label>
+    <label className="evidence-checkbox"><input type="checkbox" checked={countsOnly} onChange={e=>setCountsOnly(e.target.checked)}/> With workbook counts</label>
+    <label className="evidence-checkbox"><input type="checkbox" checked={linesOnly} onChange={e=>setLinesOnly(e.target.checked)}/> With yellow lines</label>
+    <label className="evidence-checkbox"><input type="checkbox" checked={speedOnly} onChange={e=>setSpeedOnly(e.target.checked)}/> With speed data</label>
+   </div>
+   <p className="evidence-context">GIS points locate study sites. GIS and workbook counts come from separate records and can cover different dates, hours, or facilities.</p>
+   {!data?<p className="evidence-empty" role="status">{error?'Study data could not be loaded. Refresh to try again.':'Loading study data…'}</p>:!filtered.length?<div className="evidence-empty"><h3>No locations match</h3><button className="btn" onClick={clearFilters}>Clear filters</button></div>:
+    <div className="evidence-list-wrap"><table className="evidence-browse-table evidence-unified">
+     <thead><tr><th scope="col">Location / recording</th><th scope="col">GIS site · latitude, longitude</th><th scope="col">Recording years</th><th scope="col">Videos / hours</th><th scope="col">Workbook cyclists</th><th scope="col">Facility</th><th scope="col">Yellow lines</th><th scope="col">Excel speed · mph</th><th scope="col"><span className="sr-only">Details</span></th></tr></thead>
+     <tbody>{shown.map(item=><tr key={item.id}>
+      <td><strong>{item.location}</strong><small>{item.device||item.collection}</small></td>
+      <td className="evidence-gis-cell">{item.mapped.length?item.mapped.map(({attributes:a,coordinates})=><div key={a.ID}>
+       <strong>{a.Name}</strong><small>{item.gisOnly?'GIS site':'Possible match'} #{a.ID}</small>
+       {coordinates&&<small className="evidence-coordinates">Lat {coordinates.latitude.toFixed(6)} · Lon {coordinates.longitude.toFixed(6)}</small>}
+       {a.Most_Recen&&a.Total_Bicy!=null&&<small>GIS count {number(a.Total_Bicy)} · {a.Most_Recen}</small>}
+      </div>):'—'}</td>
+      <td>{item.years.join(', ')||'—'}</td>
+      <td>{item.videos==null?'—':<>{number(item.videos)}<small>{number(item.hours,1)} hours</small></>}</td>
+      <td>{number(item.bicycles)}</td>
+      <td>{[...new Set(labelsFor(item).map(facilityLabel))].join(', ')||item.mapped.map(site=>site.attributes.Bike_Facil).filter(Boolean).join(', ')||'—'}</td>
+      <td>{item.yellow_lines_saved?'Timing lines saved for this camera':item.linesSeen?'Seen in study footage': '—'}</td>
+      <td>{item.references?.some(ref=>ref.mean_mph!=null)?item.references.map(ref=><span className="evidence-speed-value" key={ref.location}>{number(ref.mean_mph,1)}<small>{ref.facilities?.map(facilityLabel).join(', ')||ref.location} · n={ref.sample}</small></span>):'—'}
+       {item.speeds?.length>0&&<small>Earlier clip speeds in Details</small>}
+      </td>
+      <td><button className="evidence-open" aria-label={item.gisOnly?'View GIS site '+item.location:'View recording '+item.location+' '+(item.device||'')} onClick={()=>setDetail({item})}>Details <span aria-hidden="true">→</span></button></td>
+     </tr>)}</tbody>
+    </table></div>}
+   {data&&filtered.length>0&&<div className="evidence-pagination"><span aria-live="polite">{current*12+1}–{Math.min((current+1)*12,filtered.length)} of {filtered.length} rows</span><div><button className="btn" disabled={current===0} onClick={()=>setPage(current-1)}>Previous</button><button className="btn" disabled={current>=pages-1} onClick={()=>setPage(current+1)}>Next</button></div></div>}
+  </section>
+  {detail&&<EvidenceDialog detail={detail} data={data} onClose={()=>setDetail(null)} onSelect={setDetail}/>}
  </>;
 }
 
-function EvidenceDialog({detail,data,linksFor,onClose,onSelect,onResearch}){
- const ref=useRef(null),backdropDown=useRef(false);
- useEffect(()=>{const dialog=ref.current,previous=document.activeElement;dialog.showModal();return()=>{dialog.close();if(previous?.isConnected)previous.focus({preventScroll:true});};},[]);
- useEffect(()=>{if(ref.current){ref.current.scrollTop=0;ref.current.querySelector('.evidence-close')?.focus({preventScroll:true});}},[detail]);
- const {kind,item}=detail;
- const title=kind==='site'?item.attributes.Name:kind==='speed'?`${item.ref.location} · speed comparison`:item.location;
- return <dialog className="evidence-dialog" ref={ref} aria-labelledby="evidence-detail-title" onCancel={e=>{e.preventDefault();onClose();}} onPointerDown={e=>{const b=ref.current.getBoundingClientRect();backdropDown.current=e.target===ref.current&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom);}} onClick={e=>{const b=ref.current.getBoundingClientRect();if(backdropDown.current&&e.target===ref.current&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))onClose();backdropDown.current=false;}}>
-  <div className="evidence-dialog-heading"><div><p className="eyebrow">{kind==='site'?'STUDY LOCATION':kind==='speed'?'SPEED COMPARISON':'RECORDING GROUP'}</p><h2 id="evidence-detail-title">{title}</h2></div><button className="evidence-close" autoFocus aria-label="Close details" onClick={onClose}>×</button></div>
+function EvidenceDialog({detail,data,onClose,onSelect}){
+ const ref=useRef(null);
+ useEffect(()=>{const dialog=ref.current,previous=document.activeElement;dialog.showModal();return()=>{dialog.close();if(previous?.isConnected)previous.focus();};},[]);
+ useEffect(()=>{ref.current?.scrollTo(0,0);},[detail]);
+ const {item,reference}=detail;
+ return <dialog className="evidence-dialog" ref={ref} aria-labelledby="evidence-detail-title" onCancel={e=>{e.preventDefault();onClose();}}>
+  <div className="evidence-dialog-heading"><h2 id="evidence-detail-title">{reference?reference.location+' · speed comparison':item.location}</h2><button className="evidence-close" autoFocus aria-label="Close details" onClick={onClose}>×</button></div>
   <div className="evidence-dialog-body">
-   {kind==='site'?<SiteDetails site={item} data={data} links={linksFor(item.attributes.ID)} onSelect={onSelect} onResearch={onResearch}/>:kind==='speed'?<SpeedDetails row={item}/>:<RecordingDetails row={item} onSelect={onSelect}/>}
+   {reference?<><button className="link" onClick={()=>onSelect({item})}>← Recording details</button><SpeedDetails row={{ref:reference}}/></>:<>
+    {item.mapped.map(site=><details className="evidence-source-details" key={site.attributes.ID} open={item.gisOnly||undefined}>
+     <summary>{site.attributes.Name} · GIS attributes</summary>
+     {item.link?.note&&<p>{item.link.note}</p>}
+     <dl>{(data.mapped_sites.fields||[]).filter(field=>!['Name','ID'].includes(field.name)).map(field=><div key={field.name}><dt>{field.label}</dt><dd>{site.attributes[field.name]??'—'}</dd></div>)}</dl>
+     {site.flags?.map(flag=><p className="evidence-small-note" key={flag}>{flag}</p>)}
+    </details>)}
+    {item.study_sites?.length>0&&<p><strong>Workbook labels</strong> · {item.study_sites.join(', ')}</p>}
+    {item.dates?.length>0&&<details className="evidence-source-details"><summary>Listed recording dates</summary><p>{item.dates.join(', ')}</p></details>}
+    {item.references?.map(ref=><button className="evidence-related" key={ref.location} onClick={()=>onSelect({item,reference:ref})}><span>Current video speeds · {ref.location}</span><span aria-hidden="true">→</span></button>)}
+    {item.speeds?.length>0&&<section><h3>Earlier selected-clip speeds</h3>
+     {item.speeds.map(speed=><p key={speed.camera}><strong>{speed.camera}</strong> · {speed.clips} clips, {number(speed.minutes,1)} minutes<br/>
+      Automatic estimate: {number(speed.automatic_mean_mph,1)} mph · n={speed.automatic_speed_sample}<br/>
+      Manual measurement: {number(speed.manual_mean_mph,1)} mph · n={speed.manual_speed_sample}</p>)}
+     <p className="evidence-small-note">Source: <code>manual/analysis/same_video_comparison.csv</code>. These are fixed results from earlier clips.</p>
+    </section>}
+    {item.notes?.length>0&&<details className="evidence-source-details"><summary>Recording source notes</summary>{item.notes.map((note,i)=><p key={i}>{note}</p>)}</details>}
+   </>}
   </div>
  </dialog>;
 }
 
-function SiteDetails({site,data,links,onSelect,onResearch}){
- const a=site.attributes,timing=data.timing_evidence?.sites?.find(s=>s.site===TIMING_GROUP[a.ID]);
- const comparison=data.coverage_audit?.comparisons?.find(c=>c.gis_id===a.ID);
- const available=comparison?.workbooks||[];
- const mismatch=comparison&&comparison.scope==='same_start_date_duration_camera_categories_unverified'&&comparison.gis_minus_all_workbooks!==0;
- return <>
- <p className="muted">Latest study count: {date(a.Most_Recen)}</p>
- <div className="evidence-detail-counts"><div><strong>{a.Most_Recen?number(a.Total_Bicy):'—'}</strong><span>Bicycles in the site record</span></div><div><strong>{a.Most_Recen?number(a.Total_Pede):'—'}</strong><span>Pedestrians in the site record</span></div></div>
- <p className="evidence-small-note">The site record does not specify the count duration. Use the workbook coverage below for time-based comparisons.</p>
- {available.length>0&&<section><h3>Count workbook coverage</h3>{available.map(w=><p key={w.workbook}>{number(w.bicycles)} bicycles · {number(w.hours,2)} hours<small className="evidence-detail-sub">{date(w.start.slice(0,10))}, {w.start.slice(11,16)} → {date(w.end.slice(0,10))}, {w.end.slice(11,16)}</small></p>)}</section>}
- {mismatch&&<div className="evidence-detail-note"><strong>These count sources differ</strong><p>Site record: {number(a.Total_Bicy)} bicycles. Available workbooks: {number(comparison.all_candidate_workbook_bicycles)}. Their full coverage has not been verified as equivalent.</p>{a.ID===96&&<button className="link" onClick={()=>onResearch('coverage')}>See Lakemont hourly counts and investigation →</button>}</div>}
- <section><h3>Yellow-line timing</h3><p>{!timing?'Visibility has not been reviewed for this study group.':timing.visibility==='visible'?'Yellow lines were visible in reviewed footage.':'Yellow lines were not observed in reviewed footage.'}</p>{timing&&<><p className="evidence-small-note">Study-group observation: {timing.site}. Confirm the same camera view before reusing a line pair.</p>{timing.distances.map((d,i)=><p key={i}>{d.facility}{d.direction?` · ${d.direction}`:''}<strong className="evidence-distance">{d.feet.map(v=>`${number(v,2)} ft`).join(' / ')}</strong></p>)}<p className="evidence-small-note">Workbook timing distances, not an independent survey. Multiple distances require the corresponding gate; absence of visible lines does not identify its endpoints.</p></>}</section>
- <section><h3>Recording candidates</h3>{!links.length?<p>No recording link has been established for this site.</p>:<><p className="evidence-small-note">Name-based links need camera verification. Each group may contain several recordings or dates.</p>{links.map(link=>{const row=data.rows.find(r=>r.id===link.entry_id);return row?<button className="evidence-related" key={row.id} onClick={()=>onSelect({kind:'recording',item:row})}><span><strong>{row.location}</strong><small>{row.years.join(', ')} · {number(row.videos)} videos</small></span><span aria-hidden="true">→</span></button>:null;})}</>}</section>
- <details className="evidence-source-details"><summary>Full site record and source notes</summary><p>{site.coordinates?`Latitude ${site.coordinates.latitude}; longitude ${site.coordinates.longitude}.`:''} Study coordinates do not calibrate a camera.</p><dl>{data.mapped_sites.fields.map(f=><div key={f.name}><dt>{f.label}</dt><dd>{a[f.name]==null?'Not supplied':String(a[f.name])}</dd></div>)}</dl>{site.flags.map(f=><p key={f}>{f}</p>)}</details>
- </>;
-}
-function RecordingDetails({row,onSelect}){
- return <><p className="muted">{row.collection} · {row.years.join(', ')||'Year unknown'}</p><div className="evidence-detail-counts"><div><strong>{number(row.videos)}</strong><span>Videos in this group</span></div><div><strong>{number(row.hours,1)}</strong><span>Hours of footage</span></div></div>
- <section><h3>Study count reference</h3><p>{row.bicycles==null?'No bicycle count reference is linked to this group.':`${number(row.bicycles)} bicycles in linked study records.`}</p><p className="evidence-small-note">Study counts and total footage can cover different periods. These counts are source references, not current detector totals.</p>{Object.keys(row.facilities||{}).length>0&&<p>{Object.entries(row.facilities).map(([k,v])=>`${k.replaceAll('_',' ')}: ${number(v)}`).join(' · ')}</p>}</section>
- {!!row.references?.length&&<section><h3>Speed references</h3>{row.references.map(ref=><button className="evidence-related" key={ref.location} onClick={()=>onSelect({kind:'speed',item:{ref,samples:row.speeds||[]}})}><span>{ref.location}<small>{number(ref.mean_mph,1)} mph Excel mean</small></span><span aria-hidden="true">→</span></button>)}</section>}
- <details className="evidence-source-details"><summary>Camera, dates and research notes</summary><p>Device: {row.device||'Not established'}. Study labels: {row.study_sites.join(', ')||'None linked'}.</p><p>Available dates: {row.dates.join(', ')||'Exact dates not established'}.</p>{row.notes.map((note,i)=><p key={i}>{note}</p>)}<button className="btn" onClick={()=>download(row,'cyclescope-recording-evidence.json')}>Download group evidence</button></details></>;
-}
 function SpeedDetails({row}){
- const {ref,samples}=row;
+ const {ref}=row;
  const [current,setCurrent]=useState(null),[failure,setFailure]=useState(''),[jobId,setJobId]=useState(''),[refresh,setRefresh]=useState(0);
  useEffect(()=>{let stopped=false;setCurrent(null);setFailure('');fetch(`/api/current-speed-comparison?location=${encodeURIComponent(ref.location)}`).then(r=>{if(!r.ok)throw Error('Current speeds could not be loaded');return r.json();}).then(value=>{if(!stopped){setCurrent(value);setJobId(old=>value.jobs.some(j=>j.id===old)?old:value.jobs[0]?.id||'');}}).catch(e=>{if(!stopped)setFailure(e.message);});return()=>{stopped=true;};},[ref.location,refresh]);
  const selected=current?.jobs.find(j=>j.id===jobId);
@@ -93,8 +159,5 @@ function SpeedDetails({row}){
  <div className="evidence-reference-value"><strong>{number(ref.mean_mph,2)} <small>mph</small></strong><span>Excel reference mean · {ref.sample} observations</span></div>
  <section><h3>Current video results</h3><button className="link" onClick={()=>setRefresh(v=>v+1)}>Refresh current speeds</button>{!current&&!failure&&<p role="status">Loading current saved speeds…</p>}{failure&&<p role="alert">{failure}</p>}{current&&!current.jobs.length&&<p>No processed video is linked to this location.</p>}{!!current?.jobs.length&&<><label>Video<select aria-label="Current speed comparison video" value={jobId} onChange={e=>setJobId(e.target.value)}>{current.jobs.map(j=><option key={j.id} value={j.id}>{j.name}</option>)}</select></label>{selected&&<><div className="evidence-reference-value"><strong>{number(selected.mean_mph,2)} <small>mph</small></strong><span>Current mean · {selected.speed_sample} cyclist tracks with speeds</span></div><p>{selected.active_cyclist_tracks} active cyclist tracks · {selected.without_speed} without a crossing speed.</p><p className="evidence-small-note">{selected.sources.reviewed_gate_contacts||0} use your two crossing marks; {selected.sources.reviewed_override||0} use your entered speeds; {(selected.sources.automatic_gate||0)+(selected.sources.automatic_gate_coarse||0)} use automatic line crossings{selected.sources.automatic_gate_coarse?` (${selected.sources.automatic_gate_coarse} coarse estimates)`:''}. Reviewing an object alone does not measure its speed.</p>{selected.without_speed>0&&<p className="evidence-small-note">Missing speeds: {Object.entries(selected.missing_reasons).map(([reason,n])=>`${n} ${reason.replaceAll('_',' ')}`).join(' · ')}.</p>}<a className="btn" href={`#/job/${selected.id}`}>Open this video</a></>}</>}
  <p className="evidence-small-note">Sample size counts cyclists with speeds, not video hours. Videos are kept separate to avoid counting overlapping uploads twice.</p></section>
- <details className="evidence-source-details"><summary>Historical selected-clip comparison</summary>
- {!samples.length?<p>No selected-clip comparison is available for this reference.</p>:samples.map(s=><section key={s.camera}><h3>{s.camera}</h3><div className="evidence-detail-counts"><div><strong>{number(s.automatic_mean_mph,2)}</strong><span>Historical automatic mean, mph · n={s.automatic_speed_sample||0}</span></div><div><strong>{number(s.manual_mean_mph,2)}</strong><span>Historical manually reviewed mean, mph · n={s.manual_speed_sample||0}</span></div></div><p className="evidence-small-note">{s.clips} selected clips · {s.minutes} minutes. Fixed historical export; later review edits do not automatically update these values.</p></section>)}
- <p>Here, n counts speed estimates from the selected historical clips. This export does not include later hour-long reviews.</p></details>
- <details className="evidence-source-details"><summary>Comparison details and provenance</summary><p>Camera association: candidate alias, not verified rider correspondence. Historical clip estimates can depend on an unvalidated learned ground mapping.</p><p>The earlier comparison used its own source-unit conversion, which can differ slightly from the current reference mean.</p><pre>{JSON.stringify(row,null,2)}</pre><button className="btn" onClick={()=>download(row,'cyclescope-speed-comparison.json')}>Download comparison evidence</button></details></>;
+</>;
 }
