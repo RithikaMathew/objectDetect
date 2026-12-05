@@ -1,0 +1,1870 @@
+{
+  "schema": "positive_quarters_v1",
+  "site": "Edgewater N",
+  "intervals": [
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T00:00:00",
+      "interval_end": "2019-09-18T00:15:00",
+      "hour": "2019-09-18T00:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.001.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 7,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T00:30:00",
+      "interval_end": "2019-09-18T00:45:00",
+      "hour": "2019-09-18T00:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.001.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 9,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T02:00:00",
+      "interval_end": "2019-09-18T02:15:00",
+      "hour": "2019-09-18T02:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.003.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.003.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 15,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T03:00:00",
+      "interval_end": "2019-09-18T03:15:00",
+      "hour": "2019-09-18T03:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.004.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.004.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 19,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T04:30:00",
+      "interval_end": "2019-09-18T04:45:00",
+      "hour": "2019-09-18T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.005.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 25,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T05:15:00",
+      "interval_end": "2019-09-18T05:30:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 28,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T05:30:00",
+      "interval_end": "2019-09-18T05:45:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 29,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T05:45:00",
+      "interval_end": "2019-09-18T06:00:00",
+      "hour": "2019-09-18T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.006.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 30,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T06:00:00",
+      "interval_end": "2019-09-18T06:15:00",
+      "hour": "2019-09-18T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 31,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T06:15:00",
+      "interval_end": "2019-09-18T06:30:00",
+      "hour": "2019-09-18T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 32,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T06:30:00",
+      "interval_end": "2019-09-18T06:45:00",
+      "hour": "2019-09-18T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 33,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T06:45:00",
+      "interval_end": "2019-09-18T07:00:00",
+      "hour": "2019-09-18T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.007.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 34,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T07:00:00",
+      "interval_end": "2019-09-18T07:15:00",
+      "hour": "2019-09-18T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.008.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 35,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T07:15:00",
+      "interval_end": "2019-09-18T07:30:00",
+      "hour": "2019-09-18T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.008.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 36,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T07:45:00",
+      "interval_end": "2019-09-18T08:00:00",
+      "hour": "2019-09-18T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.008.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 38,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T08:00:00",
+      "interval_end": "2019-09-18T08:15:00",
+      "hour": "2019-09-18T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 39,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T08:15:00",
+      "interval_end": "2019-09-18T08:30:00",
+      "hour": "2019-09-18T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 40,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T08:30:00",
+      "interval_end": "2019-09-18T08:45:00",
+      "hour": "2019-09-18T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 41,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T08:45:00",
+      "interval_end": "2019-09-18T09:00:00",
+      "hour": "2019-09-18T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.009.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 42,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T09:00:00",
+      "interval_end": "2019-09-18T09:15:00",
+      "hour": "2019-09-18T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 43,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T09:15:00",
+      "interval_end": "2019-09-18T09:30:00",
+      "hour": "2019-09-18T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 44,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T09:30:00",
+      "interval_end": "2019-09-18T09:45:00",
+      "hour": "2019-09-18T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 45,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T09:45:00",
+      "interval_end": "2019-09-18T10:00:00",
+      "hour": "2019-09-18T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.010.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 46,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T10:00:00",
+      "interval_end": "2019-09-18T10:15:00",
+      "hour": "2019-09-18T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.011.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 47,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T10:30:00",
+      "interval_end": "2019-09-18T10:45:00",
+      "hour": "2019-09-18T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.011.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 49,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T11:00:00",
+      "interval_end": "2019-09-18T11:15:00",
+      "hour": "2019-09-18T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 51,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T11:15:00",
+      "interval_end": "2019-09-18T11:30:00",
+      "hour": "2019-09-18T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 52,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T11:30:00",
+      "interval_end": "2019-09-18T11:45:00",
+      "hour": "2019-09-18T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 53,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T11:45:00",
+      "interval_end": "2019-09-18T12:00:00",
+      "hour": "2019-09-18T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.012.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 54,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T12:00:00",
+      "interval_end": "2019-09-18T12:15:00",
+      "hour": "2019-09-18T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 55,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T12:15:00",
+      "interval_end": "2019-09-18T12:30:00",
+      "hour": "2019-09-18T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 56,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T12:30:00",
+      "interval_end": "2019-09-18T12:45:00",
+      "hour": "2019-09-18T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 57,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T12:45:00",
+      "interval_end": "2019-09-18T13:00:00",
+      "hour": "2019-09-18T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.013.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 58,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T13:15:00",
+      "interval_end": "2019-09-18T13:30:00",
+      "hour": "2019-09-18T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.014.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 60,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T13:30:00",
+      "interval_end": "2019-09-18T13:45:00",
+      "hour": "2019-09-18T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.014.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 61,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T13:45:00",
+      "interval_end": "2019-09-18T14:00:00",
+      "hour": "2019-09-18T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.014.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 62,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T14:00:00",
+      "interval_end": "2019-09-18T14:15:00",
+      "hour": "2019-09-18T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.015.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 63,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T14:15:00",
+      "interval_end": "2019-09-18T14:30:00",
+      "hour": "2019-09-18T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.015.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 64,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T14:45:00",
+      "interval_end": "2019-09-18T15:00:00",
+      "hour": "2019-09-18T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.015.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 66,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T15:00:00",
+      "interval_end": "2019-09-18T15:15:00",
+      "hour": "2019-09-18T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.016.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 67,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T15:30:00",
+      "interval_end": "2019-09-18T15:45:00",
+      "hour": "2019-09-18T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.016.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 69,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T15:45:00",
+      "interval_end": "2019-09-18T16:00:00",
+      "hour": "2019-09-18T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.016.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 70,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T16:00:00",
+      "interval_end": "2019-09-18T16:15:00",
+      "hour": "2019-09-18T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.017.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.017.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 71,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T16:30:00",
+      "interval_end": "2019-09-18T16:45:00",
+      "hour": "2019-09-18T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.017.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.017.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 73,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T16:45:00",
+      "interval_end": "2019-09-18T17:00:00",
+      "hour": "2019-09-18T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.017.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.017.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 74,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T17:00:00",
+      "interval_end": "2019-09-18T17:15:00",
+      "hour": "2019-09-18T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.018.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.018.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 75,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T17:15:00",
+      "interval_end": "2019-09-18T17:30:00",
+      "hour": "2019-09-18T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.018.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.018.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 6,
+      "study_interval_count": 1,
+      "workbook_row": 76,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T17:30:00",
+      "interval_end": "2019-09-18T17:45:00",
+      "hour": "2019-09-18T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.018.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.018.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 77,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T18:15:00",
+      "interval_end": "2019-09-18T18:30:00",
+      "hour": "2019-09-18T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.019.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 80,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T18:30:00",
+      "interval_end": "2019-09-18T18:45:00",
+      "hour": "2019-09-18T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.019.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 81,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T18:45:00",
+      "interval_end": "2019-09-18T19:00:00",
+      "hour": "2019-09-18T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.019.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 82,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T19:00:00",
+      "interval_end": "2019-09-18T19:15:00",
+      "hour": "2019-09-18T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 83,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T19:15:00",
+      "interval_end": "2019-09-18T19:30:00",
+      "hour": "2019-09-18T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 84,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T19:30:00",
+      "interval_end": "2019-09-18T19:45:00",
+      "hour": "2019-09-18T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 85,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T19:45:00",
+      "interval_end": "2019-09-18T20:00:00",
+      "hour": "2019-09-18T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.020.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 86,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T21:00:00",
+      "interval_end": "2019-09-18T21:15:00",
+      "hour": "2019-09-18T21:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.022.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.022.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 91,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T21:15:00",
+      "interval_end": "2019-09-18T21:30:00",
+      "hour": "2019-09-18T21:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.022.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.022.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 92,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-18T22:00:00",
+      "interval_end": "2019-09-18T22:15:00",
+      "hour": "2019-09-18T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.023.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.023.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 95,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T00:00:00",
+      "interval_end": "2019-09-19T00:15:00",
+      "hour": "2019-09-19T00:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.025.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.025.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 103,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T02:45:00",
+      "interval_end": "2019-09-19T03:00:00",
+      "hour": "2019-09-19T02:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.027.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.027.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 114,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T03:45:00",
+      "interval_end": "2019-09-19T04:00:00",
+      "hour": "2019-09-19T03:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.028.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.028.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 118,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T04:30:00",
+      "interval_end": "2019-09-19T04:45:00",
+      "hour": "2019-09-19T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.029.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.029.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 121,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T05:00:00",
+      "interval_end": "2019-09-19T05:15:00",
+      "hour": "2019-09-19T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.030.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 123,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T05:45:00",
+      "interval_end": "2019-09-19T06:00:00",
+      "hour": "2019-09-19T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.030.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 126,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T06:15:00",
+      "interval_end": "2019-09-19T06:30:00",
+      "hour": "2019-09-19T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.031.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 128,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T06:30:00",
+      "interval_end": "2019-09-19T06:45:00",
+      "hour": "2019-09-19T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.031.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 129,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T07:00:00",
+      "interval_end": "2019-09-19T07:15:00",
+      "hour": "2019-09-19T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.032.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 131,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T07:15:00",
+      "interval_end": "2019-09-19T07:30:00",
+      "hour": "2019-09-19T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.032.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 132,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T07:30:00",
+      "interval_end": "2019-09-19T07:45:00",
+      "hour": "2019-09-19T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.032.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 133,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T08:00:00",
+      "interval_end": "2019-09-19T08:15:00",
+      "hour": "2019-09-19T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 135,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T08:15:00",
+      "interval_end": "2019-09-19T08:30:00",
+      "hour": "2019-09-19T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 136,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T08:30:00",
+      "interval_end": "2019-09-19T08:45:00",
+      "hour": "2019-09-19T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 137,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T08:45:00",
+      "interval_end": "2019-09-19T09:00:00",
+      "hour": "2019-09-19T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.033.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 138,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T09:15:00",
+      "interval_end": "2019-09-19T09:30:00",
+      "hour": "2019-09-19T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.034.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.034.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 140,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T09:30:00",
+      "interval_end": "2019-09-19T09:45:00",
+      "hour": "2019-09-19T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.034.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.034.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 141,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T09:45:00",
+      "interval_end": "2019-09-19T10:00:00",
+      "hour": "2019-09-19T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.034.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.034.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 142,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T10:15:00",
+      "interval_end": "2019-09-19T10:30:00",
+      "hour": "2019-09-19T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.035.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.035.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 144,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T10:30:00",
+      "interval_end": "2019-09-19T10:45:00",
+      "hour": "2019-09-19T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.035.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.035.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 145,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T10:45:00",
+      "interval_end": "2019-09-19T11:00:00",
+      "hour": "2019-09-19T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.035.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.035.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 146,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T11:30:00",
+      "interval_end": "2019-09-19T11:45:00",
+      "hour": "2019-09-19T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.036.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.036.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 149,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T12:15:00",
+      "interval_end": "2019-09-19T12:30:00",
+      "hour": "2019-09-19T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.037.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.037.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 152,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T12:45:00",
+      "interval_end": "2019-09-19T13:00:00",
+      "hour": "2019-09-19T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.037.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.037.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 154,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T13:45:00",
+      "interval_end": "2019-09-19T14:00:00",
+      "hour": "2019-09-19T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.038.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.038.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 158,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T14:00:00",
+      "interval_end": "2019-09-19T14:15:00",
+      "hour": "2019-09-19T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.039.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.039.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 159,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T14:15:00",
+      "interval_end": "2019-09-19T14:30:00",
+      "hour": "2019-09-19T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.039.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.039.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 160,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T14:45:00",
+      "interval_end": "2019-09-19T15:00:00",
+      "hour": "2019-09-19T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.039.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.039.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 162,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T15:00:00",
+      "interval_end": "2019-09-19T15:15:00",
+      "hour": "2019-09-19T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.040.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.040.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 163,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T15:30:00",
+      "interval_end": "2019-09-19T15:45:00",
+      "hour": "2019-09-19T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.040.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.040.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 165,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T15:45:00",
+      "interval_end": "2019-09-19T16:00:00",
+      "hour": "2019-09-19T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.040.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.040.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 166,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T16:00:00",
+      "interval_end": "2019-09-19T16:15:00",
+      "hour": "2019-09-19T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 167,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T16:15:00",
+      "interval_end": "2019-09-19T16:30:00",
+      "hour": "2019-09-19T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 168,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T16:30:00",
+      "interval_end": "2019-09-19T16:45:00",
+      "hour": "2019-09-19T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 169,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T16:45:00",
+      "interval_end": "2019-09-19T17:00:00",
+      "hour": "2019-09-19T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.041.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 170,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T17:00:00",
+      "interval_end": "2019-09-19T17:15:00",
+      "hour": "2019-09-19T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.042.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 171,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T17:15:00",
+      "interval_end": "2019-09-19T17:30:00",
+      "hour": "2019-09-19T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.042.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 172,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T17:45:00",
+      "interval_end": "2019-09-19T18:00:00",
+      "hour": "2019-09-19T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.042.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.042.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 174,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T18:00:00",
+      "interval_end": "2019-09-19T18:15:00",
+      "hour": "2019-09-19T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.043.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.043.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 175,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T18:30:00",
+      "interval_end": "2019-09-19T18:45:00",
+      "hour": "2019-09-19T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.043.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.043.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 177,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T18:45:00",
+      "interval_end": "2019-09-19T19:00:00",
+      "hour": "2019-09-19T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.043.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.043.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 178,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T19:15:00",
+      "interval_end": "2019-09-19T19:30:00",
+      "hour": "2019-09-19T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.044.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.044.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 180,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T19:30:00",
+      "interval_end": "2019-09-19T19:45:00",
+      "hour": "2019-09-19T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.044.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.044.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 181,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T19:45:00",
+      "interval_end": "2019-09-19T20:00:00",
+      "hour": "2019-09-19T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.044.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.044.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 182,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T20:15:00",
+      "interval_end": "2019-09-19T20:30:00",
+      "hour": "2019-09-19T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.045.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.045.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 184,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T20:45:00",
+      "interval_end": "2019-09-19T21:00:00",
+      "hour": "2019-09-19T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.045.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.045.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 186,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T21:15:00",
+      "interval_end": "2019-09-19T21:30:00",
+      "hour": "2019-09-19T21:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.046.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.046.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 188,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T22:00:00",
+      "interval_end": "2019-09-19T22:15:00",
+      "hour": "2019-09-19T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.047.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.047.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 191,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T22:15:00",
+      "interval_end": "2019-09-19T22:30:00",
+      "hour": "2019-09-19T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.047.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.047.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 192,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T22:45:00",
+      "interval_end": "2019-09-19T23:00:00",
+      "hour": "2019-09-19T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.047.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.047.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 194,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-19T23:45:00",
+      "interval_end": "2019-09-20T00:00:00",
+      "hour": "2019-09-19T23:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.048.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Speed Edgewater/Standard_SCU8OG_2019-09-18_0000/Standard_SCU8OG_2019-09-18_0000.048.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 198,
+      "clock_alignment": "filename_inferred_not_verified"
+    }
+  ],
+  "total_study_bicycles": 200,
+  "selected_study_bicycles": 200,
+  "unavailable_intervals": [],
+  "unavailable_study_bicycles": 0,
+  "source_sha256": {
+    "Bike Lane Study Counts/Edgewater_N_697168_09-18-2019.xls": "04497a92053fa842856f86e22d21e733f9ebcf49700fde3e628872a7fc436c19",
+    "reports/cluster_returns/20261024/recording_lengths/per_source.csv": "274f967a648affa736e2a22304e316a307f0879aaafa51797090201547913001"
+  },
+  "scope": "Cyclist-positive 15-minute intervals only; not whole-recording recall or false-positive-rate evaluation.",
+  "clock_note": "Source filename nominal hour plus offset; visible camera clock not yet verified.",
+  "detection_only": true
+}

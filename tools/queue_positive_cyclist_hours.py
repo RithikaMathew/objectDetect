@@ -37,7 +37,7 @@ def launch(folder,limit=None):
     for item in plan['jobs']:
         if item.get('source_window'):
             from tools.queue_positive_cyclist_quarters import eligibility
-            item['eligibility']=eligibility(item.get('site'))
+            item['eligibility']=eligibility(item.get('site'),detection_only=plan.get('detection_only',False))
             if not item['eligibility']['eligible']:
                 item['excluded_by_policy']=True
                 continue

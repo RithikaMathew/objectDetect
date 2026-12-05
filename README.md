@@ -2,6 +2,8 @@
 
 CycleScope reviews traffic-camera video with RT-DETR, ByteTrack, X-CLIP, and human corrections. The [technical manual](technical/CycleScope.tex) covers the exact model rules, speed and interaction calculations, data provenance, and deployment.
 
+The [research manuscript](technical/CycleScopeResearch.tex) reports the saved-data audit and the proposed evaluation protocol. The [evidence JSON](reports/cyclescope_research/evidence.json) contains the underlying results.
+
 ## Open or host the review
 
 Reviewers can open the [shared review site](https://cyclescope-review.tail130b41.ts.net/) while the host is online. From the project folder on the Mac that hosts the current workspace, run these in separate terminals, starting the local app first.

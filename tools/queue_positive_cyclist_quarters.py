@@ -13,6 +13,8 @@ from tools import queue_positive_cyclist_hours as hourly
 
 ROOT=hourly.ROOT
 SITES={
+ 'Aloma Path':'Aloma_Path_716686_10-30-2019.xls',
+ 'Edgewater N':'Edgewater_N_697168_09-18-2019.xls',
  'Daniels Path':'Daniels_Path_713788_10-23-2019.xls',
  'Winter Park Rd Speed':'Winter_Park_Rd._Speed_701117_09-25-2019.xls',
  'Daniels Sidewalk':'Daniels_Sidewalk_713790_10-23-2019.xls',
@@ -23,8 +25,11 @@ SITES={
 }
 
 
-def eligibility(site):
-    """Owner rule: reviewed visible yellow lines AND one unique facility distance."""
+def eligibility(site, *, detection_only=False):
+    """Require verified timing inputs for the speed workflow, but not for detection-only batches."""
+    if detection_only:
+        return dict(eligible=site in SITES, site=site, detection_only=True,
+                    reason='Object detection only; no timing distance or gate inferred')
     association={'Daniels Path':('Daniels','Path'),'Daniels Sidewalk':('Daniels','Sidewalk'),
                  'Winter Park Rd Speed':('Winter Park','Travel Lane'),'Baxter':('Baxter','Travel Lane'),
                  'Pleasant Hill Path':('Pleasant Hill','Path'),'West Orange Path':('West Orange/Park','Path'),
@@ -70,51 +75,80 @@ def build_manifest(site,availability=None):
         clock_note='Source filename nominal hour plus offset; visible camera clock not yet verified.')
 
 
-def create(sites,availability=None):
-    checks=[eligibility(site) for site in sites]
+def create(sites,availability=None,*,detection_only=False,reuse_cancelled=False):
+    checks=[eligibility(site,detection_only=detection_only) for site in sites]
     rejected=[c for c in checks if not c['eligible']]
     if rejected:raise ValueError('Ineligible selection: '+json.dumps(rejected))
     manifests=[build_manifest(site,availability) if availability else build_manifest(site) for site in sites]
-    # Fail before writing anything if an identical source interval is registered.
+    for manifest in manifests:
+        manifest['detection_only']=detection_only
+    # Check interval identities before writing or replacing any job state.
     keys={(q['source_path'],q['interval_start']) for m in manifests for q in m['intervals']}
+    reuse={}
     for p in hourly.DATA.glob('*/state.json'):
-        s=json.loads(p.read_text());remote=s.get('remote_source') or {}
-        if (remote.get('path'),remote.get('interval_start')) in keys:
-            raise ValueError(f'Interval already registered as {s["id"]}; resume the saved plan instead')
+        state=json.loads(p.read_text());source=state.get('remote_source') or {}
+        key=(source.get('path'),source.get('interval_start'))
+        if key not in keys:
+            continue
+        editable=(detection_only and reuse_cancelled and state['status']=='failed'
+                  and state.get('remote',{}).get('phase')=='cancelled'
+                  and not any(state.get(field) for field in ('tracks','meta','raw_snapshot','review_completion',
+                           'review_audit','speed_audit','speed_contact_audit','track_merge_history')))
+        if key in reuse or not editable:
+            raise ValueError(f'Interval already registered as {state["id"]}; resume the saved plan instead')
+        reuse[key]=state
     run=datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%SZ')+'_'+uuid.uuid4().hex[:8]
     folder=ROOT/'reports/positive_cyclist_hours'/run;folder.mkdir(parents=True,exist_ok=False)
     cfg=hourly.hpg.settings();jobs=[];manifest_hashes={}
     for m in manifests:
         path=folder/(m['site'].lower().replace(' ','_')+'_quarters.json');hourly.persist(path,m);digest=hourly.sha(path);manifest_hashes[str(path.relative_to(ROOT))]=digest
         for n,q in enumerate(m['intervals'],1):
-            jid=uuid.uuid4().hex[:10];local=hourly.DATA/jid;local.mkdir()
+            previous=reuse.get((q['source_path'],q['interval_start']))
+            jid=previous['id'] if previous else uuid.uuid4().hex[:10]
+            local=hourly.DATA/jid
+            if previous:
+                hourly.persist(local/f'before_detection_only_{run}.json',previous)
+            else:
+                local.mkdir()
             remote=cfg['remote_root']+'/'+run+'/'+jid
             item=dict(q,site=m['site'],website_job_id=jid,session_start=q['interval_start'],remote_directory=remote)
             jobs.append(item)
             start=datetime.fromisoformat(q['interval_start']);end=datetime.fromisoformat(q['interval_end'])
             hourly.persist(local/'state.json',dict(id=jid,name=f'{m["site"]} · {n:02d}/{len(m["intervals"]):02d} · {start:%Y-%m-%d %H:%M}–{end:%H:%M} · {q["study_bicycles"]} Excel cyclists',
                 camera_view_name=m['site'],status='failed',error='Prepared 15-minute batch; awaiting HiPerGator submission',progress=0,
-                tracks=[],calibration=None,research_raw_capture=True,research_purpose='positive_cyclist_quarter',
+                tracks=[],calibration=None,research_raw_capture=True,research_purpose='detection_only_cyclist_quarter' if detection_only else 'positive_cyclist_quarter',
                 processing_target='hipergator',session_start=q['interval_start'],session_start_source='filename_inferred_not_verified',
                 source_media=None,clip_start_s=0,clip_end_s=900,
                 remote_source=dict(path=q['source_path'],manifest=str(path.relative_to(ROOT)),manifest_sha256=digest,
                     hour=q['hour'],interval_start=q['interval_start'],interval_end=q['interval_end'],source_window=q['source_window'],
                     study_bicycles=q['study_bicycles'],clock_alignment=q['clock_alignment']),
                 remote=dict(directory=remote,config=cfg,phase='preparing'),speed_overrides={},speed_audit=[],decisions={},analysis={},meta=None))
+    if detection_only:
+        # Interleave cameras so each starts near the front of the two Slurm chains.
+        next_index={site:0 for site in sites}
+        site_order={site:index for index,site in enumerate(sites)}
+        def priority(job):
+            site=job['site']
+            index=next_index[site]
+            next_index[site]+=1
+            return index,site_order[site]
+        jobs.sort(key=priority)
     # launch() uses the combined digest as transport provenance; each website state
     # separately fingerprints the exact site-specific count manifest.
     digest=hashlib.sha256(json.dumps(manifest_hashes,sort_keys=True).encode()).hexdigest()
     hourly.persist(folder/'plan.json',dict(run=run,site=', '.join(sites),config=cfg,remote_batch=cfg['remote_root']+'/'+run,
         pilot_slurm_job_id=None,concurrency_limit=2,jobs=jobs,manifest_sha256=digest,manifest_hashes=manifest_hashes,
-        interval_minutes=15,prepared_only=True))
+        interval_minutes=15,prepared_only=True,detection_only=detection_only))
     return folder
 
 
 def main():
     ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--site',action='append',choices=SITES)
-    ap.add_argument('--resume',type=Path);ap.add_argument('--submit',action='store_true');ap.add_argument('--limit',type=int);ap.add_argument('--availability',type=Path);ap.add_argument('--fast-submit',action='store_true');args=ap.parse_args()
+    ap.add_argument('--resume',type=Path);ap.add_argument('--submit',action='store_true');ap.add_argument('--limit',type=int);ap.add_argument('--availability',type=Path);ap.add_argument('--fast-submit',action='store_true');ap.add_argument('--detection-only',action='store_true');ap.add_argument('--reuse-cancelled',action='store_true');args=ap.parse_args()
     if not args.resume and not args.site:ap.error('Specify --site or --resume')
-    folder=args.resume or create(args.site,args.availability)
+    if args.resume and args.detection_only:ap.error('Detection-only mode is saved when the plan is created')
+    if args.reuse_cancelled and not args.detection_only:ap.error('--reuse-cancelled requires a new detection-only plan')
+    folder=args.resume or create(args.site,args.availability,detection_only=args.detection_only,reuse_cancelled=args.reuse_cancelled)
     print('BATCH',folder,flush=True)
     if args.submit:
         if args.fast_submit:

@@ -363,9 +363,10 @@ def reprocess(jid: str, bg: BackgroundTasks):
         s = load(jid)
         if s['status'] in ('queued', 'processing', 'cancelling'):
             raise HTTPException(409, 'Video is already processing')
-        if s.get('research_purpose')=='positive_cyclist_quarter':
+        purpose=s.get('research_purpose')
+        if purpose in ('positive_cyclist_quarter','detection_only_cyclist_quarter'):
             from tools.queue_positive_cyclist_quarters import eligibility
-            try:allowed=eligibility(s.get('camera_view_name'))
+            try:allowed=eligibility(s.get('camera_view_name'),detection_only=purpose=='detection_only_cyclist_quarter')
             except (OSError,ValueError,KeyError):raise HTTPException(422,'Cannot verify yellow lines and a unique reference distance; no GPU job submitted')
             if not allowed['eligible']:raise HTTPException(422,'Not submitted: '+allowed['reason'])
         if any(t.get('reviewed') or t.get('source') == 'manual' for t in s['tracks']):

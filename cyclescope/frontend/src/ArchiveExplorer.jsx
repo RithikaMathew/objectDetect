@@ -3,6 +3,7 @@ import {useEffect,useMemo,useRef,useState} from 'react';
 const number=(value,digits=0)=>value==null?'—':Number(value).toLocaleString(undefined,{maximumFractionDigits:digits});
 const TIMING_GROUP={1:'Winter Park',3:'University',10:'Colonial',11:'Lee',14:'Edgewater',18:'Columbia',19:'Carroll',20:'Baxter',22:'Rinehart/CST',23:'West Orange/Park',24:'Daniels',25:'Aloma',26:'Pleasant Hill',64:'Silver Star'};
 const facilityLabel=value=>value.replaceAll('_',' ').replace(/\b\w/g,letter=>letter.toUpperCase());
+const gisFacilityLabel=code=>code==='N'?'None':code;
 const hasSpeed=row=>row.references?.some(ref=>ref.mean_mph!=null)||row.speeds?.some(speed=>speed.automatic_mean_mph!=null||speed.manual_mean_mph!=null);
 
 function download(data,name){
@@ -105,7 +106,7 @@ export default function ArchiveExplorer({data,error}){
       <td>{item.years.join(', ')||'—'}</td>
       <td>{item.videos==null?'—':<>{number(item.videos)}<small>{number(item.hours,1)} hours</small></>}</td>
       <td>{number(item.bicycles)}</td>
-      <td>{[...new Set(labelsFor(item).map(facilityLabel))].join(', ')||item.mapped.map(site=>site.attributes.Bike_Facil).filter(Boolean).join(', ')||'—'}</td>
+      <td>{[...new Set(labelsFor(item).map(facilityLabel))].join(', ')||[...new Set(item.mapped.map(site=>gisFacilityLabel(site.attributes.Bike_Facil)).filter(Boolean))].join(', ')||'—'}</td>
       <td>{item.yellow_lines_saved?'Timing lines saved for this camera':item.linesSeen?'Seen in study footage': '—'}</td>
       <td>{item.references?.some(ref=>ref.mean_mph!=null)?item.references.map(ref=><span className="evidence-speed-value" key={ref.location}>{number(ref.mean_mph,1)}<small>{ref.facilities?.map(facilityLabel).join(', ')||ref.location} · n={ref.sample}</small></span>):'—'}
        {item.speeds?.length>0&&<small>Earlier clip speeds in Details</small>}
@@ -131,7 +132,7 @@ function EvidenceDialog({detail,data,onClose,onSelect}){
     {item.mapped.map(site=><details className="evidence-source-details" key={site.attributes.ID} open={item.gisOnly||undefined}>
      <summary>{site.attributes.Name} · GIS attributes</summary>
      {item.link?.note&&<p>{item.link.note}</p>}
-     <dl>{(data.mapped_sites.fields||[]).filter(field=>!['Name','ID'].includes(field.name)).map(field=><div key={field.name}><dt>{field.label}</dt><dd>{site.attributes[field.name]??'—'}</dd></div>)}</dl>
+     <dl>{(data.mapped_sites.fields||[]).filter(field=>!['Name','ID'].includes(field.name)).map(field=><div key={field.name}><dt>{field.label}</dt><dd>{(field.name==='Bike_Facil'?gisFacilityLabel(site.attributes[field.name]):site.attributes[field.name])??'—'}</dd></div>)}</dl>
      {site.flags?.map(flag=><p className="evidence-small-note" key={flag}>{flag}</p>)}
     </details>)}
     {item.study_sites?.length>0&&<p><strong>Workbook labels</strong> · {item.study_sites.join(', ')}</p>}

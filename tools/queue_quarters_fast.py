@@ -11,7 +11,7 @@ from tools.queue_positive_cyclist_quarters import eligibility
 def launch(folder):
     folder=Path(folder);plan=json.loads((folder/'plan.json').read_text());cfg=plan['config'];q=shlex.quote
     for item in plan['jobs']:
-        check=eligibility(item['site'])
+        check=eligibility(item['site'],detection_only=plan.get('detection_only',False))
         if not check['eligible']:raise ValueError('Submission blocked: '+json.dumps(check))
         item['eligibility']=check
     ready=hourly.hpg.check(cfg)
