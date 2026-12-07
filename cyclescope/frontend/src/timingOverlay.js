@@ -15,10 +15,10 @@ export function drawTimingLines(ctx,lines,sx,sy,width,height,activeLine=null){
   ctx.restore();
 }
 
-export function drawContact(ctx,point,sx,sy,label){
+export function drawContact(ctx,point,sx,sy,label,color='#ff2424'){
   ctx.save();const x=point[0]*sx,y=point[1]*sy;ctx.setLineDash([]);
   ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='white';ctx.fill();
-  ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle='#ff2424';ctx.fill();
+  ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fillStyle=color;ctx.fill();
   ctx.font='bold 12px system-ui';ctx.textBaseline='top';const w=ctx.measureText(label).width+12;
   const tx=Math.max(2,Math.min(ctx.canvas.width-w-2,x+12)),ty=Math.max(2,Math.min(ctx.canvas.height-24,y-26));
   ctx.fillStyle='#10222df2';ctx.fillRect(tx,ty,w,23);ctx.fillStyle='white';ctx.fillText(label,tx+6,ty+3);ctx.restore();

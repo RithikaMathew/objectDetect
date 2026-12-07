@@ -13,7 +13,10 @@ def probe(path):
     result = execution.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
         'stream=width,height,avg_frame_rate,duration:stream_tags=creation_time:format=duration:format_tags=creation_time',
         '-of','json',str(path)],capture_output=True,text=True,check=True)
-    data=json.loads(result.stdout)
+    return probe_metadata(json.loads(result.stdout))
+
+
+def probe_metadata(data):
     if not data.get('streams'):raise ValueError('The file contains no readable video stream')
     stream=data['streams'][0]
     duration=float(stream.get('duration') or data.get('format',{}).get('duration') or 0)

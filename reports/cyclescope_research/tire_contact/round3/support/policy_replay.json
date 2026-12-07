@@ -1,0 +1,136 @@
+{
+  "funnel": {
+    "Pleasant Hill Path": {
+      "reference": 11,
+      "verified_both": 10,
+      "strict_estimated_within2": 2,
+      "strict_edge": 2,
+      "strict_track_gap": 2,
+      "strict_accepted": 2,
+      "policy_estimated_support": 2,
+      "policy_edge": 2,
+      "policy_track_gap": 2,
+      "accepted": 2,
+      "accepted_preserved_outside2": 0
+    },
+    "Rinehart Path": {
+      "reference": 86,
+      "verified_both": 82,
+      "strict_estimated_within2": 20,
+      "strict_edge": 12,
+      "strict_track_gap": 12,
+      "strict_accepted": 12,
+      "policy_estimated_support": 23,
+      "policy_edge": 14,
+      "policy_track_gap": 14,
+      "accepted": 14,
+      "accepted_preserved_outside2": 2
+    },
+    "West Orange Path": {
+      "reference": 27,
+      "verified_both": 26,
+      "strict_estimated_within2": 8,
+      "strict_edge": 8,
+      "strict_track_gap": 7,
+      "strict_accepted": 7,
+      "policy_estimated_support": 13,
+      "policy_edge": 13,
+      "policy_track_gap": 11,
+      "accepted": 11,
+      "accepted_preserved_outside2": 4
+    }
+  },
+  "totals": {
+    "reference": 124,
+    "verified_both": 118,
+    "strict_estimated_within2": 30,
+    "strict_edge": 22,
+    "strict_track_gap": 21,
+    "strict_accepted": 21,
+    "policy_estimated_support": 38,
+    "policy_edge": 29,
+    "policy_track_gap": 27,
+    "accepted": 27,
+    "accepted_preserved_outside2": 6
+  },
+  "thresholds": {
+    "0": 9.0,
+    "1": 28.0,
+    "2": 28.0
+  },
+  "timing": {
+    "accepted": {
+      "n": 54,
+      "mean": 1.704288040608817,
+      "interval": [
+        1.1491719907713447,
+        2.3252560169321685
+      ]
+    },
+    "accepted_estimated_within2": {
+      "n": 48,
+      "mean": 1.704086725151652,
+      "interval": [
+        1.0910904153102332,
+        2.3893713567300257
+      ]
+    },
+    "accepted_reference_within2": {
+      "n": 49,
+      "mean": 1.5304740233574003,
+      "interval": [
+        1.0108421534082603,
+        2.0501826898449313
+      ]
+    },
+    "accepted_original": {
+      "n": 36,
+      "mean": 1.5095700523589843,
+      "interval": [
+        0.938674370120126,
+        2.1234003665107104
+      ]
+    },
+    "accepted_redetection": {
+      "n": 18,
+      "mean": 2.093724017108482,
+      "interval": [
+        0.9047426768745706,
+        3.526845561052975
+      ]
+    },
+    "newly_supported_reference_frame": {
+      "n": 34,
+      "mean": 0.9902118145613218,
+      "interval": [
+        0.5801916646472558,
+        1.6346810376507133
+      ]
+    },
+    "newly_supported_estimated_frame": {
+      "n": 47,
+      "mean": 1.9918602892567068,
+      "interval": [
+        1.2034987511700568,
+        2.8549910208604024
+      ]
+    },
+    "newly_supported_common": {
+      "n": 34,
+      "mean": 0.9902118145613218,
+      "interval": [
+        0.5833429507015291,
+        1.5683698868105742
+      ]
+    },
+    "newly_supported_estimate_only": {
+      "n": 13,
+      "mean": 4.611556299998483,
+      "interval": [
+        2.7959722210891282,
+        6.0754863127465955
+      ]
+    }
+  },
+  "notes": "Verified support means matched original or confirmed supplemental detections in the line-local window. The original candidate retains its eight-frame detection rule; the redetection supplement requires support within two frames of its own estimate."
+}

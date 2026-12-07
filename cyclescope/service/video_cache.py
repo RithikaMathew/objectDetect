@@ -1,5 +1,6 @@
 """Bounded cache for remote-backed clips. Never evicts uploads or legacy files."""
 import json
+import math
 import os
 from pathlib import Path
 import shlex
@@ -66,14 +67,34 @@ def ensure(directory, state, pinned=None):
 
 
 def remote_media(remote):
-    from . import hipergator
+    from . import hipergator, media
     cfg = remote.get('config') or hipergator.settings()
-    code = ('from cyclescope.service.media import probe; '
-            'from cyclescope.service.pixel_interactions import _decoded_times; '
-            'from pathlib import Path; import json; '
-            'p=Path('+repr(remote['directory']+'/video.mp4')+'); '
-            's=p.stat(); m=probe(p); '
-            'm["frame_timestamps_s"]=list(_decoded_times(str(p),s.st_size,s.st_mtime_ns)); '
-            'print(json.dumps(m))')
-    command = 'module load ffmpeg/4.3.1 && cd '+shlex.quote(remote['directory']+'/workspace')+' && '+shlex.quote(cfg['python'])+' -c '+shlex.quote(code)
-    return json.loads(hipergator.ssh(cfg, command, timeout=60).splitlines()[-1])
+    playback=remote['directory']+'/video.mp4'
+
+    def probe(args,timeout):
+        command='module load ffmpeg/4.3.1 && '+shlex.join(
+            ['ffprobe','-v','error','-select_streams','v:0',*args,'-of','json',playback])
+        return json.loads(hipergator.ssh(cfg,command,timeout=timeout))
+
+    # Older staged workers may not contain the media helpers. Use the same
+    # ffprobe timing fields directly so result imports can stay metadata-only.
+    payload=probe(['-show_packets','-show_streams','-show_entries',
+        'stream=width,height,duration,codec_name,nb_frames:stream_tags=creation_time:'
+        'format=duration:format_tags=creation_time:packet=pts_time'],60)
+    result=media.probe_metadata(payload)
+    stream=payload['streams'][0]
+    times=[]
+    try:
+        if stream['codec_name'] in ('h264','hevc','mpeg4','av1'):
+            packets=payload['packets']
+            if int(stream.get('nb_frames',0))==len(packets):
+                times=sorted(float(row['pts_time']) for row in packets)
+    except (KeyError,ValueError,TypeError):
+        pass
+    if not times:
+        frames=probe(['-show_frames','-show_entries','frame=best_effort_timestamp_time'],180)
+        times=[float(row['best_effort_timestamp_time']) for row in frames.get('frames',[])]
+    if times and all(math.isfinite(t) for t in times) and all(a<b for a,b in zip(times,times[1:])):
+        origin=times[0]
+        result['frame_timestamps_s']=[t-origin for t in times]
+    return result

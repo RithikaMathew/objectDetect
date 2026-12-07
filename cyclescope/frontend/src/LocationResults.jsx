@@ -1,10 +1,45 @@
 import {useEffect,useState} from 'react';
+import LocationSpeedMethods from './LocationSpeedMethods';
+import {SpeedReviewQueue} from './LocationSpeedSummary';
+import registry from '../../config/speed_methodologies.json';
 
 const number=value=>value==null?'—':Number(value).toFixed(2);
 const percent=value=>value==null?'—':`${(value*100).toFixed(1)}%`;
 const difference=value=>value==null?'—':`${value>0?'+':''}${value}`;
 
+const segmentColors=['#005ab5','#f28e00','#007a52','#a82b82','#6741d9','#bf382a'];
+
+function SegmentPie({segments,selected,onSelect}){
+  const occupied=segments.filter(item=>item.cyclists>0);
+  const total=occupied.reduce((sum,item)=>sum+item.cyclists,0);
+  let boundary=0;
+  const slices=occupied.map((item,index)=>{
+    const start=boundary;
+    boundary+=100*item.cyclists/total;
+    const color=segmentColors[index%segmentColors.length];
+    const separator=occupied.length>1?Math.min(.55,(boundary-start)*.12):0;
+    const range=separator
+      ?`white ${start}% ${start+separator}%, ${color} ${start+separator}% ${boundary}%`
+      :`${color} ${start}% ${boundary}%`;
+    return {...item,color,range};
+  });
+  return <div>
+    <strong>Saved cyclist segments</strong>
+    {slices.length>0?<><div className="segment-breakdown">
+      <div className="segment-pie" aria-hidden="true" style={{background:`conic-gradient(${slices.map(item=>item.range).join(',')})`}}/>
+      <ul>{slices.map(item=><li key={item.name}>
+        <button type="button" aria-pressed={selected===item.name} onClick={()=>onSelect(selected===item.name?'':item.name)}>
+          <i aria-hidden="true" style={{background:item.color}}/>{item.name}
+          <span>{item.cyclists} · {percent(item.cyclists/total)}</span>
+        </button>
+      </li>)}</ul>
+    </div><small>Share of saved segment memberships. A cyclist can appear in more than one segment.</small></>:<span>None saved</span>}
+  </div>;
+}
+
 export default function LocationResults({location}){
+  const [section,setSection]=useState('overview');
+  const [queueIssue,setQueueIssue]=useState('manual');
   const [data,setData]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState('');
   const [timeOfDay,setTimeOfDay]=useState('all'),[segment,setSegment]=useState(''),[revision,setRevision]=useState(0);
   useEffect(()=>{
@@ -38,6 +73,8 @@ export default function LocationResults({location}){
   const references=data?.speed_references||[];
   const workbookFacilities=[...new Set(references.flatMap(ref=>ref.facilities||[]))].sort();
   const scoped=Boolean(data?.selected_segment);
+  const openQueue=issue=>{setQueueIssue(issue);setSection('queue');};
+  const manualMean=data?.speed_inventory?.methods.find(m=>m.id==='manual')?.mean_mph;
   return <section className="results-page">
     <a className="btn quiet" href="#/library">← Video library</a>
     <div className="results-heading"><div><p className="eyebrow">REVIEWED RESULTS</p><h1>{location}</h1></div>
@@ -48,10 +85,6 @@ export default function LocationResults({location}){
         <strong>{data.reviewed}{data.reviewed!==data.ready&&<> of {data.ready}</>} videos reviewed</strong>
         <span>{data.filtered_reviewed!==data.reviewed&&<>Showing {data.filtered_reviewed} · </>}{a.videos!==data.reviewed&&<>{a.videos} comparable intervals · </>}{number(a.hours)} hours</span>
       </p>
-      {data.gis_sites?.length>0&&<div className="results-gis" aria-label="GIS study coordinates">
-        <strong>GIS study coordinates</strong>
-        {data.gis_sites.map(site=><div key={site.id}>{site.name} · Latitude {site.latitude.toFixed(6)} · Longitude {site.longitude.toFixed(6)}</div>)}
-      </div>}
       <div className="results-filters" aria-label="Filter reviewed results">
         <label>Time of day<select aria-label="Time of day" value={timeOfDay} onChange={e=>{setTimeOfDay(e.target.value);setSegment('');}}>
           <option value="all">All times</option><option value="day">Day · 08:00–17:59</option><option value="night">Night · 18:00–07:59</option>
@@ -60,25 +93,59 @@ export default function LocationResults({location}){
           <option value="">All segments</option>{occupied.map(item=><option key={item.name} value={item.name}>{item.name}</option>)}
         </select></label>
       </div>
-      <p><strong>Workbook facilities</strong> · {workbookFacilities.join(', ')||'None linked'}</p>
-      <p><strong>Saved segments</strong> · {segments.length?segments.map(item=>`${item.name} (${item.cyclists})`).join(', '):'None saved'}</p>
+      <nav className="results-section-tabs" aria-label="Reviewed Results sections">
+        {[['overview','Overview'],['detection','Detection'],['speed','Speed Analysis'],['queue','Review Queue']].map(([id,label])=>
+          <button key={id} type="button" className="btn" aria-current={section===id?'page':undefined} onClick={()=>setSection(id)}>{label}</button>)}
+      </nav>
+      <div className="results-print-section" hidden={section!=='overview'}>
+        <div className="results-cards">
+          {[
+            ['Reviewed cyclists',a.cyclists??'—'],
+            ['Excel cyclist count',a.excel_cyclists??'—'],
+            ['Reviewed hours',number(a.hours)],
+            [registry.excel.name,references.length?references.map(ref=>`${number(ref.mean_mph)} mph · ${ref.location} (n=${ref.sample})`).join(' / '):'—'],
+            [registry.manual.name,manualMean==null?'—':`${number(manualMean)} mph`],
+            ['Manual minus Excel',manualMean==null||!references.length?'—':references.map(ref=>
+              `${difference(Number((manualMean-ref.mean_mph).toFixed(2)))} mph · ${ref.location}`).join(' / ')],
+            [`${registry.current.name} coverage`,`${a.speed_sample??0} / ${a.cyclists??0}`],
+            ['Independent Manual Speed coverage',`${data.speed_inventory?.reference_riders??0} / ${data.speed_inventory?.development_cyclists??0} development cyclists`],
+          ].map(([label,value])=><div key={label}><span>{label}</span><strong>{value}</strong></div>)}
+        </div>
+        {(a.cyclists??0)>(a.speed_sample??0)&&<p className="results-note">
+          {a.cyclists-a.speed_sample} reviewed cyclists have no usable Current Speed.{' '}
+          <button type="button" className="link" onClick={()=>openQueue('current')}>See missing Current Speeds</button>
+        </p>}
+        <button type="button" className="link results-queue-link" onClick={()=>openQueue('manual')}>Find cyclists missing manual crossing marks</button>
+      <details className="results-block results-site" open>
+        <summary><strong>Site Details</strong></summary>
+        <div className="results-site-fields">
+          <div><strong>Workbook facilities</strong><span>{workbookFacilities.join(', ')||'None linked'}</span></div>
+          <SegmentPie segments={segments} selected={segment} onSelect={setSegment}/>
+          {data.gis_sites?.length>0&&<div><strong>GIS study coordinates</strong>
+            {data.gis_sites.map(site=><span key={site.id}>{site.name} · Latitude {site.latitude.toFixed(6)} · Longitude {site.longitude.toFixed(6)}</span>)}
+          </div>}
+        </div>
+      </details>
+      </div>
       {!data.reviewed?<p>Finish a video review to see results here.</p>:<>
-        <section className="results-block"><h2>Summary</h2><div className="results-table-wrap"><table>
-          <thead><tr><th>Measure</th><th>Reviewed videos</th><th>Excel reference</th><th>Difference</th></tr></thead>
+        <section className="results-block results-print-section" hidden={section!=='detection'} aria-labelledby="results-count-heading">
+          <h2 id="results-count-heading">Cyclist counts and detector agreement</h2>
+          <p className="results-note">Cyclist counts compare the total after manual video review with the Excel study count. Detector agreement compares the saved pre-edit pipeline tracks against the final reviewed cyclist identities. The pipeline uses RT-DETR for frame detections, ByteTrack for linking detections, and X-CLIP to classify eligible people tracks as bicyclists or pedestrians, with the pipeline’s filtering rules applied.</p>
+          <div className="results-cards results-metric-cards">
+            {[
+              ['Precision',agreement?.precision,agreement&&`${agreement.tp} ÷ (${agreement.tp} + ${agreement.fp})`],
+              ['Recall',agreement?.recall,agreement&&`${agreement.tp} ÷ (${agreement.tp} + ${agreement.fn})`],
+              ['F1',agreement?.f1,agreement&&`(2 × ${agreement.tp}) ÷ (2 × ${agreement.tp} + ${agreement.fp} + ${agreement.fn})`],
+            ].map(([label,value,formula])=><div key={label}><span>{label}</span><strong>{percent(value)}</strong>{formula&&<small>{formula} · {agreement.videos} scored videos</small>}</div>)}
+          </div>
+          <div className="results-count-grid">
+          <div className="results-table-wrap"><table>
+          <thead><tr><th>Measure</th><th>After manual review</th><th>Excel study count</th><th>Difference</th></tr></thead>
           <tbody>
             <tr><th>Cyclists</th><td>{a.cyclists??'—'}</td><td>{a.excel_cyclists??'—'}</td><td>{difference(a.count_difference)}</td></tr>
-            {references.length?references.map(ref=><tr key={ref.location}>
-              <th>Speed · mph <small>{ref.location} · {(ref.facilities||[]).join(', ')||'Facility unknown'}</small></th>
-              <td>{number(a.mean_mph)} · n={a.speed_sample}</td><td>{number(ref.mean_mph)} · n={ref.sample}</td>
-              <td>{a.mean_mph!=null?`${difference(number(a.mean_mph-ref.mean_mph))} mph`:'—'}</td>
-            </tr>):<tr><th>Speed · mph</th><td>{number(a.mean_mph)} · n={a.speed_sample}</td><td>—</td><td>—</td></tr>}
-            <tr><th colSpan={4}>Cyclist model agreement{agreement&&` · ${agreement.videos} scored videos`}{scoped?' · all segments':''}</th></tr>
-            <tr><th>Precision</th><td colSpan={3}>{agreement?`${agreement.tp} ÷ (${agreement.tp} + ${agreement.fp}) = ${percent(agreement.precision)}`:'—'}</td></tr>
-            <tr><th>Recall</th><td colSpan={3}>{agreement?`${agreement.tp} ÷ (${agreement.tp} + ${agreement.fn}) = ${percent(agreement.recall)}`:'—'}</td></tr>
-            <tr><th>F1</th><td colSpan={3}>{agreement?`(2 × ${agreement.tp}) ÷ (2 × ${agreement.tp} + ${agreement.fp} + ${agreement.fn}) = ${percent(agreement.f1)}`:'—'}</td></tr>
+            <tr><th colSpan={4}>Original model vs. manual review{agreement&&` · ${agreement.videos} scored videos`}{scoped?' · all segments':''}</th></tr>
             <tr><th>Manual changes</th><td colSpan={3}>{agreement?`Added ${agreement.manually_added_active} · removed ${agreement.removed} · merged away ${agreement.merged_away} · relabeled as cyclist ${agreement.reclassified_to} · relabeled from cyclist ${agreement.reclassified_from}`:'—'}</td></tr>
           </tbody></table></div>
-          {scoped&&<p className="results-note">Differences compare the selected segment with the full Excel reference.</p>}
           <div className="results-table-wrap"><table>
             <caption>Cyclist confusion matrix</caption>
             <thead><tr><th scope="col">Model output</th><th scope="col">Cyclist in review</th><th scope="col">No cyclist in review</th></tr></thead>
@@ -86,7 +153,7 @@ export default function LocationResults({location}){
               <tr>
                 <th scope="row">Cyclist detected</th>
                 <td><strong>True positive (TP) = {agreement?.tp??'—'}</strong><small>A cyclist appears, and the model detects them.</small></td>
-                <td><strong>False positive (FP) = {agreement?.fp??'—'}</strong><small>No cyclist is present, but the model incorrectly detects one.</small></td>
+                <td><strong>False positive (FP) = {agreement?.fp??'—'}</strong><small>The pipeline assigns an incorrect cyclist label or produces an extra track for a cyclist already matched.</small></td>
               </tr>
               <tr>
                 <th scope="row">Cyclist not detected</th>
@@ -95,17 +162,21 @@ export default function LocationResults({location}){
               </tr>
             </tbody>
           </table></div>
-          <p className="results-note">The matrix compares original cyclist tracks with saved reviews. Extra model tracks for the same cyclist also count as false positives. Track review does not count true negatives.</p>
+          </div>
+          {scoped&&<p className="results-note">Differences compare the selected segment with the full Excel reference.</p>}
+          <p className="results-note">One correctly classified original track earns credit per reviewed cyclist. Extra duplicate tracks count as false positives. Review-added or reclassified cyclists without a matching original cyclist track count as false negatives. True negatives are unavailable because review counts tracks and cyclist identities rather than empty frames.</p>
         </section>
-        <section className="results-block"><h2>Reviewed videos</h2><div className="results-table-wrap">
-          <table className="results-video-table"><thead><tr><th>Video</th><th>Interval</th><th>Cyclists</th><th>Excel</th><th>Difference</th><th>Mean speed · mph</th></tr></thead>
+        <div className="results-print-section" hidden={section!=='speed'}><LocationSpeedMethods location={location} timeOfDay={timeOfDay} segment={segment} videos={data.videos} revision={revision} inventory={data.speed_inventory} references={references}/></div>
+        <div hidden={section!=='queue'}><SpeedReviewQueue key={queueIssue} initialFilter={queueIssue} inventory={data.speed_inventory}/></div>
+        <details className="results-block results-video-details" hidden={section!=='overview'}><summary><strong>Reviewed videos</strong> · {data.filtered_reviewed}</summary><div className="results-table-wrap">
+          <table className="results-video-table"><thead><tr><th>Video</th><th>Interval</th><th>Cyclists</th><th>Excel</th><th>Difference</th><th>Current mean speed · mph</th></tr></thead>
             <tbody>{data.videos.map(v=><tr key={v.id}><td><a href={`#/job/${v.id}`}>{v.name}</a></td>
               <td>{v.interval_start?.replace('T',' ')||'Unknown'}</td><td>{v.counts.cyclist||0}</td>
               <td>{v.excel.expected_cyclists??'—'}</td><td>{v.excel.comparable?difference(scoped?(v.counts.cyclist||0)-v.excel.expected_cyclists:v.excel.difference):'—'}</td>
               <td>{number(v.speeds.mean_mph)}<small>n={v.speeds.speed_sample}</small></td>
             </tr>)}</tbody>
           </table></div>{!data.filtered_reviewed&&<p className="muted">No reviewed videos match these filters.</p>}
-        </section>
+        </details>
       </>}
     </>}
   </section>;

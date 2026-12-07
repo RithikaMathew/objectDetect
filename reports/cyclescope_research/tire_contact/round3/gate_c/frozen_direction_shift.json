@@ -1,0 +1,19 @@
+{
+  "model": "direction_shift",
+  "box_width_fraction": 0.39999999999999986,
+  "anchor_near_line_px": 40,
+  "anchor_support_frames": 24,
+  "maximum_crossing_bracket_frames": 12,
+  "max_detected_distance_frames": 8,
+  "minimum_edge_clearance_px": 48,
+  "maximum_track_gap_frames": 28.0,
+  "target_precision": 0.9,
+  "speed_tolerance_mph": 2,
+  "minimum_development_accepts": 10,
+  "edge_reference": "Nearest detected bottom center projected onto physical line",
+  "route_fitted_support_to_manual": true,
+  "route_missing_support_to_manual": true,
+  "timing_clock": "PTS when available for both crossings, nominal FPS otherwise for both",
+  "development_rule": "Highest coverage among thresholds with at least ten development riders and >=90% within tolerance",
+  "choice_reason": "Two fewer accepts than the hybrid; no learned model or multi-model confidence stack."
+}

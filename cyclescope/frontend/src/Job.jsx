@@ -5,7 +5,7 @@ import Independent from "./Independent";
 import TimingSetup from "./TimingSetup";
 import Quality from "./Quality";
 
-export default function Job({ id }) {
+export default function Job({ id, riderId }) {
   const [job, setJob] = useState(null);
   const [view, setView] = useState("review");
   const [err, setErr] = useState("");
@@ -16,7 +16,7 @@ export default function Job({ id }) {
     let stop = false, timer;
     const tick = async () => {
       try {
-        const j = await api.get(id);
+        const j = await api.get(id,riderId);
         if (stop) return;
         setJob(j);
         if (j.status === "queued" || j.status === "processing" || j.status === "cancelling") timer = setTimeout(tick, 1500);
@@ -24,7 +24,7 @@ export default function Job({ id }) {
     };
     tick();
     return () => { stop = true; clearTimeout(timer); };
-  }, [id]);
+  }, [id,riderId]);
 
   const resultRecovery=job?.processing_target==='hipergator'&&job?.remote?.job_id&&['completed','reconnecting','downloading'].includes(job?.remote?.phase);
   const reprocess = async () => {
@@ -61,7 +61,7 @@ export default function Job({ id }) {
         <span className="file">{job.name}</span>
       </nav>
       {view === "quality" ? <Quality job={job} setJob={setJob}/> : view === "review"
-        ? <Review job={job} setJob={setJob} onCalibrate={() => setView("calibrate")} />
+        ? <Review key={riderId??'review'} job={job} setJob={setJob} riderId={riderId} onCalibrate={() => setView("calibrate")} />
         : <TimingSetup job={job} setJob={setJob} done={() => setView("review")} />}
     </>
   );

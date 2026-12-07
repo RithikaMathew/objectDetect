@@ -15,7 +15,13 @@ export const api = {
   interactions:id=>fetch(`/api/jobs/${id}/interaction-analysis`).then(parse),
   quality: (id,session='') => fetch(`/api/jobs/${id}/quality${session?'?session_id='+encodeURIComponent(session):''}`).then(parse),
   speedContact: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-contact?compact=true`,body),
-  completeReview: (id,complete) => send('PUT',`/api/jobs/${id}/review-completion?compact=true`,{complete}),
+  speedMethods: (id,tid,recordOpen=false) => {
+    const path=`/api/jobs/${id}/tracks/${tid}/speed-methods`;
+    return recordOpen?send('POST',path+'/open',{}):fetch(path).then(parse);
+  },
+  setSpeedQueueDecision: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-queue-decision`,body),
+  runSpeedMethods: (id,tid) => send('POST',`/api/jobs/${id}/tracks/${tid}/speed-methods/run`,{}),
+  completeReview: (id,complete,resolveInvalidMarks=false) => send('PUT',`/api/jobs/${id}/review-completion?compact=true`,{complete,resolve_invalid_marks:resolveInvalidMarks}),
   timingSetup: id => fetch(`/api/jobs/${id}/timing-setup`).then(parse),
   saveTimingSetup: (id,body,setupOnly=false) => send('PUT',`/api/jobs/${id}/timing-setup${setupOnly?'?setup_only=true':''}`,body),
   follow: (id,tid,seconds=10,clear=false) => send('POST',`/api/jobs/${id}/tracks/${tid}/follow`,{seconds,clear}),
@@ -32,7 +38,7 @@ export const api = {
   resumeResultImport:id=>send('POST',`/api/jobs/${id}/resume-result-import`),
   reprocess: (id) => send('POST', `/api/jobs/${id}/reprocess`),
   list: () => fetch("/api/jobs").then(parse),
-  get: (id) => fetch(`/api/jobs/${id}?compact=true`, {cache:"no-store"}).then(parse).then(unpackReview),
+  get: (id,rider) => fetch(`/api/jobs/${id}?compact=true${rider==null?"":`&rider=${rider}`}`, {cache:"no-store",signal:AbortSignal.timeout(45000)}).then(parse).then(unpackReview),
   upload: (file, sessionStart, clip = {}) => {
     const f = new FormData();
     f.append("file", file);

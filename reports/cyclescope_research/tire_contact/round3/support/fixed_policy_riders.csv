@@ -1,0 +1,125 @@
+site,video,track,source,reference,verified_both,strict_estimated_within2,strict_edge,strict_track_gap,strict_accepted,policy_estimated_support,policy_edge,policy_track_gap,accepted,accepted_preserved_outside2
+Rinehart Path,0057923696,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,01b7c3f03b,4,original,True,True,False,False,False,False,True,True,True,True,True
+Rinehart Path,0321cfc27c,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,0366a8a1e5,3,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,06417bbef1,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,06417bbef1,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,082603bec6,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,088a64a5b9,22,original,True,True,False,False,False,False,True,True,True,True,True
+Rinehart Path,0b819a462b,20,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,106f56e8a1,3,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,106f56e8a1,11,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,16f2efafd3,45,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,16f2efafd3,4562,,True,False,False,False,False,False,False,False,False,False,False
+West Orange Path,16f958a74b,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,16f958a74b,4,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,17425844b2,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,1adeea04e4,4,original,True,True,False,False,False,False,True,True,True,True,True
+Rinehart Path,1c842c0277,8,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,1d6c49a945,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,212773d5f0,3,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,21b7f81a6b,6,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,21b7f81a6b,16,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,223a46d739,4,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,25872f6e54,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,25872f6e54,4,,True,True,True,False,False,False,True,False,False,False,False
+Rinehart Path,25872f6e54,5,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,25872f6e54,7,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,25872f6e54,11,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,2769948800,1,original,True,True,True,True,True,True,True,True,True,True,False
+West Orange Path,2769948800,2,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,29c0c05c4e,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,2c2200c4c0,3,original,True,True,False,False,False,False,True,True,False,False,False
+West Orange Path,2c2200c4c0,9,original,True,True,True,True,False,False,True,True,False,False,False
+Rinehart Path,2cffedb30c,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,2fae2e6042,5,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,2fae2e6042,7,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,2fc551d7ac,249,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,30d6c305c6,3,,True,True,True,False,False,False,True,False,False,False,False
+West Orange Path,36779e7785,6,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,3e01893319,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,3e01893319,5,original,True,True,False,False,False,False,True,True,True,True,True
+West Orange Path,3e07e8f6e3,4,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,440d790852,6,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,44a9cdab1b,1,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,4796df1516,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,4796df1516,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,4796df1516,3,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,4796df1516,6,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,48ab20c30b,1,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,48ab20c30b,3,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,48ab20c30b,4,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,48ab20c30b,5,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,48ab20c30b,6,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,4b07d88cec,3,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,4ff86993fe,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,51796bbea4,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,5183935748,2,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,54b848d73d,26,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,581af49912,13,original,True,True,False,False,False,False,True,True,True,True,True
+Rinehart Path,58289c7906,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,593d78bcae,544,,True,True,True,False,False,False,True,False,False,False,False
+Rinehart Path,593d78bcae,545,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,594ec64546,18,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,5f6b60084e,10,,True,False,False,False,False,False,False,False,False,False,False
+Rinehart Path,64c1071e31,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,64c1071e31,8,,True,False,False,False,False,False,False,False,False,False,False
+Rinehart Path,64c1071e31,12,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,64c1071e31,16,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,64c1071e31,466,,True,True,True,False,False,False,True,False,False,False,False
+Rinehart Path,64c1071e31,467,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,64c1071e31,470,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,64c1071e31,471,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,68da73c295,4,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,6f5ceba6d0,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,70c1e4163c,1,,True,True,True,False,False,False,True,False,False,False,False
+Rinehart Path,70c1e4163c,5,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,70c1e4163c,7,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,70fa5dc53d,1,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,78696495c7,757,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,78696495c7,758,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,83fd17b4cc,1,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,85aedb7b01,19,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,899c257896,118,,True,False,False,False,False,False,False,False,False,False,False
+Rinehart Path,8d8a7f7ee1,3,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,93309a5d80,11,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,96067652c4,267,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,9cd1987d01,493,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,9cec4f7bb8,1,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,9dca3bbe47,2,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,9dca3bbe47,3,,True,False,False,False,False,False,True,False,False,False,False
+Rinehart Path,9dca3bbe47,4,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,9fbf299e62,14,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,a3f40cedbc,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,a46a183a77,601,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,aa64d19a76,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,b13b4a833d,4,,True,True,True,False,False,False,True,False,False,False,False
+Rinehart Path,b13b4a833d,6,,True,True,True,False,False,False,True,False,False,False,False
+Rinehart Path,b13b4a833d,490,redetection,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,b3b30b356e,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,b52088ad55,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,bf676158f5,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,bf6b984d9d,339,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,bfbd4f0f1e,1,,True,True,False,False,False,False,False,False,False,False,False
+West Orange Path,bfbd4f0f1e,4,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,c56e915d02,7,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,ca55ae466b,3,,True,True,True,False,False,False,True,False,False,False,False
+West Orange Path,d35d82d1d2,8,original,True,True,False,False,False,False,True,True,True,True,True
+West Orange Path,d9e18c5806,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,ddeee83755,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,e4a6197bd6,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,e7bbe8c614,81,,True,False,False,False,False,False,False,False,False,False,False
+Rinehart Path,eaa6b9cbc7,4,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,eaa6b9cbc7,5,original,True,True,True,True,True,True,True,True,True,True,False
+Rinehart Path,eccdb06372,1,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,eccdb06372,2,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,eda207209a,526,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,f3c566b1c6,33,,True,True,False,False,False,False,False,False,False,False,False
+Rinehart Path,f86a103d27,3,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,fb2a07a08f,3,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,fb2a07a08f,18,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,fb2a07a08f,20,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,fb2a07a08f,21,,True,True,False,False,False,False,False,False,False,False,False
+Pleasant Hill Path,fb2a07a08f,43,redetection,True,True,True,True,True,True,True,True,True,True,False
+Pleasant Hill Path,fb2a07a08f,71,,True,True,False,False,False,False,False,False,False,False,False

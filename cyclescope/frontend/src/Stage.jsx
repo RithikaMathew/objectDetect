@@ -10,21 +10,26 @@ import { useEffect, useRef, useState } from "react";
  */
 export default function Stage({ src, fps, render, mode = "view", onPoint, onBox, seekTo, frameTimes, onFrame }) {
   const [videoState,setVideoState]=useState('loading');
-  const pendingSeek=useRef(null);
+  const pendingSeek=useRef(null), scrubbing=useRef(false), seeking=useRef(null);
+  const [preview,setPreview]=useState(null);
   const video = useRef(null), canvas = useRef(null), drag = useRef(null), renderRef = useRef(render);
   renderRef.current = render;
   const [frame, setFrame] = useState(0), [playing, setPlaying] = useState(false), [dur, setDur] = useState(0);
-  useEffect(()=>{onFrame?.(frame);},[frame,onFrame]);
+  const frameCallback=useRef(onFrame);
+  frameCallback.current=onFrame;
 
   useEffect(() => {
-    let raf,lastPaint=null;
-    const tick = () => {
+    let raf,lastPaint=null,lastPublished=-1,lastUpdate=0;
+    const tick = now => {
       const v = video.current, c = canvas.current;
       if (v && c && v.videoWidth) {
         const w = v.clientWidth, h = v.clientHeight;
         if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
         const f = frameAtTime(v.currentTime, fps, frameTimes);
-        setFrame((p) => (p === f ? p : f));
+        if(f!==lastPublished&&(v.paused||now-lastUpdate>=80)){
+          lastPublished=f;lastUpdate=now;setFrame(f);
+        }
+        if(lastPaint?.frame!==f)frameCallback.current?.(f);
         const dNow=drag.current;const dragKey=dNow?`${dNow.x0},${dNow.y0},${dNow.x1},${dNow.y1}`:'';
         const dirty=!lastPaint||lastPaint.frame!==f||lastPaint.render!==renderRef.current||lastPaint.width!==w||lastPaint.height!==h||lastPaint.dragKey!==dragKey;
         if(dirty){
@@ -45,8 +50,36 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
     return () => cancelAnimationFrame(raf);
   }, [fps,frameTimes]);
 
-  const seek = (f) => { const v = video.current; pendingSeek.current=f; v.pause(); if(v.readyState>=2)v.currentTime = timeAtFrame(f,fps,frameTimes); };
+  const applySeek = () => {
+    const v=video.current;
+    if(pendingSeek.current==null||!v?.readyState||!Number.isFinite(v.duration))return;
+    const target=timeAtFrame(pendingSeek.current,fps,frameTimes);
+    pendingSeek.current=null;
+    v.currentTime=Math.min(target,Math.max(0,v.duration-.001));
+  };
+  const seek = f => {
+    const v=video.current;
+    const count=frameTimes?.length||Math.round(v.duration*fps);
+    pendingSeek.current=Math.max(0,count?Math.min(count-1,Math.round(f)):Math.round(f));
+    v.pause();
+    applySeek();
+  };
   useEffect(() => { if (seekTo && video.current) seek(seekTo.frame); }, [seekTo,frameTimes]);
+
+  const step=offset=>seek(frameAtTime(video.current.currentTime,fps,frameTimes)+offset);
+  const toggle=()=>{
+    const v=video.current;
+    if(!v.paused){v.pause();return;}
+    applySeek();
+    v.play().catch(error=>{if(error.name!=='AbortError')setVideoState('error');});
+  };
+  const finishScrub=()=>{
+    if(!scrubbing.current)return;
+    scrubbing.current=false;
+    if(seeking.current!=null)seek(seeking.current);
+    seeking.current=null;
+    setPreview(null);
+  };
 
   const pos = (e) => { const r = canvas.current.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   const toVideo = ([x, y]) => { const v = video.current; return [x * v.videoWidth / v.clientWidth, y * v.videoHeight / v.clientHeight]; };
@@ -64,9 +97,9 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
   const total = Math.max(1, frameTimes?.length || Math.round(dur * fps));
   const key = (e) => {
     if (e.target.tagName === "SELECT" || e.target.tagName === "INPUT" && e.target.type !== "range") return;
-    if (e.key === "ArrowLeft") { e.preventDefault(); seek(frame - 1); }
-    if (e.key === "ArrowRight") { e.preventDefault(); seek(frame + 1); }
-    if (e.key === " ") { e.preventDefault(); playing ? video.current.pause() : video.current.play(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === " ") { e.preventDefault(); toggle(); }
   };
 
   return (
@@ -76,13 +109,14 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
       <div className="stage-view">
         <div className="wrap">
           <video ref={video} src={src} muted playsInline preload="metadata"
-                 onLoadedMetadata={(e) => {setDur(e.target.duration);if(pendingSeek.current!=null)seek(pendingSeek.current);}}
+                 onLoadedMetadata={(e) => {setDur(e.target.duration);applySeek();}}
                  onLoadStart={()=>setVideoState('loading')}
                  onError={()=>setVideoState('error')}
-                 onLoadedData={() => {setVideoState('ready');if(pendingSeek.current!=null)seek(pendingSeek.current);}}
+                 onLoadedData={() => setVideoState('ready')}
+                 onEnded={() => setPlaying(false)}
                  onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
           <canvas ref={canvas} className={mode === "draw" ? "draw" : ""} aria-label="Video overlay"
-                  onClick={(e) => { if (mode !== "draw" && video.current?.videoWidth) { video.current.pause(); onPoint?.(toVideo(pos(e)), frameAtTime(video.current.currentTime,fps,frameTimes)); } }}
+                  onClick={(e) => { if (mode !== "draw" && onPoint && video.current?.videoWidth) { video.current.pause(); onPoint?.(toVideo(pos(e)), frameAtTime(video.current.currentTime,fps,frameTimes)); } }}
                   onPointerDown={mode === "draw" ? down : undefined}
                   onPointerMove={mode === "draw" ? move : undefined}
                   onPointerCancel={() => { drag.current = null; }}
@@ -90,12 +124,19 @@ export default function Stage({ src, fps, render, mode = "view", onPoint, onBox,
         </div>
       </div>
       <div className="controls">
-        <button onClick={() => seek(frame - 1)} aria-label="Previous frame">◀</button>
-        <button onClick={() => (playing ? video.current.pause() : video.current.play())}>{playing ? "Pause" : "Play"}</button>
-        <button onClick={() => seek(frame + 1)} aria-label="Next frame">▶</button>
-        <input type="range" min="0" max={total - 1} value={Math.min(frame, total - 1)}
-               onChange={(e) => seek(+e.target.value)} aria-label="Timeline" />
-        <span className="time">frame {frame} · {(frameTimes?.[frame] ?? frame / fps).toFixed(2)} s</span>
+        <button onClick={() => step(-1)} aria-label="Previous frame">◀</button>
+        <button onClick={() => (toggle())}>{playing ? "Pause" : "Play"}</button>
+        <button onClick={() => step(1)} aria-label="Next frame">▶</button>
+        <input type="range" min="0" max={total - 1} value={Math.min(preview??frame, total - 1)}
+               onPointerDown={e=>{scrubbing.current=true;e.currentTarget.setPointerCapture(e.pointerId);}}
+               onPointerUp={finishScrub} onLostPointerCapture={finishScrub}
+               onPointerCancel={()=>{scrubbing.current=false;seeking.current=null;setPreview(null);}}
+               onChange={e=>{
+                 const target=Number(e.target.value);
+                 if(scrubbing.current){seeking.current=target;setPreview(target);}
+                 else seek(target);
+               }} aria-label="Timeline" />
+        <span className="time">frame {preview??frame} · {(frameTimes?.[preview??frame] ?? (preview??frame) / fps).toFixed(2)} s</span>
       </div>
     </div>
   );

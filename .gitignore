@@ -78,6 +78,7 @@ logs/.scale_*.lock
 node_modules/
 cyclescope/frontend/dist/
 cyclescope/data/jobs/
+cyclescope/data/invalid-mark-backups/
 
 # Machine-specific HiPerGator settings
 cyclescope/hipergator.local.json

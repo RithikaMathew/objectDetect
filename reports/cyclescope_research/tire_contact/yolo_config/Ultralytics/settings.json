@@ -1,0 +1,19 @@
+{
+  "settings_version": "0.0.8",
+  "datasets_dir": "/Users/rithika/Desktop/datasets",
+  "weights_dir": "/Users/rithika/Desktop/objectDetect/weights",
+  "runs_dir": "/Users/rithika/Desktop/objectDetect/runs",
+  "uuid": "aefe235401cfd45a4afe25776040175411590e92263f7287c80029a4b7ad8c61",
+  "sync": true,
+  "api_key": "",
+  "openai_api_key": "",
+  "clearml": true,
+  "comet": true,
+  "dvc": true,
+  "mlflow": true,
+  "raytune": true,
+  "tensorboard": false,
+  "wandb": false,
+  "vscode_msg": true,
+  "openvino_msg": true
+}

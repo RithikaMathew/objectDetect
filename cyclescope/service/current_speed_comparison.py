@@ -2,7 +2,7 @@
 import csv,json,math,re,threading
 from collections import Counter
 from pathlib import Path
-from . import gate_speed,library
+from . import gate_speed,invalid_marks,library
 _cache={}
 _guard=threading.RLock()
 
@@ -15,18 +15,25 @@ def summarize(root,state):
     # Reuse production gate-speed formulas, never stale saved analysis or interaction inference.
     subset={**state,'tracks':tracks};out=dict(speeds={},speed_status={})
     gate_speed.apply(root,subset,out)
-    values=[];sources=Counter();missing=Counter();measurements=[]
+    values=[];sources=Counter();missing=Counter();measurements=[];missing_details={}
     for t in tracks:
         tid=str(t['id']);speed=out['speeds'].get(tid);override=state.get('speed_overrides',{}).get(tid)
         if override is not None:speed=dict(median_mph=override['mph'],source='reviewed_override')
         value=speed.get('median_mph') if speed else None
         if isinstance(value,(int,float)) and math.isfinite(value) and value>=0:
             values.append(value);sources[speed['source']]+=1
-            measurements.append(dict(track_id=t['id'],mph=value,source=speed['source']))
-        else:missing[out['speed_diagnostics'].get(tid,{}).get('code','unavailable')]+=1
-    return dict(id=state['id'],name=state['name'],review_complete=bool(state.get('review_completion')),
+            measurement=dict(track_id=t['id'],mph=value,source=speed['source'])
+            exposure=invalid_marks.reference_exposure(state['id'],t)
+            if exposure:
+                measurement.update(manual_reference_provenance=exposure,independent_manual_reference=False)
+            measurements.append(measurement)
+        else:
+            detail=out['speed_diagnostics'].get(tid,{})
+            missing[detail.get('code','unavailable')]+=1
+            missing_details[tid]=detail.get('reason') or out['speed_status'].get(tid,'No usable crossing speed')
+    return dict(id=state['id'],name=state['name'],review_complete=library.summary(state)['review_complete'],
         active_cyclist_tracks=len(tracks),speed_sample=len(values),mean_mph=sum(values)/len(values) if values else None,
-        sources=dict(sources),missing_reasons=dict(missing),without_speed=len(tracks)-len(values),measurements=measurements,
+        sources=dict(sources),missing_reasons=dict(missing),missing_details=missing_details,without_speed=len(tracks)-len(values),measurements=measurements,
         clip_start_s=state.get('clip_start_s'),clip_end_s=state.get('clip_end_s'),
         source_video=state.get('remote_source',{}).get('path'),
         method='Current production gate-speed calculation plus saved speed overrides; cyclist tracks only. No assisted-path mph or historical export values.')

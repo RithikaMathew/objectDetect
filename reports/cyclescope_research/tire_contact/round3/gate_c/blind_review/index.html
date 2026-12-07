@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeat crossing review</title>
+<style>
+:root{font-family:system-ui,sans-serif;color:#14242b;background:#edf2f1}
+main{max-width:870px;margin:1rem auto;padding:0 1rem}
+h1{font-size:1.5rem;margin-bottom:.4rem}
+p{line-height:1.5}
+.bar{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.75rem 0}
+button,select{font:inherit;padding:.55rem .75rem;background:white;color:#14242b;border:1px solid #5e777e;border-radius:.4rem}
+button:disabled{opacity:.5}
+.primary{background:#056a60;color:#fff}
+canvas{width:100%;height:auto;display:block;background:#172027;cursor:crosshair;border-radius:.35rem;touch-action:none}
+input{flex:1;min-width:12rem;accent-color:#056a60}
+output{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid #a55300;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>Repeat crossing review</h1>
+<p>Move to the frame where the front tire touches the cyan line. Click the tire’s contact point on the ground, then save. Use the arrow keys to step through frames.</p>
+<div class="bar"><label for="case">Crossing</label><select id="case"></select><output id="progress"></output></div>
+<canvas id="viewer" aria-label="Playback frame with the timing line in cyan"></canvas>
+<div class="bar"><button id="prev" type="button">Previous frame</button><button id="next" type="button">Next frame</button><label for="seek">Clip position</label><input id="seek" type="range" min="0" value="0"><output id="frame"></output></div>
+<div class="bar"><button id="save" class="primary" type="button" disabled>Save and continue</button><button id="export" type="button">Download re-marks</button><output id="message" aria-live="polite"></output></div>
+</main>
+<script src="cases.js"></script>
+<script>
+const get=id=>document.getElementById(id);
+const data=window.reviewCases||[];
+const storage='cyclescope-blind-c-v1';
+let responses={}, current=0, index=0, point=null, image=null, token=0;
+try{responses=JSON.parse(localStorage.getItem(storage)||'{}')}catch{}
+const surface=get('viewer'), ctx=surface.getContext('2d');
+const selection=get('case');
+data.forEach((c,i)=>selection.add(new Option(`${c.case} · ${c.site} · Line ${c.line}`,i)));
+function progress(){
+ const count=data.filter(c=>responses[c.case]).length;
+ get('progress').textContent=`${count} / ${data.length} saved`;
+}
+function paint(){
+ const row=data[current];
+ if(!row||!image)return;
+ ctx.drawImage(image,0,0,surface.width,surface.height);
+ const [a,b]=row.geometry;
+ const dx=b[0]-a[0],dy=b[1]-a[1],length=Math.hypot(dx,dy);
+ ctx.strokeStyle='#00e3ef';ctx.lineWidth=2;ctx.beginPath();
+ ctx.moveTo(a[0]-1500*dx/length,a[1]-1500*dy/length);
+ ctx.lineTo(b[0]+1500*dx/length,b[1]+1500*dy/length);ctx.stroke();
+ if(point){
+  ctx.fillStyle='#ff4e48';ctx.strokeStyle='white';ctx.beginPath();
+  ctx.arc(point[0],point[1],5,0,Math.PI*2);ctx.fill();ctx.stroke();
+ }
+}
+function goFrame(delta,absolute=false){
+ const row=data[current];if(!row)return;
+ index=Math.max(0,Math.min(row.frames.length-1,absolute?delta:index+delta));
+ get('seek').value=index;
+ get('frame').textContent=`${index+1} / ${row.frames.length}`;
+ const frame=row.frames[index][0];
+ point=responses[row.case]?.frame===frame?responses[row.case].point:null;
+ get('save').disabled=true;
+ image=null;
+ ctx.clearRect(0,0,surface.width,surface.height);
+ const next=new Image(), stamp=++token;
+ next.onload=()=>{if(stamp===token){image=next;paint();get('save').disabled=!point;}};
+ next.onerror=()=>{if(stamp===token)get('message').textContent='Could not load this frame.'};
+ next.src=`../blind_frames/${row.case}/${frame}.jpg`;
+}
+function goCase(i){
+ current=i;selection.value=i;const row=data[i];if(!row)return;
+ [surface.width,surface.height]=row.size;
+ get('seek').max=row.frames.length-1;
+ const previous=row.frames.findIndex(f=>f[0]===responses[row.case]?.frame);
+ goFrame(Math.max(previous,0),true);progress();
+}
+selection.onchange=()=>goCase(Number(selection.value));
+get('prev').onclick=()=>goFrame(-1);
+get('next').onclick=()=>goFrame(1);
+get('seek').oninput=()=>goFrame(Number(get('seek').value),true);
+surface.addEventListener('pointerdown',e=>{
+ if(!image)return;
+ const r=surface.getBoundingClientRect();
+ point=[(e.clientX-r.left)*surface.width/r.width,(e.clientY-r.top)*surface.height/r.height];
+ get('save').disabled=false;paint();
+});
+document.addEventListener('keydown',e=>{
+ if(e.target instanceof HTMLInputElement||e.target instanceof HTMLSelectElement)return;
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();goFrame(e.key==='ArrowLeft'?-1:1);}
+});
+get('save').onclick=()=>{
+ const row=data[current];if(!point||!image)return;
+ const [frame,pts]=row.frames[index];
+ responses[row.case]={case:row.case,frame,pts,point,saved:new Date().toISOString()};
+ try{localStorage.setItem(storage,JSON.stringify(responses));}catch{get('message').textContent='Browser storage is unavailable. Download your re-marks before closing.';}
+ progress();
+ const remaining=data.findIndex((r,i)=>i>current&&!responses[r.case]);
+ if(remaining>=0)goCase(remaining);else get('message').textContent='Saved. Download your re-marks when ready.';
+};
+get('export').onclick=()=>{
+ const blob=new Blob([JSON.stringify({version:1,responses:Object.values(responses)},null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob), link=document.createElement('a');
+ link.href=url;link.download='repeat-crossing-marks.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+if(data.length)goCase(Math.max(0,data.findIndex(r=>!responses[r.case])));
+else get('message').textContent='The development playback packet is unavailable.';
+</script>
+</body>
+</html>

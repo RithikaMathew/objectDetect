@@ -1,0 +1,80 @@
+{
+  "phase0_development_before": {
+    "n": 125,
+    "mean_mph": 12.666545581209464,
+    "median_mph": 12.020065496001207
+  },
+  "phase0_development_after": {
+    "n": 124,
+    "mean_mph": 12.082065056890388,
+    "median_mph": 12.020065496001006
+  },
+  "round3_development_eligible": 251,
+  "phase0_by_site": {
+    "Pleasant Hill Path": {
+      "before": {
+        "n": 12,
+        "mean_mph": 15.387418626431078,
+        "median_mph": 8.849846768537658
+      },
+      "after": {
+        "n": 11,
+        "mean_mph": 9.046081174581651,
+        "median_mph": 8.23951455856315
+      }
+    },
+    "Rinehart Path": {
+      "before": {
+        "n": 86,
+        "mean_mph": 12.836297786530604,
+        "median_mph": 12.771319589501342
+      },
+      "after": {
+        "n": 86,
+        "mean_mph": 12.836297786530604,
+        "median_mph": 12.771319589501342
+      }
+    },
+    "West Orange Path": {
+      "before": {
+        "n": 27,
+        "mean_mph": 10.916576462680668,
+        "median_mph": 10.774347660309463
+      },
+      "after": {
+        "n": 27,
+        "mean_mph": 10.916576462680668,
+        "median_mph": 10.774347660309463
+      }
+    }
+  },
+  "round3_reference_riders": 124,
+  "website": {
+    "a1f55e1b49": {
+      "review_complete": false,
+      "affected_tracks": {
+        "4": {
+          "previous_mph": 13.784373619390909,
+          "current": {
+            "track_id": 4,
+            "mph": 13.784373619390909,
+            "source": "mixed_gate_contacts"
+          }
+        }
+      }
+    },
+    "16f2efafd3": {
+      "review_complete": false,
+      "affected_tracks": {
+        "12": {
+          "previous_mph": 85.14204545462405,
+          "current": {
+            "track_id": 12,
+            "mph": 10.062706253593722,
+            "source": "automatic_gate_coarse"
+          }
+        }
+      }
+    }
+  }
+}

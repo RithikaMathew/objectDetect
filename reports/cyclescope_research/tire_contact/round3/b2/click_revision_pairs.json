@@ -1,0 +1,92 @@
+[
+  {
+    "video": "21b7f81a6b",
+    "track": 6,
+    "mark": 59,
+    "frame_difference": 37,
+    "pixel_difference": 519.5872000535354,
+    "before": 8758,
+    "after": 8795,
+    "same_physical_line": false
+  },
+  {
+    "video": "21b7f81a6b",
+    "track": 6,
+    "mark": 59,
+    "frame_difference": 37,
+    "pixel_difference": 519.9249945905659,
+    "before": 8795,
+    "after": 8758,
+    "same_physical_line": false
+  },
+  {
+    "video": "48ab20c30b",
+    "track": 1,
+    "mark": 115,
+    "frame_difference": 35,
+    "pixel_difference": 499.4006407685116,
+    "before": 3647,
+    "after": 3612,
+    "same_physical_line": false
+  },
+  {
+    "video": "48ab20c30b",
+    "track": 1,
+    "mark": 116,
+    "frame_difference": 35,
+    "pixel_difference": 499.3885314406736,
+    "before": 3612,
+    "after": 3647,
+    "same_physical_line": false
+  },
+  {
+    "video": "b13b4a833d",
+    "track": 490,
+    "mark": 242,
+    "frame_difference": 35,
+    "pixel_difference": 508.3080995660729,
+    "before": 1013,
+    "after": 1048,
+    "same_physical_line": false
+  },
+  {
+    "video": "bf6b984d9d",
+    "track": 339,
+    "mark": 257,
+    "frame_difference": 52,
+    "pixel_difference": 578.7758760603906,
+    "before": 17368,
+    "after": 17420,
+    "same_physical_line": false
+  },
+  {
+    "video": "f3c566b1c6",
+    "track": 33,
+    "mark": 302,
+    "frame_difference": 0,
+    "pixel_difference": 2.8284271247461903,
+    "before": 66273,
+    "after": 66273,
+    "same_physical_line": true
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 21,
+    "mark": 317,
+    "frame_difference": 63,
+    "pixel_difference": 432.00055955921243,
+    "before": 13313,
+    "after": 13376,
+    "same_physical_line": false
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 21,
+    "mark": 317,
+    "frame_difference": 62,
+    "pixel_difference": 432.0019701453602,
+    "before": 13376,
+    "after": 13314,
+    "same_physical_line": false
+  }
+]

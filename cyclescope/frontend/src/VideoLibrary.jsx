@@ -20,7 +20,7 @@ export default function VideoLibrary({jobs,remove,deleting,setDeleting,removing}
   const unfiled=jobs.filter(j=>(!j.location||j.location==='Other videos')&&(j.name||j.id).toLowerCase().includes(query.toLowerCase()))
     .sort((a,b)=>(b.modified_at??b.uploaded_at??0)-(a.modified_at??a.uploaded_at??0));
   const renderVideo=j=><li key={j.id}>
-        <span className={`review-marker ${j.review_complete?'complete':'pending'}`} aria-label={j.review_complete?'Video reviewed':'Video review pending'}>{j.review_complete?'✓':'✕'}</span>
+        <span className={`review-marker ${j.review_complete&&!j.invalid_mark_review_pending?'complete':'pending'}`} title={j.invalid_mark_review_pending?'Invalid mark removed, re-review needed':undefined} aria-label={j.invalid_mark_review_pending?'Invalid mark removed, re-review needed':j.review_complete?'Video reviewed':'Video review pending'}>{j.review_complete&&!j.invalid_mark_review_pending?'✓':'✕'}</span>
         <a href={`#/job/${j.id}`}>{j.name||j.id}</a><span className={`chip status-${j.status}`}>{j.research_label_only?'Research labels':statusLabel(j)}{j.processing_target==='hipergator'&&!['ready','failed'].includes(j.status)?' · GPU':''}</span><small className="muted">{j.review_complete?'Reviewed':j.status==='ready'?`${j.reviewed_objects||0}/${j.total_objects||0} objects opened · review pending`:'Not ready for review'}</small>
         <CountComparison data={j.count_comparison} compact/>
         {j.status==='ready'&&<VideoStorage id={j.id}/>}

@@ -1,0 +1,17 @@
+Job ID | State | Wall seconds | Allocated resources
+54289939_0|COMPLETED|53|billing=4,cpu=4,energy=25888,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+54289939_1|COMPLETED|53|billing=4,cpu=4,energy=25882,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+54289939_2|COMPLETED|52|billing=4,cpu=4,energy=27148,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+
+Detector recovery and strip extraction: 0.0439 allocated GPU-hours.
+Line-strip classifier fit: local CPU.
+
+B0b diag, 0.0206 allocated GPU-hours
+54290568_0|COMPLETED|30|billing=4,cpu=4,energy=18405,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+54290568_1|COMPLETED|26|billing=4,cpu=4,energy=11873,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+54290568_2|COMPLETED|18|billing=4,cpu=4,energy=8890,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+
+B0b pixels, 0.0272 allocated GPU-hours
+54290649_0|COMPLETED|20|billing=4,cpu=4,energy=11844,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+54290649_1|COMPLETED|45|billing=4,cpu=4,energy=21427,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1
+54290649_2|COMPLETED|33|billing=4,cpu=4,energy=14870,gres/gpu:b200=1,gres/gpu=1,mem=12G,node=1

@@ -1,6 +1,6 @@
 """Small, cached library summaries; no track arrays sent to the library."""
 import json
-from . import count_comparison
+from . import count_comparison, invalid_marks
 import re
 import threading
 from pathlib import Path
@@ -24,11 +24,13 @@ def location(state):
 
 def summary(state):
     active=[t for t in state.get('tracks',[]) if not t.get('deleted') and not t.get('suppressed')]
+    invalid_pending=bool(invalid_marks.unresolved(state))
     return dict(recording_clock=(state.get('remote_source') or {}).get('interval_start') or (state.get('remote_source') or {}).get('hour') or state.get('session_start'),count_comparison=count_comparison.summarize(state),research_purpose=state.get('research_purpose'),research_label_only=state.get('research_label_only',False),
         error=state.get('error'),id=state.get('id'),name=state.get('name'),location=location(state),status=state.get('status'),progress=state.get('progress',0),
         processing_target=state.get('processing_target','local'),remote={k:state.get('remote',{}).get(k) for k in ('job_id','phase','connection_error')},
         clip_start_s=state.get('clip_start_s',0),clip_end_s=state.get('clip_end_s'),
-        review_complete=bool(state.get('review_completion')) and state.get('status')=='ready',
+        review_complete=bool(state.get('review_completion')) and state.get('status')=='ready' and not invalid_pending,
+        invalid_mark_review_pending=invalid_pending,
         reviewed_objects=sum(bool(t.get('reviewed'))for t in active),total_objects=len(active))
 
 

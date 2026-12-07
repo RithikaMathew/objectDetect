@@ -1,0 +1,324 @@
+id,video,site,split,stored_line,line,travel,changed,line_1_distance_px,line_2_distance_px,audit_image
+0,0057923696,Rinehart Path,development,0,0,towards line 2,False,3.369797161466521,549.5346723081298,remote_pixels/audit_frames/0.jpg
+1,0057923696,Rinehart Path,development,1,1,towards line 2,False,567.3787428026363,1.6800072923415852,
+2,01b7c3f03b,Rinehart Path,development,0,1,towards line 1,True,494.89878227669175,3.7439451408379347,remote_pixels/audit_frames/2.jpg
+3,01b7c3f03b,Rinehart Path,development,1,0,towards line 1,True,1.2187069532530568,496.3130980242403,remote_pixels/audit_frames/3.jpg
+4,02fbc969bc,Rinehart Path,test,0,0,towards line 1,False,0.8912420065352633,488.4794716451026,remote_pixels/audit_frames/4.jpg
+5,02fbc969bc,Rinehart Path,test,1,1,towards line 1,False,483.17962388727545,1.8801253410423742,
+6,02fbc969bc,Rinehart Path,test,1,1,towards line 1,False,476.22066642917855,0.10630893913624813,
+7,02fbc969bc,Rinehart Path,test,0,0,towards line 1,False,0.5842712164457797,491.34041200527867,remote_pixels/audit_frames/7.jpg
+8,0321cfc27c,Rinehart Path,development,0,0,towards line 2,False,0.6129478441543319,553.9231698285845,
+9,0321cfc27c,Rinehart Path,development,1,1,towards line 2,False,552.0540085853871,2.826300273640591,
+10,0366a8a1e5,West Orange Path,development,0,0,towards line 2,False,1.3435384155538568,516.9580032293089,
+11,0366a8a1e5,West Orange Path,development,1,1,towards line 2,False,489.61558824431694,1.6099688777684507,
+12,06417bbef1,West Orange Path,development,0,0,towards line 2,False,1.3164449654703205,494.71287342058724,local_pixels/audit_frames/12.jpg
+13,06417bbef1,West Orange Path,development,1,1,towards line 2,False,493.87313934696766,1.6321932977488578,
+14,06417bbef1,West Orange Path,development,0,1,towards line 1,True,390.68580847438164,1.2084423447766233,local_pixels/audit_frames/14.jpg
+15,06417bbef1,West Orange Path,development,1,0,towards line 1,True,0.2717383738019011,435.1996107643561,local_pixels/audit_frames/15.jpg
+16,082603bec6,Rinehart Path,development,0,0,towards line 2,False,1.319569440709471,545.2070104280666,
+17,082603bec6,Rinehart Path,development,1,1,towards line 2,False,530.8218127205413,2.7551583849386496,
+18,088a64a5b9,West Orange Path,development,0,1,towards line 1,True,422.4404231467151,3.60411158827801,local_pixels/audit_frames/18.jpg
+19,088a64a5b9,West Orange Path,development,1,0,towards line 1,True,0.0037822500431038504,492.2832153420938,local_pixels/audit_frames/19.jpg
+20,0b2859e1f4,West Orange Path,test,0,0,towards line 2,False,4.340160332935747,499.78050476245255,
+21,0b2859e1f4,West Orange Path,test,1,1,towards line 2,False,382.4470639829691,0.060048098763301874,
+22,0b819a462b,Rinehart Path,development,0,0,towards line 2,False,3.080235638604123,544.7765776479016,
+23,0b819a462b,Rinehart Path,development,1,1,towards line 2,False,543.8182791679047,0.7537227941965731,
+24,0d4f91eab1,Rinehart Path,test,0,0,towards line 2,False,2.1767325355627594,545.7403637080256,
+25,0d4f91eab1,Rinehart Path,test,1,1,towards line 2,False,567.4250828108244,0.18286795225869812,
+26,0d4f91eab1,Rinehart Path,test,0,0,towards line 2,False,1.5919758095972225,501.12327796571435,
+27,0d4f91eab1,Rinehart Path,test,1,1,towards line 2,False,499.4831319567149,0.6345519577730467,remote_pixels/audit_frames/27.jpg
+28,0d4f91eab1,Rinehart Path,test,0,1,towards line 1,True,456.8244075113763,1.4934440376421372,remote_pixels/audit_frames/28.jpg
+29,0d4f91eab1,Rinehart Path,test,1,0,towards line 1,True,0.7503622248617488,475.250226763286,remote_pixels/audit_frames/29.jpg
+30,0d4f91eab1,Rinehart Path,test,0,1,towards line 1,True,528.884223074227,0.9088393034344736,remote_pixels/audit_frames/30.jpg
+31,0d4f91eab1,Rinehart Path,test,1,0,towards line 1,True,3.0602775805375284,535.6083180061686,remote_pixels/audit_frames/31.jpg
+32,0e2a80d83d,West Orange Path,test,0,0,towards line 2,False,0.015039432226975487,485.05677921347825,
+33,106f56e8a1,West Orange Path,development,0,0,towards line 2,False,1.9088087169462808,424.62424949610016,
+34,106f56e8a1,West Orange Path,development,1,1,towards line 2,False,405.1511203136567,0.8241661186107402,
+35,106f56e8a1,West Orange Path,development,0,0,towards line 2,False,0.030565291133764983,445.5372501632833,local_pixels/audit_frames/35.jpg
+36,106f56e8a1,West Orange Path,development,1,1,towards line 2,False,440.8782860592804,1.1965908269620558,
+37,16f2efafd3,Pleasant Hill Path,development,0,1,towards line 1,True,415.2367148673445,0.7423722876000974,local_pixels/audit_frames/37.jpg
+38,16f2efafd3,Pleasant Hill Path,development,1,1,towards line 1,False,425.5819801542861,0.9675394088068977,
+39,16f2efafd3,Pleasant Hill Path,development,1,1,towards line 1,False,389.6736987491013,0.015703093277480897,local_pixels/audit_frames/39.jpg
+40,16f2efafd3,Pleasant Hill Path,development,0,0,towards line 1,False,2.7525124836526134,522.7498962206345,
+41,16f2efafd3,Pleasant Hill Path,development,0,0,indeterminate,False,1.8148553097485374,370.19043778418074,
+42,16f2efafd3,Pleasant Hill Path,development,1,1,indeterminate,False,397.61005382376186,0.3915691157405698,local_pixels/audit_frames/42.jpg
+43,16f958a74b,West Orange Path,development,0,1,towards line 1,True,396.22580903013494,0.5803315739946482,local_pixels/audit_frames/43.jpg
+44,16f958a74b,West Orange Path,development,1,0,towards line 1,True,1.1180898115342417,429.76577991377826,local_pixels/audit_frames/44.jpg
+45,16f958a74b,West Orange Path,development,0,0,towards line 2,False,1.3337422661681653,488.6964066769697,
+46,16f958a74b,West Orange Path,development,1,1,towards line 2,False,453.4393515077995,0.09519362574117562,
+47,17425844b2,Rinehart Path,development,0,0,towards line 2,False,1.504929473461796,539.2184530677351,
+48,17425844b2,Rinehart Path,development,1,1,towards line 2,False,525.9220556660957,0.29995593561880074,
+49,1a33dc44d5,West Orange Path,test,0,0,towards line 2,False,2.7942311183064907,479.76676046815356,
+50,1a33dc44d5,West Orange Path,test,1,1,towards line 2,False,462.8482713697138,2.1860503558110826,
+51,1adeea04e4,West Orange Path,development,0,1,towards line 1,True,451.34513888348283,4.390871412267268,local_pixels/audit_frames/51.jpg
+52,1adeea04e4,West Orange Path,development,1,0,towards line 1,True,0.7163330024633965,473.1909518406595,local_pixels/audit_frames/52.jpg
+53,1c842c0277,Rinehart Path,development,0,0,towards line 2,False,0.25573672443286344,539.6488858479001,
+54,1c842c0277,Rinehart Path,development,1,1,towards line 2,False,508.92933526732816,1.1175969830829338,
+55,1d6c49a945,Rinehart Path,development,0,0,towards line 2,False,0.9547371686979867,535.8241594276001,
+56,1d6c49a945,Rinehart Path,development,1,1,towards line 2,False,537.9397482612688,0.14786683463959832,
+57,212773d5f0,West Orange Path,development,0,0,towards line 2,False,4.4609880427244075,481.60972205388305,local_pixels/audit_frames/57.jpg
+58,212773d5f0,West Orange Path,development,1,1,towards line 2,False,458.14597360134394,0.38856364782392333,
+59,21b7f81a6b,Rinehart Path,development,1,1,towards line 1,False,482.18344076785786,2.0779393992473545,remote_pixels/audit_frames/59.jpg
+60,21b7f81a6b,Rinehart Path,development,0,0,towards line 1,False,0.3236404345443746,492.7042130253718,remote_pixels/audit_frames/60.jpg
+61,21b7f81a6b,Rinehart Path,development,0,0,towards line 2,False,2.906651192838148,508.04520356597396,
+62,21b7f81a6b,Rinehart Path,development,1,1,towards line 2,False,502.3615920313643,0.6263285625262144,
+63,223a46d739,Rinehart Path,development,0,0,towards line 2,False,2.651654091177475,544.509901007922,
+64,223a46d739,Rinehart Path,development,1,1,towards line 2,False,549.1002777615888,0.5375755462985321,
+65,25872f6e54,Rinehart Path,development,0,1,towards line 1,True,455.27803208719496,0.9296729374873716,remote_pixels/audit_frames/65.jpg
+66,25872f6e54,Rinehart Path,development,1,0,towards line 1,True,3.061220727520209,472.286365903316,remote_pixels/audit_frames/66.jpg
+67,25872f6e54,Rinehart Path,development,0,0,towards line 2,False,1.2097342703586598,499.35946198565193,
+68,25872f6e54,Rinehart Path,development,1,1,towards line 2,False,488.72225326286076,4.535224701630631,
+69,25872f6e54,Rinehart Path,development,0,0,towards line 2,False,2.6053140829893997,546.007040348005,remote_pixels/audit_frames/69.jpg
+70,25872f6e54,Rinehart Path,development,1,1,towards line 2,False,543.3896976204782,0.4870461542171091,
+71,25872f6e54,Rinehart Path,development,0,0,towards line 2,False,0.1728448229937844,539.9155624878796,
+72,25872f6e54,Rinehart Path,development,1,1,towards line 2,False,541.2004498751568,0.6508022944026822,
+73,25872f6e54,Rinehart Path,development,0,0,towards line 2,False,1.945032494622351,553.2260604084399,
+74,25872f6e54,Rinehart Path,development,1,1,towards line 2,False,557.903608751062,2.6897394471237055,
+75,2769948800,West Orange Path,development,0,1,towards line 1,True,458.90160266158955,2.089469533792466,local_pixels/audit_frames/75.jpg
+76,2769948800,West Orange Path,development,1,0,towards line 1,True,3.212457735062673,502.0792039841969,local_pixels/audit_frames/76.jpg
+77,2769948800,West Orange Path,development,0,0,towards line 1,False,0.7820922211275881,484.20038980331475,
+78,2769948800,West Orange Path,development,1,1,towards line 1,False,474.85277544324003,1.4295245463830677,
+79,29c0c05c4e,Rinehart Path,development,0,0,towards line 2,False,2.7443341075536414,541.5156223277563,
+80,29c0c05c4e,Rinehart Path,development,1,1,towards line 2,False,524.0687094518249,3.724667395949603,
+81,2c2200c4c0,West Orange Path,development,0,1,towards line 1,True,448.18002032135473,0.9205509228126318,local_pixels/audit_frames/81.jpg
+82,2c2200c4c0,West Orange Path,development,1,0,towards line 1,True,2.7597315400718947,490.3410956986281,local_pixels/audit_frames/82.jpg
+83,2c2200c4c0,West Orange Path,development,0,1,towards line 1,True,390.0294739492293,0.7471889294535369,local_pixels/audit_frames/83.jpg
+84,2c2200c4c0,West Orange Path,development,1,0,towards line 1,True,1.0360796702772286,422.1723669976262,local_pixels/audit_frames/84.jpg
+85,2cffedb30c,Rinehart Path,development,0,0,towards line 2,False,2.9547245598230627,556.2811747289975,
+86,2cffedb30c,Rinehart Path,development,1,1,towards line 2,False,555.1930994419379,0.2016187332481777,
+87,2fae2e6042,Rinehart Path,development,0,0,towards line 2,False,1.0550383373641612,551.3593239285836,
+88,2fae2e6042,Rinehart Path,development,1,1,towards line 2,False,541.4147406488701,0.7841406143924111,
+89,2fae2e6042,Rinehart Path,development,0,0,towards line 2,False,0.23832745720577925,532.029850827496,
+90,2fae2e6042,Rinehart Path,development,1,1,towards line 2,False,529.1074865308346,3.8218649448565025,
+91,2fc551d7ac,West Orange Path,development,0,1,towards line 1,True,439.6044789216493,2.0917866001219947,local_pixels/audit_frames/91.jpg
+92,2fc551d7ac,West Orange Path,development,1,0,towards line 1,True,0.11189037940460755,454.6802981944835,local_pixels/audit_frames/92.jpg
+93,30d6c305c6,Rinehart Path,development,0,0,towards line 2,False,0.6941063867965834,537.1879604476933,
+94,30d6c305c6,Rinehart Path,development,1,1,towards line 2,False,522.8756448259212,0.06964120415455416,
+95,36779e7785,West Orange Path,development,0,0,towards line 2,False,0.6911227834220499,422.46569346830745,
+96,36779e7785,West Orange Path,development,1,1,towards line 2,False,385.3228581905623,1.0533323404765347,local_pixels/audit_frames/96.jpg
+97,3e01893319,Rinehart Path,development,0,0,towards line 2,False,3.9663294744184063,551.4318266081818,
+98,3e01893319,Rinehart Path,development,1,1,towards line 2,False,554.1216455733712,0.4650728667004793,
+99,3e01893319,Rinehart Path,development,0,1,towards line 1,True,479.83467884134404,3.9614531796320858,remote_pixels/audit_frames/99.jpg
+100,3e01893319,Rinehart Path,development,1,0,towards line 1,True,0.7611946648654156,489.9245257039395,remote_pixels/audit_frames/100.jpg
+101,3e07e8f6e3,West Orange Path,development,0,0,towards line 1,False,0.7605374446283331,450.6199253806296,
+102,3e07e8f6e3,West Orange Path,development,1,1,towards line 1,False,417.98755013704385,0.8075565976987363,
+103,440d790852,Rinehart Path,development,0,0,towards line 2,False,0.7404463949846666,535.6908211076104,
+104,440d790852,Rinehart Path,development,1,1,towards line 2,False,519.40065243832,0.7059149839073701,
+105,44a9cdab1b,West Orange Path,development,0,1,towards line 1,True,416.99973003291655,1.3990546449616605,local_pixels/audit_frames/105.jpg
+106,44a9cdab1b,West Orange Path,development,1,0,towards line 1,True,0.3544779121869237,460.38117049603795,local_pixels/audit_frames/106.jpg
+107,4796df1516,Rinehart Path,development,0,0,towards line 2,False,2.3910233092760795,545.8737020280154,
+108,4796df1516,Rinehart Path,development,1,1,towards line 2,False,532.4608681610987,6.313208165259184,
+109,4796df1516,Rinehart Path,development,0,0,towards line 2,False,1.6689799175431266,557.0812046489358,remote_pixels/audit_frames/109.jpg
+110,4796df1516,Rinehart Path,development,1,1,towards line 2,False,558.2858502903006,0.9259234670613605,
+111,4796df1516,Rinehart Path,development,0,0,towards line 2,False,1.2923720585453033,523.7441242071432,
+112,4796df1516,Rinehart Path,development,1,1,towards line 2,False,537.0825851664156,0.3854864453193297,
+113,4796df1516,Rinehart Path,development,0,0,towards line 2,False,0.4410967571851884,545.6374432082317,
+114,4796df1516,Rinehart Path,development,1,1,towards line 2,False,537.2505359319408,1.2449912147532862,remote_pixels/audit_frames/114.jpg
+115,48ab20c30b,Rinehart Path,development,0,1,towards line 1,True,460.2993998989775,0.8571702578893216,remote_pixels/audit_frames/115.jpg
+116,48ab20c30b,Rinehart Path,development,1,0,towards line 1,True,2.165465175081285,475.5385708643156,remote_pixels/audit_frames/116.jpg
+117,48ab20c30b,Rinehart Path,development,0,0,towards line 2,False,3.311935679544531,537.2908809474872,
+118,48ab20c30b,Rinehart Path,development,1,1,towards line 2,False,530.3005511567384,0.027556344752345446,
+119,48ab20c30b,Rinehart Path,development,1,1,towards line 1,False,474.9349217868986,0.9063388590746356,
+120,48ab20c30b,Rinehart Path,development,0,0,towards line 1,False,1.429912837565156,478.1328345845121,
+121,48ab20c30b,Rinehart Path,development,0,0,towards line 2,False,0.9258064277369953,529.702263747279,remote_pixels/audit_frames/121.jpg
+122,48ab20c30b,Rinehart Path,development,1,1,towards line 2,False,535.1076281948076,0.08839198514402764,
+123,48ab20c30b,Rinehart Path,development,1,1,towards line 1,False,468.8421001065495,1.6455331386213408,
+124,48ab20c30b,Rinehart Path,development,0,0,towards line 1,False,0.2947096935833794,486.5823173450505,
+125,4b07d88cec,Rinehart Path,development,0,0,towards line 2,False,1.945032494622351,553.2260604084399,
+126,4b07d88cec,Rinehart Path,development,1,1,towards line 2,False,560.0928564963833,2.8534955873092787,local_pixels/audit_frames/126.jpg
+127,4ff86993fe,Rinehart Path,development,0,0,towards line 2,False,2.362092568315084,539.751806347694,
+128,4ff86993fe,Rinehart Path,development,1,1,towards line 2,False,541.5826914143954,2.414618274465027,
+129,50f0edf966,Rinehart Path,test,0,0,towards line 2,False,1.8656073107769262,492.8679691655574,
+130,50f0edf966,Rinehart Path,test,1,1,towards line 2,False,474.89755446160495,2.4555634804035087,
+131,51796bbea4,Rinehart Path,development,0,0,towards line 2,False,0.5337767735613547,548.6317218883975,
+132,51796bbea4,Rinehart Path,development,1,1,towards line 2,False,536.8219543845142,0.9783145747738223,
+133,5183935748,Rinehart Path,development,0,0,towards line 2,False,1.898692486434268,554.7231997485228,
+134,5183935748,Rinehart Path,development,1,1,towards line 2,False,548.671696214162,0.8042521862779961,
+135,54b848d73d,Pleasant Hill Path,development,0,0,towards line 2,False,0.5281133690211623,366.83972363894316,
+136,54b848d73d,Pleasant Hill Path,development,1,1,towards line 2,False,398.39104338335187,0.7253355993386247,
+137,5688d75391,Pleasant Hill Path,test,1,1,towards line 1,False,407.60209104455356,1.5764853719893857,
+138,5688d75391,Pleasant Hill Path,test,0,0,towards line 1,False,0.7291456374298197,387.7478166361478,
+139,581af49912,West Orange Path,development,0,1,towards line 1,True,409.1323137024185,2.1148809821310826,local_pixels/audit_frames/139.jpg
+140,581af49912,West Orange Path,development,1,0,towards line 1,True,0.7424309905678879,427.99462177689725,local_pixels/audit_frames/140.jpg
+141,58289c7906,Rinehart Path,development,0,0,towards line 2,False,1.0665598110980685,537.6183932278584,
+142,58289c7906,Rinehart Path,development,1,1,towards line 2,False,512.786569194168,1.2824927767322303,
+143,593d78bcae,Rinehart Path,development,1,1,towards line 1,False,500.5166824014262,1.7742881611878065,
+144,593d78bcae,Rinehart Path,development,0,0,towards line 1,False,0.2787796719006854,512.1670244464493,
+145,593d78bcae,Rinehart Path,development,0,1,towards line 1,True,464.37092459953067,1.676257821915572,remote_pixels/audit_frames/145.jpg
+146,593d78bcae,Rinehart Path,development,1,0,towards line 1,True,2.035417833411437,476.9836249231525,remote_pixels/audit_frames/146.jpg
+147,594ec64546,Rinehart Path,development,0,0,towards line 2,False,0.07037669168053845,533.6603284875687,
+148,594ec64546,Rinehart Path,development,1,1,towards line 2,False,521.5435601754532,0.627468215989944,
+149,5da20e2df8,Rinehart Path,test,0,0,towards line 2,False,1.1226879342232312,537.4546370876728,
+150,5da20e2df8,Rinehart Path,test,1,1,towards line 2,False,534.2041250917663,0.8753940749799314,
+151,5f6b60084e,West Orange Path,development,0,1,towards line 1,True,416.3433955077643,1.8603080602847477,local_pixels/audit_frames/151.jpg
+152,5f6b60084e,West Orange Path,development,1,0,towards line 1,True,0.39324480169933285,437.7465907208418,local_pixels/audit_frames/152.jpg
+153,64c1071e31,Rinehart Path,development,0,0,towards line 2,False,0.46240634585618284,544.6736571481077,
+154,64c1071e31,Rinehart Path,development,1,1,towards line 2,False,543.6966684105677,2.37389420595893,
+155,64c1071e31,Rinehart Path,development,0,1,towards line 1,True,447.21025343523786,1.3717727568587743,remote_pixels/audit_frames/155.jpg
+156,64c1071e31,Rinehart Path,development,1,0,towards line 1,True,2.238187133390849,463.3760325424168,remote_pixels/audit_frames/156.jpg
+157,64c1071e31,Rinehart Path,development,0,1,towards line 1,True,464.72423539780823,2.6818218783433503,remote_pixels/audit_frames/157.jpg
+158,64c1071e31,Rinehart Path,development,1,0,towards line 1,True,2.9859499783711314,476.9111222435545,remote_pixels/audit_frames/158.jpg
+159,64c1071e31,Rinehart Path,development,0,1,towards line 1,True,476.1453956800295,4.731065279374631,remote_pixels/audit_frames/159.jpg
+160,64c1071e31,Rinehart Path,development,1,0,towards line 1,True,2.9793731511477124,495.8826652440752,remote_pixels/audit_frames/160.jpg
+161,64c1071e31,Rinehart Path,development,0,1,towards line 1,True,499.27727776733434,4.07145742120908,remote_pixels/audit_frames/161.jpg
+162,64c1071e31,Rinehart Path,development,1,0,towards line 1,True,1.5197899498493626,514.8121233851938,remote_pixels/audit_frames/162.jpg
+163,64c1071e31,Rinehart Path,development,0,0,towards line 2,False,3.769447967932174,543.679453267788,
+164,64c1071e31,Rinehart Path,development,1,1,towards line 2,False,543.4360376286662,1.010093185865778,
+165,64c1071e31,Rinehart Path,development,0,0,towards line 2,False,1.8177880570444518,514.9975469864294,
+166,64c1071e31,Rinehart Path,development,1,1,towards line 2,False,498.84025963557497,0.23453699780385376,
+167,64c1071e31,Rinehart Path,development,0,0,towards line 2,False,2.3736140420489913,553.4927370484195,
+168,64c1071e31,Rinehart Path,development,1,1,towards line 2,False,567.4714228190124,1.314271387824183,
+169,68da73c295,Rinehart Path,development,0,0,towards line 2,False,3.4875075973597762,545.2678460684583,
+170,68da73c295,Rinehart Path,development,1,1,towards line 2,False,545.8106454067398,7.162406686382881,local_pixels/audit_frames/170.jpg
+171,6e0937e749,West Orange Path,test,0,0,towards line 2,False,0.18146996866749623,496.67973580137107,
+172,6f5ceba6d0,Rinehart Path,development,0,0,towards line 2,False,1.7672936141600306,524.9745869072466,
+173,6f5ceba6d0,Rinehart Path,development,1,1,towards line 2,False,513.5221215316841,1.3117709434643448,
+174,70c1e4163c,Rinehart Path,development,0,1,towards line 1,True,466.91348314312955,2.845578018528922,local_pixels/audit_frames/174.jpg
+175,70c1e4163c,Rinehart Path,development,1,0,towards line 1,True,1.4569838214168815,483.96638616380386,local_pixels/audit_frames/175.jpg
+176,70c1e4163c,Rinehart Path,development,0,0,towards line 2,False,0.12650481480570128,541.4127018279626,
+177,70c1e4163c,Rinehart Path,development,1,1,towards line 2,False,533.346961996913,0.3420407950210095,
+178,70c1e4163c,Rinehart Path,development,0,0,towards line 2,False,1.2509488248108835,349.83970193774496,
+179,70c1e4163c,Rinehart Path,development,1,1,towards line 2,False,329.7817402164862,0.33329179147089416,
+180,70fa5dc53d,Rinehart Path,development,0,1,towards line 1,True,474.24570945757057,0.19078552103905622,remote_pixels/audit_frames/180.jpg
+181,70fa5dc53d,Rinehart Path,development,1,0,towards line 1,True,1.2071854795191455,482.57216732351475,remote_pixels/audit_frames/181.jpg
+182,7551f9cd0e,Rinehart Path,test,0,0,towards line 2,False,0.9910349486965528,485.7822874251121,
+183,7551f9cd0e,Rinehart Path,test,1,1,towards line 2,False,452.2695246708758,1.7762616416487869,
+184,7551f9cd0e,Rinehart Path,test,0,0,towards line 2,False,0.039712591922708235,523.0470147869986,remote_pixels/audit_frames/184.jpg
+185,7551f9cd0e,Rinehart Path,test,1,1,towards line 2,False,526.136346439809,0.43329425560853274,
+186,78696495c7,Rinehart Path,development,0,0,towards line 2,False,4.70188181193454,548.8375628879852,
+187,78696495c7,Rinehart Path,development,1,1,towards line 2,False,553.8610147914699,0.8987281533926728,
+188,78696495c7,Rinehart Path,development,0,0,towards line 2,False,1.9393988143816132,518.125163986585,
+189,78696495c7,Rinehart Path,development,1,1,towards line 2,False,518.3291985697533,1.372606583856024,
+190,83fd17b4cc,West Orange Path,development,0,1,towards line 1,True,450.78378747511084,1.7710619691515765,local_pixels/audit_frames/190.jpg
+191,83fd17b4cc,West Orange Path,development,1,0,towards line 1,True,2.7243061835097175,448.98045193071056,local_pixels/audit_frames/191.jpg
+192,85aedb7b01,Pleasant Hill Path,development,0,0,towards line 2,False,3.6474755079863903,424.4084794464748,local_pixels/audit_frames/192.jpg
+193,85aedb7b01,Pleasant Hill Path,development,1,1,towards line 2,False,421.7368167234705,0.19209994814411613,
+194,899c257896,Rinehart Path,development,0,1,towards line 1,True,531.548392375163,2.3030581437234696,remote_pixels/audit_frames/194.jpg
+195,899c257896,Rinehart Path,development,1,0,towards line 1,True,0.813168353294231,523.5282827857116,remote_pixels/audit_frames/195.jpg
+196,8be1ad2411,West Orange Path,test,0,1,towards line 1,True,440.537164825813,1.4363212204523417,local_pixels/audit_frames/196.jpg
+197,8be1ad2411,West Orange Path,test,1,0,towards line 1,True,0.868261743639778,446.4556963942052,local_pixels/audit_frames/197.jpg
+198,8be1ad2411,West Orange Path,test,0,0,towards line 2,False,0.3762579099943577,505.58053512174314,local_pixels/audit_frames/198.jpg
+199,8be1ad2411,West Orange Path,test,1,1,towards line 2,False,467.2828664094212,0.7810917276428528,
+200,8d8a7f7ee1,Rinehart Path,development,0,0,towards line 2,False,3.033895630416047,546.2737169879845,
+201,8d8a7f7ee1,Rinehart Path,development,1,1,towards line 2,False,560.0001764800071,0.1407830928564894,
+202,93309a5d80,Rinehart Path,development,0,0,towards line 2,False,0.3484167408090297,542.6431645280658,
+203,93309a5d80,Rinehart Path,development,1,1,towards line 2,False,540.2506067639274,3.111727694609522,remote_pixels/audit_frames/203.jpg
+204,953ccbcaf0,Rinehart Path,test,0,0,towards line 2,False,2.860311184650065,509.5423429060569,
+205,953ccbcaf0,Rinehart Path,test,1,1,towards line 2,False,502.3615920313643,0.6263285625262144,
+206,953ccbcaf0,Rinehart Path,test,0,0,towards line 2,False,3.786857235159262,536.0604182473838,
+207,953ccbcaf0,Rinehart Path,test,1,1,towards line 2,False,538.9185221134593,3.8088371147540174,
+208,953ccbcaf0,Rinehart Path,test,0,0,towards line 2,False,2.1941418027898396,538.1213286876215,
+209,953ccbcaf0,Rinehart Path,test,1,1,towards line 2,False,534.9860174374704,3.2160089852995246,
+210,96067652c4,West Orange Path,development,0,1,towards line 1,True,468.1248871871017,1.6414711891833649,local_pixels/audit_frames/210.jpg
+211,96067652c4,West Orange Path,development,1,0,towards line 1,True,1.0454070387349135,471.9528505679501,local_pixels/audit_frames/211.jpg
+212,96f50873ef,West Orange Path,test,0,1,towards line 1,True,425.31621735430826,4.597395829991241,local_pixels/audit_frames/212.jpg
+213,96f50873ef,West Orange Path,test,1,0,towards line 1,True,0.01326165555851937,438.01363217181836,local_pixels/audit_frames/213.jpg
+214,9cd1987d01,Rinehart Path,development,0,0,towards line 2,False,1.8195214158412907,547.831691968459,
+215,9cd1987d01,Rinehart Path,development,1,1,towards line 2,False,538.5826205824088,0.5478817946087913,
+216,9cec4f7bb8,Rinehart Path,development,0,1,towards line 1,True,483.8598635337091,0.0691142402556941,remote_pixels/audit_frames/216.jpg
+217,9cec4f7bb8,Rinehart Path,development,1,0,towards line 1,True,0.02069768083879417,494.0159287642189,remote_pixels/audit_frames/217.jpg
+218,9dca3bbe47,Rinehart Path,development,1,1,towards line 1,False,458.37078293555766,2.057215137796903,
+219,9dca3bbe47,Rinehart Path,development,0,0,towards line 1,False,3.3295990600240577,473.2109837840984,
+220,9dca3bbe47,Rinehart Path,development,1,1,towards line 1,False,506.6847748309244,3.5896624585972843,
+221,9dca3bbe47,Rinehart Path,development,0,0,towards line 1,False,3.2251434566615416,518.9251939065234,remote_pixels/audit_frames/221.jpg
+222,9dca3bbe47,Rinehart Path,development,0,0,towards line 2,False,1.5164509471957033,552.9593837684605,remote_pixels/audit_frames/222.jpg
+223,9dca3bbe47,Rinehart Path,development,1,1,towards line 2,False,563.0465873201817,0.5103802326298443,
+224,9fbf299e62,West Orange Path,development,0,0,towards line 2,False,1.265700562413567,489.88390288302935,
+225,9fbf299e62,West Orange Path,development,1,1,towards line 2,False,464.68342358083953,1.9685879337026495,local_pixels/audit_frames/225.jpg
+226,a1f55e1b49,West Orange Path,development,0,0,towards line 1,False,1.9566777708091283,437.89613780819104,
+227,a3f40cedbc,Rinehart Path,development,0,0,towards line 2,False,2.6460204109367447,509.4090045860671,
+228,a3f40cedbc,Rinehart Path,development,1,1,towards line 2,False,513.1398799924456,3.0755869235266897,
+229,a46a183a77,Rinehart Path,development,0,0,towards line 2,False,5.814042008448494,512.906218725996,
+230,a46a183a77,Rinehart Path,development,1,1,towards line 2,False,509.3579168147548,0.8509203431034696,
+231,aa64d19a76,Rinehart Path,development,0,0,towards line 2,False,2.732812633819734,527.7746916270311,
+232,aa64d19a76,Rinehart Path,development,1,1,towards line 2,False,532.4897989020596,0.19131248493791855,
+233,abc38b9a60,Rinehart Path,test,0,0,towards line 2,False,2.2345940174847496,557.9841550686681,
+234,abc38b9a60,Rinehart Path,test,1,1,towards line 2,False,562.2357642335165,1.5201123874119646,
+235,abc38b9a60,Rinehart Path,test,0,0,towards line 2,False,2.323373712417002,542.9402589882411,
+236,abc38b9a60,Rinehart Path,test,1,1,towards line 2,False,532.2755081283464,0.32465080492764753,
+237,b13b4a833d,Rinehart Path,development,0,0,towards line 2,False,1.0010771768860698,534.3270200875173,
+238,b13b4a833d,Rinehart Path,development,1,1,towards line 2,False,542.2719037437234,1.3174938943513392,
+239,b13b4a833d,Rinehart Path,development,0,0,towards line 2,False,2.726924840326561,549.1346573481604,
+240,b13b4a833d,Rinehart Path,development,1,1,towards line 2,False,544.4611514890448,1.153737754165766,
+241,b13b4a833d,Rinehart Path,development,0,0,towards line 1,False,3.509071299283208,488.5823921448965,
+242,b13b4a833d,Rinehart Path,development,1,1,towards line 1,False,473.9940513585636,1.4917774202795495,remote_pixels/audit_frames/242.jpg
+243,b3b30b356e,Rinehart Path,development,0,0,towards line 2,False,0.6843182718595038,539.3822092079207,
+244,b3b30b356e,Rinehart Path,development,1,1,towards line 2,False,540.725528319542,1.881264994506099,
+245,b52088ad55,Rinehart Path,development,0,0,towards line 2,False,0.23070630491577473,552.1593538485221,
+246,b52088ad55,Rinehart Path,development,1,1,towards line 2,False,544.7217822709462,0.21006326592738594,
+247,ba60337466,Rinehart Path,test,0,1,towards line 1,True,483.21699121256916,0.3309007197135004,local_pixels/audit_frames/247.jpg
+248,ba60337466,Rinehart Path,test,1,0,towards line 1,True,0.04962842179979028,487.89403308389774,local_pixels/audit_frames/248.jpg
+249,ba60337466,Rinehart Path,test,0,0,towards line 2,False,1.1979586833723095,542.0793934279112,
+250,ba60337466,Rinehart Path,test,1,1,towards line 2,False,546.3144977033156,2.270973706165039,local_pixels/audit_frames/250.jpg
+251,ba60337466,Rinehart Path,test,0,1,towards line 1,True,464.9385261715216,2.5484835583536194,local_pixels/audit_frames/251.jpg
+252,ba60337466,Rinehart Path,test,1,0,towards line 1,True,0.7677714920888342,482.8692617836901,local_pixels/audit_frames/252.jpg
+253,bde071e3a5,Rinehart Path,test,0,0,towards line 2,False,0.7421797537814978,527.1384178472781,
+254,bde071e3a5,Rinehart Path,test,1,1,towards line 2,False,520.3041555413613,1.6697010440313291,
+255,bf676158f5,Rinehart Path,development,0,0,towards line 2,False,1.8060124700581093,557.7174784286885,
+256,bf676158f5,Rinehart Path,development,1,1,towards line 2,False,567.853664358251,0.4495445922381621,
+257,bf6b984d9d,Rinehart Path,development,1,1,towards line 2,False,538.7969113561221,0.6812201145985203,
+258,bf6b984d9d,Rinehart Path,development,0,0,towards line 2,False,0.5627075145223499,542.5098262080762,
+259,bfbd4f0f1e,West Orange Path,development,0,0,towards line 2,False,1.5538774179116879,508.4441355580735,
+260,bfbd4f0f1e,West Orange Path,development,1,1,towards line 2,False,470.89705596244306,4.214736165373882,
+261,bfbd4f0f1e,West Orange Path,development,0,0,towards line 2,False,1.9210396255868452,477.0518971184274,
+262,bfbd4f0f1e,West Orange Path,development,1,1,towards line 2,False,468.66894762965325,0.24803486347125436,local_pixels/audit_frames/262.jpg
+263,c56e915d02,Rinehart Path,development,0,0,towards line 2,False,2.1554229468917647,544.5707366483139,
+264,c56e915d02,Rinehart Path,development,1,1,towards line 2,False,516.3542415981453,1.075512123680722,
+265,ca55ae466b,Rinehart Path,development,1,1,towards line 1,False,502.474230105807,5.5476523990410405,
+266,ca55ae466b,Rinehart Path,development,0,0,towards line 1,False,4.099715818741918,511.83951216607824,
+267,ce5dca2d43,Rinehart Path,test,1,1,towards line 1,False,455.96724441652304,2.026797317601062,
+268,ce5dca2d43,Rinehart Path,test,0,0,towards line 1,False,0.602905615964815,466.18613768404487,
+269,ce5dca2d43,Rinehart Path,test,0,0,towards line 1,False,0.03407891168197611,487.94611836514366,
+270,ce5dca2d43,Rinehart Path,test,1,1,towards line 1,False,481.8475392368074,1.183015920897876,
+271,d35d82d1d2,West Orange Path,development,0,1,towards line 1,True,482.79745622575797,0.3729371942420009,local_pixels/audit_frames/271.jpg
+272,d35d82d1d2,West Orange Path,development,1,0,towards line 1,True,1.4082449212356123,501.8409723216919,local_pixels/audit_frames/272.jpg
+273,d97e2cb478,Rinehart Path,test,0,0,towards line 1,False,0.5913841422309046,479.9270683847704,
+274,d97e2cb478,Rinehart Path,test,1,1,towards line 1,False,465.7583219410812,3.5643548997235666,
+275,d9e18c5806,West Orange Path,development,0,0,towards line 2,False,2.284771612028089,495.1963512558908,
+276,d9e18c5806,West Orange Path,development,1,1,towards line 2,False,463.6902984822717,1.74366380886246,
+277,ddeee83755,Rinehart Path,development,0,0,towards line 2,False,0.24421525069895622,553.3898165486256,
+278,ddeee83755,Rinehart Path,development,1,1,towards line 2,False,542.3182437519115,0.1796454457315479,
+279,dfff3cf94b,Rinehart Path,test,0,0,towards line 2,False,0.11082890637544461,513.7975021065218,
+280,dfff3cf94b,Rinehart Path,test,1,1,towards line 2,False,510.4757106915095,1.6813680832376967,remote_pixels/audit_frames/280.jpg
+281,dfff3cf94b,Rinehart Path,test,0,0,towards line 2,False,0.6825849130626762,523.4470297469679,
+282,dfff3cf94b,Rinehart Path,test,1,1,towards line 2,False,526.3506372135224,0.5666325755982617,
+283,e377a69141,Rinehart Path,test,0,0,towards line 2,False,1.4701109390076201,554.4565231085435,
+284,e377a69141,Rinehart Path,test,1,1,towards line 2,False,553.3860932358552,2.129190853496096,
+285,e377a69141,Rinehart Path,test,1,1,towards line 1,False,474.8133110295615,4.033955859230135,
+286,e377a69141,Rinehart Path,test,0,0,towards line 1,False,0.6710634393287652,509.70609904624246,
+287,e4a6197bd6,Rinehart Path,development,0,0,towards line 2,False,0.06864333288370716,529.16891046732,
+288,e4a6197bd6,Rinehart Path,development,1,1,towards line 2,False,516.3542415981453,1.075512123680722,
+289,e7bbe8c614,Rinehart Path,development,0,1,towards line 1,True,496.99535000563685,0.9134226008577384,remote_pixels/audit_frames/289.jpg
+290,e7bbe8c614,Rinehart Path,development,1,0,towards line 1,True,2.3075700890467514,489.36075460378476,remote_pixels/audit_frames/290.jpg
+291,eaa6b9cbc7,Rinehart Path,development,0,0,towards line 2,False,2.3331618273540853,533.6299106673728,
+292,eaa6b9cbc7,Rinehart Path,development,1,1,towards line 2,False,532.1828281119701,2.6696278752381204,
+293,eaa6b9cbc7,Rinehart Path,development,0,1,towards line 1,True,461.01754296926663,4.167601042318256,remote_pixels/audit_frames/293.jpg
+294,eaa6b9cbc7,Rinehart Path,development,1,0,towards line 1,True,1.9782453852196886,486.69398820399016,remote_pixels/audit_frames/294.jpg
+295,eccdb06372,Rinehart Path,development,0,0,towards line 2,False,0.03382479842953502,544.4069805081282,
+296,eccdb06372,Rinehart Path,development,1,1,towards line 2,False,532.4434588938716,1.3058268551449685,local_pixels/audit_frames/296.jpg
+297,eccdb06372,Rinehart Path,development,0,0,towards line 2,False,2.3562047748219035,561.1117720688236,
+298,eccdb06372,Rinehart Path,development,1,1,towards line 2,False,571.6819675441297,3.272261328267945,
+299,eda207209a,Rinehart Path,development,0,0,towards line 2,False,0.31186484755802624,535.4241444676309,
+300,eda207209a,Rinehart Path,development,1,1,towards line 2,False,541.6753714307715,0.5796604057007408,
+301,f17cdd0ecc,West Orange Path,development,1,1,towards line 1,False,450.67291938612686,2.6777335610954403,
+302,f3c566b1c6,Pleasant Hill Path,development,0,0,towards line 2,False,1.6398720780851546,459.2797610042484,
+303,f3c566b1c6,Pleasant Hill Path,development,1,1,towards line 2,False,400.77210207621266,1.7417642986954356,local_pixels/audit_frames/303.jpg
+304,f51abe9b0a,Rinehart Path,test,0,0,towards line 2,False,0.23070630491577473,552.1593538485221,
+305,f51abe9b0a,Rinehart Path,test,1,1,towards line 2,False,535.9184512814729,1.9421006348977814,
+306,f51abe9b0a,Rinehart Path,test,0,0,towards line 2,False,4.280921416797897,535.6183184280123,
+307,f51abe9b0a,Rinehart Path,test,1,1,towards line 2,False,525.2328433367677,1.3970803157324918,
+308,f86a103d27,Rinehart Path,development,0,0,towards line 2,False,1.0317412766439,522.3803231870501,
+309,f86a103d27,Rinehart Path,development,1,1,towards line 2,False,516.3079015899573,0.4216272164021621,
+310,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 1,False,421.1836336703107,1.2633887826892691,local_pixels/audit_frames/310.jpg
+311,fb2a07a08f,Pleasant Hill Path,development,0,0,towards line 1,False,0.24229399261558934,398.30233915047245,
+312,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 1,False,403.2552413748583,0.32879968257759734,
+313,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 1,False,409.3659760925606,1.9204375338720867,
+314,fb2a07a08f,Pleasant Hill Path,development,0,0,towards line 1,False,0.1234278509479131,395.481101412271,
+315,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 1,False,399.43792946346286,0.8306291472171454,
+316,fb2a07a08f,Pleasant Hill Path,development,0,0,towards line 1,False,0.1005161342043288,377.29377013754544,local_pixels/audit_frames/316.jpg
+317,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 1,False,405.80011598245534,1.1017522357740908,
+318,fb2a07a08f,Pleasant Hill Path,development,0,0,towards line 1,False,0.4281479636767297,376.8068178452248,
+319,fb2a07a08f,Pleasant Hill Path,development,0,0,towards line 2,False,2.2309966861935804,383.03672162967064,
+320,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 2,False,409.10007957203953,0.7524319277628794,
+321,fb2a07a08f,Pleasant Hill Path,development,1,1,towards line 1,False,419.74738045177594,1.4063889131272016,local_pixels/audit_frames/321.jpg
+322,fb2a07a08f,Pleasant Hill Path,development,0,0,towards line 1,False,0.020613667046395234,411.5776233872762,

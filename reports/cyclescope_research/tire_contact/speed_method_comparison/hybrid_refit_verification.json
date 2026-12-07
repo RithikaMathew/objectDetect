@@ -1,0 +1,10 @@
+{
+  "fold_regularization": {
+    "0": 10.0,
+    "1": 10.0,
+    "2": 10.0
+  },
+  "frame_predictions": 220,
+  "max_frame_difference": 0.0,
+  "original_prediction_sha256": "a79d95062f86a6757002854f8dd169b997d91b47b0fcbebdf1f255fc7a63c325"
+}

@@ -156,7 +156,7 @@ def diagnose(track,meta,gate):
         for i,line in enumerate(gate['lines']):
             fraction=crossing(pa,pb,line,extend=True)
             if fraction is None:continue
-            frame=fa-1+fraction;point=[x+fraction*(y-x)for x,y in zip(pa,pb)]
+            frame=fa-1+fraction*(fb-fa);point=[x+fraction*(y-x)for x,y in zip(pa,pb)]
             if fb-fa!=1:
                 gaps[i].append([fa-1,fb-1]);gap_hits[i].append(dict(frame=frame,point=point,bracket=[fa-1,fb-1],time_s=frame/fps,on_marked_segment=0<=line_position(point,line)<=1,quality='coarse'));continue
             if not hits[i] or abs(frame-hits[i][-1]['frame'])>1e-6:
@@ -228,6 +228,7 @@ def estimate(track,meta,gate):
 
 
 def apply(root,state,out):
+    from . import invalid_marks
     gate=config(root,state);out['speed_diagnostics']={}
     out['gate_speed_status']='Saved timing lines unavailable for this camera view' if gate is None else gate['assumption']
     for track in state['tracks']:
@@ -240,7 +241,7 @@ def apply(root,state,out):
         elif not gate.get('distance_feet'):
             reason='Both timing lines are saved, but their separation is unknown.';action='Enter the matching workbook zone distance in Timing lines; do not guess a new distance.';code='missing_distance'
         else:
-            speed,status,detail=diagnose(track,state['meta'],gate)
+            speed,status,detail=diagnose(invalid_marks.filtered_track(state.get('id'),track),state['meta'],gate)
             out['speed_diagnostics'][tid]=detail;out['speed_status'][tid]=status
             if speed:out['speeds'][tid]=speed
             continue

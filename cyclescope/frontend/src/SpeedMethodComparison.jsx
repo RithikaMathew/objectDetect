@@ -1,0 +1,131 @@
+import {useEffect,useState} from 'react';
+import {api} from './api';
+import registry from '../../config/speed_methodologies.json';
+
+const frameText = frame => Number(frame.toFixed(2));
+const signed = (n,digits) => `${n>=0?'+':''}${n.toFixed(digits)}`;
+const liveMethods=new Set(['direction_shift','ridge','logistic','resnet18','line_strip','pose']);
+const needsLive=data=>data.methods.some(method=>liveMethods.has(method.id)&&method.crossings.length<2);
+
+export function useSpeedMethods(job,trackId,enabled){
+  const [result,setResult]=useState(null);
+  const [poll,setPoll]=useState(0);
+  const key=`${job.id}:${trackId}:${job.review_revision||''}`;
+  useEffect(()=>{
+    if(!enabled||trackId==null)return;
+    let active=true,timer,started=false;
+    const load=async()=>{
+      try{
+        const data=await api.speedMethods(job.id,trackId);
+        if(!active)return;
+        setResult({key,data});
+        if(data.live_inference?.status==='available'&&needsLive(data)&&!started){
+          started=true;
+          try{
+            const status=await api.runSpeedMethods(job.id,trackId);
+            if(!active)return;
+            setResult({key,data:{...data,live_inference:status}});
+            timer=setTimeout(load,status.status==='ready'?0:2200);
+          }catch(err){
+            if(active)setResult({key,data,runError:err.message});
+          }
+        }else if(data.live_inference?.status==='running'){
+          timer=setTimeout(load,2200);
+        }
+      }catch(err){
+        if(active)setResult(current=>current?.key===key&&current.data?{...current,runError:err.message}:{key,error:err.message});
+      }
+    };
+    load();
+    return ()=>{active=false;clearTimeout(timer);};
+  },[enabled,key,job.id,trackId,poll]);
+  const run=()=>{
+    api.runSpeedMethods(job.id,trackId).then(()=>setPoll(n=>n+1)).catch(err=>
+      setResult(current=>current?.key===key?{...current,runError:err.message}:current));
+  };
+  return [result?.key===key?result:null,run];
+}
+
+export function SpeedMethodControls({riders,trackId,onRider,methods,unavailable=[],methodId,onMethod,busy}){
+  return <div className="speed-workspace-controls">
+    <label>Rider <select value={trackId??''} disabled={busy||!riders.length} onChange={e=>onRider(Number(e.target.value))}>
+      {trackId==null&&<option value="">{riders.length?'Choose a cyclist':'No cyclists'}</option>}
+      {riders.map(r=><option key={r.id} value={r.id}>Cyclist #{r.id}{r.speed_contacts?.['0_crossing']&&r.speed_contacts?.['1_crossing']?' · two saved marks':''}</option>)}
+    </select></label>
+    <label>Speed method <select value={methodId} onChange={e=>onMethod(e.target.value)} disabled={!methods.length}>
+      {(methods.length?methods:[{id:'manual',name:registry.manual.name}]).map(item=><option key={item.id} value={item.id}>{item.name}</option>)}
+      {unavailable.map(item=><option key={item.id} value={item.id} disabled>{item.name} · {item.reason}</option>)}
+    </select></label>
+  </div>;
+}
+
+export default function SpeedMethodComparison({result,method,jump,markLine,clearLine,contacts,busy,canMark,onPreview,onRun}){
+  const comparison=result?.data;
+  const manual=method?.id==='manual';
+  const live=comparison?.live_inference;
+  const current=comparison?.current;
+  const source={reviewed_gate_contacts:registry.manual.name,reviewed_override:'Reviewed override',
+    mixed_gate_contacts:'Manual mark + automatic crossing',automatic_gate:'Automatic gate timing',
+    automatic_gate_coarse:'Automatic gate timing · interpolated',manual_path_gate:'Automatic gate timing · manual boxes'};
+
+  return <section className="speed-crossing-results" aria-label="Selected method crossings">
+    {result?.error&&<p role="alert">{result.error}</p>}
+    {result?.runError&&<p role="alert">{result.runError}</p>}
+    {live?.status==='running'&&<p role="status">Running live crossing methods for this rider…</p>}
+    {live?.status==='failed'&&<p role="alert">{live.reason}</p>}
+    {live?.status==='unavailable'&&live.reason&&<p className="speed-crossing-note">{live.reason}</p>}
+    {(live?.status==='failed'||(live?.status==='available'&&result?.runError))&&needsLive(comparison)&&
+      <button className="btn" onClick={onRun}>{live.status==='failed'?'Retry live methods':'Run live methods'}</button>}
+    {!result&&<p role="status">Loading speed and timing details…</p>}
+    {current?.mph!=null&&<p className="speed-crossing-note"><strong>{registry.current.name}</strong> · {current.mph.toFixed(2)} mph · {source[current.source]||current.source?.replaceAll('_',' ')||'Source unavailable'}</p>}
+    {method?.name&&<div className="speed-result-heading">
+      <div><strong>{method.mph==null?'Speed unavailable':`${method.mph.toFixed(2)} mph`}</strong>
+        {method.difference_mph!=null&&<span>{signed(method.difference_mph,2)} mph vs manual</span>}
+        {!manual&&<small className="speed-reliability">{method.accepted?'Accepted automatically':'Needs review'}</small>}</div>
+      {comparison?.distance_feet!=null&&<small>{comparison.distance_feet} ft gate{method.elapsed_s!=null&&` · ${method.elapsed_s.toFixed(3)} s · ${method.clock}`}</small>}
+    </div>}
+    {method?.reason&&<p className="speed-crossing-note">{method.reason}</p>}
+    {method?.id&&method.id!=='track_based'&&(method.crossings?.length??0)<2&&comparison?.methods.some(item=>item.id==='track_based'&&item.crossings.length===2)&&
+      <button className="btn" onClick={onPreview}>View Track-Based Speed crossings</button>}
+    <div className="speed-crossing-cards">
+      {[0,1].map(slot=>{
+        const point=method?.crossings?.find(mark=>mark.slot===slot);
+        const saved=contacts?.[`${slot}_crossing`];
+        const frame=point?.frame??(manual?saved?.frame:null);
+        const reason=method?.line_notes?.[slot];
+        return <div className="speed-crossing-card" key={slot}>
+          <strong>Line {slot+1}</strong>
+          {frame!=null?<button className="link" onClick={()=>jump(frame)}>Frame {frameText(frame)}</button>:<span>{manual?'No saved mark':'No crossing estimate'}</span>}
+          {point?.difference_frames!=null&&<small>{signed(point.difference_frames,2)} frames vs manual</small>}
+          {reason&&<small>{reason}</small>}
+          {manual&&canMark&&<div className="btns">
+            <button className="btn" disabled={busy} onClick={()=>markLine(slot)}>{saved?'Adjust mark':'Mark crossing'}</button>
+            {saved&&<button className="btn quiet danger" disabled={busy} onClick={()=>clearLine(slot)}>Clear</button>}
+          </div>}
+        </div>;
+      })}
+    </div>
+    {Object.entries(comparison?.guided_recovery?.[method?.id]||{}).map(([source,proposal])=>
+      <details className="speed-workspace-details" key={source}>
+        <summary>{source==='assisted'?'Manual-assisted recovery':'Automatic recovery'} · review
+          {proposal.mph!=null&&` · ${proposal.mph.toFixed(2)} mph`}</summary>
+        <p>Each point was estimated by this method in a window guided by an existing crossing.</p>
+        {proposal.crossings.map(point=><div key={point.slot}>
+          <button className="link" onClick={()=>jump(point.frame)}>Inspect Line {point.slot+1} · frame {frameText(point.frame)}</button>
+          {point.review_reason&&<small> · {point.review_reason}</small>}
+        </div>)}
+      </details>)}
+    {method?.id==='original_box'&&comparison?.review_box_crossings?.length>0&&
+      <details className="speed-workspace-details">
+        <summary>Supplemental detector crossings for review</summary>
+        <p>RT-DETR recovered a bracket from adjacent boxes. These experimental points are separate from Original Bounding Box scores.</p>
+        {comparison.review_box_crossings.map(point=><button className="link" key={point.slot} onClick={()=>jump(point.frame)}>
+          Inspect Line {point.slot+1} · frame {frameText(point.frame)}
+        </button>)}
+      </details>}
+    {method?.name&&<details className="speed-workspace-details"><summary>Method and measurement details</summary>
+      <p>{method.description}</p>
+      <p>{method.provenance}{method.box_source&&` · ${method.box_source}`}{comparison.distance_source&&` · Distance source ${comparison.distance_source.replaceAll('_',' ')}`}</p>
+    </details>}
+  </section>;
+}

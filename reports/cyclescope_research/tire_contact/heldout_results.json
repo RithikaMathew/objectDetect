@@ -1,0 +1,1252 @@
+{
+  "test_videos": 21,
+  "test_crossings": 70,
+  "pixel_eligible": 20,
+  "frame": {
+    "box": {
+      "overall": {
+        "eligible": 70,
+        "coverage": 0.5714285714285714,
+        "n": 40,
+        "bias": 5.300274343726829,
+        "mae": 5.300274343726829,
+        "medae": 4.75326397448589,
+        "rmse": 6.4096435986402,
+        "within_1": 0.075,
+        "within_2": 0.1,
+        "within_3": 0.35
+      },
+      "pixel_subset": {
+        "eligible": 20,
+        "coverage": 0.65,
+        "n": 13,
+        "bias": 6.700178075196513,
+        "mae": 6.700178075196513,
+        "medae": 4.821479862303022,
+        "rmse": 7.905931568666803,
+        "within_1": 0.0,
+        "within_2": 0.0,
+        "within_3": 0.15384615384615385
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "eligible": 2,
+          "coverage": 0.5,
+          "n": 1,
+          "bias": 2.4775197473354638,
+          "mae": 2.4775197473354638,
+          "medae": 2.4775197473354638,
+          "rmse": 2.4775197473354638,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 1.0
+        },
+        "Rinehart Path": {
+          "eligible": 56,
+          "coverage": 0.5714285714285714,
+          "n": 32,
+          "bias": 4.672283111100462,
+          "mae": 4.672283111100462,
+          "medae": 4.506217849508175,
+          "rmse": 5.498523081651626,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.40625
+        },
+        "West Orange Path": {
+          "eligible": 12,
+          "coverage": 0.5833333333333334,
+          "n": 7,
+          "bias": 8.574342063788988,
+          "mae": 8.574342063788988,
+          "medae": 6.192458193196217,
+          "rmse": 9.781344808377044,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        }
+      },
+      "by_line": {
+        "1": {
+          "eligible": 36,
+          "coverage": 0.2222222222222222,
+          "n": 8,
+          "bias": 9.004657468777253,
+          "mae": 9.004657468777253,
+          "medae": 8.732622589017865,
+          "rmse": 9.63109117119476,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        },
+        "2": {
+          "eligible": 34,
+          "coverage": 0.9411764705882353,
+          "n": 32,
+          "bias": 4.374178562464223,
+          "mae": 4.374178562464223,
+          "medae": 4.063033871658945,
+          "rmse": 5.307064587888507,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.4375
+        }
+      }
+    },
+    "smooth3": {
+      "overall": {
+        "eligible": 70,
+        "coverage": 0.5714285714285714,
+        "n": 40,
+        "bias": 5.300274343726829,
+        "mae": 5.300274343726829,
+        "medae": 4.75326397448589,
+        "rmse": 6.4096435986402,
+        "within_1": 0.075,
+        "within_2": 0.1,
+        "within_3": 0.35
+      },
+      "pixel_subset": {
+        "eligible": 20,
+        "coverage": 0.65,
+        "n": 13,
+        "bias": 6.700178075196513,
+        "mae": 6.700178075196513,
+        "medae": 4.821479862303022,
+        "rmse": 7.905931568666803,
+        "within_1": 0.0,
+        "within_2": 0.0,
+        "within_3": 0.15384615384615385
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "eligible": 2,
+          "coverage": 0.5,
+          "n": 1,
+          "bias": 2.4775197473354638,
+          "mae": 2.4775197473354638,
+          "medae": 2.4775197473354638,
+          "rmse": 2.4775197473354638,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 1.0
+        },
+        "Rinehart Path": {
+          "eligible": 56,
+          "coverage": 0.5714285714285714,
+          "n": 32,
+          "bias": 4.672283111100462,
+          "mae": 4.672283111100462,
+          "medae": 4.506217849508175,
+          "rmse": 5.498523081651626,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.40625
+        },
+        "West Orange Path": {
+          "eligible": 12,
+          "coverage": 0.5833333333333334,
+          "n": 7,
+          "bias": 8.574342063788988,
+          "mae": 8.574342063788988,
+          "medae": 6.192458193196217,
+          "rmse": 9.781344808377044,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        }
+      },
+      "by_line": {
+        "1": {
+          "eligible": 36,
+          "coverage": 0.2222222222222222,
+          "n": 8,
+          "bias": 9.004657468777253,
+          "mae": 9.004657468777253,
+          "medae": 8.732622589017865,
+          "rmse": 9.63109117119476,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        },
+        "2": {
+          "eligible": 34,
+          "coverage": 0.9411764705882353,
+          "n": 32,
+          "bias": 4.374178562464223,
+          "mae": 4.374178562464223,
+          "medae": 4.063033871658945,
+          "rmse": 5.307064587888507,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.4375
+        }
+      }
+    },
+    "smooth5": {
+      "overall": {
+        "eligible": 70,
+        "coverage": 0.5714285714285714,
+        "n": 40,
+        "bias": 5.268142932060499,
+        "mae": 5.268142932060499,
+        "medae": 4.757440040047186,
+        "rmse": 6.371114844178217,
+        "within_1": 0.075,
+        "within_2": 0.1,
+        "within_3": 0.35
+      },
+      "pixel_subset": {
+        "eligible": 20,
+        "coverage": 0.65,
+        "n": 13,
+        "bias": 6.6893579876215465,
+        "mae": 6.6893579876215465,
+        "medae": 4.795717845252511,
+        "rmse": 7.896545283004648,
+        "within_1": 0.0,
+        "within_2": 0.0,
+        "within_3": 0.15384615384615385
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "eligible": 2,
+          "coverage": 0.5,
+          "n": 1,
+          "bias": 2.388005429529585,
+          "mae": 2.388005429529585,
+          "medae": 2.388005429529585,
+          "rmse": 2.388005429529585,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 1.0
+        },
+        "Rinehart Path": {
+          "eligible": 56,
+          "coverage": 0.5714285714285714,
+          "n": 32,
+          "bias": 4.634069179618443,
+          "mae": 4.634069179618443,
+          "medae": 4.5202150426794105,
+          "rmse": 5.4461769586618,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.40625
+        },
+        "West Orange Path": {
+          "eligible": 12,
+          "coverage": 0.5833333333333334,
+          "n": 7,
+          "bias": 8.578214015014314,
+          "mae": 8.578214015014314,
+          "medae": 6.19001674818719,
+          "rmse": 9.774563296748353,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        }
+      },
+      "by_line": {
+        "1": {
+          "eligible": 36,
+          "coverage": 0.2222222222222222,
+          "n": 8,
+          "bias": 8.983515515950643,
+          "mae": 8.983515515950643,
+          "medae": 8.73852918639841,
+          "rmse": 9.612424308361277,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        },
+        "2": {
+          "eligible": 34,
+          "coverage": 0.9411764705882353,
+          "n": 32,
+          "bias": 4.339299786087963,
+          "mae": 4.339299786087963,
+          "medae": 4.105950530906966,
+          "rmse": 5.257300179383077,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.4375
+        }
+      }
+    },
+    "smooth9": {
+      "overall": {
+        "eligible": 70,
+        "coverage": 0.5857142857142857,
+        "n": 41,
+        "bias": 5.1399428055377685,
+        "mae": 5.1399428055377685,
+        "medae": 4.728049581830419,
+        "rmse": 6.253204575755562,
+        "within_1": 0.07317073170731707,
+        "within_2": 0.12195121951219512,
+        "within_3": 0.34146341463414637
+      },
+      "pixel_subset": {
+        "eligible": 20,
+        "coverage": 0.7,
+        "n": 14,
+        "bias": 6.298045869246607,
+        "mae": 6.298045869246607,
+        "medae": 4.747020488535782,
+        "rmse": 7.606203256606874,
+        "within_1": 0.0,
+        "within_2": 0.07142857142857142,
+        "within_3": 0.21428571428571427
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "eligible": 2,
+          "coverage": 0.5,
+          "n": 1,
+          "bias": 2.4775197473354638,
+          "mae": 2.4775197473354638,
+          "medae": 2.4775197473354638,
+          "rmse": 2.4775197473354638,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 1.0
+        },
+        "Rinehart Path": {
+          "eligible": 56,
+          "coverage": 0.5714285714285714,
+          "n": 32,
+          "bias": 4.587211861173209,
+          "mae": 4.587211861173209,
+          "medae": 4.509418673345863,
+          "rmse": 5.379556541332452,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.375
+        },
+        "West Orange Path": {
+          "eligible": 12,
+          "coverage": 0.6666666666666666,
+          "n": 8,
+          "bias": 7.683669465271294,
+          "mae": 7.683669465271294,
+          "medae": 5.470531637018212,
+          "rmse": 9.15832304118265,
+          "within_1": 0.0,
+          "within_2": 0.125,
+          "within_3": 0.125
+        }
+      },
+      "by_line": {
+        "1": {
+          "eligible": 36,
+          "coverage": 0.25,
+          "n": 9,
+          "bias": 8.140553454639429,
+          "mae": 8.140553454639429,
+          "medae": 7.654846961020667,
+          "rmse": 9.04612557800534,
+          "within_1": 0.0,
+          "within_2": 0.1111111111111111,
+          "within_3": 0.1111111111111111
+        },
+        "2": {
+          "eligible": 34,
+          "coverage": 0.9411764705882353,
+          "n": 32,
+          "bias": 4.296021060477926,
+          "mae": 4.296021060477926,
+          "medae": 4.114328530148214,
+          "rmse": 5.204306433014394,
+          "within_1": 0.09375,
+          "within_2": 0.125,
+          "within_3": 0.40625
+        }
+      }
+    },
+    "classifier_a": {
+      "overall": {
+        "eligible": 70,
+        "coverage": 0.2714285714285714,
+        "n": 19,
+        "bias": 2.5048306676920844,
+        "mae": 2.9851976043616895,
+        "medae": 1.6285442039916234,
+        "rmse": 4.468088732518724,
+        "within_1": 0.2631578947368421,
+        "within_2": 0.5263157894736842,
+        "within_3": 0.6842105263157895
+      },
+      "pixel_subset": {
+        "eligible": 20,
+        "coverage": 0.95,
+        "n": 19,
+        "bias": 2.5048306676920844,
+        "mae": 2.9851976043616895,
+        "medae": 1.6285442039916234,
+        "rmse": 4.468088732518724,
+        "within_1": 0.2631578947368421,
+        "within_2": 0.5263157894736842,
+        "within_3": 0.6842105263157895
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "eligible": 2,
+          "coverage": 0.5,
+          "n": 1,
+          "bias": 3.2656498829164775,
+          "mae": 3.2656498829164775,
+          "medae": 3.2656498829164775,
+          "rmse": 3.2656498829164775,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        },
+        "Rinehart Path": {
+          "eligible": 56,
+          "coverage": 0.125,
+          "n": 7,
+          "bias": 0.3743772278715239,
+          "mae": 1.262926859261045,
+          "medae": 1.2527120368522446,
+          "rmse": 1.5769292756261937,
+          "within_1": 0.42857142857142855,
+          "within_2": 0.8571428571428571,
+          "within_3": 0.8571428571428571
+        },
+        "West Orange Path": {
+          "eligible": 12,
+          "coverage": 0.9166666666666666,
+          "n": 11,
+          "bias": 3.791408382557496,
+          "mae": 4.055692416829846,
+          "medae": 2.2755436142101644,
+          "rmse": 5.650753053366778,
+          "within_1": 0.18181818181818182,
+          "within_2": 0.36363636363636365,
+          "within_3": 0.6363636363636364
+        }
+      },
+      "by_line": {
+        "1": {
+          "eligible": 36,
+          "coverage": 0.2222222222222222,
+          "n": 8,
+          "bias": 3.7753130370552412,
+          "mae": 4.200297743810836,
+          "medae": 1.9520439091008939,
+          "rmse": 6.1895754705076085,
+          "within_1": 0.125,
+          "within_2": 0.5,
+          "within_3": 0.75
+        },
+        "2": {
+          "eligible": 34,
+          "coverage": 0.3235294117647059,
+          "n": 11,
+          "bias": 1.5808434899734245,
+          "mae": 2.1014884120350374,
+          "medae": 1.409984882840945,
+          "rmse": 2.5730379192110777,
+          "within_1": 0.36363636363636365,
+          "within_2": 0.5454545454545454,
+          "within_3": 0.6363636363636364
+        }
+      }
+    },
+    "pose_b": {
+      "overall": {
+        "eligible": 70,
+        "coverage": 0.0,
+        "n": 0
+      },
+      "pixel_subset": {
+        "eligible": 20,
+        "coverage": 0.0,
+        "n": 0
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "eligible": 2,
+          "coverage": 0.0,
+          "n": 0
+        },
+        "Rinehart Path": {
+          "eligible": 56,
+          "coverage": 0.0,
+          "n": 0
+        },
+        "West Orange Path": {
+          "eligible": 12,
+          "coverage": 0.0,
+          "n": 0
+        }
+      },
+      "by_line": {
+        "1": {
+          "eligible": 36,
+          "coverage": 0.0,
+          "n": 0
+        },
+        "2": {
+          "eligible": 34,
+          "coverage": 0.0,
+          "n": 0
+        }
+      }
+    }
+  },
+  "speed_methods": {
+    "box": {
+      "reference_pairs": 34,
+      "overall": {
+        "n": 8,
+        "bias": -1.7570068012611615,
+        "mae": 1.7570068012611615,
+        "medae": 1.9786278218238298,
+        "rmse": 1.9117242033111246,
+        "within_1": 0.125,
+        "within_2": 0.5
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 6,
+          "bias": -2.101917327522179,
+          "mae": 2.101917327522179,
+          "medae": 2.1189007038385803,
+          "rmse": 2.1589257461484803,
+          "within_1": 0.0,
+          "within_2": 0.3333333333333333
+        },
+        "West Orange Path": {
+          "n": 2,
+          "bias": -0.7222752224781095,
+          "mae": 0.7222752224781095,
+          "medae": 0.7222752224781095,
+          "rmse": 0.7974187017833826,
+          "within_1": 0.5,
+          "within_2": 1.0
+        }
+      }
+    },
+    "smooth3": {
+      "reference_pairs": 34,
+      "overall": {
+        "n": 8,
+        "bias": -1.7570068012611615,
+        "mae": 1.7570068012611615,
+        "medae": 1.9786278218238298,
+        "rmse": 1.9117242033111246,
+        "within_1": 0.125,
+        "within_2": 0.5
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 6,
+          "bias": -2.101917327522179,
+          "mae": 2.101917327522179,
+          "medae": 2.1189007038385803,
+          "rmse": 2.1589257461484803,
+          "within_1": 0.0,
+          "within_2": 0.3333333333333333
+        },
+        "West Orange Path": {
+          "n": 2,
+          "bias": -0.7222752224781095,
+          "mae": 0.7222752224781095,
+          "medae": 0.7222752224781095,
+          "rmse": 0.7974187017833826,
+          "within_1": 0.5,
+          "within_2": 1.0
+        }
+      }
+    },
+    "smooth5": {
+      "reference_pairs": 34,
+      "overall": {
+        "n": 8,
+        "bias": -1.7443338721819153,
+        "mae": 1.7443338721819153,
+        "medae": 1.990862218134863,
+        "rmse": 1.896302322980218,
+        "within_1": 0.125,
+        "within_2": 0.5
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 6,
+          "bias": -2.089801621890929,
+          "mae": 2.089801621890929,
+          "medae": 2.124620610379675,
+          "rmse": 2.142898679520616,
+          "within_1": 0.0,
+          "within_2": 0.3333333333333333
+        },
+        "West Orange Path": {
+          "n": 2,
+          "bias": -0.7079306230548732,
+          "mae": 0.7079306230548732,
+          "medae": 0.7079306230548732,
+          "rmse": 0.7796189764795911,
+          "within_1": 0.5,
+          "within_2": 1.0
+        }
+      }
+    },
+    "smooth9": {
+      "reference_pairs": 34,
+      "overall": {
+        "n": 9,
+        "bias": -1.6268230397784136,
+        "mae": 1.6268230397784136,
+        "medae": 1.890531292164214,
+        "rmse": 1.8090710158815901,
+        "within_1": 0.2222222222222222,
+        "within_2": 0.5555555555555556
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 6,
+          "bias": -2.099489123995841,
+          "mae": 2.099489123995841,
+          "medae": 2.1466493382387624,
+          "rmse": 2.1540062654751826,
+          "within_1": 0.0,
+          "within_2": 0.3333333333333333
+        },
+        "West Orange Path": {
+          "n": 3,
+          "bias": -0.6814908713435587,
+          "mae": 0.6814908713435587,
+          "medae": 0.6168216222942444,
+          "rmse": 0.7339808158908917,
+          "within_1": 0.6666666666666666,
+          "within_2": 1.0
+        }
+      }
+    },
+    "classifier_a": {
+      "reference_pairs": 34,
+      "overall": {
+        "n": 6,
+        "bias": 0.23919697961471695,
+        "mae": 0.3808822120339121,
+        "medae": 0.3632238235758418,
+        "rmse": 0.4388332469993222,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 2,
+          "bias": -0.05171680309062232,
+          "mae": 0.3632238235758418,
+          "medae": 0.3632238235758418,
+          "rmse": 0.3668871403237901,
+          "within_1": 1.0,
+          "within_2": 1.0
+        },
+        "West Orange Path": {
+          "n": 4,
+          "bias": 0.38465387096738657,
+          "mae": 0.3897114062629472,
+          "medae": 0.4136783486434603,
+          "rmse": 0.4707003729980123,
+          "within_1": 1.0,
+          "within_2": 1.0
+        }
+      }
+    },
+    "pose_b": {
+      "reference_pairs": 34,
+      "overall": {
+        "n": 0
+      },
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 0
+        },
+        "West Orange Path": {
+          "n": 0
+        }
+      }
+    }
+  },
+  "policy": {
+    "model": "classifier_a",
+    "triage": {
+      "accepted_correct": 0,
+      "accepted_wrong": 0,
+      "rejected_correct": 10,
+      "rejected_wrong": 9,
+      "unpredicted": 51,
+      "coverage": 0.0,
+      "accepted_within_2": null
+    },
+    "targets": {
+      "0.9": {
+        "accepted_correct": 0,
+        "accepted_wrong": 0,
+        "rejected_correct": 10,
+        "rejected_wrong": 9,
+        "unpredicted": 51,
+        "coverage": 0.0,
+        "accepted_within_2": null
+      },
+      "0.95": {
+        "accepted_correct": 0,
+        "accepted_wrong": 0,
+        "rejected_correct": 10,
+        "rejected_wrong": 9,
+        "unpredicted": 51,
+        "coverage": 0.0,
+        "accepted_within_2": null
+      },
+      "0.99": {
+        "accepted_correct": 0,
+        "accepted_wrong": 0,
+        "rejected_correct": 10,
+        "rejected_wrong": 9,
+        "unpredicted": 51,
+        "coverage": 0.0,
+        "accepted_within_2": null
+      }
+    }
+  },
+  "risk_coverage": [
+    {
+      "threshold": 0.04684655174513108,
+      "accepted_correct": 10,
+      "accepted_wrong": 9,
+      "rejected_correct": 0,
+      "rejected_wrong": 0,
+      "unpredicted": 51,
+      "coverage": 0.2714285714285714,
+      "accepted_within_2": 0.5263157894736842,
+      "accepted_frame_error": {
+        "n": 19,
+        "bias": 2.5048306676920844,
+        "mae": 2.9851976043616895,
+        "medae": 1.6285442039916234,
+        "rmse": 4.468088732518724,
+        "within_1": 0.2631578947368421,
+        "within_2": 0.5263157894736842,
+        "within_3": 0.6842105263157895
+      },
+      "fully_accepted_speed_error": {
+        "n": 6,
+        "bias": 0.23919697961471695,
+        "mae": 0.3808822120339121,
+        "medae": 0.3632238235758418,
+        "rmse": 0.4388332469993222,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "hybrid_speed_error": {
+        "n": 11,
+        "bias": 0.33060977405953546,
+        "mae": 0.6487632322133856,
+        "medae": 0.4047164061149662,
+        "rmse": 1.0894390863893901,
+        "within_1": 0.9090909090909091,
+        "within_2": 0.9090909090909091
+      }
+    },
+    {
+      "threshold": 0.44538121532289654,
+      "accepted_correct": 8,
+      "accepted_wrong": 8,
+      "rejected_correct": 2,
+      "rejected_wrong": 1,
+      "unpredicted": 51,
+      "coverage": 0.22857142857142856,
+      "accepted_within_2": 0.5,
+      "accepted_frame_error": {
+        "n": 16,
+        "bias": 2.3640948104042536,
+        "mae": 2.570265006871864,
+        "medae": 1.9077450123825201,
+        "rmse": 3.6594888385284516,
+        "within_1": 0.3125,
+        "within_2": 0.5,
+        "within_3": 0.6875
+      },
+      "fully_accepted_speed_error": {
+        "n": 4,
+        "bias": 0.33201557354249944,
+        "mae": 0.3370731088380601,
+        "medae": 0.30840175379368606,
+        "rmse": 0.42152257511172714,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "hybrid_speed_error": {
+        "n": 10,
+        "bias": 0.37666210097811714,
+        "mae": 0.5962361638851423,
+        "medae": 0.30840175379368606,
+        "rmse": 1.1098336207543658,
+        "within_1": 0.9,
+        "within_2": 0.9
+      }
+    },
+    {
+      "threshold": 0.7821623125815563,
+      "accepted_correct": 8,
+      "accepted_wrong": 6,
+      "rejected_correct": 2,
+      "rejected_wrong": 3,
+      "unpredicted": 51,
+      "coverage": 0.2,
+      "accepted_within_2": 0.5714285714285714,
+      "accepted_frame_error": {
+        "n": 14,
+        "bias": 1.5847654086650695,
+        "mae": 1.8203884903423386,
+        "medae": 1.440628120421934,
+        "rmse": 2.2196791216499148,
+        "within_1": 0.35714285714285715,
+        "within_2": 0.5714285714285714,
+        "within_3": 0.7857142857142857
+      },
+      "fully_accepted_speed_error": {
+        "n": 4,
+        "bias": 0.33201557354249944,
+        "mae": 0.3370731088380601,
+        "medae": 0.30840175379368606,
+        "rmse": 0.42152257511172714,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "hybrid_speed_error": {
+        "n": 9,
+        "bias": 0.445892731237997,
+        "mae": 0.6351053408322913,
+        "medae": 0.3115070204852195,
+        "rmse": 1.1669802916271965,
+        "within_1": 0.8888888888888888,
+        "within_2": 0.8888888888888888
+      }
+    },
+    {
+      "threshold": 0.8250784764932346,
+      "accepted_correct": 6,
+      "accepted_wrong": 4,
+      "rejected_correct": 4,
+      "rejected_wrong": 5,
+      "unpredicted": 51,
+      "coverage": 0.14285714285714285,
+      "accepted_within_2": 0.6,
+      "accepted_frame_error": {
+        "n": 10,
+        "bias": 1.3078685813529318,
+        "mae": 1.6377408957011084,
+        "medae": 1.2283670429414997,
+        "rmse": 1.982031375947972,
+        "within_1": 0.4,
+        "within_2": 0.6,
+        "within_3": 0.8
+      },
+      "fully_accepted_speed_error": {
+        "n": 1,
+        "bias": 0.7213738571737469,
+        "mae": 0.7213738571737469,
+        "medae": 0.7213738571737469,
+        "rmse": 0.7213738571737469,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "hybrid_speed_error": {
+        "n": 8,
+        "bias": 0.46793570137511464,
+        "mae": 0.6782711195209155,
+        "medae": 0.284849092722677,
+        "rmse": 1.2318181096043084,
+        "within_1": 0.875,
+        "within_2": 0.875
+      }
+    },
+    {
+      "threshold": 0.9728458184373036,
+      "accepted_correct": 5,
+      "accepted_wrong": 4,
+      "rejected_correct": 5,
+      "rejected_wrong": 5,
+      "unpredicted": 51,
+      "coverage": 0.12857142857142856,
+      "accepted_within_2": 0.5555555555555556,
+      "accepted_frame_error": {
+        "n": 9,
+        "bias": 1.474942799641364,
+        "mae": 1.7979566193075698,
+        "medae": 1.2527120368522446,
+        "rmse": 2.0882248270279655,
+        "within_1": 0.3333333333333333,
+        "within_2": 0.5555555555555556,
+        "within_3": 0.7777777777777778
+      },
+      "fully_accepted_speed_error": {
+        "n": 1,
+        "bias": 0.7213738571737469,
+        "mae": 0.7213738571737469,
+        "medae": 0.7213738571737469,
+        "rmse": 0.7213738571737469,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "hybrid_speed_error": {
+        "n": 7,
+        "bias": 0.5234531006194528,
+        "mae": 0.7638364356432251,
+        "medae": 0.31187262525490667,
+        "rmse": 1.3165276919339552,
+        "within_1": 0.8571428571428571,
+        "within_2": 0.8571428571428571
+      }
+    },
+    {
+      "threshold": 0.9824865653243564,
+      "accepted_correct": 5,
+      "accepted_wrong": 4,
+      "rejected_correct": 5,
+      "rejected_wrong": 5,
+      "unpredicted": 51,
+      "coverage": 0.12857142857142856,
+      "accepted_within_2": 0.5555555555555556,
+      "accepted_frame_error": {
+        "n": 9,
+        "bias": 1.474942799641364,
+        "mae": 1.7979566193075698,
+        "medae": 1.2527120368522446,
+        "rmse": 2.0882248270279655,
+        "within_1": 0.3333333333333333,
+        "within_2": 0.5555555555555556,
+        "within_3": 0.7777777777777778
+      },
+      "fully_accepted_speed_error": {
+        "n": 1,
+        "bias": 0.7213738571737469,
+        "mae": 0.7213738571737469,
+        "medae": 0.7213738571737469,
+        "rmse": 0.7213738571737469,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "hybrid_speed_error": {
+        "n": 7,
+        "bias": 0.5234531006194528,
+        "mae": 0.7638364356432251,
+        "medae": 0.31187262525490667,
+        "rmse": 1.3165276919339552,
+        "within_1": 0.8571428571428571,
+        "within_2": 0.8571428571428571
+      }
+    },
+    {
+      "threshold": 0.9883281802030568,
+      "accepted_correct": 3,
+      "accepted_wrong": 2,
+      "rejected_correct": 7,
+      "rejected_wrong": 7,
+      "unpredicted": 51,
+      "coverage": 0.07142857142857142,
+      "accepted_within_2": 0.6,
+      "accepted_frame_error": {
+        "n": 5,
+        "bias": 1.055863852983657,
+        "mae": 1.6372887283828277,
+        "medae": 1.2527120368522446,
+        "rmse": 1.914022215315545,
+        "within_1": 0.4,
+        "within_2": 0.6,
+        "within_3": 0.8
+      },
+      "fully_accepted_speed_error": {
+        "n": 0
+      },
+      "hybrid_speed_error": {
+        "n": 5,
+        "bias": -0.035280253296733476,
+        "mae": 0.25135535925121566,
+        "medae": 0.25782556019044733,
+        "rmse": 0.2718575499801459,
+        "within_1": 1.0,
+        "within_2": 1.0
+      }
+    },
+    {
+      "threshold": 0.9923069526128647,
+      "accepted_correct": 0,
+      "accepted_wrong": 2,
+      "rejected_correct": 10,
+      "rejected_wrong": 7,
+      "unpredicted": 51,
+      "coverage": 0.02857142857142857,
+      "accepted_within_2": 0.0,
+      "accepted_frame_error": {
+        "n": 2,
+        "bias": 2.7400847082819837,
+        "mae": 2.7400847082819837,
+        "medae": 2.7400847082819837,
+        "rmse": 2.7953580875149036,
+        "within_1": 0.0,
+        "within_2": 0.0,
+        "within_3": 0.5
+      },
+      "fully_accepted_speed_error": {
+        "n": 0
+      },
+      "hybrid_speed_error": {
+        "n": 2,
+        "bias": -0.07344542296225942,
+        "mae": 0.33127098315270675,
+        "medae": 0.33127098315270675,
+        "rmse": 0.3393150371455207,
+        "within_1": 1.0,
+        "within_2": 1.0
+      }
+    },
+    {
+      "threshold": 0.9937992830547091,
+      "accepted_correct": 0,
+      "accepted_wrong": 2,
+      "rejected_correct": 10,
+      "rejected_wrong": 7,
+      "unpredicted": 51,
+      "coverage": 0.02857142857142857,
+      "accepted_within_2": 0.0,
+      "accepted_frame_error": {
+        "n": 2,
+        "bias": 2.7400847082819837,
+        "mae": 2.7400847082819837,
+        "medae": 2.7400847082819837,
+        "rmse": 2.7953580875149036,
+        "within_1": 0.0,
+        "within_2": 0.0,
+        "within_3": 0.5
+      },
+      "fully_accepted_speed_error": {
+        "n": 0
+      },
+      "hybrid_speed_error": {
+        "n": 2,
+        "bias": -0.07344542296225942,
+        "mae": 0.33127098315270675,
+        "medae": 0.33127098315270675,
+        "rmse": 0.3393150371455207,
+        "within_1": 1.0,
+        "within_2": 1.0
+      }
+    },
+    {
+      "threshold": 0.9960220564645635,
+      "accepted_correct": 0,
+      "accepted_wrong": 0,
+      "rejected_correct": 10,
+      "rejected_wrong": 9,
+      "unpredicted": 51,
+      "coverage": 0.0,
+      "accepted_within_2": null,
+      "accepted_frame_error": {
+        "n": 0
+      },
+      "fully_accepted_speed_error": {
+        "n": 0
+      },
+      "hybrid_speed_error": {
+        "n": 0
+      }
+    },
+    {
+      "threshold": 0.9980079669025582,
+      "accepted_correct": 0,
+      "accepted_wrong": 0,
+      "rejected_correct": 10,
+      "rejected_wrong": 9,
+      "unpredicted": 51,
+      "coverage": 0.0,
+      "accepted_within_2": null,
+      "accepted_frame_error": {
+        "n": 0
+      },
+      "fully_accepted_speed_error": {
+        "n": 0
+      },
+      "hybrid_speed_error": {
+        "n": 0
+      }
+    }
+  ],
+  "speed": {
+    "automatic": {
+      "overall": {
+        "n": 6,
+        "bias": 0.23919697961471695,
+        "mae": 0.3808822120339121,
+        "medae": 0.3632238235758418,
+        "rmse": 0.4388332469993222,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "video_bootstrap_bias_95_ci": [
+        -0.07126337555059885,
+        0.5154263041378365
+      ],
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 0
+        },
+        "Rinehart Path": {
+          "n": 2,
+          "bias": -0.05171680309062232,
+          "mae": 0.3632238235758418,
+          "medae": 0.3632238235758418,
+          "rmse": 0.3668871403237901,
+          "within_1": 1.0,
+          "within_2": 1.0
+        },
+        "West Orange Path": {
+          "n": 4,
+          "bias": 0.38465387096738657,
+          "mae": 0.3897114062629472,
+          "medae": 0.4136783486434603,
+          "rmse": 0.4707003729980123,
+          "within_1": 1.0,
+          "within_2": 1.0
+        }
+      }
+    },
+    "hybrid": {
+      "overall": {
+        "n": 34,
+        "bias": 0.0,
+        "mae": 0.0,
+        "medae": 0.0,
+        "rmse": 0.0,
+        "within_1": 1.0,
+        "within_2": 1.0
+      },
+      "video_bootstrap_bias_95_ci": [
+        0.0,
+        0.0
+      ],
+      "by_site": {
+        "Pleasant Hill Path": {
+          "n": 1,
+          "bias": 0.0,
+          "mae": 0.0,
+          "medae": 0.0,
+          "rmse": 0.0,
+          "within_1": 1.0,
+          "within_2": 1.0
+        },
+        "Rinehart Path": {
+          "n": 28,
+          "bias": 0.0,
+          "mae": 0.0,
+          "medae": 0.0,
+          "rmse": 0.0,
+          "within_1": 1.0,
+          "within_2": 1.0
+        },
+        "West Orange Path": {
+          "n": 5,
+          "bias": 0.0,
+          "mae": 0.0,
+          "medae": 0.0,
+          "rmse": 0.0,
+          "within_1": 1.0,
+          "within_2": 1.0
+        }
+      }
+    }
+  },
+  "group_excel": {
+    "sites": {
+      "Pleasant Hill Path": {
+        "excel": {
+          "n": 41,
+          "mean": 9.872715162235425,
+          "median": 8.971291866028709
+        },
+        "human": {
+          "n": 1,
+          "mean": 21.285532649169514,
+          "median": 21.285532649169514
+        },
+        "automatic": {
+          "n": 0,
+          "mean": null,
+          "median": null
+        },
+        "hybrid": {
+          "n": 1,
+          "mean": 21.285532649169514,
+          "median": 21.285532649169514
+        }
+      },
+      "Rinehart Path": {
+        "excel": {
+          "n": 25,
+          "mean": 12.938817937392653,
+          "median": 13.546056592414207
+        },
+        "human": {
+          "n": 28,
+          "mean": 14.44031686262947,
+          "median": 14.442072118608657
+        },
+        "automatic": {
+          "n": 2,
+          "mean": 13.380498272185498,
+          "median": 13.380498272185498
+        },
+        "hybrid": {
+          "n": 28,
+          "mean": 14.44031686262947,
+          "median": 14.442072118608657
+        }
+      },
+      "West Orange Path": {
+        "excel": {
+          "n": 25,
+          "mean": 10.779168590634143,
+          "median": 9.552042160737814
+        },
+        "human": {
+          "n": 5,
+          "mean": 8.610244899762687,
+          "median": 8.230405957678684
+        },
+        "automatic": {
+          "n": 4,
+          "mean": 8.501971894480251,
+          "median": 8.061442590638956
+        },
+        "hybrid": {
+          "n": 5,
+          "mean": 8.610244899762687,
+          "median": 8.230405957678684
+        }
+      }
+    },
+    "scope": "Site-only descriptive comparison. Workbook rows lack video identifiers and recording windows; matched-window CI and equivalence are unavailable."
+  }
+}

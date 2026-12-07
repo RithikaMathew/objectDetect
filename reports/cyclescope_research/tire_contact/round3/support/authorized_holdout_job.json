@@ -1,0 +1,8 @@
+{
+  "job": "54334945",
+  "remote": "/home/rmathew1/cyclescope-final.cSYnh7bY",
+  "design_sha256": "90109626a0bdbc4ae34fbb342b2f133ce55d1b0c4200803b5ad7ad7abda1cb60",
+  "authorized_candidate": "direction_shift_with_low_confidence_supplement",
+  "failed_pre_inference_job": "54334850",
+  "compatibility_launcher_sha256": "78816732f04e12d8ebffabb8b049364188b4d73f959bb1be97200fdedc1c80cd"
+}

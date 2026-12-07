@@ -1,0 +1,722 @@
+[
+  {
+    "video": "0366a8a1e5",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/0366a8a1e5/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 82,
+    "decoded_audits": 0,
+    "actual_frames": 26960,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "06417bbef1",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/06417bbef1/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 98,
+    "decoded_audits": 3,
+    "actual_frames": 26961,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "088a64a5b9",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/088a64a5b9/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 95,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "0b2859e1f4",
+    "site": "West Orange Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/0b2859e1f4/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 82,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "0e2a80d83d",
+    "site": "West Orange Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/0e2a80d83d/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 33,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "106f56e8a1",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/106f56e8a1/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 140,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "16f2efafd3",
+    "site": "Pleasant Hill Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/16f2efafd3/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 45,
+    "decoded_audits": 3,
+    "actual_frames": 107880,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "16f958a74b",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/16f958a74b/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 75,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "1a33dc44d5",
+    "site": "West Orange Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/1a33dc44d5/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 87,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "1adeea04e4",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/1adeea04e4/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 98,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "212773d5f0",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/212773d5f0/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "2769948800",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/2769948800/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 196,
+    "decoded_audits": 2,
+    "actual_frames": 26944,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "2c2200c4c0",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/2c2200c4c0/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 196,
+    "decoded_audits": 4,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "2cffedb30c",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/2cffedb30c/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 80,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "2fae2e6042",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/2fae2e6042/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 131,
+    "decoded_audits": 0,
+    "actual_frames": 26939,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "2fc551d7ac",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/2fc551d7ac/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 88,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "36779e7785",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/36779e7785/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 96,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "3e07e8f6e3",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/3e07e8f6e3/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 93,
+    "decoded_audits": 0,
+    "actual_frames": 13885,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "44a9cdab1b",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/44a9cdab1b/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 90,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "4b07d88cec",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/4b07d88cec/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 78,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "54b848d73d",
+    "site": "Pleasant Hill Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/54b848d73d/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 98,
+    "decoded_audits": 0,
+    "actual_frames": 107873,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "5688d75391",
+    "site": "Pleasant Hill Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/5688d75391/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 37,
+    "decoded_audits": 0,
+    "actual_frames": 107873,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "581af49912",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/581af49912/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 95,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "5f6b60084e",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/5f6b60084e/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 80,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "68da73c295",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/68da73c295/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 76,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "6e0937e749",
+    "site": "West Orange Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/6e0937e749/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 33,
+    "decoded_audits": 0,
+    "actual_frames": 26961,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "70c1e4163c",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/70c1e4163c/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 232,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "83fd17b4cc",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/83fd17b4cc/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 22,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "85aedb7b01",
+    "site": "Pleasant Hill Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/85aedb7b01/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 95,
+    "decoded_audits": 1,
+    "actual_frames": 107842,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "8be1ad2411",
+    "site": "West Orange Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/8be1ad2411/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 147,
+    "decoded_audits": 3,
+    "actual_frames": 26935,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "96067652c4",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/96067652c4/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 85,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "96f50873ef",
+    "site": "West Orange Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/96f50873ef/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 98,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "9fbf299e62",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/9fbf299e62/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 33,
+    "decoded_audits": 1,
+    "actual_frames": 26946,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "a1f55e1b49",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/a1f55e1b49/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 41,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "abc38b9a60",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/abc38b9a60/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 161,
+    "decoded_audits": 0,
+    "actual_frames": 26930,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "b3b30b356e",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/b3b30b356e/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "b52088ad55",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/b52088ad55/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 77,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "ba60337466",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/ba60337466/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 158,
+    "decoded_audits": 5,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "bfbd4f0f1e",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/bfbd4f0f1e/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 76,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "d35d82d1d2",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/d35d82d1d2/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 98,
+    "decoded_audits": 2,
+    "actual_frames": 26960,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "d9e18c5806",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/d9e18c5806/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26958,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "ddeee83755",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/ddeee83755/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 77,
+    "decoded_audits": 0,
+    "actual_frames": 26931,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "e4a6197bd6",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/e4a6197bd6/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 80,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "eccdb06372",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/eccdb06372/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 129,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "eda207209a",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/eda207209a/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 42,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "f17cdd0ecc",
+    "site": "West Orange Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/f17cdd0ecc/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 21,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "f3c566b1c6",
+    "site": "Pleasant Hill Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/f3c566b1c6/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 1,
+    "actual_frames": 107848,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "fb2a07a08f",
+    "site": "Pleasant Hill Path",
+    "split": "development",
+    "path": "/Users/rithika/Desktop/objectDetect/cyclescope/data/jobs/fb2a07a08f/video.mp4",
+    "source": "local",
+    "readable": true,
+    "crops": 371,
+    "decoded_audits": 3,
+    "actual_frames": 107882,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  }
+]

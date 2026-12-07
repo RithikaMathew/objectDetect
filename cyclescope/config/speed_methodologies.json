@@ -1,0 +1,13 @@
+{
+  "current": {"name":"Current Speed","color":"#475569","description":"Speed currently used in review. Its source can be manual, automatic, mixed, or a reviewed override."},
+  "excel": {"name":"Excel Validation Speed","color":"#64748b","description":"Workbook speed observations summarized at facility level."},
+  "manual": {"name":"Manual Speed","color":"#b24153","description":"Two saved front-tire crossing marks. Independence is annotation provenance."},
+  "original_box":{"name":"Original Bounding Box","color":"#3977aa","description":"Bottom-center crossings using original observed detector boxes."},
+  "track_based":{"name":"Track-Based Speed","color":"#007d70","description":"Bottom-center crossings with bounded interpolation across observed boxes and saved correction boxes."},
+  "direction_shift":{"name":"Direction Shift","color":"#6e59a0","description":"Frozen 40%-of-box-width direction shift with box support checks and optional low-confidence RT-DETR v3 redetection."},
+  "ridge":{"name":"Ridge Regression Correction","color":"#a85b36","description":"A 42-feature ridge correction of a compatible Direction Shift crossing, capped at 12 frames."},
+  "logistic":{"name":"Before/After Classifier (Logistic Regression)","color":"#356248","description":"Classifies rider crops relative to the timing line using grayscale, gradients and line geometry."},
+  "resnet18":{"name":"Before/After Classifier (ResNet18)","color":"#b14278","description":"ResNet18 classifies 128 px RGB rider crops with a fourth line-distance channel."},
+  "line_strip":{"name":"Line-Strip Classifier (Logistic Regression)","color":"#916922","description":"Logistic regression classifies a 64 px affine-aligned strip around the timing line."},
+  "pose":{"name":"YOLO11n-Pose","color":"#495f9a","description":"Fine-tuned YOLO11n-Pose estimates the front-tire contact point and times its intersection with the line."}
+}

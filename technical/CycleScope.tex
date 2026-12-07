@@ -7,12 +7,15 @@
 \setlength{\parskip}{5pt}
 \setlength{\emergencystretch}{3em}
 \newcommand{\src}[1]{\texttt{#1}}
-\title{CycleScope Technical Manual\\\large Detection, review, measurement, and deployment}
+\title{CycleScope\\\large Technical Manual and Research Methods}
 \author{CycleScope research project}
-\date{2 December 2026}
+\date{4 December 2026}
 \begin{document}
 \maketitle
 \tableofcontents
+
+\clearpage
+\part{Implementation and operations}\label{part:implementation}
 
 \section{Pipeline and project architecture}
 CycleScope applies a fine-tuned frame detector, tracks objects across frames, classifies person tracks from time-series crops, and applies counting rules. The original model evidence and human edits are stored separately. The location results report cyclist-only counts, speeds, and model agreement.
@@ -270,5 +273,168 @@ Scoring and interactions & \path{quality.py}, \path{independent.py}, \path{pixel
 \end{tabularx}
 
 Previous Markdown files and dated LaTeX report sources can be read in Git revision \path{e77aab76bbc1329202a455bbadba35d4df65d3f5}. To reproduce a dated research artifact, use its source revision and associated data and manifest. This manual describes current implementation and does not rerun historical inference or independently validate physical outcomes.
+
+\clearpage
+\part{Research methods and preliminary results}
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+CycleScope preserves the outputs of a video detection pipeline alongside the reviewer edits used to count cyclists, locate timing-line crossings, and describe facility use. We audit 153 completed video reviews from three locations and retain a separate inventory of the available detector label export. The original pipeline agrees with the saved review on 254 cyclist identities, with 236 unmatched original cyclist proposals and 31 reviewed cyclist identities without an original cyclist match. These counts give 51.8\% precision, 89.1\% recall, and 65.5\% F1 against the assisted review. Three tracks support a retrospective comparison between reconstructed automatic crossing times and two saved human marks; one pair reverses the order of the crossings and needs adjudication. The existing evidence supports a description of human corrections. We propose a blinded, camera-held-out experiment to measure reviewer effort, generalization, and the error of automated tire-contact timing.
+
+
+\section{Introduction and research problem}
+Fixed-view road cameras can help study cyclist counts, speeds, and facility use. Distant riders occupy few pixels, nighttime illumination changes detector behavior, partially occluded tracks may require merging, and a correct count can conceal offsetting false positives and misses. A research workflow needs to preserve enough evidence to distinguish these failures and to measure the time spent correcting them.
+
+The study asks whether targeted human review can reduce error per minute of reviewer effort, how that tradeoff varies by camera and illumination, and whether front-tire localization improves upon box-based timing. Three units must remain distinct: frame detections for AP, track identities for cyclist agreement, and rider crossings for speed and facility analyses.
+
+\section{Related work and research gap}
+RT-DETR provides transformer object detection \cite{rtdetr}; ByteTrack associates video detections across frames \cite{bytetrack}. SAHI motivates using overlapping tiles for small targets \cite{sahi}. The Microsoft X-CLIP implementation adapts pretrained vision-language representations to video recognition \cite{xclip}. CycleScope uses these components directly or adapts their ideas to its pipeline. The study contribution to test is an auditable link between model proposals, human corrections, and error versus review effort. We make no priority claim based on this focused review of the literature.
+
+FHWA's SSAM describes TTC and PET in a surrogate-safety context \cite{ssam}. CycleScope can screen candidate interactions using image trajectories or calibrated coordinates. The uncalibrated pixel estimates are useful for review triage; they do not establish physical collision risk, a surveyed distance, or a validated near miss.
+
+\section{Dataset and annotation protocol}
+\subsection{Available detector label export}
+The local \path{vision2.v1-six-class-corrected-v1.yolov8_extracted} export contains 540 YOLO-format label files in \texttt{train/labels}; no local validation or test label files are present in this export. The labels contain 1,650 boxes across six classes, including 64 cyclist boxes. Matching the pre-augmentation filename tokens yields 270 source-frame tokens and 30 recording tokens. The source export describes EXIF auto-orientation, two versions of each source image, random horizontal flip, and brightness/exposure adjustments. The filename audit counts variants and box instances, not distinct riders.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Site token & Label files & All boxes & Cyclist boxes & Small cyclist boxes \\
+\midrule
+AndersonSt & 54 & 64 & 0 & 0 \\
+BL-Colonial & 140 & 396 & 58 & 5 \\
+BikeLaneStudy-NBLUniversity & 62 & 180 & 0 & 0 \\
+ChurchAve & 62 & 60 & 4 & 0 \\
+CorrineDr\_val & 146 & 736 & 2 & 0 \\
+CurryFord-North & 76 & 214 & 0 & 0 \\
+\midrule
+Total & 540 & 1,650 & 64 & 5 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here, small means a normalized annotated box area below 1\% of the frame. It is a descriptive proxy, not a measured distance or a COCO small-object category. The export has no reliable occlusion, rider-distance, or lighting annotations. A \texttt{\_val} substring in a filename does not make the file a validation example. The JSON audit lists the label filenames, source-frame tokens, inferred recording tokens, and sampling tags. The deployed checkpoint refers to a separate HiPerGator YAML. The archived export does not establish exactly which videos entered that run's train, validation, and test splits. HiPerGator authentication was unavailable for this audit.
+
+\subsection{Reference construction}
+The existing CycleScope review permits adding missing tracks, removing false tracks, changing classes, merging duplicate IDs, and saving one first-contact frame per timing line. A completed cyclist review is an assisted reference. Workbooks and GIS totals have separate capture scopes. Spreadsheet speeds are group-level reference values.
+
+For the research test, freeze all original video hashes, camera IDs, source intervals and capture-clock confidence, and assign every source video plus its augmented descendants to one split. Hold entire cameras out of development for the generalization arm. Record actual day/night from a verified local clock or a blinded assessment of illumination, and retain an unknown category. Label cyclists, pedestrians, motorcycles, and other confusing classes with visibility status, pixel size, and explicit ambiguous-frame exclusions. Distinguish a rider actively riding from a person walking beside a bicycle. Use an identity across all eligible frames of each passage; mark an ID split or an overlap with another road user. A second reviewer annotates a stratified subset independently with model predictions hidden, followed by documented adjudication. Record explicit empty frames for frame-wise evaluation. Existing independent sample designs prescribe seeded sampling across three temporal strata and complete class annotations per sampled frame. Isolated frame labels cannot validate identity continuity.
+
+\section{Existing CycleScope methodology}
+The deployed RT-DETR-L checkpoint was fine-tuned; X-CLIP is used pretrained with two riding and two walking/standing prompts. Full-frame and tiled detector proposals pass a 0.25 detector threshold and a separate 0.25 ByteTrack activation setting. The track label starts from the height-weighted X-CLIP score, with a detector voting veto, lateral-motion rules, and duration/static eligibility. Part~\ref{part:implementation} gives the exact settings and equations. This study reuses the application kernels to audit saved states, without changing them.
+
+Image trajectory points locate crossings of two lines. For distance \(D\) in feet, frame rate \(F\), and crossings \(f_1,f_2\), the gate speed is \(D F\,3600/(5280|f_2-f_1|)\). The distances are 25, 30, and 29 feet for Pleasant Hill, Rinehart, and West Orange respectively. The calculation can interpolate a crossing, reject ambiguous or over-wide timing brackets, and retain reviewed overrides. In the audit, gate estimates exclude separate user-entered speed overrides to keep the comparison focused on the crossing algorithm.
+
+\section{Proposed adaptive Human--AI framework}
+Start from a fixed set of detector outputs and immutable trajectories. Rank candidate reviews by detector/X-CLIP disagreement, short or distant tracks, low continuity, competing assignments, missing or ambiguous gate crossings, and proximity to facility boundaries. Add a probability-sampled set of complete intervals, including intervals with no predicted cyclists, so wholly missed riders can be discovered. Reserve held-out labels for evaluating the ranking. Freeze scoring thresholds before test evaluation.
+
+Compare no review, uniform review of complete video intervals, uncertainty-ranked review at equal reviewer time, and exhaustive review with independent reference. Use an explicit accept, correct, reject, or abstain action for each proposal; untouched means unobserved decision. Log active time, clip opened/closed timestamps, pause and idle periods, replay and annotation events, and reviewer pseudonym. Select active-time and idle thresholds before data collection. An arm that learns fusion weights from past corrections must use only development data and retain a frozen baseline. This framework is a study proposal, not an implemented self-updating model.
+
+\section{Automated tire-contact estimation}
+The current automatic proxy is the bottom centre of an object box. The proposed method crops the bicycle and estimates front and rear wheel centres or tire-ground contact keypoints on selected frames. Assign the front wheel using consistent track direction and visible wheel geometry. Smooth candidate contact coordinates in image space, estimate the signed distance to each line, and locate zero crossings between supported observations. Reject wheel swaps, repeated crossings without direction support, extended gaps, or a point with low visibility. Require a retained geometric uncertainty estimate and allow a blinded manual correction at either line.
+
+Validate on the same matched passage for both methods. A high-confidence human marker is the earliest frame at which the front tire's ground contact touches the line. Mark the last definitely before and first definitely on or beyond the line where blur obscures the event. Record line ID, direction, frame or PTS, point, reviewer and uncertainty. Report per-line signed and absolute frame error, interval overlap, speed error versus a second reviewer and availability. Evaluate speed difference only for verified same-direction pairs. Physical accuracy needs an independently measured distance and synchronized reference such as radar or a calibrated timing gate. Existing workbook samples lack rider-level correspondence.
+
+\section{Facility usage and cyclist behavior}
+Reviewers draw named polygons in original image coordinates and save camera/resolution-specific geometry. The existing location summary tests cyclist contact positions against each polygon independently and also recognizes saved track facility labels. The bottom centre is a proxy for ground contact. A rider may be counted in several segments. This is membership, not an exclusive assignment at every frame. The object-view primary facility uses the most frequent point classification; the first matching polygon wins a point in an overlap in that branch. The location report instead preserves overlapping memberships.
+
+The audit adds a conservative observed interval total per polygon. Both endpoints of an adjacent observed-frame interval must lie within that polygon; each contributes \(1/F\) seconds. Predictions, coasted points and observation gaps contribute no dwell time. Intersecting polygons may claim the same interval. Manual tracks with only isolated keyframes can contribute zero seconds even when passage membership is established. Segment counts and mean speeds describe riders who occupied that polygon, using their whole-gate speeds. Segment dwell and segment-specific velocity answer different questions.
+
+For an exclusive behavior analysis, preregister polygon priority or mark overlap as ambiguous, use actual frame times where available, define a minimum dwell for a switch, and report uncertainty. Independently annotate facility entry/exit and ambiguous boundaries. Stratify global unmatched original proposals by original trajectory occupancy and unmatched reviewed cyclists by final occupancy. This audit reports those counts in the JSON for error localization. Without independent facility labels, they cannot establish facility classification accuracy or bias.
+
+\section{Experimental design and baselines}
+Evaluate all variants on identical source bytes, frames, detector checkpoint, clip ranges, sampled cameras, score thresholds and output definitions. Hold each of these factors constant while varying a single component:
+\begin{enumerate}
+\item Whole-image inference versus whole-image plus slicing. Report AP at standard IoU levels, precision/recall by box-size bin and throughput in seconds per video minute.
+\item Detector-side track voting versus pretrained X-CLIP labels and full fusion. Keep the tracker and matching procedure identical. Tabulate cyclist/pedestrian and cyclist/motorcycle errors using independently labeled identities. Include completely missed riders found by independent scans.
+\item Full fusion with the motion rule enabled or disabled, plus a separate detector-veto comparison. Record effective CLI arguments and whether duration/static rules are used.
+\item Box-bottom-centre crossing versus proposed tire contact and blinded review. Compare availability at a fixed acceptance threshold, false accepts, missed crossings, absolute timing and speed error, and the cost of correction.
+\end{enumerate}
+Evaluate day/night, distance proxy and occlusion separately. Use camera-stratified results, freeze a held-out-camera set, and bootstrap by video or camera rather than treating correlated frames or duplicate riders as independent. Store complete frame labels, grader matching outputs, and checkpoint hashes alongside per-class AP. Use paired per-video contrasts when source intervals align, and keep deployment clocks distinct from analytical day/night cutoffs.
+
+\section{Results and existing ablation evidence}
+\subsection{Detector and track measures}
+The deployed checkpoint records box precision 66.474\%, recall 68.138\%, mAP50 62.117\%, and mAP50--95 53.207\% on validation. These are aggregate box results. The audit found 24 saved independent review designs and no completed label events. It therefore cannot report deployed v3 held-out AP, independent per-class AP, or inter-reviewer agreement.
+
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Site & Videos & Reviewed cyclists & TP & FP & FN \\
+\midrule
+Pleasant Hill Path & 13 & 54 & 53 & 69 & 1 \\
+Rinehart Path & 88 & 159 & 136 & 103 & 23 \\
+West Orange Path & 52 & 72 & 65 & 64 & 7 \\
+\midrule
+Total & 153 & 285 & 254 & 236 & 31 \\
+\bottomrule
+\end{tabular}
+\end{center}
+TP requires an original cyclist proposal linked to the retained cyclist identity. Multiple original cyclist proposals for one retained identity can create FP. A retained cyclist without a matching original cyclist is FN; this includes a previously wrong-class object as well as a missing detection. The standard review denominator has no countable track-level true negatives. Aggregate agreement sums counts before scoring. Counts are for completed saved review jobs and may span selected positive clips or overlapping intervals; they are not population estimates.
+
+Using the results page's day band (08:00--17:59) and night band (18:00--07:59), the day subset has 99 jobs and 189 TP, 207 FP, 13 FN; the night subset has 54 jobs and 65 TP, 29 FP, 18 FN. These are descriptive bins; daylight, sites, video selection, and conditions are confounded. The review records 95 surviving original cyclist proposals relabeled as pedestrian, 35 relabeled as motorcycle, and two relabeled as car. Removed or merged tracks have separate dispositions. These observed corrections are not a per-class independent confusion matrix.
+
+\subsection{Historical development runs}
+Legacy time matching on saved Colonial clips assigned 3 of 11 reference encounters correctly for \texttt{exp0\_base} and 5 of 11 for \texttt{exp1\_sahi}, counting cyclists and pedestrians together and scoring one motorcycle as cyclist when present. The four-clip reference \texttt{b4\_combo\_static5} assigned 19 of 21, \texttt{b5\_nospeed} 17 of 21, and \texttt{b5\_noveto} 18 of 21. The saved b5 parameters also omit the zone configuration present in b4, so these differences are not isolated causal estimates. The existing detector-side versus weighted X-CLIP comparison classified 16 versus 14 of 21 temporally paired cases. Saved run parameters, frame intervals and matched outcomes are included in the audit. No new training or inference run was required to compute these results.
+
+\subsection{Speed and facility results}
+The audit finds 283 of 285 reviewed cyclist tracks with a supported gate estimate on the saved trajectories. Methods include 103 automatic observed-position, 16 coarse automatic, one manual-path estimate, 159 two-mark reviewed, and four mixed-contact values. In the two unsupported cases, diagnostics give a detection gap and a remaining missing/ambiguous crossing after a saved contact. Method categories are availability states. They do not count explicit reviewer accepts or rejects because the historical workflow did not consistently record these decisions.
+
+Three stable, originally cyclist-classed tracks from two videos had both an automatically reconstructible crossing pair and two saved contacts. Their six line-wise differences have median absolute magnitude 7.65 frames. One of three had reversed automatic versus manual line order, which makes it unsafe to treat those offsets as direct local timing error. Mean absolute speed difference is 0.68 mph for all three and 0.54 mph for the two same-order pairs. The automatic values were reconstructed from original snapshots under today's gate settings. The audit JSON retains every automatic and saved frame, speed, and order flag. This selected comparison measures disagreement with saved marks and gives no physical speed accuracy claim.
+
+Path membership counts are 53, 155 and 72 for Pleasant Hill, Rinehart and West Orange. Rinehart also has four road memberships with four usable gate speeds (mean 13.06 mph). These riders may also count in other polygons. The JSON reports membership, observed within-polygon seconds, speed sample/sum, and unmatched-track counts for all named segments. Small groups and overlapping memberships limit comparisons.
+
+\section{Human effort versus accuracy}
+The 153 reviews contain 31 active manually added cyclists, 88 deleted original cyclist proposals excluding merges, and 39 non-undone cyclist merge actions. The final cyclist tracks retain 323 crossing marks; the saved audit histories contain 345 added or changed crossing positions for the final cyclist IDs. Historical omissions and marks entered under an old ID can make these metrics incomplete. Under a conservative recorded-edit screen, 110 of 285 retained cyclist tracks (38.6\%) carried the original cyclist identity and had no recorded substantive edit: 33 of 54 at Pleasant Hill, 44 of 159 at Rinehart, and 33 of 72 at West Orange. The screen excludes merged IDs, recorded class/deletion changes, manual box keys, and saved or audited speed edits. Opening a track without a substantive edit does not prove it would be safe to skip.
+
+Review duration cannot be reconstructed from the time between upload, edits, and completion. For the prospective study, report active minutes per video hour and per audited cyclist, corrections per hour, and error versus cumulative active minutes. Use random assignment or counterbalance reviewers across independent clips to avoid memory effects. Compare count absolute error and signed bias, identity precision/recall/F1 and timing error to the blinded reference at matched review budgets. On the double-labeled subset, report matched-identity agreement, count differences, and absolute differences in tire-contact frame and speed. Include agreement on the condition-specific categorical judgments, with an explicit denominator and chance-adjusted statistic where valid.
+
+\section{Limitations and threats to validity}
+The three locations and selected completed videos represent the current workspace. Selection, reused cameras, mixed lighting, and potential overlap across clips limit external validity. Historical temporal matching can pair nearby but different road users. Assistance can anchor the human review to a proposal, and uncaught misses may remain. Detector validation could include source dependencies that the local label inventory cannot rule out. File size is not physical distance, and timing-line projection is sensitive to camera view and tire visibility. The sorted source tokens and checksummed detector snapshots support provenance, but do not replace site-level split verification or independent annotations. This audit does not treat unavailable outcomes as zeros.
+
+\section{Conclusion and future work}
+The evidence shows both useful automation and substantial correction work across the existing three-site review. It identifies candidate targets for improved moderation of false detections, audit of wholly missed cyclists, and review of ambiguous crossing timing. The next study should acquire independently labeled and camera-held-out evidence, validate contact timing and facility annotations on matched passages, and measure effort directly before claiming improvements in accuracy or time savings.
+
+\section*{Reproduction}
+From the repository root, run the audit against the saved local data. The script reads job states, verified original snapshots, the local label export, and historical matched clips and results. The saved JSON records the audited population and the underlying observations. Part~\ref{part:implementation} documents the operational workflow.
+
+\begin{verbatim}
+cyclescope/.venv/bin/python tools/audit_cyclescope_research.py \
+  --out reports/cyclescope_research/evidence.json
+tectonic technical/CycleScope.tex
+\end{verbatim}
+
+\begin{thebibliography}{9}
+\bibitem{rtdetr} Y. Zhao et al. DETRs Beat YOLOs on Real-time Object Detection. CVPR, 2024.
+\url{https://openaccess.thecvf.com/content/CVPR2024/html/Zhao_DETRs_Beat_YOLOs_on_Real-time_Object_Detection_CVPR_2024_paper.html}
+\bibitem{bytetrack} Y. Zhang et al. ByteTrack: Multi-Object Tracking by Associating Every Detection Box. ECCV, 2022.
+\url{https://arxiv.org/abs/2110.06864}
+\bibitem{sahi} F. C. Akyon et al. Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection. ICIP, 2022.
+\url{https://arxiv.org/abs/2202.06934}
+\bibitem{xclip} B. Ni et al. Expanding Language-Image Pretrained Models for General Video Recognition. ECCV, 2022.
+\url{https://arxiv.org/abs/2208.02816}
+\bibitem{ssam} FHWA. Surrogate Safety Assessment Model and Validation: Final Report. FHWA-HRT-08-051, 2008.
+\url{https://www.fhwa.dot.gov/publications/research/safety/08051/}
+\end{thebibliography}
+
+\section{Live crossing-method deployment}
+
+The Speed workspace reuses complete recorded method results where available. Opening Speed or selecting a cyclist automatically queues a rider-specific run if one of the research methods lacks a complete crossing pair and the rider has no valid live cache. The server runs a local worker against the original playback clip and its recorded presentation timestamps. It retrieves and verifies remote-backed playback through the video cache when needed. Results are written separately from annotations under \texttt{speed-method-cache} in the video's job folder. The cache identity includes the playback identity, track geometry, competing tracks, timing gate, and inference artifacts. Live runs are disabled for the reserved holdout and during the Baxter manual-first protocol.
+
+The active methodology registry is path{cyclescope/config/speed_methodologies.json}. It supplies the website and comparison CSV labels. Manual Speed uses saved front-tire crossing marks and records independence as annotation provenance. Excel Validation Speed is the workbook facility sample. Current Speed records the result used for review and its source. The eight current automatic rows in the registry are Original Bounding Box, Track-Based Speed, Direction Shift, Ridge Regression Correction, Before/After Classifier (Logistic Regression), Before/After Classifier (ResNet18), Line-Strip Classifier (Logistic Regression), and YOLO11n-Pose.
+
+Direction Shift is the original frozen geometric implementation with the low-confidence RT-DETR v3 supplement. Selection used development only. The criterion was to maximize the number of reference riders with a speed within 2 mph among candidates with at least 90 percent observed paired accuracy. Crossing MAE, speed MAE, abstentions and compute cost contextualize the result. Using the 124 eligible rider pairs and 250 eligible reference crossings after exposure exclusions, the basic saved-track implementation returned 96 crossing proposals (1.30 frames MAE) and 10 speeds (0.43 mph MAE, 10 within 2 mph, 114 abstentions). The frozen implementation returned 153 crossings (1.51 frames MAE) and 36 speeds (0.53 mph MAE, 36 within 2 mph, 88 abstentions). The basic calculation took about 0.10 ms per rider for geometry alone, excluding I/O. The frozen variant requires geometry plus conditional video decode and detector inference. The saved research predictions do not establish an end-to-end wall-clock speed ratio.
+
+Track-Based Speed uses the full observed bracket, (f + u(g-f)), and interpolates playback timestamps where available. The Pleasant Hill cyclist 12 regression fixture uses frames 72346 and 72361 and produces a crossing at frame 72351.9038. Original Bounding Box accepts adjacent detector observations and excludes correction keys. Live results record the input-box provenance; historical input provenance stays as originally recorded.
+
+Atomic methods share decoded frames and the 64 px rider crops where applicable. The ResNet18 and line-strip branches use distinct input crops. Frozen redetection retains its own guarded decoder pass. Ridge consumes the selected Direction Shift output only when its geometry agrees with the original unredetected prior and the track lacks manual correction keys. The training fold priors use the same 0.4 box-width geometric fraction, but some development training cases also used fitted trajectory priors. The deployed compatibility gate avoids applying the old coefficients to a changed redetected prior. The live artifact uses 42 standardized features, alpha 10 and a correction limited to 12 frames in either direction. Missing predictions are stored as abstentions with reasons. Hybrid, Routed and Ensemble remain in the historical artifacts. The current worker does not recalculate those strategies.
+
+The deployment assets and export scripts are under
+\texttt{reports/cyclescope\_research/tire\_contact/live\_deployment}.
+The logistic and ridge weights were exported from the development partition. The 128-pixel ResNet18 checkpoint was exported on HiPerGator using the existing development-fold recipe and seed, with a separate checkpoint receipt. The worker uses the existing fine-tuned pose checkpoint and RT-DETR weights. Deployment estimates are labeled as generated on the video and remain separate from the recorded out-of-fold comparison.
+
+\section{Location-wide method comparisons and blind speed review}
+
+Location reports distinguish the full reviewed cyclist count, available speeds for each method, and the independent reference cohort used for accuracy. The primary workbook comparison uses all available results per methodology and displays the sample size. The workbook facility mean is descriptive. Individual error is measured against independent Manual Speed using saved development predictions. A shared-rider summary is supplementary when all atomic methods have available results. The separate development geometry replay supplies the Track-Based Speed benchmark. It passes only saved tracks and gate geometry to the estimator and preserves whether each track has manual corrections. Trained classifiers and the ridge are scored using saved video-grouped validation outputs, independently of the operational cache.
+
+The reviewed-location batch utility reuses complete results or queues missing predictions for eligible tracks. The holdout remains reserved. Blind speed review opens the video with the timing lines and the reviewer's own new contact marks, without boxes, previous marks, or prediction overlays. A reviewer attests that they have not seen these for the rider and saves one front-tire contact per physical line. The server checks physical-line assignment and elapsed time. The stored receipt includes reviewer, marks, gate geometry, distance, video identity, clock, and save time. Receipts are separate from ordinary speed edits and from the frozen benchmark, allowing a future prospective comparison without changing the original cohort.
 
 \end{document}

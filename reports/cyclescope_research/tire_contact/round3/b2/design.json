@@ -1,0 +1,18 @@
+{
+  "seed": 20261204,
+  "fractions": [0.1, 0.25, 0.5, 0.75, 1.0],
+  "subsets_below_full": 5,
+  "pose_seeds_full": [20261204, 20261205, 20261206],
+  "pose_labels_per_epoch": 160,
+  "pose_epochs": 40,
+  "pose_batch": 16,
+  "convex_updates": 150,
+  "bootstrap_draws": 500,
+  "minimum_calibration_accepts": 10,
+  "speed_precision_target": 0.9,
+  "learning_rules": {
+    "data_limited": "50%-to-100% validation MAE improvement >15%, 95% interval excludes zero, extrapolated doubling gain >=10%",
+    "plateau": "50%-to-100% validation MAE improvement <5% and 95% interval includes zero",
+    "otherwise": "inconclusive"
+  }
+}

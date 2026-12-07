@@ -126,9 +126,11 @@ def collect(root, data, location, time_of_day='all', segment=None):
     summary=aggregate(rows)
     if segment:
         rows=[row for row in rows if row['counts']['cyclist']]
+    from . import location_speed_inventory
+    speed_inventory=location_speed_inventory.collect(root,data,rows,summary['included_ids'],segment)
     return dict(segments=[dict(name=name, cyclists=count) for name,count in sorted(segment_counts.items())],
                 cyclist_agreement=agreement, selected_segment=segment,location=location,gis_sites=gis_sites(root,location), reviewed=reviewed, filtered_reviewed=len(rows), ready=ready, processing_or_failed=pending,
-                aggregate=summary, speed_references=references(root,location),
+                aggregate=summary, speed_references=references(root,location), speed_inventory=speed_inventory,
                 videos=rows, scope='Aggregates include complete source-linked study intervals without overlapping times. Counts sum reviewed identities; riders spanning adjacent clips can still appear twice.',
                 quality_note='Assisted pipeline agreement with your edits, not independent detector accuracy or mAP.')
 
@@ -138,6 +140,7 @@ def segment_result(row, segment):
     measurements=[measurement for measurement in row['speeds']['measurements'] if measurement['track_id'] in ids]
     speeds=dict(measurements=measurements, mean_mph=mean(m['mph'] for m in measurements) if measurements else None,
                 speed_sample=len(measurements), without_speed=len(ids)-len(measurements),
+                missing_details={tid:reason for tid,reason in row['speeds'].get('missing_details',{}).items() if int(tid) in ids},
                 sources=dict(Counter(m['source'] for m in measurements)))
     return {**row, 'counts': {'cyclist': len(ids)}, 'speeds': speeds}
 

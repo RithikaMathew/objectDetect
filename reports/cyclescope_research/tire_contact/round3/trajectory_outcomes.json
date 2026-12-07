@@ -1,0 +1,356 @@
+[
+  {
+    "mark": 8,
+    "video": "0321cfc27c",
+    "n_observed": 4,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 12,
+    "video": "06417bbef1",
+    "n_observed": 48,
+    "status": "proposed"
+  },
+  {
+    "mark": 14,
+    "video": "06417bbef1",
+    "n_observed": 37,
+    "status": "proposed"
+  },
+  {
+    "mark": 22,
+    "video": "0b819a462b",
+    "n_observed": 60,
+    "status": "proposed"
+  },
+  {
+    "mark": 35,
+    "video": "106f56e8a1",
+    "n_observed": 110,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 40,
+    "video": "16f2efafd3",
+    "n_observed": 59,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 41,
+    "video": "16f2efafd3",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 42,
+    "video": "16f2efafd3",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 44,
+    "video": "16f958a74b",
+    "n_observed": 11,
+    "status": "proposed"
+  },
+  {
+    "mark": 45,
+    "video": "16f958a74b",
+    "n_observed": 21,
+    "status": "proposed"
+  },
+  {
+    "mark": 53,
+    "video": "1c842c0277",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 57,
+    "video": "212773d5f0",
+    "n_observed": 62,
+    "status": "proposed"
+  },
+  {
+    "mark": 65,
+    "video": "25872f6e54",
+    "n_observed": 28,
+    "status": "proposed"
+  },
+  {
+    "mark": 69,
+    "video": "25872f6e54",
+    "n_observed": 33,
+    "status": "proposed"
+  },
+  {
+    "mark": 71,
+    "video": "25872f6e54",
+    "n_observed": 53,
+    "status": "proposed"
+  },
+  {
+    "mark": 79,
+    "video": "29c0c05c4e",
+    "n_observed": 39,
+    "status": "proposed"
+  },
+  {
+    "mark": 87,
+    "video": "2fae2e6042",
+    "n_observed": 43,
+    "status": "proposed"
+  },
+  {
+    "mark": 93,
+    "video": "30d6c305c6",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 97,
+    "video": "3e01893319",
+    "n_observed": 10,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 107,
+    "video": "4796df1516",
+    "n_observed": 19,
+    "status": "proposed"
+  },
+  {
+    "mark": 117,
+    "video": "48ab20c30b",
+    "n_observed": 8,
+    "status": "proposed"
+  },
+  {
+    "mark": 118,
+    "video": "48ab20c30b",
+    "n_observed": 8,
+    "status": "proposed"
+  },
+  {
+    "mark": 119,
+    "video": "48ab20c30b",
+    "n_observed": 57,
+    "status": "proposed"
+  },
+  {
+    "mark": 121,
+    "video": "48ab20c30b",
+    "n_observed": 30,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 131,
+    "video": "51796bbea4",
+    "n_observed": 26,
+    "status": "proposed"
+  },
+  {
+    "mark": 133,
+    "video": "5183935748",
+    "n_observed": 36,
+    "status": "proposed"
+  },
+  {
+    "mark": 147,
+    "video": "594ec64546",
+    "n_observed": 46,
+    "status": "proposed"
+  },
+  {
+    "mark": 153,
+    "video": "64c1071e31",
+    "n_observed": 9,
+    "status": "proposed"
+  },
+  {
+    "mark": 154,
+    "video": "64c1071e31",
+    "n_observed": 9,
+    "status": "proposed"
+  },
+  {
+    "mark": 156,
+    "video": "64c1071e31",
+    "n_observed": 26,
+    "status": "proposed"
+  },
+  {
+    "mark": 163,
+    "video": "64c1071e31",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 165,
+    "video": "64c1071e31",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 167,
+    "video": "64c1071e31",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 172,
+    "video": "6f5ceba6d0",
+    "n_observed": 36,
+    "status": "proposed"
+  },
+  {
+    "mark": 186,
+    "video": "78696495c7",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 187,
+    "video": "78696495c7",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 191,
+    "video": "83fd17b4cc",
+    "n_observed": 13,
+    "status": "proposed"
+  },
+  {
+    "mark": 200,
+    "video": "8d8a7f7ee1",
+    "n_observed": 8,
+    "status": "proposed"
+  },
+  {
+    "mark": 202,
+    "video": "93309a5d80",
+    "n_observed": 12,
+    "status": "proposed"
+  },
+  {
+    "mark": 214,
+    "video": "9cd1987d01",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 222,
+    "video": "9dca3bbe47",
+    "n_observed": 49,
+    "status": "proposed"
+  },
+  {
+    "mark": 224,
+    "video": "9fbf299e62",
+    "n_observed": 18,
+    "status": "proposed"
+  },
+  {
+    "mark": 229,
+    "video": "a46a183a77",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 231,
+    "video": "aa64d19a76",
+    "n_observed": 8,
+    "status": "proposed"
+  },
+  {
+    "mark": 243,
+    "video": "b3b30b356e",
+    "n_observed": 38,
+    "status": "proposed"
+  },
+  {
+    "mark": 255,
+    "video": "bf676158f5",
+    "n_observed": 51,
+    "status": "proposed"
+  },
+  {
+    "mark": 258,
+    "video": "bf6b984d9d",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 259,
+    "video": "bfbd4f0f1e",
+    "n_observed": 23,
+    "status": "proposed"
+  },
+  {
+    "mark": 261,
+    "video": "bfbd4f0f1e",
+    "n_observed": 9,
+    "status": "proposed"
+  },
+  {
+    "mark": 275,
+    "video": "d9e18c5806",
+    "n_observed": 26,
+    "status": "proposed"
+  },
+  {
+    "mark": 291,
+    "video": "eaa6b9cbc7",
+    "n_observed": 11,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 297,
+    "video": "eccdb06372",
+    "n_observed": 83,
+    "status": "proposed"
+  },
+  {
+    "mark": 299,
+    "video": "eda207209a",
+    "n_observed": 0,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 302,
+    "video": "f3c566b1c6",
+    "n_observed": 80,
+    "status": "proposed"
+  },
+  {
+    "mark": 310,
+    "video": "fb2a07a08f",
+    "n_observed": 43,
+    "status": "proposed"
+  },
+  {
+    "mark": 312,
+    "video": "fb2a07a08f",
+    "n_observed": 13,
+    "status": "proposed"
+  },
+  {
+    "mark": 315,
+    "video": "fb2a07a08f",
+    "n_observed": 41,
+    "status": "no_supported_fit"
+  },
+  {
+    "mark": 317,
+    "video": "fb2a07a08f",
+    "n_observed": 40,
+    "status": "proposed"
+  },
+  {
+    "mark": 321,
+    "video": "fb2a07a08f",
+    "n_observed": 31,
+    "status": "proposed"
+  }
+]

@@ -3,6 +3,7 @@ import Stage from "./Stage";
 import {observedTrail,drawObservedTrail} from "./interactionOverlay";
 import ModelEvidence from "./ModelEvidence";
 import SpeedEditor from "./SpeedEditor";
+import SpeedMethodComparison, {SpeedMethodControls,useSpeedMethods} from "./SpeedMethodComparison";
 import CountComparison from "./CountComparison";
 import InteractionMetrics, {interactionReason} from "./InteractionMetrics";
 import InteractionScope from "./InteractionScope";
@@ -17,8 +18,9 @@ const speedEligible=t=>!!t&&["cyclist","car","truck","bus","motorcycle","vehicle
 const CONTACTS=[['0_crossing','Line 1 · front-wheel crossing'],['1_crossing','Line 2 · front-wheel crossing']];
 const clock = (s) => `${Math.floor(s / 60)}:${(s % 60).toFixed(1).padStart(4, "0")}`;
 
-export default function Review({ job, setJob, onCalibrate }) {
+export default function Review({ job, setJob, onCalibrate, riderId }) {
   const { tracks, analysis, meta } = job;
+  const linkedRider=tracks.find(t=>t.id===riderId&&t.cls==='cyclist'&&!t.deleted&&!t.suppressed);
   const autoReviewPending=useRef(new Set());
   const [interactionLoading,setInteractionLoading]=useState(false);
   const interactionAttempt=useRef(null);
@@ -27,7 +29,7 @@ export default function Review({ job, setJob, onCalibrate }) {
   const [interactionTimes,setInteractionTimes]=useState(null);
   const [mergeNotice,setMergeNotice]=useState(null);
   useEffect(()=>setMergeNotice(null),[job.id]);
-  const [currentFrame,setCurrentFrame]=useState(0);
+  const currentFrame=useRef(0);
   const [flagSubject,setFlagSubject]=useState(''),[flagOther,setFlagOther]=useState(''),[flagNote,setFlagNote]=useState('');
   const [eventKey, setEventKey] = useState(null);
   const [eventBulkMode,setEventBulkMode]=useState(false),[eventBulkKeys,setEventBulkKeys]=useState([]),[eventBulkMessage,setEventBulkMessage]=useState('');
@@ -35,8 +37,9 @@ export default function Review({ job, setJob, onCalibrate }) {
   const [interactionView,setInteractionView]=useState('all'),[showInteractionArea,setShowInteractionArea]=useState(false);
   const [tab, setTab] = useState("objects");
   useEffect(()=>{let cancelled=false;setInteractionTimes(null);if(tab==='events')fetch(`/api/jobs/${job.id}/interaction-frame-times`).then(r=>r.ok?r.json():null).then(data=>{if(!cancelled)setInteractionTimes(Array.isArray(data?.times)?data.times:[]);}).catch(()=>{if(!cancelled)setInteractionTimes([]);});return()=>{cancelled=true;};},[job.id,tab]);
-  const [objectTool,setObjectTool]=useState("review");
-  const [sel, setSel] = useState(null);
+  const [objectTool,setObjectTool]=useState(linkedRider?'speed':'review');
+  const [speedMethodId,setSpeedMethodId]=useState(null);
+  const [sel, setSel] = useState(linkedRider?.id??null);
   const [keepSelected,setKeepSelected]=useState(''),[estimateMergeGaps,setEstimateMergeGaps]=useState(true),[gapLimit,setGapLimit]=useState(2);
   const [bulkMode,setBulkMode]=useState(false),[bulkIds,setBulkIds]=useState([]),[bulkClass,setBulkClass]=useState('cyclist'),[bulkMessage,setBulkMessage]=useState('');
   useEffect(()=>setMergeTarget(''),[sel]);
@@ -50,22 +53,26 @@ export default function Review({ job, setJob, onCalibrate }) {
   const [newCls, setNewCls] = useState("cyclist");
   const [showHidden, setShowHidden] = useState(false);
   const [classFilter,setClassFilter]=useState(["cyclist"]);
-  const [seekTo, setSeekTo] = useState(null);
+  const [seekTo, setSeekTo] = useState(()=>linkedRider?{frame:linkedRider.speed_contacts?.['0_crossing']?.frame??linkedRider.boxes?.[0]?.[0]??0,n:1}:null);
   const [err, setErr] = useState("");
   const [geometryLoading,setGeometryLoading]=useState(false);
   useEffect(()=>{
     let cancelled=false;
     const classes=tab==='events'?['cyclist','person','car','truck','bus','motorcycle']:classFilter;
-    const missing=[...new Set(tracks.filter(t=>t.geometry_loaded===false&&classes.includes(t.cls)).map(t=>t.cls))];
+    const missing=[...new Set(tracks.filter(t=>t.geometry_loaded===false&&classes.includes(t.cls)&&(objectTool!=='speed'||tab!=='objects'||t.id===sel)).map(t=>t.cls))];
     if(!missing.length){setGeometryLoading(false);return;}
     setGeometryLoading(true);
     api.geometry(job.id,missing).then(result=>{if(!cancelled)setJob(current=>{
       if(current.id!==result.id||current.review_revision!==result.review_revision||(current.edit_version||0)!==(result.edit_version||0))return current;
       const patches=new Map(result.tracks.map(t=>[t.id,t]));
-      return {...current,tracks:current.tracks.map(t=>patches.get(t.id)||t),analysis:{...current.analysis,assisted_paths:{...current.analysis.assisted_paths,...result.analysis.assisted_paths}}};
+      const next={...current.analysis};
+      for(const key of ['speeds','computed_speeds','trajectory_speeds','speed_status','speed_diagnostics','facilities','model_evidence','assisted_paths']){
+        next[key]={...next[key],...result.analysis[key]};
+      }
+      return {...current,tracks:current.tracks.map(t=>patches.get(t.id)||t),analysis:next};
     });}).catch(e=>{if(!cancelled)setErr(e.message)}).finally(()=>{if(!cancelled)setGeometryLoading(false)});
     return()=>{cancelled=true};
-  },[job.id,job.review_revision,JSON.stringify(classFilter),tab]);
+  },[job.id,job.review_revision,JSON.stringify(classFilter),tab,objectTool,sel]);
   useEffect(()=>{setBulkIds([]);setBulkMessage('');},[job.id,classFilter,showHidden]);
 
   const byId = useMemo(() => new Map(tracks.map((t) => [t.id, t])), [tracks]);
@@ -115,18 +122,65 @@ export default function Review({ job, setJob, onCalibrate }) {
   const run = async (p) => { setSaving(true); try { setErr(""); const result=await p;setJob(current=>applyJobEdit(current,result)); return true; } catch (e) { setErr(e.message); return false; } finally { setSaving(false); } };
   const t = sel != null ? byId.get(sel) : null;
   useEffect(()=>{if(t&&!speedEligible(t)&&objectTool==='speed'){setObjectTool('review');setMode('view');}},[t?.cls,objectTool]);
-  const suggestedContacts=analysis.speed_diagnostics?.[t?.id]?.suggested_crossings;
+  const suggestedContacts=job.speed_manual_first&&!job.speed_method_review?.[t?.id]?.revealed_at?null:analysis.speed_diagnostics?.[t?.id]?.suggested_crossings;
   const crossingContacts={...suggestedContacts,...t?.speed_contacts};
   const hasSavedContacts=speedEligible(t)&&CONTACTS.some(([key])=>t?.speed_contacts?.[key]);
   const hasCrossingContacts=speedEligible(t)&&CONTACTS.some(([key])=>crossingContacts[key]);
   const speedTabVisible=tab==='objects'&&objectTool==='speed'&&speedEligible(t);
+  useEffect(()=>{
+    if(speedTabVisible&&job.speed_manual_first&&t?.cls==='cyclist'){
+      api.speedMethods(job.id,t.id,true).catch(()=>{});
+    }
+  },[speedTabVisible,job.id,job.speed_manual_first,t?.id,t?.cls]);
+  const speedWorkspace=tab==='objects'&&objectTool==='speed'&&(!t||t.cls==='cyclist');
+  const riders=useMemo(()=>tracks.filter(track=>track.cls==='cyclist'&&!hidden(track)),[tracks]);
+  const [speedResult,runSpeedMethods]=useSpeedMethods(job,t?.id,speedWorkspace);
+  const methods=speedResult?.data?.methods||[];
+  const initialMethod=t?.speed_contacts?.['0_crossing']||t?.speed_contacts?.['1_crossing']?'manual':
+    methods.find(method=>method.id==='track_based'&&method.mph!=null)?.id||'manual';
+  const selectedMethod=methods.find(method=>method.id===(speedMethodId||initialMethod))||methods[0];
+  const selectedMethodId=selectedMethod?.id||speedMethodId||initialMethod;
+  const manualOverlay=CONTACTS.flatMap(([key],slot)=>{
+    const mark=t?.speed_contacts?.[key];
+    return mark?.point?[{...mark,slot}]:[];
+  });
+  const visibleSpeedDots=selectedMethodId==='manual'?manualOverlay:(selectedMethod?.crossings||[]);
   const timingVisible=mode==='contact'||showTimingLines||hasSavedContacts||speedTabVisible;
   const reviewContact=index=>{
+    if(speedWorkspace)setSpeedMethodId('manual');
     setContactPhase(index);setMode('contact');setShowTimingLines(true);setLastContact(null);
-    const saved=crossingContacts[CONTACTS[index][0]];
+    const saved=(speedWorkspace?t?.speed_contacts:crossingContacts)?.[CONTACTS[index][0]];
     if(saved)jump(saved.frame);
   };
   const selectTrack=id=>{if(saving)return;if(mode==='contact'&&id!==sel)setMode('view');setSel(id);if(id!=null){setTab('objects');const track=byId.get(id);const key=`${job.id}:${id}`;if(autoReview&&!track.reviewed&&!autoReviewPending.current.has(key)){autoReviewPending.current.add(key);api.patchTrack(job.id,id,{reviewed:true,review_method:'opened_auto'}).then(result=>setJob(current=>applyJobEdit(current,result))).catch(e=>setErr(e.message)).finally(()=>autoReviewPending.current.delete(key));}}};
+
+  const displayBox=(track,frame)=>{
+    const raw=boxes.get(track.id).get(frame);
+    const observation=frameIndex(track.observations,'frame').get(frame+1);
+    const predicted=['coasted','predicted','interpolated'].some(key=>
+      ['1','true','yes'].includes(String(observation?.[key]).toLowerCase()));
+    const key=track.keys?.[String(frame)];
+    if(key||raw&&observation&&!predicted)return {box:key?[frame,...key]:raw,kind:key?'manual':'detection'};
+    const path=analysis.assisted_paths?.[String(track.id)]||track.assisted_path;
+    const inferred=frameIndex(path?.points,'frame').get(frame);
+    if(inferred){
+      const anchor=path.anchor_frames?.at(-1);
+      const last=track.keys?.[String(anchor)]||boxes.get(track.id).get(anchor)?.slice(1);
+      if(inferred.kind==='predicted_continuation'&&last){
+        const [x1,y1,x2,y2]=inferred.box;
+        const halfWidth=(last[2]-last[0])/2,halfHeight=(last[3]-last[1])/2;
+        const x=(x1+x2)/2,y=(y1+y2)/2;
+        return {box:[frame,Math.max(0,x-halfWidth),Math.max(0,y-halfHeight),
+          Math.min(meta.width,x+halfWidth),Math.min(meta.height,y+halfHeight)],kind:'inferred path'};
+      }
+      return {box:[frame,...inferred.box],kind:'inferred path'};
+    }
+    if(raw){
+      const assisted=cachedSet(track.manual_display_frames).has(frame)||track.source==='manual';
+      return {box:raw,kind:assisted?'assisted':predicted?'tracker prediction':'unverified display'};
+    }
+    return {box:gapBoxes.get(track.id)?.get(frame),kind:'estimated gap'};
+  };
 
   const render = (ctx, frame, sx, sy) => {
     ctx.font = "600 12px IBM Plex Sans, sans-serif"; ctx.textBaseline = "top";
@@ -136,14 +190,10 @@ export default function Review({ job, setJob, onCalibrate }) {
     if(tab==='events'&&showTrajectories&&selectedEvent){for(const id of [selectedEvent.cyclist_id,selectedEvent.other_id]){const track=byId.get(id);if(track&&!hidden(track))drawObservedTrail(ctx,observedTrail(track,frame,meta.fps,interactionTimes),COLORS[track.cls]||'#fff',sx,sy);}}
     if(tab==='events'&&showTrajectories&&selectedEvent){for(const id of [selectedEvent.cyclist_id,selectedEvent.other_id]){const tr=byId.get(id);if(!tr||hidden(tr))continue;const pts=(analysis.assisted_paths?.[String(tr.id)]||tr.assisted_path)?.points?.filter(p=>p.frame<=frame&&p.frame>=frame-Math.ceil(meta.fps*3))||[];ctx.save();ctx.strokeStyle=COLORS[tr.cls]||'#fff';ctx.setLineDash([5,4]);ctx.lineWidth=2;let prev=null;for(const p of pts){const [a,b,c,d]=p.box;const x=(a+c)/2*sx,y=d*sy;if(prev&&p.frame===prev.frame+1){ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(x,y);ctx.stroke();}prev={frame:p.frame,x,y};}ctx.restore();}}
     for (const tr of tracks) {
-      const visible=tab==='events'?!hidden(tr)&&(!focusPair||!selectedEvent||[selectedEvent.cyclist_id,selectedEvent.other_id].includes(tr.id)):shown(tr);
+      const visible=speedWorkspace?tr.id===t?.id:tab==='events'?!hidden(tr)&&(!focusPair||!selectedEvent||[selectedEvent.cyclist_id,selectedEvent.other_id].includes(tr.id)):shown(tr);
       if(!visible||tr.geometry_loaded===false)continue;
-      const inferred=frameIndex((analysis.assisted_paths?.[String(tr.id)]||tr.assisted_path)?.points,'frame').get(frame);
-      const original=inferred?[frame,...inferred.box]:boxes.get(tr.id).get(frame);const estimated=!original&&gapBoxes.get(tr.id)?.get(frame);
-      const b = visible && (original||estimated);
-      if (!b) continue;
-      const observation=frameIndex(tr.observations,'frame').get(frame+1);
-      const positionKind=tr.keys?.[String(frame)]?'manual':inferred?'inferred path':estimated?'estimated gap':cachedSet(tr.manual_display_frames).has(frame)?'assisted':tr.source==='manual'?'assisted':observation&&['coasted','predicted','interpolated'].some(k=>['1','true','yes'].includes(String(observation[k]).toLowerCase()))?'tracker prediction':observation?'detection':'unverified display';
+      const {box:b,kind:positionKind}=displayBox(tr,frame);
+      if(!b)continue;
       const col = COLORS[tr.cls]||'#95a5b0', off = hidden(tr), x = b[1] * sx, y = b[2] * sy;
       ctx.globalAlpha = off ? 0.4 : 1; ctx.setLineDash(off||!['manual','detection'].includes(positionKind) ? [5, 4] : []);
       ctx.strokeStyle = col; ctx.lineWidth = tr.id === sel ? 4 : 2;
@@ -153,14 +203,36 @@ export default function Review({ job, setJob, onCalibrate }) {
       ctx.fillStyle = "#111"; ctx.fillText(label, x + 4, y - 15);
     }
     ctx.globalAlpha = 1; ctx.setLineDash([]);
-    if(timingVisible&&job.timing_gate){
-      drawTimingLines(ctx,job.timing_gate.lines,sx,sy,meta.width,meta.height,mode==='contact'?contactPhase:null);
+    if(timingVisible){
+      if(job.timing_gate)drawTimingLines(ctx,job.timing_gate.lines,sx,sy,meta.width,meta.height,mode==='contact'?contactPhase:null);
       CONTACTS.forEach(([key],index)=>{
+        if(speedWorkspace)return;
         const contact=crossingContacts[key];
         if(!contact||(!speedTabVisible&&contact.frame!==frame))return;
         const status=t.speed_contacts?.[key]?'corrected':contact.coarse?'gap estimate':'estimated';
         drawContact(ctx,contact.point,sx,sy,`L${index+1} · frame ${contact.frame} · ${status}`);
       });
+      if(speedWorkspace){
+        for(const crossing of mode==='contact'?manualOverlay:visibleSpeedDots){
+          if(crossing.point)drawContact(ctx,crossing.point,sx,sy,`L${crossing.slot+1} · frame ${Number(crossing.frame.toFixed(2))}`);
+        }
+      }
+      if(speedWorkspace&&mode==='view'){
+        const recovery=speedResult?.data?.guided_recovery?.[selectedMethodId];
+        for(const [source,proposal] of Object.entries(recovery||{})){
+          for(const cue of proposal.crossings){
+            if(cue.point&&Math.abs(frame-cue.frame)<=1)
+              drawContact(ctx,cue.point,sx,sy,`L${cue.slot+1} · ${source==='assisted'?'manual-assisted':'recovered'}`,
+                source==='assisted'?'#8551ad':'#f59e0b');
+          }
+        }
+      }
+      if(speedWorkspace&&selectedMethodId==='original_box'&&mode==='view'){
+        for(const cue of speedResult?.data?.review_box_crossings||[]){
+          if(Math.abs(frame-cue.frame)<=1)
+            drawContact(ctx,cue.point,sx,sy,`L${cue.slot+1} · supplemental detection`,'#f59e0b');
+        }
+      }
       if(lastContact?.trackId===sel&&lastContact.frame===frame&&lastContact.status!=='saved'){
         drawContact(ctx,lastContact.point,sx,sy,`Line ${lastContact.line+1} ${lastContact.side} · ${lastContact.status}`);
       }
@@ -178,14 +250,13 @@ export default function Review({ job, setJob, onCalibrate }) {
         if(ok)setContactPhase(p=>Math.min(1,p+1));
       });return;
     }
+    if(speedWorkspace||saving)return;
 
     let best = null, area = Infinity;
     for (const tr of tracks) {
       const visible=tab==='events'?!hidden(tr)&&(!focusPair||!selectedEvent||[selectedEvent.cyclist_id,selectedEvent.other_id].includes(tr.id)):shown(tr);
       if(!visible||tr.geometry_loaded===false)continue;
-      const inferred=frameIndex((analysis.assisted_paths?.[String(tr.id)]||tr.assisted_path)?.points,'frame').get(frame);
-      const original=inferred?[frame,...inferred.box]:boxes.get(tr.id).get(frame);const estimated=!original&&gapBoxes.get(tr.id)?.get(frame);
-      const b = visible && (original||estimated);
+      const {box:b}=displayBox(tr,frame);
       if (!b || x < b[1] || x > b[3] || y < b[2] || y > b[4]) continue;
       const a = (b[3] - b[1]) * (b[4] - b[2]);
       if (a < area) { area = a; best = tr.id; }
@@ -204,11 +275,32 @@ export default function Review({ job, setJob, onCalibrate }) {
   };
 
   return (
-    <div className="split">
+    <div className={speedWorkspace?"speed-workspace":"split"}>
       <div>
+        <div className="review-workspace-tabs" aria-label="Video workspace">
+          <button className="btn" aria-pressed={!speedWorkspace} onClick={()=>{setTab('objects');setObjectTool('review');setMode('view');}}>Object review</button>
+          <button className="btn" aria-pressed={speedWorkspace} onClick={()=>{
+            setTab('objects');setObjectTool('speed');setMode('view');
+            if(t?.cls!=='cyclist'){
+              const rider=riders.find(r=>r.speed_contacts?.['0_crossing']||r.speed_contacts?.['1_crossing'])||riders[0];
+              setSel(rider?.id??null);
+              if(rider?.boxes?.length)jump(rider.speed_contacts?.['0_crossing']?.frame??rider.boxes[0][0]);
+            }
+          }}>Speed</button>
+        </div>
+        {speedWorkspace&&<SpeedMethodControls riders={riders} trackId={t?.id} busy={saving} methods={methods} unavailable={speedResult?.data?.unavailable_methods} methodId={selectedMethodId}
+          onRider={id=>{const rider=byId.get(id);setSel(id);setMode('view');setLastContact(null);if(rider?.boxes?.length)jump(rider.speed_contacts?.['0_crossing']?.frame??rider.boxes[0][0]);}}
+          onMethod={id=>{
+            setSpeedMethodId(id);setMode('view');setLastContact(null);
+          }}/>}
         {!job.timing_gate && <div className="banner">To estimate crossing speeds, mark the two timing lines once for this camera. <button className="link" onClick={onCalibrate}>Set timing lines</button></div>}
-        <CountComparison data={analysis.count_comparison}/>
-        <div className="video-review-status"><span>{job.review_completion?'✓ Video review finished':'✕ Video review pending'}</span><button className="btn" disabled={saving} onClick={()=>run(api.completeReview(job.id,!job.review_completion))}>{job.review_completion?'Reopen video review':'Finish video review'}</button><small>Review scope: cyclists and pedestrians, including missed and incorrect objects. Later corrections reopen the review.</small></div>
+        {!speedWorkspace&&<><CountComparison data={analysis.count_comparison}/>
+        <div className="video-review-status">
+          <span>{job.invalid_mark_review_pending?'✕ Invalid mark removed, re-review needed':job.review_completion?'✓ Video review finished':'✕ Video review pending'}</span>
+          <button className="btn" disabled={saving} onClick={()=>run(api.completeReview(job.id,!job.review_completion))}>{job.review_completion?'Reopen video review':'Finish video review'}</button>
+          {job.invalid_mark_review_pending&&<button className="btn" disabled={saving} onClick={()=>run(api.completeReview(job.id,true,true))}>Resolve without replacement crossings</button>}
+          <small>Review scope: cyclists and pedestrians, including missed and incorrect objects. Later corrections reopen the review.</small>
+        </div>
         <div className="toolbar">
           <div className="seg" role="group" aria-label="Tool">
             <button className={mode === "view" ? "on" : ""} onClick={() => setMode("view")}>Select</button>
@@ -224,9 +316,11 @@ export default function Review({ job, setJob, onCalibrate }) {
           <label className="check"><input type="checkbox" checked={showHidden} onChange={(e) => setShowHidden(e.target.checked)} /> Show deleted and hidden</label>
         </div>
         {mode === "draw" && ["manual","merged"].includes(t?.source) && <label className="check"><input type="checkbox" checked={extend} onChange={e => setExtend(e.target.checked)} /> Add keyframes to #{t.id} ({t.cls}) instead of a new object</label>}
+        </>}
         {timingVisible&&job.timing_gate&&<div className="timing-legend" aria-label="Timing line legend"><strong style={{color:'#9b6400'}}>Line 1 — orange</strong><strong style={{color:'#087979'}}>Line 2 — cyan</strong><span>Solid = marked stripe; dashed = extension.</span>{mode==='contact'&&<strong>Marking: {CONTACTS[contactPhase][1]}</strong>}</div>}
-        {lastContact?.trackId===sel&&mode==='contact'&&<p role="status">Red dot: line {lastContact.line+1}, {lastContact.side}, frame {lastContact.frame} · X {lastContact.point[0].toFixed(1)}, Y {lastContact.point[1].toFixed(1)} · {lastContact.status}. The dot appears only on that frame.</p>}
-        {mode==='contact'&&t&&<div className="hint"><strong>Object #{t.id}: click where the front tire touches the ground.</strong><p>At each line, select the first frame where the front tire’s ground contact is on or just beyond the line. Click that contact point once. Either line can be marked first. Dashed lines are the extensions. Each click saves automatically.</p><label>Contact to mark<select aria-label="Speed contact step" value={contactPhase} disabled={saving} onChange={e=>reviewContact(Number(e.target.value))}>{CONTACTS.map(([key,label],i)=><option key={key} value={i}>{t.speed_contacts?.[key]?'✓ ':''}{label}{t.speed_contacts?.[key]?` · frame ${t.speed_contacts[key].frame}`:''}</option>)}</select></label><button className="btn" onClick={()=>setMode('view')}>Done marking contacts</button><button className="link" disabled={saving} onClick={()=>run(api.speedContact(job.id,t.id,{line:0,side:"crossing",frame:0,point:[0,0],clear:true})).then(ok=>{if(ok){setContactPhase(0);setLastContact(null);}})}>Clear two crossing clicks</button><p>{CONTACTS.filter(([key])=>t.speed_contacts?.[key]).length}/2 crossings saved. Speed updates after one crossing click for each line.</p></div>}
+        {!speedWorkspace&&lastContact?.trackId===sel&&mode==='contact'&&<p role="status">Red dot: line {lastContact.line+1}, {lastContact.side}, frame {lastContact.frame} · X {lastContact.point[0].toFixed(1)}, Y {lastContact.point[1].toFixed(1)} · {lastContact.status}. The dot appears only on that frame.</p>}
+        {speedWorkspace&&mode==='contact'&&<p className="hint">Click where the front tire first touches Line {contactPhase+1}. The click saves automatically. <button className="link" onClick={()=>setMode('view')}>Done marking</button></p>}
+        {!speedWorkspace&&mode==='contact'&&t&&<div className="hint"><strong>Object #{t.id}: click where the front tire touches the ground.</strong><p>At each line, select the first frame where the front tire’s ground contact is on or just beyond the line. Click that contact point once. Either line can be marked first. Dashed lines are the extensions. Each click saves automatically.</p><label>Contact to mark<select aria-label="Speed contact step" value={contactPhase} disabled={saving} onChange={e=>reviewContact(Number(e.target.value))}>{CONTACTS.map(([key,label],i)=><option key={key} value={i}>{t.speed_contacts?.[key]?'✓ ':''}{label}{t.speed_contacts?.[key]?` · frame ${t.speed_contacts[key].frame}`:''}</option>)}</select></label><button className="btn" onClick={()=>setMode('view')}>Done marking contacts</button><button className="link" disabled={saving} onClick={()=>run(api.speedContact(job.id,t.id,{line:0,side:"crossing",frame:0,point:[0,0],clear:true})).then(ok=>{if(ok){setContactPhase(0);setLastContact(null);}})}>Clear two crossing clicks</button><p>{CONTACTS.filter(([key])=>t.speed_contacts?.[key]).length}/2 crossings saved. Speed updates after one crossing click for each line.</p></div>}
         {saving && <p role="status">Saving correction…</p>}
         {mode === "draw" && (
           <p className="hint">Pause on a frame and drag a box around the object.
@@ -234,8 +328,20 @@ export default function Review({ job, setJob, onCalibrate }) {
         )}
         {err && <p className="error" role="alert">{err}</p>}
         {geometryLoading&&<p className="muted" role="status">Loading additional object tracks…</p>}
-        <Stage src={api.videoUrl(job.id)} fps={meta.fps} render={render} mode={saving ? "view" : mode} onPoint={pick} onBox={onBox} onFrame={setCurrentFrame} seekTo={seekTo} frameTimes={tab==='events'?interactionTimes:null} />
-        {t&&(mode==='contact'||hasSavedContacts||(speedTabVisible&&hasCrossingContacts))&&<section className="saved-speed-contacts" aria-label="Speed crossings">
+        <Stage src={api.videoUrl(job.id)} fps={meta.fps} render={render} mode={saving ? "view" : mode} onPoint={speedWorkspace&&mode!=='contact'?undefined:pick} onBox={onBox} onFrame={frame=>{currentFrame.current=frame;}} seekTo={seekTo} frameTimes={tab==='events'?interactionTimes:null} />
+        {speedWorkspace&&t&&<>
+          {!!t.speed_review_warnings?.length&&<p className="hint" role="status">{t.speed_review_warnings.map(issue=>issue.message).join(' ')}</p>}
+          <SpeedMethodComparison result={speedResult} method={selectedMethod || (selectedMethodId==='manual'?{id:'manual'}:null)}
+            contacts={t.speed_contacts} busy={saving} canMark={Boolean(job.timing_gate)}
+            onPreview={()=>{setSpeedMethodId('track_based');setMode('view');setLastContact(null);}}
+            onRun={runSpeedMethods}
+            jump={f=>{setMode('view');jump(Math.round(f));}} markLine={reviewContact}
+            clearLine={slot=>run(api.speedContact(job.id,t.id,{line:slot,side:'crossing',frame:0,point:[0,0],clear_line:true}))}/>
+          <details className="speed-workspace-details"><summary>Reviewed speed and linked timing</summary>
+            <SpeedEditor track={t} analysis={analysis} busy={saving} measurements={measurements} bind={id=>run(api.linkTiming(job.id,t.id,id))} save={body=>run(api.setSpeed(job.id,t.id,body))}/>
+          </details>
+        </>}
+        {!speedWorkspace&&t&&(mode==='contact'||hasSavedContacts||(speedTabVisible&&hasCrossingContacts))&&<section className="saved-speed-contacts" aria-label="Speed crossings">
           <h3>Speed crossings · object #{t.id}</h3>
           <p>Select a crossing to jump to its red dot. To adjust it, choose the correct frame and click where the tire meets the ground. Your correction saves automatically.</p>
           <table><thead><tr><th>Click</th><th>Frame / time</th><th>Image X, Y</th><th/></tr></thead><tbody>{CONTACTS.map(([key,label],i)=>{
@@ -245,7 +351,7 @@ export default function Review({ job, setJob, onCalibrate }) {
 
       </div>
 
-      <aside className={`panel review-panel${tab==='objects'?' objects-panel':''}`}>
+      {!speedWorkspace&&<aside className={`panel review-panel${tab==='objects'?' objects-panel':''}`}>
         <nav className="tabs" aria-label="Panels">
           {[["objects", `Objects (${tracks.filter((x) => !hidden(x)).length})`], ["events", `Interactions (${events.length})`], ["summary", "Summary"]].map(([k, label]) => (
             <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{label}</button>
@@ -328,7 +434,7 @@ export default function Review({ job, setJob, onCalibrate }) {
           <h3>Interactions</h3><div className="btns"><label className="check"><input type="checkbox" checked={focusPair} onChange={e=>setFocusPair(e.target.checked)}/>Only show selected pair</label><label className="check"><input type="checkbox" disabled={!selectedEvent} checked={showTrajectories} onChange={e=>setShowTrajectories(e.target.checked)}/>Show selected pair trajectories</label></div>{showTrajectories&&<p className="muted">Dots show observed positions; dashed trails show inferred paths when enabled. These are image paths, not measured road paths.</p>}<p>Watch each pair before deciding. A listed pair is not a confirmed near miss.</p>
           <p role="status">{!analysis.pixel_interactions?'Calibrated analysis':analysis.pixel_interactions.status==='not_performed'?'Analysis not performed: '+analysis.pixel_interactions.reason:analysis.pixel_interactions.status==='insufficient_evidence'?'Insufficient tracking evidence':`${analysis.pixel_interactions.pairs_evaluated||0} pairs checked · ${analysis.events.length} candidates${analysis.pixel_interactions.insufficient_evidence_pairs?` · ${analysis.pixel_interactions.insufficient_evidence_pairs} pairs have incomplete timing evidence`:''}`}</p>
           <div className="btns"><button className="btn" disabled={interactionLoading} onClick={refreshInteractions}>{interactionLoading?'Updating interactions…':'Refresh interactions'}</button></div>
-          <details><summary>Flag a possible near miss manually</summary><p>Use the current video frame. This saves your observation without inventing TTC, PET or a risk percentage.</p><label>First object<select aria-label="Flag first object" value={flagSubject} onChange={e=>setFlagSubject(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Second object<select aria-label="Flag second object" value={flagOther} onChange={e=>setFlagOther(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Note<input value={flagNote} onChange={e=>setFlagNote(e.target.value)}/></label><button className="btn" disabled={saving||!flagSubject||!flagOther||flagSubject===flagOther} onClick={()=>run(api.flagEncounter(job.id,{subject_id:Number(flagSubject),other_id:Number(flagOther),frame:currentFrame,note:flagNote}))}>Save possible near miss</button></details>
+          <details><summary>Flag a possible near miss manually</summary><p>Use the current video frame. This saves your observation without inventing TTC, PET or a risk percentage.</p><label>First object<select aria-label="Flag first object" value={flagSubject} onChange={e=>setFlagSubject(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Second object<select aria-label="Flag second object" value={flagOther} onChange={e=>setFlagOther(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Note<input value={flagNote} onChange={e=>setFlagNote(e.target.value)}/></label><button className="btn" disabled={saving||!flagSubject||!flagOther||flagSubject===flagOther} onClick={()=>run(api.flagEncounter(job.id,{subject_id:Number(flagSubject),other_id:Number(flagOther),frame:currentFrame.current,note:flagNote}))}>Save possible near miss</button></details>
           {job.manual_encounters?.map(e=><p key={e.id}>Manually flagged: #{e.subject_id} + #{e.other_id} · frame {e.frame}. {e.note} <button className="link" onClick={()=>jump(e.frame)}>Show moment</button> · No metric assigned.</p>)}
           <div className="interaction-bulk-controls" aria-label="Bulk interaction actions">
             <button className="btn" disabled={saving} aria-pressed={eventBulkMode} onClick={()=>{setEventBulkMode(!eventBulkMode);setEventBulkKeys([]);setEventBulkMessage('');}}>{eventBulkMode?'Done selecting interactions':'Select multiple interactions'}</button>
@@ -336,7 +442,7 @@ export default function Review({ job, setJob, onCalibrate }) {
             {eventBulkMessage&&<p role="status">{eventBulkMessage}</p>}
           </div>
           {!eventBulkMode&&selectedEvent&&<><label className="field">Selected pair<select aria-label="Selected interaction" value={selectedEvent.key} onChange={e=>setEventKey(e.target.value)}>{filteredEvents.map(e=><option key={e.key} value={e.key}>#{e.cyclist_id} + #{e.other_id} · {clock(e.review_time_s??e.estimated_time_s??e.time_s)}</option>)}</select></label>
-          <p className="muted">{interactionTimes?.length?`Exact review uses recorded frame timestamps.`:interactionTimes===null?'Loading recorded frame timestamps…':'Recorded timestamps unavailable; nominal-FPS playback only. Exact evidence navigation is disabled.'}</p><div className="btns"><button className="btn primary" disabled={!interactionTimes?.length} onClick={()=>jump(selectedEvent.review_frame??selectedEvent.estimated_frame??selectedEvent.frame)}>Show moment</button><button className="btn" disabled={saving} onClick={()=>run(api.reviewMoment(job.id,selectedEvent.key,currentFrame))}>Use current frame as moment</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='confirmed'?'auto':'confirmed'))}>{selectedEvent.status==='confirmed'?'Kept for review ✓':'Keep: close interaction'}</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='rejected'?'auto':'rejected'))}>{selectedEvent.status==='rejected'?'Dismissed ✓':'Dismiss: unrelated'}</button></div></>}
+          <p className="muted">{interactionTimes?.length?`Exact review uses recorded frame timestamps.`:interactionTimes===null?'Loading recorded frame timestamps…':'Recorded timestamps unavailable; nominal-FPS playback only. Exact evidence navigation is disabled.'}</p><div className="btns"><button className="btn primary" disabled={!interactionTimes?.length} onClick={()=>jump(selectedEvent.review_frame??selectedEvent.estimated_frame??selectedEvent.frame)}>Show moment</button><button className="btn" disabled={saving} onClick={()=>run(api.reviewMoment(job.id,selectedEvent.key,currentFrame.current))}>Use current frame as moment</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='confirmed'?'auto':'confirmed'))}>{selectedEvent.status==='confirmed'?'Kept for review ✓':'Keep: close interaction'}</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='rejected'?'auto':'rejected'))}>{selectedEvent.status==='rejected'?'Dismissed ✓':'Dismiss: unrelated'}</button></div></>}
           <details className="interaction-legend"><summary>What do these results and buttons mean?</summary><dl>
             <dt>Show moment</dt><dd>Jump to the saved review frame. Use current frame as moment corrects this bookmark without changing the calculations.</dd>
             <dt>Keep: close interaction</dt><dd>The two road users appear physically close or one avoids the other. Save for further review; this does not prove a near miss. Click again to undo.</dd>
@@ -376,7 +482,7 @@ export default function Review({ job, setJob, onCalibrate }) {
 
           </div>
         )}
-      </aside>
+      </aside>}
     </div>
   );
 }

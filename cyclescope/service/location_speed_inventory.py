@@ -1,0 +1,115 @@
+"""Operational speed coverage across the reviewed cyclists in the location summary."""
+import json
+from pathlib import Path
+from statistics import mean
+
+from . import atomic_speed, blind_speed_review, gate_speed, invalid_marks, speed_method_jobs, speed_method_results, speed_methods
+
+from .speed_registry import ATOMIC, REGISTRY
+
+METHODS = tuple((key, REGISTRY[key]['name']) for key in ('current','manual',*ATOMIC))
+MATCHED = ATOMIC
+
+def collect(root,data,rows,included_ids,segment):
+    included=set(included_ids)
+    references={(r['video'],r['track']) for r in speed_method_results.development_pairs()}
+    riders=[]
+    for row in rows:
+        if row['id'] not in included or not row['counts']['cyclist']:
+            continue
+        folder=Path(data)/row['id']
+        state=json.loads((folder/'state.json').read_text())
+        gate=gate_speed.config(root,state)
+        split=speed_methods.partition(state['id'])
+        segment_ids=set(row['segments'].get(segment,[])) if segment else None
+        measurements={m['track_id']:m for m in row['speeds'].get('measurements',[])}
+        current_missing=row['speeds'].get('missing_details',{})
+        for track in state.get('tracks',[]):
+            tid=track['id']
+            if track['cls']!='cyclist' or track.get('deleted') or track.get('suppressed') or (
+                segment_ids is not None and tid not in segment_ids
+            ):
+                continue
+            status,live=speed_method_jobs.inspect(folder,state,track,gate)
+            comparison=atomic_speed.comparison(state,track,gate,folder,live)
+            estimates={m['id']:m for m in comparison['methods']}
+            current=measurements.get(tid)
+            values={'current':current['mph']} if current else {}
+            missing={}
+            if not current:
+                missing['current']=current_missing.get(str(tid),'No usable current speed.')
+            contacts=invalid_marks.contacts(state['id'],track)
+            manual_count=sum(key in contacts for key in ('0_crossing','1_crossing'))
+            if not current and manual_count==1:
+                present=next(slot for slot in (0,1) if f'{slot}_crossing' in contacts)
+                frame=contacts[f'{present}_crossing']['frame']
+                missing['current']=f'Line {present+1} is marked at frame {frame}. Review Line {2-present} for the remaining crossing.'
+            exposure=invalid_marks.reference_exposure(state['id'],track)
+            for method,_ in METHODS:
+                if method in ('current','reviewed_override'):
+                    continue
+                estimate=estimates.get(method)
+                if estimate and estimate['mph'] is not None:
+                    values[method]=estimate['mph']
+                elif method=='manual' and manual_count<2:
+                    missing[method]=f'{manual_count}/2 manual crossing marks saved.'
+                elif method not in ('manual','original_box','track_based') and status['status'] in ('available','running') and (
+                        not estimate or len(estimate['crossings'])<2
+                    ):
+                    missing[method]='Live result pending. Open Speed for this rider to load it.'
+                elif estimate:
+                    missing[method]=estimate['reason'] or 'This method has no usable two-crossing speed.'
+                else:
+                    missing[method]=status.get('reason') or 'No saved speed estimate for this method.'
+            is_reference=(row['id'],tid) in references and not exposure
+            reference_reason=None
+            if not is_reference:
+                if exposure:
+                    reference_reason=exposure.capitalize()+'. Ask a reviewer who has not seen the existing estimates or marks to annotate both lines.'
+                elif split=='test':
+                    reference_reason='Reserved holdout video. Keep this rider outside the expanded development benchmark unless the holdout protocol is separately changed.'
+                elif manual_count==0:
+                    reference_reason='No manual marks. Have an unexposed reviewer mark the front-tire contact on both lines.'
+                elif manual_count==1:
+                    present=next(slot for slot in (0,1) if f'{slot}_crossing' in contacts)
+                    frame=contacts[f'{present}_crossing']['frame']
+                    reference_reason=f'Only Line {present+1} is marked (frame {frame}). Locate Line {2-present}; for an independent reference, have an unexposed reviewer mark both lines.'
+                elif 'manual' not in values:
+                    reference_reason='Two marks are saved but do not yield a usable speed. Check the two physical lines, frame separation and gate distance, then have an unexposed reviewer mark both lines.'
+                else:
+                    reference_reason='Two manual marks exist outside the frozen reference set. Collect a fresh pair from an unexposed reviewer to document independence.'
+            missing_crossings=[m['name'] for m in estimates.values() if len(m['crossings'])==1]
+            crossing_details=[]
+            if missing_crossings:
+                for method,name in METHODS:
+                    if method in ('current','manual') or method not in missing:
+                        continue
+                    estimate=estimates.get(method)
+                    marks={p['slot'] for p in estimate['crossings']} if estimate else set()
+                    reason=missing[method]
+                    if estimate and status['status'] not in ('available','running'):
+                        notes=[f"Line {slot+1}: {detail}" for slot,detail in estimate['line_notes'].items()
+                               if slot not in marks]
+                        if notes:
+                            reason=' · '.join(notes)
+                    crossing_details.append(dict(name=name,count=len(marks),reason=reason))
+            riders.append(dict(video_id=row['id'],video_name=row['name'],track_id=tid,
+                speeds=values,missing=missing,reference=is_reference,reference_reason=reference_reason,
+                manual_mark_count=manual_count,
+                current_source=current['source'] if current else None,
+                queue_decision=state.get('speed_queue_decisions',{}).get(str(tid)),
+                missing_crossing=missing_crossings,crossing_details=crossing_details,
+                unreliable=[m['name'] for m in estimates.values() if m['id']!='manual' and m['mph'] is not None and m['reason']],
+                blind_available=blind_speed_review.available(state,gate),
+                blind_saved=len(blind_speed_review.saved(folder,tid)),live_status=status['status'],split=split))
+    means=[]
+    for key,label in METHODS:
+        values=[r['speeds'][key] for r in riders if key in r['speeds']]
+        means.append(dict(id=key,name=label,n=len(values),mean_mph=mean(values) if values else None))
+    matched=[r for r in riders if all(method in r['speeds'] for method in MATCHED)]
+    names=dict(METHODS)
+    paired=[dict(id=key,name=names[key],mean_mph=mean(r['speeds'][key] for r in matched))
+            for key in MATCHED] if matched else []
+    return dict(cyclists=len(riders),development_cyclists=sum(r['split']!='test' for r in riders),reference_riders=sum(r['reference'] for r in riders),
+        blind_saved=sum(bool(r['blind_saved']) for r in riders),methods=means,riders=riders,
+        common_automatic=dict(n=len(matched),methods=paired))

@@ -84,6 +84,8 @@ def ablations():
 
 
 def speed_record(state, final, original, gate):
+    from cyclescope.service import invalid_marks
+    final=invalid_marks.filtered_track(state.get('id'),final)
     old=gate_speed.estimate(original,state['meta'],gate)[0]
     if not old:
         return None
@@ -128,6 +130,7 @@ def observed_segment_time(state, cyclists):
 
 
 def review_inventory(data):
+    from cyclescope.service import invalid_marks
     site_totals, facilities, failures = defaultdict(Counter), defaultdict(Counter), Counter()
     paired, jobs = [], []
     for path in sorted(data.glob('*/state.json')):
@@ -136,7 +139,7 @@ def review_inventory(data):
             continue
         location=library.location(state)
         current=state.get('tracks', [])
-        cyclists=[t for t in current if t['cls']=='cyclist' and active(t)]
+        cyclists=[invalid_marks.filtered_track(state.get('id'),t) for t in current if t['cls']=='cyclist' and active(t)]
         total=Counter(videos=1, cyclist_tracks=len(cyclists))
         gate=gate_speed.config(ROOT,state)
         scored_speed={}

@@ -1,0 +1,21 @@
+{
+  "seed": 20261204,
+  "test_fraction": 0.2,
+  "folds": 3,
+  "max_click_line_distance_px": 28,
+  "min_line_distance_margin_px": 6,
+  "maximum_track_interpolation_gap_frames": 12,
+  "maximum_track_extrapolation_frames": 8,
+  "candidate_distance_limit_px": 40,
+  "crop_context_frames": 24,
+  "crop_size": 64,
+  "crop_padding_fraction": 0.35,
+  "label_exclusion_frames": 2,
+  "accept_frame_error": 2,
+  "equivalence_margin_mph": 1,
+  "bootstrap_iterations": 2000,
+  "development_targets": [0.90, 0.95, 0.99],
+  "minimum_accepted_dev_crossings": 10,
+  "smoothing_windows": [3, 5, 9],
+  "classifier_l2": [0.01, 0.1, 1.0]
+}

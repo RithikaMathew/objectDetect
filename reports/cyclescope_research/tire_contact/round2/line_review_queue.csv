@@ -1,0 +1,3 @@
+id,site,video,track,split,human_frame,point,stored_line,physical_line_id,crossing_order,physical_line_status,physical_line_distances_px
+37,Pleasant Hill Path,16f2efafd3,12,development,72346,"[131.0, 285.0]",1,1,1,duplicate_clicks_same_physical_line,"[0.7423722876000974, 415.2367148673445]"
+38,Pleasant Hill Path,16f2efafd3,12,development,72352,"[125.0, 299.2734375]",2,1,2,duplicate_clicks_same_physical_line,"[0.9675394088068977, 425.5819801542861]"

@@ -1,0 +1,22 @@
+{
+  "seed": 20261204,
+  "architecture": "ImageNet-1K pretrained ResNet18, four input channels, one logit",
+  "comparison_sizes": [96, 128],
+  "learning_curve_size": 96,
+  "learning_curve_resolution_choice": "Fixed at 96 before results to limit compute; both sizes get full-data comparison.",
+  "pad": 0.35,
+  "exclusion_frames": 2,
+  "inner_validation_fraction": 0.2,
+  "max_epochs": 12,
+  "min_epochs": 3,
+  "patience": 3,
+  "min_delta": 0.002,
+  "learning_rate": 0.0002,
+  "weight_decay": 0.01,
+  "train_batch": 128,
+  "samples_per_epoch_cap": 1536,
+  "bootstrap_draws": 500,
+  "checkpoint_sha256_prefix": "f37072fd",
+  "training_crops": "Original box crops only, matching classifier_a; recovered boxes included at outer evaluation.",
+  "seeds": [20261204, 20261205, 20261206]
+}

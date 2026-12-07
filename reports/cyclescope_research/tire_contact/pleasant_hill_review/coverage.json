@@ -1,0 +1,109 @@
+{
+  "cyclists": 54,
+  "reference_riders": 11,
+  "refs_to_collect": 40,
+  "excluded_holdout": 3,
+  "methods": [
+    {
+      "id": "current",
+      "name": "Current speed (all sources)",
+      "n": 52,
+      "mean_mph": 9.59147918287907
+    },
+    {
+      "id": "manual",
+      "name": "Manual crossings",
+      "n": 13,
+      "mean_mph": 10.205593854002034
+    },
+    {
+      "id": "original_box",
+      "name": "Original bounding box",
+      "n": 39,
+      "mean_mph": 9.516224804092998
+    },
+    {
+      "id": "frozen",
+      "name": "Frozen rule-based system",
+      "n": 38,
+      "mean_mph": 9.940547236532058
+    },
+    {
+      "id": "hybrid",
+      "name": "Hybrid",
+      "n": 46,
+      "mean_mph": 9.329467975425317
+    },
+    {
+      "id": "routed",
+      "name": "Routed",
+      "n": 47,
+      "mean_mph": 9.427480443473549
+    },
+    {
+      "id": "ensemble",
+      "name": "Ensemble",
+      "n": 46,
+      "mean_mph": 10.06203161993851
+    },
+    {
+      "id": "trajectory",
+      "name": "Inferred trajectory",
+      "n": 38,
+      "mean_mph": 9.425180407376123
+    },
+    {
+      "id": "direction_live",
+      "name": "Direction-shift preview",
+      "n": 15,
+      "mean_mph": 10.17395864670279
+    },
+    {
+      "id": "automatic_preview",
+      "name": "Automatic tracking preview",
+      "n": 38,
+      "mean_mph": 9.356887846586998
+    },
+    {
+      "id": "reviewed_override",
+      "name": "Reviewed speed override",
+      "n": 0,
+      "mean_mph": null
+    }
+  ],
+  "same_riders": {
+    "n": 34,
+    "methods": [
+      {
+        "id": "original_box",
+        "name": "Original bounding box",
+        "mean_mph": 9.673443395485547
+      },
+      {
+        "id": "frozen",
+        "name": "Frozen rule-based system",
+        "mean_mph": 9.791874924911218
+      },
+      {
+        "id": "hybrid",
+        "name": "Hybrid",
+        "mean_mph": 9.590278633955284
+      },
+      {
+        "id": "routed",
+        "name": "Routed",
+        "mean_mph": 9.767654030881257
+      },
+      {
+        "id": "ensemble",
+        "name": "Ensemble",
+        "mean_mph": 10.371096542322169
+      },
+      {
+        "id": "trajectory",
+        "name": "Inferred trajectory",
+        "mean_mph": 9.673443395485547
+      }
+    ]
+  }
+}

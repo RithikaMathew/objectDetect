@@ -1,8 +1,8 @@
 # CycleScope
 
-CycleScope reviews traffic-camera video with RT-DETR, ByteTrack, X-CLIP, and human corrections. The [technical manual](technical/CycleScope.tex) covers the exact model rules, speed and interaction calculations, data provenance, and deployment.
+CycleScope reviews traffic-camera video with RT-DETR, ByteTrack, X-CLIP, and human corrections. The [technical manual](technical/CycleScope.tex) covers the exact model rules, speed and interaction calculations, data provenance, deployment, the saved-data research audit, and the proposed evaluation protocol.
 
-The [research manuscript](technical/CycleScopeResearch.tex) reports the saved-data audit and the proposed evaluation protocol. The [evidence JSON](reports/cyclescope_research/evidence.json) contains the underlying results.
+The [evidence JSON](reports/cyclescope_research/evidence.json) contains the underlying research audit results.
 
 ## Open or host the review
 
