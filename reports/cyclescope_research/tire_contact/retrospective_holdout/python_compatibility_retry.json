@@ -1,0 +1,8 @@
+{
+  "job": "54598962",
+  "previous_job": "54598634",
+  "source": "reports/cyclescope_research/tire_contact/round3/b1_models.py",
+  "frozen_sha256": "ca21961e773f4f1e9f7bcf3831a2ba2395ebcab6118e4c9982d0879eacc49151",
+  "compatible_sha256": "74c5e308b48056494e37911c2c1f9d760c24ba26090e8b0e4d9fd5cd403189a6",
+  "reason": "Parenthesize the np.r_ index tuple for Python 3.10. This preserves the descriptor values/order and changes no model or threshold. Compatibility edit applied only to the isolated staging copy before inference."
+}

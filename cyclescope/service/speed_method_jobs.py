@@ -1,31 +1,72 @@
 """Queue live method inference and keep its results separate from review state."""
 from concurrent.futures import ThreadPoolExecutor
+from collections import OrderedDict
 from functools import lru_cache
 import hashlib
 import json
 import os
 from pathlib import Path
-import subprocess
 import sys
 import tempfile
 import threading
+from time import perf_counter
 
 from . import live_speed, speed_methods, speed_registry, video_cache
 
 DEPLOYMENT = speed_methods.RESEARCH/'live_deployment'
 REQUIRED = ('infer.py','linear_models.npz','live-resnet18-128.pt')
 LEGACY_WORKER_SHA='69aa880f6f9e2b2cb3344be086e2b2d007067b6a38c3aa345db185b4c3b406e2'
+# Cache epoch of the current numerical worker. Encoding NumPy scalars as native
+# JSON leaves existing successful method results valid. Bump when task semantics change.
+WORKER_CACHE_EPOCH = 'e62c0625a8b99ebbcda1a85492fb0a4a35aa49fc9059785ba6e4dc35f383a10a'
 FROZEN_DESIGN = speed_methods.RESEARCH/'round3/b2/final_evaluation_design.json'
 _pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='speed-methods')
 _lock=threading.Lock()
 _active=set()
 _errors={}
+_peer_cache=OrderedDict()
+_peer_cache_lock=threading.Lock()
 
 
 @lru_cache(maxsize=32)
 def fingerprint_file(path, size, modified):
     with path.open('rb') as stream:
         return hashlib.file_digest(stream,'sha256').hexdigest()
+
+
+def _serialized_peers(folder,state):
+    state_path=Path(folder)/'state.json'
+    try:
+        stat=state_path.stat()
+        token=(state.get('id'),state.get('edit_version'),state.get('review_revision'),
+               stat.st_size,stat.st_mtime_ns)
+    except OSError:
+        token=(state.get('id'),state.get('edit_version'),state.get('review_revision'),id(state))
+    with _peer_cache_lock:
+        cached=_peer_cache.get(token)
+        if cached is not None:
+            _peer_cache.move_to_end(token)
+            return cached
+        rows=tuple((track['id'],json.dumps((track['id'],track.get('observations')),
+                                           sort_keys=True,separators=(',',':')))
+                   for track in state.get('tracks',[])
+                   if not track.get('deleted') and not track.get('suppressed'))
+        _peer_cache[token]=rows
+        while len(_peer_cache)>32:
+            _peer_cache.popitem(last=False)
+        return rows
+
+
+def _evidence_json(evidence,peer_rows,exclude_track):
+    parts=[]
+    for key in sorted(evidence):
+        if key=='peers':
+            value='['+','.join(encoded for track_id,encoded in peer_rows
+                                if track_id!=exclude_track)+']'
+        else:
+            value=json.dumps(evidence[key],sort_keys=True,separators=(',',':'))
+        parts.append(json.dumps(key)+':'+value)
+    return '{'+','.join(parts)+'}'
 
 
 def versions():
@@ -43,7 +84,8 @@ def versions():
            Path(live_speed.__file__), speed_methods.ROOT/'cyclescope/service/atomic_speed.py']
     if not all(path.is_file() for path in files):
         return None
-    return {str(p.relative_to(speed_methods.ROOT)):fingerprint_file(p,p.stat().st_size,p.stat().st_mtime_ns) for p in files}
+    return {str(p.relative_to(speed_methods.ROOT)):(WORKER_CACHE_EPOCH if p==Path(__file__) else
+            fingerprint_file(p,p.stat().st_size,p.stat().st_mtime_ns)) for p in files}
 
 
 def clock_identity(folder):
@@ -56,8 +98,7 @@ def clock_identity(folder):
 
 def key_and_path(folder,state,track,gate,artifacts,*,legacy=False):
     identity={key:track.get(key) for key in ('id','source','boxes','keys','observations')}
-    peers=[(t['id'],t.get('observations')) for t in state['tracks']
-           if t['id']!=track['id'] and not t.get('deleted') and not t.get('suppressed')]
+    peers=_serialized_peers(folder,state)
     meta=state['meta']
     file=folder/'video.mp4'
     local=file.stat() if file.is_file() else None
@@ -66,7 +107,8 @@ def key_and_path(folder,state,track,gate,artifacts,*,legacy=False):
                   camera=state.get('camera_view_name'),fps=meta.get('fps'))
     if not legacy:
         evidence['clock']=meta.get('frame_timestamps_s') or clock_identity(folder)
-    key=hashlib.sha256(json.dumps(evidence,sort_keys=True,separators=(',',':')).encode()).hexdigest()
+    encoded=_evidence_json(evidence,peers,track['id'])
+    key=hashlib.sha256(encoded.encode()).hexdigest()
     return key,folder/'speed-method-cache'/f'{track["id"]}-{key}.json'
 
 
@@ -137,8 +179,18 @@ def enqueue(folder,state,track,gate,executor=None):
 
 
 def _run(key,path,folder,state,track,gate,artifacts):
+    progress_path=path.with_name(f'{track["id"]}-{key}.progress.jsonl')
+    def report(event):
+        row=dict(video=state['id'],track=track['id'],**event)
+        with progress_path.open('a') as stream:
+            stream.write(json.dumps(row,separators=(',',':'))+'\n')
     try:
+        progress_path.parent.mkdir(exist_ok=True)
+        progress_path.write_text('')
+        started=perf_counter()
+        report(dict(stage='video_cache',status='started'))
         media=video_cache.ensure(folder,state)
+        report(dict(stage='video_cache',status='complete',elapsed_s=perf_counter()-started))
         path.parent.mkdir(exist_ok=True)
         meta={k:state['meta'][k] for k in ('fps','frames','width','height')}
         def model_track(t):
@@ -155,41 +207,67 @@ def _run(key,path,folder,state,track,gate,artifacts):
         old_direction=cached_direction(folder,state,track,gate,artifacts)
         if len(archived.get('direction_shift',{}))<2 and len(old_direction)==2:
             archived['direction_shift']=old_direction
-        task=dict(saved={method:hits for method,hits in archived.items() if len(hits)==2},id=state['id'],protected=not can_run(state,track,gate),track=model_track(track),
-                  other_tracks=peers,video=str(media),meta=meta,gate=gate,
+        saved={method:hits for method,hits in archived.items() if len(hits)==2}
+        other_boxes={}
+        if 'direction_shift' not in saved:
+            started=perf_counter()
+            support=(speed_methods.read(FROZEN_DESIGN).get('support_upgrade') or {})
+            support_path=speed_methods.RESEARCH/'round3/support'
+            if str(support_path) not in sys.path:
+                sys.path.insert(0,str(support_path))
+            from frozen_supplement import reference_boxes, windows
+            active_frames={frame for window in windows(track,gate['lines'],meta,support)
+                           for frame in window['slots']}
+            other_boxes=reference_boxes(peers,active_frames,exclude_track=track['id'])
+            report(dict(stage='peer_box_index',status='complete',
+                        elapsed_s=perf_counter()-started,
+                        active_frames=len(active_frames),peer_boxes=sum(map(len,other_boxes.values()))))
+        task=dict(saved=saved,id=state['id'],protected=not can_run(state,track,gate),track=model_track(track),
+                  other_boxes=other_boxes,video=str(media),meta=meta,gate=gate,
                   times=speed_methods.playback_pts(state['meta'],folder),site=state.get('camera_view_name') or state.get('name',''))
-        with tempfile.TemporaryDirectory(dir=path.parent) as temp:
-            source=Path(temp)/'input.json'
-            dest=Path(temp)/'output.json'
-            source.write_text(json.dumps(task,separators=(',',':')))
-            command=[sys.executable,str(DEPLOYMENT/'infer.py'),str(source),str(dest)]
-            result=subprocess.run(command,capture_output=True,text=True,timeout=900,cwd=speed_methods.ROOT,
-                                  env={**os.environ,'OMP_NUM_THREADS':'2','OPENBLAS_NUM_THREADS':'1'})
-            if result.returncode:
-                raise RuntimeError(result.stderr[-1600:] or 'Inference exited before producing results.')
-            inference=json.loads(dest.read_text())
-            output=inference.get('methods',inference)
-            recovered_boxes=inference.get('recovered_boxes',{})
-            details={}
-            for method,hits in output.items():
-                elapsed,mph,clock=speed_methods.pair_clock(list(hits.values()),meta,gate.get('distance_feet'))
-                reasons=[hit['review_reason'] for hit in hits.values() if hit.get('review_reason')]
-                if mph is None:
-                    reasons.append('No usable two-crossing speed' if method!='ridge' else 'No usable pair from a compatible Direction Shift prior and rider crops')
-                box_sources=[]
-                if track.get('keys'):
-                    box_sources.append('manual correction boxes present')
-                if recovered_boxes.get(str(track['id'])):
-                    box_sources.append('shared supplemental detections present')
-                details[method]=dict(mph=mph,elapsed_s=elapsed,clock=clock,
-                    reliability='abstained' if mph is None else 'supported' if not reasons else 'review',
-                    reasons=reasons,box_source=('original detections only' if method=='original_box'
-                                                else ' + '.join(box_sources) if box_sources
-                                                else 'observed track boxes'))
-            dest.write_text(json.dumps({'methods':output,'details':details,'artifacts':artifacts,
-                                        'recovered_boxes':recovered_boxes},allow_nan=False))
-            dest.replace(path)
-    except (OSError,ValueError,RuntimeError,subprocess.SubprocessError) as exc:
+        deployment=str(DEPLOYMENT)
+        if deployment not in sys.path:
+            sys.path.insert(0,deployment)
+        from infer import evaluate
+        progress_path=path.with_name(f'{track["id"]}-{key}.progress.jsonl')
+        def progress(event):
+            with progress_path.open('a') as stream:
+                stream.write(json.dumps(dict(video=state['id'],track=track['id'],**event),separators=(',',':'))+'\n')
+        report(dict(stage='live_methods',status='started'))
+        inference=evaluate(task,progress=progress)
+        output=inference.get('methods',inference)
+        recovered_boxes=inference.get('recovered_boxes',{})
+        details={}
+        for method,hits in output.items():
+            elapsed,mph,clock=speed_methods.pair_clock(list(hits.values()),meta,gate.get('distance_feet'))
+            reasons=[hit['review_reason'] for hit in hits.values() if hit.get('review_reason')]
+            if mph is None:
+                reasons.append('No usable two-crossing speed' if method!='ridge' else 'No usable pair from a compatible Direction Shift prior and rider crops')
+            box_sources=[]
+            if track.get('keys'):
+                box_sources.append('manual correction boxes present')
+            if recovered_boxes.get(str(track['id'])):
+                box_sources.append('shared supplemental detections present')
+            details[method]=dict(mph=mph,elapsed_s=elapsed,clock=clock,
+                reliability='abstained' if mph is None else 'supported' if not reasons else 'review',
+                reasons=reasons,box_source=('original detections only' if method=='original_box'
+                                            else ' + '.join(box_sources) if box_sources
+                                            else 'observed track boxes'))
+        from numpy import generic
+
+        def encode_scalar(value):
+            if isinstance(value,generic):
+                return value.item()
+            raise TypeError(f'Cannot store crossing result of type {type(value).__name__}')
+
+        with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,delete=False) as stream:
+            json.dump({'methods':output,'details':details,'artifacts':artifacts,
+                       'recovered_boxes':recovered_boxes,'timings':inference.get('timings',{})},stream,allow_nan=False,default=encode_scalar)
+        Path(stream.name).replace(path)
+        report(dict(stage='live_methods',status='complete',
+                    methods={name:len(hits) for name,hits in output.items()}))
+    except (OSError,ValueError,RuntimeError,TypeError) as exc:
+        report(dict(stage='live_methods',status='failed',error=str(exc)))
         with _lock:
             _errors[key]=str(exc)
     finally:

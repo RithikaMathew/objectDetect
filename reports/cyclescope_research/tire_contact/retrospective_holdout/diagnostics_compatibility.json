@@ -1,0 +1,15 @@
+{
+  "source": "reports/cyclescope_research/tire_contact/round3/gate_c/diagnostics.py",
+  "frozen_sha256": "9e5449158830f7cf461f34ebbe8d1a2fbea6f36af7f4f5a19dd66f4287996e32",
+  "compatible_sha256": "e0341ef52814a9e349416943562c7b7911b7f9534e3e5e449fb93477be27d75b",
+  "substitutions": [
+    [
+      "np.r_[appearances[near].mean(axis=0)",
+      "np.r_[(appearances[near].mean(axis=0)"
+    ],
+    [
+      "('Pleasant','Rinehart','West')]])",
+      "('Pleasant','Rinehart','West')])])"
+    ]
+  ]
+}

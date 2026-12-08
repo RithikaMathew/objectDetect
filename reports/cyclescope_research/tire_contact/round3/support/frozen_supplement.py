@@ -58,8 +58,22 @@ def windows(track,geometry,meta,config):
     return output
 
 
+def reference_boxes(tracks,frames,exclude_track=None):
+    wanted=set(map(int,frames))
+    output=defaultdict(list)
+    for track in tracks:
+        if track['id']==exclude_track:
+            continue
+        frame_ids,geometry=observed(track)
+        for frame,box in zip(frame_ids,geometry):
+            frame=int(frame)
+            if frame in wanted:
+                output[str(frame)].append([track['id'],*bounds(box)])
+    return dict(output)
+
+
 def upgrade(tracks,initial,geometry,meta,times,playback,detector,device,config,reference_tracks=None,
-            return_boxes=False):
+            return_boxes=False,reference_boxes=None):
     # Gate C support and edge rules precede calibration. A gap-only rejection
     # remains an original proposal, even if a supplemental fit were possible.
     def has_support(pair):
@@ -75,11 +89,15 @@ def upgrade(tracks,initial,geometry,meta,times,playback,detector,device,config,r
     if not active:
         return (initial,{}) if return_boxes else initial
     other=defaultdict(list)
-    for track in reference_tracks if reference_tracks is not None else tracks:
-        frames,coords=observed(track)
-        for f,b in zip(frames,coords):
-            if f in active:
-                other[int(f)].append([track['id'],*bounds(b)])
+    if reference_boxes is not None:
+        for frame,boxes in reference_boxes.items():
+            other[int(frame)].extend(boxes)
+    else:
+        for track in reference_tracks if reference_tracks is not None else tracks:
+            frames,coords=observed(track)
+            for f,b in zip(frames,coords):
+                if f in active:
+                    other[int(f)].append([track['id'],*bounds(b)])
     cap=cv2.VideoCapture(str(playback))
     try:
         valid=(cap.isOpened() and round(cap.get(cv2.CAP_PROP_FRAME_COUNT))==meta['frames'] and

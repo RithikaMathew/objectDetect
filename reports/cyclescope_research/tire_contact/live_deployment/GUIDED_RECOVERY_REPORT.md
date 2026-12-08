@@ -1,5 +1,24 @@
 # Guided Speed Recovery Results
 
+## Pleasant Hill Status
+
+No inference process is running. The 19 saved Pleasant Hill recovery sidecars are present and have no recorded errors; no saved review state or manual annotation was changed. The table is a diagnostic of those saved sidecars, not a homogeneous rerun under one current code fingerprint: their inference bundles come from multiple source versions, and none matches the current full 14-source fingerprint. No new video decoding or model inference was started after the interrupted refresh.
+
+| Method | Saved speeds before → after recovery / 19 | New automatic crossing points | Manual-assisted points |
+| --- | ---: | ---: | ---: |
+| Original Bounding Box | 12 → 13 | 2 | 0 |
+| Track-Based Speed | 16 → 17 | 2 | 0 |
+| Direction Shift | 14 → 14 | 1 | 0 |
+| Ridge Regression Correction | 15 → 15 | 0 | 0 |
+| Before/After Logistic Regression | 17 → 17 | 0 | 0 |
+| Before/After ResNet18 | 15 → 15 | 0 | 0 |
+| Line-Strip Logistic Regression | 10 → 17 | 7 | 0 |
+| YOLO11n-Pose | 10 → 14 | 4 | 0 |
+
+All 19 have an automatic speed from at least one method both before and after this saved recovery pass. That union does not mean each method is complete or that each speed passed a common reliability rule. No assisted crossing candidate was saved for these Pleasant Hill riders.
+
+The all-site operational before/after table below combines refreshed and older sidecars, so do not treat it as the final 160-rider coverage comparison. The independent development accuracy table uses the three consistent video-grouped folds; the preserved research baseline remains [Atomic Development Evaluation](ATOMIC_DEVELOPMENT_EVALUATION.md).
+
 ## Scope and safeguards
 
 The current Missing second crossing queue contained 160 riders: 19 Pleasant Hill, 100 Rinehart, and 41 West Orange. All selected riders were in the development partition. The batch wrote separate review-only sidecars; it did not alter saved review states, manual annotations, original baselines, or holdout artifacts.
@@ -10,22 +29,23 @@ Automatic recovery uses other automatic crossing estimates only to select a loca
 
 | Method | Baseline crossings / 320 | Recovered automatic crossings | After crossings / 320 | Baseline speeds / 160 | After speeds / 160 | Manual-assisted points / speed candidates |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original Bounding Box | 202 | 4 | 206 (64.4%) | 54 | 57 (35.6%) | 0 / 0 |
-| Track-Based Speed | 175 | 5 | 180 (56.2%) | 46 | 49 (30.6%) | 0 / 0 |
+| Original Bounding Box | 202 | 3 | 205 (64.1%) | 54 | 56 (35.0%) | 0 / 0 |
+| Track-Based Speed | 207 | 6 | 213 (66.6%) | 63 | 67 (41.9%) | 0 / 0 |
 | Direction Shift | 223 | 1 | 224 (70.0%) | 70 | 70 (43.8%) | 0 / 0 |
 | Ridge Regression Correction | 247 | 2 | 249 (77.8%) | 93 | 94 (58.8%) | 0 / 0 |
-| Before/After Logistic Regression | 297 | 0 | 297 (92.8%) | 137 | 137 (85.6%) | 1 / 1 |
-| Before/After ResNet18 | 298 | 0 | 298 (93.1%) | 139 | 139 (86.9%) | 2 / 2 |
-| Line-Strip Logistic Regression | 193 | 87 | 280 (87.5%) | 60 | 130 (81.2%) | 9 / 6 |
-| YOLO11n-Pose | 239 | 17 | 256 (80.0%) | 87 | 102 (63.8%) | 1 / 0 |
+| Before/After Logistic Regression | 294 | 1 | 295 (92.2%) | 134 | 135 (84.4%) | 1 / 1 |
+| Before/After ResNet18 | 298 | 2 | 300 (93.8%) | 140 | 142 (88.8%) | 2 / 2 |
+| Line-Strip Logistic Regression | 198 | 84 | 282 (88.1%) | 63 | 131 (81.9%) | 7 / 4 |
+| YOLO11n-Pose | 251 | 20 | 271 (84.7%) | 96 | 113 (70.6%) | 1 / 0 |
 
-The automatic-method union increased from 155/160 to 157/160 riders with at least one complete method-specific speed. The five initial no-speed riders are listed below; after recovery, 3 riders still have no automatic speed.
+The automatic-method union increased from 154/160 to 156/160 riders with at least one complete method-specific speed. The five initial no-speed riders are listed below; after recovery, 4 riders still have no automatic speed.
 
 | Site | Video ID | Track ID |
 | --- | --- | ---: |
 | Rinehart Path | `25872f6e54` | 11 |
+| Rinehart Path | `3e01893319` | 1 |
 | Rinehart Path | `48ab20c30b` | 5 |
-| Rinehart Path | `8d8a7f7ee1` | 3 |
+| Rinehart Path | `9cd1987d01` | 493 |
 | Rinehart Path | `eaa6b9cbc7` | 4 |
 | West Orange Path | `106f56e8a1` | 11 |
 
@@ -34,6 +54,7 @@ Still without an automatic speed after recovery:
 | Site | Video ID | Track ID | Remaining evidence gap |
 | --- | --- | ---: | --- |
 | Rinehart Path | `48ab20c30b` | 5 | No supported crossing on line 1; box/track methods also see multiple candidates on line 2. Learned methods do not recover line 1. |
+| Rinehart Path | `9cd1987d01` | 493 | No pair of supported crossings after bounded recovery. |
 | Rinehart Path | `eaa6b9cbc7` | 4 | No method supports line 1. Track-Based Speed has only an interpolated line-2 crossing. |
 | West Orange Path | `106f56e8a1` | 11 | No supported line-1 crossing; box/track methods find ambiguous candidates on line 2, and pose returns no usable pair. |
 
@@ -43,11 +64,11 @@ Still without an automatic speed after recovery:
 | --- | ---: | ---: | --- | --- |
 | `3b65fdaa22` | 1 | 4 → 5 | pose | none |
 | `3ee3c416cb` | 1 | 7 → 8 | line_strip | none |
-| `54b848d73d` | 13 | 3 → 4 | pose | none |
+| `54b848d73d` | 13 | 4 → 4 | none | none |
 | `54b848d73d` | 21 | 7 → 8 | line_strip | none |
 | `54b848d73d` | 23 | 7 → 7 | none | none |
-| `54b848d73d` | 26 | 4 → 6 | original_box; track_based | none |
-| `54b848d73d` | 27 | 3 → 3 | direction_shift | none |
+| `54b848d73d` | 26 | 3 → 4 | pose | none |
+| `54b848d73d` | 27 | 5 → 5 | direction_shift | none |
 | `54b848d73d` | 31 | 6 → 6 | none | none |
 | `54b848d73d` | 32 | 5 → 6 | line_strip | none |
 | `54b848d73d` | 35 | 7 → 7 | none | none |
@@ -69,13 +90,13 @@ The out-of-fold benchmark contains 248 independent crossings across 124 riders. 
 
 | Method | Crossings before → after | Crossing MAE before → after, frames | Within ±2 frames before → after | Speeds before → after / 124 | Speed MAE before → after, mph | Within ±2 mph before → after |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Original Bounding Box | 140 (56.5%) → 143 (57.7%) | 4.89 [4.31, 5.47] → 4.92 [4.37, 5.53] | 15.0% → 14.7% | 27 → 29 | 1.30 [0.99, 1.65] → 1.22 [0.90, 1.54] | 77.8% → 79.3% |
-| Track-Based Speed | 96 (38.7%) → 100 (40.3%) | 4.15 [3.63, 4.67] → 4.22 [3.72, 4.76] | 13.5% → 13.0% | 4 → 6 | 0.63 [0.46, 0.77] → 0.46 [0.19, 0.66] | 100.0% → 100.0% |
-| Direction Shift | 153 (61.7%) → 153 (61.7%) | 1.51 [1.25, 1.81] → 1.51 [1.24, 1.80] | 71.9% → 71.9% | 36 → 36 | 0.53 [0.41, 0.64] → 0.53 [0.41, 0.64] | 100.0% → 100.0% |
+| Original Bounding Box | 140 (56.5%) → 156 (62.9%) | 4.89 [4.31, 5.47] → 4.80 [4.28, 5.38] | 15.0% → 17.3% | 27 → 40 | 1.30 [0.99, 1.65] → 1.18 [0.93, 1.47] | 77.8% → 80.0% |
+| Track-Based Speed | 96 (38.7%) → 131 (52.8%) | 4.15 [3.63, 4.67] → 4.06 [3.65, 4.47] | 13.5% → 17.6% | 4 → 24 | 0.63 [0.46, 0.77] → 1.05 [0.66, 1.49] | 100.0% → 79.2% |
+| Direction Shift | 153 (61.7%) → 162 (65.3%) | 1.51 [1.25, 1.81] → 1.73 [1.41, 2.04] | 71.9% → 69.8% | 36 → 45 | 0.53 [0.41, 0.64] → 0.70 [0.54, 0.89] | 100.0% → 95.6% |
 | Ridge Regression Correction | 186 (75.0%) → 186 (75.0%) | 2.49 [2.14, 2.81] → 2.49 [2.12, 2.85] | 57.0% → 57.0% | 65 → 65 | 1.12 [0.81, 1.50] → 1.12 [0.80, 1.53] | 83.1% → 83.1% |
-| Before/After Logistic Regression | 205 (82.7%) → 208 (83.9%) | 2.79 [2.38, 3.23] → 2.84 [2.39, 3.32] | 54.6% → 53.8% | 83 → 85 | 1.13 [0.90, 1.37] → 1.14 [0.89, 1.44] | 85.5% → 85.9% |
+| Before/After Logistic Regression | 205 (82.7%) → 212 (85.5%) | 2.79 [2.38, 3.23] → 2.80 [2.36, 3.25] | 54.6% → 54.7% | 83 → 89 | 1.13 [0.90, 1.37] → 1.11 [0.88, 1.35] | 85.5% → 85.4% |
 | Before/After ResNet18 | 207 (83.5%) → 207 (83.5%) | 2.52 [2.19, 2.86] → 2.52 [2.21, 2.86] | 57.0% → 57.0% | 87 → 87 | 0.94 [0.77, 1.13] → 0.94 [0.77, 1.13] | 92.0% → 92.0% |
-| Line-Strip Logistic Regression | 118 (47.6%) → 197 (79.4%) | 2.81 [2.11, 3.67] → 2.67 [2.22, 3.22] | 54.2% → 53.8% | 34 → 79 | 0.82 [0.64, 1.02] → 0.98 [0.81, 1.15] | 94.1% → 88.6% |
+| Line-Strip Logistic Regression | 118 (47.6%) → 201 (81.0%) | 2.81 [2.11, 3.67] → 2.70 [2.27, 3.22] | 54.2% → 53.2% | 34 → 83 | 0.82 [0.64, 1.02] → 0.98 [0.82, 1.13] | 94.1% → 89.2% |
 | YOLO11n-Pose | 138 (55.6%) → 138 (55.6%) | 2.84 [2.30, 3.46] → 2.84 [2.25, 3.51] | 58.7% → 58.7% | 42 → 42 | 0.98 [0.66, 1.33] → 0.98 [0.69, 1.34] | 88.1% → 88.1% |
 
 Manual marks are used only as scoring references in this table. Empty proposals remain in the full denominators. A recovered point that was already present is not counted twice.
@@ -87,13 +108,13 @@ The queue had 155/160 riders with at least one automatic method speed before rec
 | Method | Missing speeds | Recorded failure reasons |
 | --- | ---: | --- |
 | Original Bounding Box | 106 | 65 saved path did not bracket a line; 15 detection gaps; 15 insufficient support/timing; 11 ambiguous crossings |
-| Track-Based Speed | 114 | 83 saved path did not bracket a line; 14 insufficient support/timing; 12 ambiguous crossings; 5 excessive gaps |
+| Track-Based Speed | 97 | 83 saved path did not bracket a line; 14 insufficient support/timing; 12 ambiguous crossings; 5 excessive gaps |
 | Direction Shift | 90 | 90 unavailable direction-shift crossings after support checks |
 | Ridge Regression Correction | 67 | 67 incompatible/missing Direction Shift prior or rider crop |
-| Before/After Logistic Regression | 23 | 23 unsupported before/after transitions |
-| Before/After ResNet18 | 21 | 21 unsupported before/after transitions |
-| Line-Strip Logistic Regression | 100 | 100 unsupported transitions under the current line-strip rule |
-| YOLO11n-Pose | 73 | 73 missing usable pose/contact crossings |
+| Before/After Logistic Regression | 26 | 23 unsupported before/after transitions |
+| Before/After ResNet18 | 20 | 21 unsupported before/after transitions |
+| Line-Strip Logistic Regression | 97 | 100 unsupported transitions under the current line-strip rule |
+| YOLO11n-Pose | 64 | 73 missing usable pose/contact crossings |
 
 ## Findings
 

@@ -1,5 +1,44 @@
 [
   {
+    "id": "camera_fd14ea49ce9a",
+    "name": "Aloma Path",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          178.04772234273318,
+          225.8733810389313
+        ],
+        [
+          109.32754880694144,
+          353.1624235799535
+        ]
+      ],
+      [
+        [
+          545.8568329718005,
+          237.58709661019103
+        ],
+        [
+          599.7396963123645,
+          379.71351220814216
+        ]
+      ]
+    ],
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Aloma Path/Standard_SCU8PM_2019-10-30_0000",
+    "distance_feet": 25.0,
+    "assumption": "User marked timing lines; supplied distance is assumed to equal their separation. Reuse assumes an unchanged camera view. Automatic speeds use box-bottom contact proxy; not independently validated.",
+    "provenance": {
+      "job_id": "c143e554a5",
+      "saved": "2026-12-08T06:20:02.325711+00:00",
+      "source": "owner_camera_timing_setup",
+      "distance_note": "Confirmed matching workbook timing zone (owner)"
+    }
+  },
+  {
     "id": "camera_9da07b1b9288",
     "name": "West Orange Path",
     "image_size": [

@@ -1,0 +1,1787 @@
+{
+  "scope": "31 original held-out videos, retrospective; Baxter excluded",
+  "status": "pre-inference freeze; remote media preflight failed; no newly generated predictions",
+  "inference": {
+    "entry_point": "reports/cyclescope_research/tire_contact/live_deployment/infer.py:evaluate",
+    "methods": [
+      "original_box",
+      "track_based",
+      "direction_shift",
+      "ridge",
+      "logistic",
+      "resnet18",
+      "line_strip",
+      "pose"
+    ],
+    "settings": "Use the pinned code and model artifacts. No saved or guided predictions. Read immutable raw snapshot detector tracks and supply only geometry, site, playback and clocks. Do not use manual boxes, marks, override, or future edits. Keep unmatched reference identities in coverage denominators.",
+    "classifier_threshold": 0.5,
+    "direction_shift_box_width_fraction": 0.4,
+    "ridge_residual_clip_frames": 12
+  },
+  "scoring": {
+    "crossing_references": 70,
+    "speed_coverage_references": 34,
+    "primary_speed_truth": "Workbook Path sheet, cached column I MPH; facility/site aggregate",
+    "sites": {
+      "Pleasant Hill Path": "Pleasant Hill",
+      "Rinehart Path": "Rinehart/CST",
+      "West Orange Path": "West Orange/Park"
+    },
+    "common_crossings": "Intersection over eight methods by video, cyclist and physical line",
+    "common_speeds": "Intersection over eight methods by video and cyclist",
+    "bootstrap": {
+      "draws": 10000,
+      "seed": 20261208,
+      "video_cluster": "within site",
+      "excel": "independent within facility"
+    },
+    "manual_speed": "Supplementary, historical comparisons preserved",
+    "percent_error": "100 * abs(predicted mean - Excel mean) / Excel mean",
+    "standardization": "No pooled Excel difference without fixed, common site weights"
+  },
+  "sha256": {
+    "Bike Lane Study Counts/bicyclist speeds.xlsx": "cd0ecf08676a3c9332c3d7a8eb73393f2a32a30dd74f8b19814d78aa837fccb2",
+    "cyclescope/config/speed_methodologies.json": "4d16723f5ff3cdaeb21b80e9fe530457e529baafebaaa7defe1f52312ce9ee5f",
+    "cyclescope/config/timing_gates.json": "88f1baf8288098cc23836c222738ab6acb0044323b5b37571ffc3b8b6e3d5172",
+    "cyclescope/service/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "cyclescope/service/access.py": "db672b1292ba37ebe18ab69897d602c605a66867d828a6b820fd016c078c192c",
+    "cyclescope/service/assisted_path.py": "4b6b8ee17b53e1aae80abde13a0dcfa1899247847646cba5feb56144f833302e",
+    "cyclescope/service/atomic_speed.py": "28481e0d446f7258f8963a43c7910384741e8dabce50890ebf53d99fc87d25e3",
+    "cyclescope/service/blind_speed_review.py": "4e0db7d332a94f4ebf501a2aa76817e92eefcadeb5add20223219f352948dfc5",
+    "cyclescope/service/camera_regions.py": "5594ecc3ee108b51d8f50230476c3d52ec8c5ae35f5cd03833c33850625d5371",
+    "cyclescope/service/camera_still.py": "d5dd29e0092a8559710a95d372aa5b4f6ab52b4f67bb8adb12191bc2d3aeb0f9",
+    "cyclescope/service/count_comparison.py": "c72dfa624c4bdf08644853e78ab3492288d3a06064099ffbb24706dbb6b2ddad",
+    "cyclescope/service/coverage.py": "73c1fb6fcf39e1bcc752edece3a118bf7fb67b70062d3194f86072b6568cf93c",
+    "cyclescope/service/current_speed_comparison.py": "53bddea6a4c1526b5c5a7c090e275d499b188eaab0f1bb5cbbed5388ebf1a15e",
+    "cyclescope/service/estimated_interactions.py": "879a2915251eca62925db7361024615fd45b4bee06914d126d8a41c693337dc2",
+    "cyclescope/service/execution.py": "ef2049bab5c93c99059b5349011c9aa08d2d3a36d17f4df42e97db89bdfacec0",
+    "cyclescope/service/gap_preview.py": "bd8478741d2ed830efb40516b9ca509fb55aa6163069b5cd65b4f2ad53d09282",
+    "cyclescope/service/gate_speed.py": "c9f390e30374e8eb5e25330356ba488093ee70955583288406b51d5ce2ece7f8",
+    "cyclescope/service/gates.py": "548940c0ea7f7e2da9032a1e6d7efa2558ab187a44b0912674ed59cd4e1fb6ad",
+    "cyclescope/service/guided_recovery.py": "43422112ecd2bfe0c4e1f6f3af7eb2ac3e3343e668f79ee5a88825e917dadc6e",
+    "cyclescope/service/help.py": "e239c84c4a04e04bd382cebb7aad059a86e9e588327f257a68cd187a347c88be",
+    "cyclescope/service/hipergator.py": "a7b9404d911c30f209d606ee41b3748ef0f2794b78b25763b67cd25c35ea2b1b",
+    "cyclescope/service/independent.py": "d06f32138836d1b1330f38e2c042a730308088d0fb958f0ddd5480122aafd795",
+    "cyclescope/service/interaction_experiments.py": "c99ff4e187c75ab4edce0fa37164c143fad4da2af7944e2dfeee202db5299a55",
+    "cyclescope/service/interaction_review.py": "909921ca6f411b044f14969dc969d65418447ef10f417a39f76b3eca84249d5f",
+    "cyclescope/service/interaction_settings.py": "e874aef619df4202e5370f52bb5dacfca2970006e25bbf6305e406c6383f30d2",
+    "cyclescope/service/invalid_marks.py": "949779af6a1f6a4d02e67422842938bc5b7e8ac48ed3850720a6f2a4c07b4aa0",
+    "cyclescope/service/library.py": "ac31de4e3b3ac7e311a69286540f9bd07b8a9a8b302b25b308c9e88e65fde04f",
+    "cyclescope/service/live_speed.py": "7f815b54ccec0443b4583d387c604bb1e2525c1be49ae60cbc47de1f8bbf3206",
+    "cyclescope/service/location_results.py": "393c970f83fd7a496923093909cc6c52723795e203406001c27a206f8c1f9fd4",
+    "cyclescope/service/location_speed_inventory.py": "1693f6e14df4815b4f6b213c1279ebe6e3c5bbb25a4138dd051a6fc26e7db9bf",
+    "cyclescope/service/main.py": "ea9764217f2f1f48944cccefe47185c2e19800aba4ea4ce879c075946325dcf9",
+    "cyclescope/service/manual_tracker.py": "a625527594332b99f6d7299b1ccd4d632079cc448cf3b95b1e4a60c05172eaa5",
+    "cyclescope/service/media.py": "a7bb802fdaa45f922373acb3eb531361b9b0350fc8f5fa06b3358d6f3cc3b32b",
+    "cyclescope/service/model_evidence.py": "ec1ea19ca616cd5e33764d6eb9172b9461d28c1bd35844176c3bf85fd7c689d1",
+    "cyclescope/service/pixel_interactions.py": "eb969fcf16a32c3ef172f18ad309c891f25a17895593d3ff56c0db0df2751d1d",
+    "cyclescope/service/quality.py": "4182b251428085e4ed139d29b304f8764f21ca8ac4ccb687687262ed9df3a731",
+    "cyclescope/service/remote_worker.py": "76327675525823e981c78f5a805b24f770dcd555dad3bcf09298110a6b20f8f4",
+    "cyclescope/service/repository.py": "0056c2e501a088e1c4cdc8bc739e2fa9dd82cd4a18d425d491b5d6b4db472a39",
+    "cyclescope/service/review.py": "1f223b5d0152185e1f12fed62170b293f591596bfa4ce9563eeba24c76710b55",
+    "cyclescope/service/review_fast.py": "22c3906207dd2ec7c5077db09d6045e4836b0ebe11c642e413704b03f0f6ad59",
+    "cyclescope/service/review_payload.py": "0b8db31cdbe3f3c263d0bb202b7415ffc0ddf0619b558f79eec2ec51bcee7458",
+    "cyclescope/service/share_gateway.py": "82df61d2cfda817eb41d71e78aa32c266ffb30cbf4c4587616421ed20fcaa2c4",
+    "cyclescope/service/site_inventory.py": "295befd9934368b612d112c4d872c5a9d6be1e5a3fece294ef9cd03b14e13038",
+    "cyclescope/service/speed_method_jobs.py": "cb67f01e5f63361205fdc7b1d05acd4c5405805879d901992cfedda9dff8e3c0",
+    "cyclescope/service/speed_method_results.py": "05f72d745d3df5aa979b6f21ec757c423774e4714a70ba22048cc6e58f606e4b",
+    "cyclescope/service/speed_methods.py": "d7060c91ab539c42f9d6af37c164e4f874ab6fd263254dfae15cfc238ab87a6b",
+    "cyclescope/service/speed_registry.py": "bfb51d686b6aeb7a82c102d24154bec1ea8e1f6b9af427814d38357d33241d82",
+    "cyclescope/service/speed_warnings.py": "2e423218fdda2c50772a2964ab2283b53e8011db885650f009b0e1e7931e8951",
+    "cyclescope/service/study.py": "807736b116ba3279bcc98335620d21ed2e231d7a1f398c9fa6a0c6bbae27196a",
+    "cyclescope/service/study_routes.py": "1b7e776d2486d2c6f365c5de5c131ae6efacc64074a9a9cdda613b696969053a",
+    "cyclescope/service/timing_evidence.py": "a127237aedea0f3e04989fdfc95c78007590dc0e2f908e18cf14206e3415c20e",
+    "cyclescope/service/timing_setup.py": "91ab3407305a05fe990f516d3be23780d7fb497df4cac1ff66ccb56980b8b2c6",
+    "cyclescope/service/video_cache.py": "d97c7b38e38b4a86fa0bc815e1099241024cd106551e0e6d5755848f661da245",
+    "reports/cyclescope_research/tire_contact/evaluate_experiment.py": "c86e1f448fb45992dee755375ea9c10b131c4f317fcb842256e2f4fa60bf761f",
+    "reports/cyclescope_research/tire_contact/experiment_config.json": "1683b1ab59d0f00e1d23e82869a2483fb66b974df9590de120320bb373c4f199",
+    "reports/cyclescope_research/tire_contact/extract_ground_truth.py": "eb7be8821cfdf026462847ad311b20441fd6fd01ffc45072938876ebc313184c",
+    "reports/cyclescope_research/tire_contact/live_deployment/audit_atomic_failures.py": "68d3aa0ef8fda7252a9f6ab2b0dc34f655a4a1ef0e92bd0d081e6def21a87f02",
+    "reports/cyclescope_research/tire_contact/live_deployment/batch_development.py": "0b73301fbd85d8c5d371ae545f1f5a868aa2b3d8dab9728c6a27fad96eb920fb",
+    "reports/cyclescope_research/tire_contact/live_deployment/batch_guided_review.py": "939aa7cb21f0d6b40cd637177de7d3dd9c9f8065d864f05ac0d02959d9309495",
+    "reports/cyclescope_research/tire_contact/live_deployment/batch_location.py": "73fa6ec647419b06ee51cda341c133468b453af1d8713f6df51321a1cf4783fc",
+    "reports/cyclescope_research/tire_contact/live_deployment/evaluate_guided.py": "420b892d46511699179501acc6702d4a4235269ce2554ba8f4cc54fac50ce2ed",
+    "reports/cyclescope_research/tire_contact/live_deployment/evaluate_track_based.py": "102be93aa42b2a6ba651d650284046641c0542c3eacc43fa330ebbad84e93a96",
+    "reports/cyclescope_research/tire_contact/live_deployment/export_cnn.py": "d286ade0c3c381a8dea92ec9901ce91d375d00a864dd4d8a44bba68c6ca514e7",
+    "reports/cyclescope_research/tire_contact/live_deployment/export_linear.py": "58cec72eab3f64d126d80d74f127dbaa98fdfa1443dead188e2d183ec03d58bc",
+    "reports/cyclescope_research/tire_contact/live_deployment/infer.py": "0e0f64a882be48f1d02736c4419eae37d5b446f48e3a44e3604ef5891c7cdcd8",
+    "reports/cyclescope_research/tire_contact/live_deployment/linear_models.npz": "efe4ac3843eb0e80a847c99704c485dab8250cdd4cee3d34bf24a2ab9742fcf1",
+    "reports/cyclescope_research/tire_contact/live_deployment/live-resnet18-128.pt": "b0ee46817669b9eff8c5be52dd262a4698622531f74122689412387f5f842156",
+    "reports/cyclescope_research/tire_contact/live_deployment/recover.py": "679c5fc07f596f4310fc260893c023c1a3b4ce286464a60c39eddc80a261d9d6",
+    "reports/cyclescope_research/tire_contact/live_deployment/summarize_guided_recovery.py": "5d745a8186350961a75fd07c2c44b27b2fb8750b2e3b13a54db1dcb57b94aeb9",
+    "reports/cyclescope_research/tire_contact/pose_experiment.py": "ee1a85b8b97641448fb39b12a34b586fc551f57f167283f576eb4142b3b05e24",
+    "reports/cyclescope_research/tire_contact/prepare_experiment.py": "54239cbb659a1110dc185922a6ed9c0bf12cc097857f60d623a8f3f85e866eb9",
+    "reports/cyclescope_research/tire_contact/retrospective_holdout/audit_saved.py": "844653acca579b0b09077302c0e3b76ed6950820fbc91f75506a65c6d914d8cc",
+    "reports/cyclescope_research/tire_contact/round2/check_pose_motion.py": "f4bf6d1e782a4d1a5a147daf362922c5791f15711d05ff17c0cf3da10f21a727",
+    "reports/cyclescope_research/tire_contact/round2/diagnose_pilot.py": "5fc84ed10beaa13561ec976db438893d07d8967785aad25085f563e876e778f7",
+    "reports/cyclescope_research/tire_contact/round2/extract_pixels.py": "ab7ecf634bad76b4c7586c9e1a1ba360f1e2ce2615ad5ca351ac4353980501d6",
+    "reports/cyclescope_research/tire_contact/round2/final_crossings.csv": "dbd921a24cda1dd1a9838367e6efb66fa24cdac556c8956814e096ac3190296f",
+    "reports/cyclescope_research/tire_contact/round2/final_evaluation.py": "b48629803c22c099a6561a55740f8d52b73b389b26fdce05e742da2d05508231",
+    "reports/cyclescope_research/tire_contact/round2/final_rider_pairs.csv": "132b05977ae01216648df36c193bb111a2998cc1163470a8b54212ae0cbd6276",
+    "reports/cyclescope_research/tire_contact/round2/gate_a.py": "23e05811e84888360de59e1ad1bffa65f4034c24d6c435da4e34d3f21cb1b61d",
+    "reports/cyclescope_research/tire_contact/round2/physical_lines.py": "cf23f933eb8566dd0c882b591e750a14475e85603e0334a4fa22841c82219cc5",
+    "reports/cyclescope_research/tire_contact/round2/physical_marks.json": "0a11e1b3e6bcb7e6114fcd9231f34c8d4e8011765615968dee90bf4a9a57489a",
+    "reports/cyclescope_research/tire_contact/round2/pose_final.pt": "d221ddba23037daf5c170de9b2d69a84112579bb105b7ba5acb8df283aae74d1",
+    "reports/cyclescope_research/tire_contact/round2/pose_gpu.py": "ae6c6214840fd84ae53f316fc4622ffd4a09b1b46c6efc6040c90608c3545488",
+    "reports/cyclescope_research/tire_contact/round2/remote_pixels.py": "faf26f52ccee37781d0a21619f607bb01344ff1d7d4d58ff5cd404b1041f5a2e",
+    "reports/cyclescope_research/tire_contact/round2/report_gate_a.py": "42fbe8ccfa785eb512a771f7d40a9a44f92f4b16080c01c0cc568a794364bba9",
+    "reports/cyclescope_research/tire_contact/round2/train_pose.py": "2b7735fe320e13c352eacd417979a36c0c6412bbd862be0855d70e81cd55d72a",
+    "reports/cyclescope_research/tire_contact/round2/write_results.py": "684fffe004c74dc0d613ad647ba578e9903333cdecac40545b2c0792520dd1dd",
+    "reports/cyclescope_research/tire_contact/round3/b0b_gpu.py": "752b9b87f2df041e98240fe1d6a80df02e3008202de5ca4829dc3897301afc1d",
+    "reports/cyclescope_research/tire_contact/round3/b1_models.py": "ca21961e773f4f1e9f7bcf3831a2ba2395ebcab6118e4c9982d0879eacc49151",
+    "reports/cyclescope_research/tire_contact/round3/b1_probability.json": "1bef19d1a9c7a838a7ffe554bcf753d4709b7c81417748c59337677a843b3fb2",
+    "reports/cyclescope_research/tire_contact/round3/b1_triage.py": "417a7bd77d9b65c819851a2a7675d25e534a69601b49911304017c65f28e61a4",
+    "reports/cyclescope_research/tire_contact/round3/b2/final_evaluation_design.json": "90109626a0bdbc4ae34fbb342b2f133ce55d1b0c4200803b5ad7ad7abda1cb60",
+    "reports/cyclescope_research/tire_contact/round3/cnn/media.py": "8d5b5ae617b7be5eed2329ccac919fe7494a9b823ce6bb3332cd94e975487928",
+    "reports/cyclescope_research/tire_contact/round3/cnn/plan.py": "c836a54cff2cbaf380edec297325029c58d44507896a605ae45b26afb6a4a5fa",
+    "reports/cyclescope_research/tire_contact/round3/cnn/probability.py": "c7b78402ad25c0db903a3aaf6b2d4b2b6cdce6475cbf4297da31672702c92d1a",
+    "reports/cyclescope_research/tire_contact/round3/cnn/report.py": "e878918176fa07c3ed4426e2d3e3e6df695afc2fec2bcc17389ada6b1b8a99c4",
+    "reports/cyclescope_research/tire_contact/round3/cnn/train.py": "b4df64f4c6c1096801d8f93a964d1b5dbb8e5746d24240adc9eb1363bf25c3a2",
+    "reports/cyclescope_research/tire_contact/round3/cnn/transport.py": "9b917730070dfc1017be516615c812b9f2a9ff0b117c5c450cefc8b59d814cbf",
+    "reports/cyclescope_research/tire_contact/round3/detect_b0b.py": "0361c77adb29e251012c92a9d4e6e841c4d85e93723fda8dac52dabb8b363640",
+    "reports/cyclescope_research/tire_contact/round3/dev_guard.py": "673309cb5fca8527e899e6d566efa33419f6f34031016989c00fa6420cdacf4b",
+    "reports/cyclescope_research/tire_contact/round3/diagnostic_requests.py": "37d40388fff42e2b43fddbf2135f5ae347e6388046ba75dd4ce5f6408982336b",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/candidate_model.py": "ae352ad243c6de2e3e8cbfdc7840ebde859efe276e7b7bdeb66208961effe267",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/candidates.py": "a866d63589d1f32d00e45a5bac7d852b05475b9e1c540b92384867d1cb69287d",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/check_frozen_development.py": "f15621d98878df74c4c452789d98e814b6449d7042fdfff5ddcfbe125c085a6f",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/diagnostics.py": "9e5449158830f7cf461f34ebbe8d1a2fbea6f36af7f4f5a19dd66f4287996e32",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/final_evaluator.py": "fd949c46d9611f517489cb7308b5bf88ca7934faac73e9b3a51311d3bb36fc75",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/freeze.py": "fe547f18b7f8c0e45d2b1b6356d39477895dce48b5a1c43064d171d09da45cd1",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/group_statement.py": "58ee5130eef0468030e08ec0936eba941c282e0a40c1182e148ca6fae08648fa",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/preflight_counts.py": "4762d1c5262fbc18af9b34c67f27b14efe3f8e96087d70fd9a8899c828e9115c",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/prepare.py": "4125604b6bab082e2bc964344a1908bcb911a546e04bab451a35ab33ee1bd55f",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/repeat_review.py": "5b6ba6eb81b8901605fd7129f0becd180f01d54f4ae6b1add841fd76c2105f29",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/report.py": "789022fdfbaa4c992fcef6761e72d2580330c370c35991cb7cf8a7bf922f6cdc",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/transport.py": "143baa63c64c9a95a5186a62eb2489544a43e899e7da59868f21df09853f09e0",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/worker.py": "96c4b0576705bbd25307eed32b246f732582188cca48aba2e4f2fa14a7d66914",
+    "reports/cyclescope_research/tire_contact/round3/physical_marks.json": "23c093defe60e486d233eb96145868327745776453cd3c5c492ff9965833c0c6",
+    "reports/cyclescope_research/tire_contact/round3/pixels_b0b.py": "9e22300072ff765e4a8c41db86b71012b665c282e3307104a1180a1eeff55f89",
+    "reports/cyclescope_research/tire_contact/round3/prepare_b0.py": "c5ed27080d76cb2acfbcbe8969419e478315c3cc39c5bf353ea7f5e6a5693c3d",
+    "reports/cyclescope_research/tire_contact/round3/recovery_worker.py": "2d6dc417d5f624bd28fb734d5e78666bb50e954888336edbd9bb098968f44da1",
+    "reports/cyclescope_research/tire_contact/round3/review_diag_b0b.py": "4eb480cf974d7ecb8126e6711b26be844f1b8923b982a9c993e89161149bc99e",
+    "reports/cyclescope_research/tire_contact/round3/score_b0.py": "fc8ee3cb549879ae15eb49a863ea75b2ab217e717b077e2e23023f4da5933874",
+    "reports/cyclescope_research/tire_contact/round3/score_b0b.py": "a986795b7e0f9a919e4c2bfbab87e81670661c247d8af794e54d831e654567e5",
+    "reports/cyclescope_research/tire_contact/round3/slurm_b0.py": "5f9e4e62f39b868bbfb0c84cb285662f9e6911edd4dfd04f850cffe2e8366fc9",
+    "reports/cyclescope_research/tire_contact/round3/support/freeze_and_report.py": "7e312221954271ff061d4ae32600d43e4563561193c9ef507a6e72e77da96956",
+    "reports/cyclescope_research/tire_contact/round3/support/frozen_supplement.py": "30584d0202eed5ff29a1d128dc168ce7fdc6dff1d6abb9e642a9fa0d6415cbb3",
+    "reports/cyclescope_research/tire_contact/round3/support/launch_frozen_compatible.py": "78816732f04e12d8ebffabb8b049364188b4d73f959bb1be97200fdedc1c80cd",
+    "reports/cyclescope_research/tire_contact/round3/support/policy_replay.py": "9f573d567eca4442ef2fbd08e2256cd6bf1fa9d83153b69a102172db8bad653f",
+    "reports/cyclescope_research/tire_contact/round3/support/prepare.py": "443333dcbcd87a69ae9f92bea4dd55171f56ee80700b4a03b72b293e71e1b7fc",
+    "reports/cyclescope_research/tire_contact/round3/support/report_authorized_holdout.py": "26a7d92dadd74ea75a5d7d7b185226388cd51df72b76e5e40526f62071e9fcb3",
+    "reports/cyclescope_research/tire_contact/round3/support/run_authorized_holdout.py": "271a1dfa15c3f75309525bf3a3818b84f10ef9d546c873fe24b2e2366adc51b3",
+    "reports/cyclescope_research/tire_contact/round3/support/score.py": "a9f9ff57664eb81c03fc953ba82254cce12fdfe9bf5460f13cf4187ab11f81d1",
+    "reports/cyclescope_research/tire_contact/round3/support/slurm.py": "2f4f971373c712e0f0d54946aa20fd5483ef4b8ec3176d7f194a8f34c304ff38",
+    "reports/cyclescope_research/tire_contact/round3/support/update_replay_freeze.py": "8f06eac809f1d3cc2ca3847d83cca401489fe36edb0fc26d4ca736629d763751",
+    "reports/cyclescope_research/tire_contact/round3/support/worker.py": "eee4c3d522d8e178d96a198d429f47e1189061e24b7e3ff4911ed899a1f10f43",
+    "reports/cyclescope_research/tire_contact/round3/trajectory_b0b.py": "75c568e43a089128296e488af44634bedcdd3066473e9bc545f67cdb45bdc6e2",
+    "reports/cyclescope_research/tire_contact/round3/write_b0.py": "54287884e76884405ce31a462569ecd3d1817fc6346dcf2c4c97c6d6f03385e5",
+    "reports/cyclescope_research/tire_contact/round3/write_b0b.py": "65bdedf51ce340b0241f13f87d7d7f5320f71b4374f34b09b29c7f9e4fb88398",
+    "reports/cyclescope_research/tire_contact/round3/write_b1.py": "d95d97ccb5133c8e09124b67faa11e381ba8372c1f220b117b80da97f742343b",
+    "reports/cyclescope_research/tire_contact/speed_method_comparison/compare.py": "c7cde1771fec2013db2102dfa67294988889eaf499547a5f40abc04ea696ecbb",
+    "reports/cyclescope_research/tire_contact/speed_method_comparison/design.json": "c739da30579d2f0613b5aa92ed02dc785bdf0526db81c1c451491f265ffca511",
+    "reports/cyclescope_research/tire_contact/speed_method_comparison/replay_hybrid.py": "505c1fcf3c89610e3b51e3eb8d3e35d27f3b98fb97f7c09a67df3cc9fa1f493f",
+    "reports/cyclescope_research/tire_contact/split_manifest.json": "d13f875c4cdb8a485a80a1d0fbac2b1c51ba1c1efffddf9c47bb4e8ac58c5c80",
+    "reports/cyclescope_research/tire_contact/summarize_results.py": "3fd6de3c36b1422596444ca4bbfab8783a42dae71e0877f39b5c4f401518474d",
+    "vision3/best/test_colonial/code/study_tables.py": "951f77d3437741f0c39ce0b5b04ad269f5996ad31e495b2e77e3a71df5bd69c5",
+    "vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt": "eeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff"
+  },
+  "videos": [
+    {
+      "id": "02fbc969bc",
+      "site": "Rinehart Path",
+      "state_sha256": "8f36a160aab141b9ceea35850a6efac86ae0f5cb6d3e1f7260e873bd6611b4fc",
+      "raw_snapshot": "cyclescope/data/jobs/02fbc969bc/research/snapshots/53a902c0702d475fb2fb6abc1476e315.json",
+      "snapshot_sha256": "eead8be2a7bddd45cacf0e04ce32a7016a8f3a7ec4bd2212f557c5b2282b9647",
+      "input_sha256": "dd353aa5f974b938fc4435a3019bac563265c9ca35f213c68f3f42dda0d3561a",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "0b2859e1f4",
+      "site": "West Orange Path",
+      "state_sha256": "fa481aec43cb5643f363d6ed1785fb2506ce329d5577c53adff32c64ddc6ac20",
+      "raw_snapshot": "cyclescope/data/jobs/0b2859e1f4/research/snapshots/51e21af78d084789b90b59cfd3af34f2.json",
+      "snapshot_sha256": "069936376f29e2ccbc929346052f75f3ed6eb087ef85f062421b0692bd68ddeb",
+      "input_sha256": "6e93ca37816c8468e182fdeb842fc9151f4cb57dbea0663325d518076d3ccf5f",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "0d4f91eab1",
+      "site": "Rinehart Path",
+      "state_sha256": "5bd088cde56506131ec9df95b4b78d5d29aac4b0dfc52f8781049aff1d064034",
+      "raw_snapshot": "cyclescope/data/jobs/0d4f91eab1/research/snapshots/77fb9cd851454ae98127d169bdb37ba8.json",
+      "snapshot_sha256": "de0c3449361b4511ab3d2ec9bb130f347c9cd83ca497ce4b194e48cfe40928d2",
+      "input_sha256": "81e48d107646aae68ae643e2dc55ca8fe3321251b3ae9c331e3b6b7ec47cc60d",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "0e2a80d83d",
+      "site": "West Orange Path",
+      "state_sha256": "ca79dc13bae00f57690b2182729ecac81d2eac4cda28da3fc7aad1b7d200f63c",
+      "raw_snapshot": "cyclescope/data/jobs/0e2a80d83d/research/snapshots/333e659c5b0f46b992487a0744eac122.json",
+      "snapshot_sha256": "101bc1bb7798255966a2b4ad32206d4dbf71b3f9ee62df62c288ba99c7c4b9dd",
+      "input_sha256": "b25430d6b2b2229b32a7aa67fdc9ae56029b215c254a997cf63099d90ee4c4e5",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "0faaff3388",
+      "site": "West Orange Path",
+      "state_sha256": "7df297360ac4d45a8e6f5580451217c408c2c36ddc3e361ab27710ad1433fe3a",
+      "raw_snapshot": "cyclescope/data/jobs/0faaff3388/research/snapshots/7a7eac7d21204992b33c5ab055e755b5.json",
+      "snapshot_sha256": "5a425d7f63857d85d8c97540753d2e1443d75857097bfcd17fc6b1594899b207",
+      "input_sha256": "a96cfcb0dcadd24c2cf8c0392bbdaa1e21c45f643e12344594169869f1da8415",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "159ae3948b",
+      "site": "Pleasant Hill Path",
+      "state_sha256": "c3f78faff3f52f83deeb8daaff5555dc9c32fa4dd931c1db0361b8f64f775d88",
+      "raw_snapshot": "cyclescope/data/jobs/159ae3948b/research/snapshots/53fe3f73c9334cfeb874ffdcd5ac1a99.json",
+      "snapshot_sha256": "dbc6cdd53756c4c2382c80bdc022b5cecba626ec7a118cb4960ed86b41447f84",
+      "input_sha256": "029b272a174a1fd314298940c64b8fb2016f6f8c7c351bdef889da98cfa84e6b",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": true,
+      "gate": {
+        "id": "pleasant_1795061114281",
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              562.177840909091,
+              261.01719472439436
+            ],
+            [
+              590.3232954545455,
+              342.18140753840584
+            ]
+          ],
+          [
+            [
+              148.50511363636363,
+              255.12624379434513
+            ],
+            [
+              107.26875,
+              329.09040547162977
+            ]
+          ]
+        ],
+        "distance_feet": 25.0,
+        "assumption": "Excel distance 25 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+          "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+          "workbook": {
+            "status": "assumed_workbook_zone_equals_visible_lines",
+            "candidates_feet": [
+              25.0
+            ],
+            "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+            "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+            "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+            "feet": 25.0
+          },
+          "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "1a33dc44d5",
+      "site": "West Orange Path",
+      "state_sha256": "d118d0d13f898ebb61001441f6a91c5e093d945ab5413d0fe9370b720d723f32",
+      "raw_snapshot": "cyclescope/data/jobs/1a33dc44d5/research/snapshots/cd49d8becd8f4d97ad224a5a75d24071.json",
+      "snapshot_sha256": "4421e03de5cfb1a9834f5b8d4b16c777fbab56b9268cb5100239865a09b23608",
+      "input_sha256": "d7415ba2004d744d49a6c0a4804d0de7b3a55b1a6e46a79896deb133cd62065b",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "50f0edf966",
+      "site": "Rinehart Path",
+      "state_sha256": "cb1a76611bc39ebabe5ed5862ff5ffe62f58c3b9af3ee52e8c646a4289bd1bcf",
+      "raw_snapshot": "cyclescope/data/jobs/50f0edf966/research/snapshots/d874ed49172540bc9171ef70c5e8a16d.json",
+      "snapshot_sha256": "b2980f707082a0ee22e84b10f26a5a84104b732bf1df32947d711c100c914934",
+      "input_sha256": "7d099df1d94b05fae9f9d32bcc4bbf03c871e5da63ebcb66667d0ed7a748a1f7",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "5688d75391",
+      "site": "Pleasant Hill Path",
+      "state_sha256": "48306d7a0e6804e207fae9a8d98af98c00fba6efd304a0db390dadef2ff3ebed",
+      "raw_snapshot": "cyclescope/data/jobs/5688d75391/research/snapshots/cd90700fdce5405f961346734ad0a21a.json",
+      "snapshot_sha256": "f02ddf8a1153dc40208c2175b01a8d01f4529668dfc361c2137bcdadbd89194c",
+      "input_sha256": "1d2465fb12af44086a7edfe3ec109d2a53b5e02244b67152cfe5cd532a35db36",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": true,
+      "gate": {
+        "id": "pleasant_1795061114281",
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Pleasant Hill Path/Standard_SCU8OG_2019-11-12_0000",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              562.177840909091,
+              261.01719472439436
+            ],
+            [
+              590.3232954545455,
+              342.18140753840584
+            ]
+          ],
+          [
+            [
+              148.50511363636363,
+              255.12624379434513
+            ],
+            [
+              107.26875,
+              329.09040547162977
+            ]
+          ]
+        ],
+        "distance_feet": 25.0,
+        "assumption": "Excel distance 25 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "gate_record": "reports/timing_lines/protocol/20261119T023913Z_39e92bec/s08_pleasant_hill_path_2019-11-12_124500_crossing_01/pleasant_simple/376dcaf6c363413e90bad68a7a9d3ef5.json",
+          "gate_sha256": "3942135578c79c714fe5326cf4fc8a99fc0a3e7b3c47eb52d3756438c169c2b8",
+          "workbook": {
+            "status": "assumed_workbook_zone_equals_visible_lines",
+            "candidates_feet": [
+              25.0
+            ],
+            "source": "vision3/best/test_colonial/exp_results/speed_reference_readiness_20261023/all_reference_records.csv",
+            "source_sha256": "9e9b04374bb009491c88e46aca847eb49a29a6e1ed1d91557f57e32b5e8b77f4",
+            "assumption": "Owner instruction: Excel zone length is assumed to equal separation of the visible timing lines; not independently surveyed.",
+            "feet": 25.0
+          },
+          "source_clip": "s08_pleasant_hill_path_2019-11-12_124500_crossing_01"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "5da20e2df8",
+      "site": "Rinehart Path",
+      "state_sha256": "a43a1ad69d89399fb8d26c2518b45ebef9eeca50b2de752866bfd7cfa4a00e33",
+      "raw_snapshot": "cyclescope/data/jobs/5da20e2df8/research/snapshots/fe48c6a43985482d9a8d0139a6421693.json",
+      "snapshot_sha256": "eb96884adca73c47504fe2e49f781e2e8e5072f781b7af69cc320472be23e3c3",
+      "input_sha256": "28fcfa9b9913c58c2a874d905ebd2be2db0a658e4af11ef034d8aa31a9086347",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "6e0937e749",
+      "site": "West Orange Path",
+      "state_sha256": "ec108dafafa20c28c72723bb7e731499e839801300069cd8231d6bd09eabd3bf",
+      "raw_snapshot": "cyclescope/data/jobs/6e0937e749/research/snapshots/15617b8ec152484ba4e6afa8c28092b7.json",
+      "snapshot_sha256": "c3e60a98803b01185e849e0f9070c40905323ab5742a7a9e4a35e2039a77c9cf",
+      "input_sha256": "ec71ad4277ee508cdf66f0ca695db924c1f8584dae33370b658e7f4da7e05ffc",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "7551f9cd0e",
+      "site": "Rinehart Path",
+      "state_sha256": "db7ce9cd8e3cfb55ddbbb48d8dc9640bb46f1a86a926e1abcd75491d264c22c3",
+      "raw_snapshot": "cyclescope/data/jobs/7551f9cd0e/research/snapshots/2d06dad525f74ed186c492ffcabf1270.json",
+      "snapshot_sha256": "bcf7bcea36b55461748e3f92af14931fbf8a1aab5f952295fdef750a32da6e41",
+      "input_sha256": "f1e64abe288e5333405844b9a386e3609da0f5e68bd9e803b09e7441469d629b",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "757b743546",
+      "site": "West Orange Path",
+      "state_sha256": "a04da141d5b374e6b246ea0af33868fb62c151d70a082c01105c6097eba1d4fc",
+      "raw_snapshot": "cyclescope/data/jobs/757b743546/research/snapshots/f0e782eb8aaa4052a27fd75088a5e98f.json",
+      "snapshot_sha256": "802497ec1f892ae2a7f9a08056dfb711e386cf63d48ae18aa5baa84f22433b30",
+      "input_sha256": "a5ae08fcf8d1aaaf89705d76ca13945a8683e97ae53e38a306e56dfdbe543b6d",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "7773ecf05f",
+      "site": "Rinehart Path",
+      "state_sha256": "dd9d6a189d2d2c8e88996d1d25ff2c0e3eabd5f314ee027f2c4eddefd0064cc1",
+      "raw_snapshot": "cyclescope/data/jobs/7773ecf05f/research/snapshots/b15e573c31204deea3d67a8d09c90561.json",
+      "snapshot_sha256": "c0d3afdcb97a967a7306d717e918857f2f65ea9e0afc9a154432da135ec7f947",
+      "input_sha256": "45a2d6f290a3b7cec73bb50b73ae6c0169d7dc2fae36a135f580b4bb8176d9e4",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "8be1ad2411",
+      "site": "West Orange Path",
+      "state_sha256": "2326b18706997bb471ff622796bc617cae6d5aae55985b641b9c76cb379cad2a",
+      "raw_snapshot": "cyclescope/data/jobs/8be1ad2411/research/snapshots/e2b8bf7fac7a47e29a10e927c626e96a.json",
+      "snapshot_sha256": "79966271ba45ce6e1a98fd85499ba3f33eb7b4bb99537946dcb4a2df3c38f215",
+      "input_sha256": "1b08fd5ad9618ca08783fa98e127bfa169cb672cd09bb7290c8216a41a57db9d",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "953ccbcaf0",
+      "site": "Rinehart Path",
+      "state_sha256": "013a7f8f540e0190e338d08db9c6fa97fc84c6fb7fbeb07ed57ba8d8a3df0e8b",
+      "raw_snapshot": "cyclescope/data/jobs/953ccbcaf0/research/snapshots/237cec352c3c47a1af64f8fef7ce5796.json",
+      "snapshot_sha256": "6f19e3985cbe607e2cf69c75dba8e1ad33de10a7072562254fa43d9fd9c1e496",
+      "input_sha256": "6fe4492504ead1dcb5809f33b93e3b27f0684f2e896bdcf98327e9ca7e2e0fbb",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "96f50873ef",
+      "site": "West Orange Path",
+      "state_sha256": "eaf2e30b43cf1730005e0fe8a78d7872173b761fc8c44b98b11d2b2f38cf556b",
+      "raw_snapshot": "cyclescope/data/jobs/96f50873ef/research/snapshots/4a64c934978c485a93e61f31d9ffe726.json",
+      "snapshot_sha256": "3d53c30df5fc84a7c73df3e940115e5b95460976a922e091d2721e7814ff9095",
+      "input_sha256": "80f61f0a7ce543384d6627944b6c899fa68c2b8919c9f0afc6b93f5c0f2f3cc2",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "a8bb3729ce",
+      "site": "Rinehart Path",
+      "state_sha256": "23d0f5eccd91bb07ce997b73310dc0290d71c48c003e2ac9a46b145595e806d0",
+      "raw_snapshot": "cyclescope/data/jobs/a8bb3729ce/research/snapshots/6a52080d2a6c4a81978ac00be7e25e4f.json",
+      "snapshot_sha256": "8421439f7630381ddb3a9af46063931be2d125b1200527ccdfc35d7b18a7bcb0",
+      "input_sha256": "d9441595926f38a01fe90ec9e7b8d7a6c921bab0d68e19b1221dc4c1220e07d3",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "abc38b9a60",
+      "site": "Rinehart Path",
+      "state_sha256": "0a5eb288b2298cd9b2a97fb8d2e807cb3cf5841f819736a6534621e0bf479475",
+      "raw_snapshot": "cyclescope/data/jobs/abc38b9a60/research/snapshots/ee6ceeb52430490db22c248c0ac73d81.json",
+      "snapshot_sha256": "16e0912cf4a8893d5cc6585c5d9c123fee431f1b2d31943fecbc9f9c685fbad3",
+      "input_sha256": "50727e3b66d94a3e49bbad8ddc1734824d42b8b98d03f4688cea3269c3c2079e",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "b69ee4e971",
+      "site": "West Orange Path",
+      "state_sha256": "197d6bd47615a0084a6df77c89cac4deb41cadb76b8632cd79fed01f120a346b",
+      "raw_snapshot": "cyclescope/data/jobs/b69ee4e971/research/snapshots/b7ac2536c8dd4f9dbb4ac7a4ff039c94.json",
+      "snapshot_sha256": "66b5d6178c2c688915a3ae4799e05c63bd5d929c884482997594254dddf5b194",
+      "input_sha256": "f31a02a6958618baa78315d11ecd169d572257dd337ff6ba0053e82ce8ba5f56",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "ba60337466",
+      "site": "Rinehart Path",
+      "state_sha256": "299abf640ac5185c6f25802bc83edbff52afafe989d1e031d5e715cccef20371",
+      "raw_snapshot": "cyclescope/data/jobs/ba60337466/research/snapshots/1ba14f4efeb346f694913e9dc160f8e8.json",
+      "snapshot_sha256": "55521827f7c3a0347f12e8c7d6cc40a8908780bbc44bf57e95362773d79a0781",
+      "input_sha256": "af1601969442e5068724426448d556d11cfe94c8c66f7f6ae2bef74e755ccc6e",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "bb623ca62f",
+      "site": "Rinehart Path",
+      "state_sha256": "af12786edde6637a1e44ace4e3228ee56cabf5e2576e6c15567aaf36a3502eec",
+      "raw_snapshot": "cyclescope/data/jobs/bb623ca62f/research/snapshots/7a5f9955ec914be28cd9796ca386863c.json",
+      "snapshot_sha256": "1e6fc1972ebd51bba061b144061c6d374ee738aacfb745d68dbd68a51bc73ca9",
+      "input_sha256": "2d2e19a865396737d100db659f0edacd5704d971c29eb8a69411bc4ce6429978",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "bde071e3a5",
+      "site": "Rinehart Path",
+      "state_sha256": "f0bb49afe1d69df1efaba6f04716509f4fe68c3e29d5e495cc9658b6154aa17f",
+      "raw_snapshot": "cyclescope/data/jobs/bde071e3a5/research/snapshots/b4b9e00d7f20486e9adab9e46f3122ad.json",
+      "snapshot_sha256": "4c92a3c9e93706d8fc8a33b1ea4d1e331a7241d1052cee36cc79c1ad8af8b067",
+      "input_sha256": "865a4835d758352f5b11213bc1c5ba540845e83cbd326612abae9ae7c9b0cc51",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "c1742f9a71",
+      "site": "West Orange Path",
+      "state_sha256": "5f7823dff687bd57c2d75ca1992abaaf6de3909c1f88a7ed21394da6bf756400",
+      "raw_snapshot": "cyclescope/data/jobs/c1742f9a71/research/snapshots/63eda9e88a5b4caf946c5bd947a2d409.json",
+      "snapshot_sha256": "114aeb093c68e0a6f5a0c9f62382a55b09c701b1350b1d91ebe0db7b92b17b14",
+      "input_sha256": "c82deab88a5855badacbe5b0bec9e4851f059c3aa487fa01777409458eb4b088",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "ce0e73fe7f",
+      "site": "Rinehart Path",
+      "state_sha256": "7327acacb1a21d257b44439e1eb038e7d91ca751daef98c6cba6cdb11bd602fa",
+      "raw_snapshot": "cyclescope/data/jobs/ce0e73fe7f/research/snapshots/4772ed4c4e82447890efd9d76c8ab2c6.json",
+      "snapshot_sha256": "47dcf9bc06b1eaccd7e643b263156dccc626f00a4077e1f963b24ebfb26f43a8",
+      "input_sha256": "bc7dafbca905a08f7708499caf9849d16481523b2079457d969d2314b2f0ae01",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "ce5dca2d43",
+      "site": "Rinehart Path",
+      "state_sha256": "f7fce4dbd59a365bce6d2cd349eec529d2c9081cb5175e37da7932ddf8f24d49",
+      "raw_snapshot": "cyclescope/data/jobs/ce5dca2d43/research/snapshots/a17d6da6e6c84832bb400fe3e2b66eea.json",
+      "snapshot_sha256": "e0fb58b7d6b4257620b876b0106decb6a7850d743faa67c89f5d862ba07f320a",
+      "input_sha256": "6203440acb61133861f21f1e74fae10126c14ccff53966950e907b6e830cd9fc",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "d97e2cb478",
+      "site": "Rinehart Path",
+      "state_sha256": "d8fb6c9988973795feaab12caca36650090dcff28c403d3452259332f5a24280",
+      "raw_snapshot": "cyclescope/data/jobs/d97e2cb478/research/snapshots/276e33bef8e0464e95166f9efb4413af.json",
+      "snapshot_sha256": "c762b6ecfe8ecad0eac228c3b1a1c9fda35422b90167456dac85d19e761cf478",
+      "input_sha256": "7a24d65a2547e988c94e1ec8d9b067a9626ca649e32bcd98b821d1df244bb7a7",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "dfff3cf94b",
+      "site": "Rinehart Path",
+      "state_sha256": "20df85ad6eaa50d033032e4780e5c2cf7da752d4c59d93eadf67c1625b7e630c",
+      "raw_snapshot": "cyclescope/data/jobs/dfff3cf94b/research/snapshots/fb5f2bdfe3fa4436865da76ac87d30f8.json",
+      "snapshot_sha256": "42b0c1c7cdfd9159e2c0eebd1cd2d32b13de10f58944a5c50133668b9052e14d",
+      "input_sha256": "e56bbe97d4987cca7080b63739b86d39bd9c634ee7f2aba61445c56950697222",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "e377a69141",
+      "site": "Rinehart Path",
+      "state_sha256": "06416ac013c9d8773e79471af626ff5e1e52c82911833ff4d599013875b7abfd",
+      "raw_snapshot": "cyclescope/data/jobs/e377a69141/research/snapshots/169876a385de4a858698665e2abed0d2.json",
+      "snapshot_sha256": "9e5a54edff739171a9837efe45e919d6ef905e95cfd3a78a5498085ffc24d5fa",
+      "input_sha256": "5e96d09658e412b98fd360da05d790bd5b4d2cbb9c2b4b9cc72f29a6acb241f9",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "f51abe9b0a",
+      "site": "Rinehart Path",
+      "state_sha256": "5f4f0f9e41f44c1540d93a189bd1ccb371d836c18d8c7fce208fb0fb0aad624a",
+      "raw_snapshot": "cyclescope/data/jobs/f51abe9b0a/research/snapshots/754caa8b253c439caa1b9a8f30bda1df.json",
+      "snapshot_sha256": "9917d19592651245d9763a3bead9287e142df928dcaee81b4bec1b6654a1b9c7",
+      "input_sha256": "26ed1df5018f57c31cda2aa685d9415b1ac259a0ce11dfdcbebc4d09da4f35ec",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_d89eed360104",
+        "name": "Rinehart Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              60.16510330358636,
+              247.81555722788534
+            ],
+            [
+              8.32449032336531,
+              357.1020045152904
+            ]
+          ],
+          [
+            [
+              558.9558660321997,
+              261.8266402134501
+            ],
+            [
+              598.8871490034511,
+              406.14079496476705
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/Rinehart Road Path/Standard_SCU8PM_2019-10-02_0000",
+        "distance_feet": 30.0,
+        "assumption": "Excel distance 30 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "274144ce23",
+          "saved": "2026-12-02T01:07:46.122711+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    },
+    {
+      "id": "f73ad9b258",
+      "site": "West Orange Path",
+      "state_sha256": "9b2a4ac5b20551367b2474c867decd2858302e0681f2359a8a360696752a7f96",
+      "raw_snapshot": "cyclescope/data/jobs/f73ad9b258/research/snapshots/57694d609c3240738391c361ec628e3b.json",
+      "snapshot_sha256": "e05b99760d44f4a5a29316f221e0b244a54619bf67ed659188b6deebcf6afddb",
+      "input_sha256": "90a715c53a9cfc839159775382a43b14a50691ba47ebfbd28aa98611577b4016",
+      "playback_source": "split_manifest.json",
+      "local_playback_at_preflight": false,
+      "gate": {
+        "id": "camera_9da07b1b9288",
+        "name": "West Orange Path",
+        "image_size": [
+          720,
+          480
+        ],
+        "lines": [
+          [
+            [
+              118.31065570032078,
+              252.719436272833
+            ],
+            [
+              28.640406221019504,
+              387.92638708353286
+            ]
+          ],
+          [
+            [
+              566.6619030968271,
+              259.7249777656154
+            ],
+            [
+              632.513492558189,
+              415.9485530546624
+            ]
+          ]
+        ],
+        "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/WORT Path/Standard_SCU8OG_2019-10-15_0000",
+        "distance_feet": 29.0,
+        "assumption": "Excel distance 29 ft matches the visible yellow lines, confirmed by owner. Reusing lines assumes an unchanged camera view; extended/detour path distances remain separate.",
+        "provenance": {
+          "job_id": "0366a8a1e5",
+          "saved": "2026-12-02T01:08:39.758409+00:00",
+          "source": "owner_camera_timing_setup",
+          "distance_note": "Confirmed matching workbook timing zone (owner)"
+        },
+        "distance_basis": "owner_confirmed_excel_zone_equals_yellow_lines",
+        "distance_confirmation": "Owner confirmed Excel zone distance matches the visible yellow-line separation."
+      }
+    }
+  ]
+}

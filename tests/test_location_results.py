@@ -20,6 +20,52 @@ def test_only_completed_location_reviews_and_refresh(tmp_path, monkeypatch):
     assert json.loads(p.read_text())==state
 
 
+def test_light_location_results_skip_quality_and_method_inventory(tmp_path, monkeypatch):
+    p=tmp_path/'done'/'state.json';p.parent.mkdir()
+    p.write_text(json.dumps(dict(id='done',name='Pleasant Hill · hour',camera_view_name='Pleasant Hill',
+        status='ready',tracks=[],review_completion={'classes':['cyclist','person']})))
+    other=tmp_path/'other'/'state.json';other.parent.mkdir()
+    other.write_text(json.dumps(dict(id='other',name='Rinehart Path · hour',camera_view_name='Rinehart Path',
+        status='ready',tracks=[{'id':i,'cls':'cyclist'} for i in range(1000)])))
+    monkeypatch.setattr(results.quality,'scorecard',lambda *args: (_ for _ in ()).throw(AssertionError('quality loaded')))
+    monkeypatch.setattr(results.current_speed_comparison,'summarize',lambda root,state:{'speed_sample':0,'measurements':[]})
+    monkeypatch.setattr(results,'gis_sites',lambda *args:[])
+    monkeypatch.setattr(results,'references',lambda *args:[])
+    monkeypatch.setattr(results,'aggregate',lambda rows:{'included_ids':['done'],'videos':1,'hours':1})
+    def inventory(*args,**kwargs):
+        raise AssertionError('speed method inventory loaded')
+    monkeypatch.setattr('cyclescope.service.location_speed_inventory.collect',inventory)
+    remembered=[]
+    remember=results.library.remember
+    def remember_target(path,state):
+        remembered.append(state['id'])
+        return remember(path,state)
+    monkeypatch.setattr(results.library,'remember',remember_target)
+
+    report=results.collect(tmp_path,tmp_path,'Pleasant Hill',include_quality=False,
+                           include_speed_inventory=False)
+
+    assert report['cyclist_agreement'] is None
+    assert report['speed_inventory'] is None
+    assert report['videos'][0]['quality'] is None
+    assert remembered==['done']
+
+
+def test_cached_overview_is_labeled_with_changed_video_ids(tmp_path, monkeypatch):
+    cache=tmp_path/'reports/location_review_results';cache.mkdir(parents=True)
+    path=cache/'pleasant_hill_20261130.json'
+    path.write_text(json.dumps(dict(location='Pleasant Hill Path',aggregate={'included_ids':['changed']},videos=[])))
+    state=tmp_path/'cyclescope/data/jobs/changed/state.json';state.parent.mkdir(parents=True)
+    state.write_text('{}')
+    monkeypatch.setattr(results,'video_result',lambda *args,**kwargs: (_ for _ in ()).throw(AssertionError('live detail loaded')))
+
+    report=results.collect(tmp_path,tmp_path,'Pleasant Hill Path',include_quality=False,
+        include_speed_inventory=False,prefer_cached_overview=True)
+
+    assert report['cached_snapshot']['changed_video_ids']==['changed']
+    assert report['speed_inventory'] is None
+
+
 def result_row(id,start,count,mph):
     return dict(id=id,excel=dict(comparable=True,interval_start=start,interval_minutes=60,expected_cyclists=3),
                 counts={'cyclist':count,'person':1},speeds=dict(measurements=[{'mph':v} for v in mph],without_speed=0,sources={'automatic_gate':len(mph)}))

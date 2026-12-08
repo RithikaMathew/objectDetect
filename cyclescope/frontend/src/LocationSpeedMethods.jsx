@@ -1,16 +1,25 @@
 import {useEffect,useState} from 'react';
 import registry from '../../config/speed_methodologies.json';
 
-const fmt=(v,digits=2)=>v==null?'—':v.toFixed(digits);
-const percent=v=>v==null?'—':`${(v*100).toFixed(1)}%`;
-const signed=v=>v==null?'—':`${v>0?'+':''}${fmt(v)}`;
+const fmt=(v,digits=2)=>v==null?'N/A':v.toFixed(digits);
+const percent=v=>v==null?'N/A':v===0?'0%':`${(v*100).toFixed(1)}%`;
+const signed=v=>v==null?'N/A':`${v>0?'+':''}${fmt(v)}`;
 const core=Object.keys(registry).filter(id=>!['current','excel','manual'].includes(id));
 const names=Object.fromEntries(Object.entries(registry).map(([id,item])=>[id,item.name]));
 const colors=Object.fromEntries(Object.entries(registry).map(([id,item])=>[id,item.color]));
-const interval=(ci,format=fmt)=>ci?`95% CI ${format(ci[0])} to ${format(ci[1])}`:null;
+const benchmarkSnapshots=new Map();
+const interval=(metric,format=fmt)=>{
+  if(metric?.ci&&format(metric.ci[0])!==format(metric.ci[1])){
+    return `95% video-bootstrap CI ${format(metric.ci[0])} to ${format(metric.ci[1])}`;
+  }
+  if(metric?.exact_ci){
+    return `95% exact binomial CI ${format(metric.exact_ci[0])} to ${format(metric.exact_ci[1])}`;
+  }
+  return metric?.ci?'95% CI unavailable (no variation across resamples)':null;
+};
 
-function SpeedBars({title,description,metric,format,unit='',max,methods=core,reference}){
-  const ceiling=max??Math.max(1,reference??0,...methods.map(id=>metric(id)?.value??0));
+function SpeedBars({title,description,metric,format,unit='',max,methods=core}){
+  const ceiling=max??Math.max(1,...methods.map(id=>metric(id)?.value??0));
   return <section className="speed-chart">
     <h3>{title}</h3><p className="speed-chart-legend">{description}</p>
     {methods.map(id=>{
@@ -19,9 +28,9 @@ function SpeedBars({title,description,metric,format,unit='',max,methods=core,ref
         <span title={registry[id].description}>{names[id]}</span>
         <div className="speed-chart-row">
           <span className="speed-chart-track" aria-hidden="true"><span style={{width:`${100*(value?.value??0)/ceiling}%`,background:colors[id]}}/></span>
-          <span>{value?.value==null?'—':`${format(value.value)}${unit}`}</span>
+          <span>{value?.value==null?'N/A':`${format(value.value)}${unit}`}</span>
         </div>
-        {value?.count&&<small>{value.count}{value.ci&&` · ${interval(value.ci,format)}`}</small>}
+        {value?.count&&<small>{value.count}{interval(value,format)&&` · ${interval(value,format)}`}</small>}
       </div>;
     })}
   </section>;
@@ -69,51 +78,59 @@ function SpeedScatter({result,videos}){
   </section>;
 }
 
-function SpeedCharts({result,videos}){
-  const measured=core;
-  const metric=(id,key)=>result.primary[id].benchmark_available?result.primary[id].metrics[key]:null;
-  return <div className="speed-charts">
-    <SpeedBars methods={measured} title="Average speed error" description="Average absolute error against the same cyclist’s Manual Speed."
-      metric={id=>({...metric(id,'mae'),count:`${result.primary[id].predicted} paired cyclists`})} format={fmt} unit=" mph"/>
-    <SpeedBars methods={measured} title="Average crossing timing error" description="Average absolute frame difference from the manual mark."
-      metric={id=>{const m=metric(id,'frame_mae');return {...m,count:`${m?.predicted??0} crossing pairs`};}} format={fmt} unit=" frames"/>
-    <SpeedBars methods={measured} title="Manual reference coverage" description="Riders with estimates out of all riders with independent Manual Speed."
-      metric={id=>{const s=result.primary[id];return {...metric(id,'coverage'),count:`${s.predicted} of ${s.eligible} cyclists`};}} max={1} format={percent}/>
-    <SpeedBars methods={measured} title="Accuracy among estimates" description="Share within ±2 mph of Manual Speed, among cyclists with both speeds."
-      metric={id=>{const s=result.primary[id];return {...metric(id,'within_2'),count:`${s.within_tolerance} of ${s.predicted} estimates`};}} max={1} format={percent}/>
-    <section className="speed-chart">
-      <h3>Accuracy across all eligible references</h3>
-      <p className="speed-chart-legend">Green · within ±2 mph &nbsp; Orange · outside ±2 mph &nbsp; Gray · missing</p>
-      {measured.map(id=>{
-        const s=result.primary[id];
-        const counts=[s.within_tolerance,s.predicted-s.within_tolerance,s.without_speed];
-        return <div key={id} className="speed-chart-method">
-          <span title={registry[id].description}>{names[id]}</span>
-          <div className="speed-stacked" role="img" aria-label={`${counts[0]} correct, ${counts[1]} incorrect, ${counts[2]} missing`}>
-            {counts.map((count,i)=><span key={i} style={{width:`${s.eligible?100*count/s.eligible:0}%`,background:['#158064','#ad5615','#b7c4cd'][i]}}/>)}
-          </div>
-          <small>{counts[0]} within ±2 · {counts[1]} outside · {counts[2]} missing
-            {s.eligible>0&&` · ${percent(counts[0]/s.eligible)} overall`}
-            {s.metrics.within_2_all.ci&&` · ${interval(s.metrics.within_2_all.ci,percent)}`}</small>
-        </div>;
-      })}
-    </section>
-    <SpeedScatter result={result} videos={videos}/>
-  </div>;
-}
-
-function AvailableSpeedCharts({rows,stats,reference}){
+function SpeedCharts({result,videos,rows,stats,reference,available}){
   const methods=['current','manual',...core];
-  return <div className="speed-charts">
-    <SpeedBars title="Mean available speed" description={reference
-      ?`Each bar averages that method’s available speeds. The Excel facility mean is ${fmt(reference.mean_mph)} mph (n=${reference.sample}).`
-      :'Each bar averages that method’s available speeds.'}
-      methods={methods} format={fmt} unit=" mph" reference={reference?.mean_mph}
-      metric={id=>{const s=stats(id);return {value:s.mean,count:`${s.n} cyclists with speed`};}}/>
-    <SpeedBars title="Coverage across reviewed cyclists" description="Cyclists with a speed from this method ÷ all reviewed cyclists in this selection."
-      methods={methods} max={1} format={percent}
-      metric={id=>{const s=stats(id);return {value:rows.length?s.n/rows.length:null,count:`${s.n} of ${rows.length} cyclists`};}}/>
-  </div>;
+  const metric=(id,key)=>result?.primary[id]?.metrics[key];
+  return <>
+    <div className="speed-charts">
+      <SpeedBars title="Mean available speed" description="Mean of available speeds in this selection, alongside the Excel facility mean."
+        methods={reference?[...methods,'excel']:methods} format={fmt} unit=" mph"
+        metric={id=>{
+          if(id==='excel')return {value:reference.mean_mph,count:`n=${reference.sample} workbook observations`};
+          const s=stats(id);
+          return {value:s.mean,count:`${s.n} cyclists with speed`};
+        }}/>
+      <SpeedBars title="Coverage across reviewed cyclists" description="Cyclists with a speed from this method ÷ all reviewed cyclists in this selection."
+        methods={methods} max={1} format={percent}
+        metric={id=>{const s=stats(id);return {value:rows.length?s.n/rows.length:null,count:`${s.n} of ${rows.length} cyclists`};}}/>
+      {available?
+        <SpeedBars methods={methods} title="Average speed error vs. Excel" description="Absolute difference between each method’s mean and the Excel facility mean. Excel observations are grouped by facility."
+          metric={id=>{
+            const s=stats(id);
+            return {value:reference&&s.mean!=null?Math.abs(s.mean-reference.mean_mph):null,
+              count:`${s.n} cyclists · ${reference?.sample??0} workbook observations`};
+          }} format={fmt} unit=" mph"/>:
+        <SpeedBars title="Average speed error (Speed MAE)" description="Mean absolute error against the same cyclist’s independent manual speed."
+          metric={id=>({...metric(id,'mae'),count:result?`${result.primary[id].predicted} paired cyclists`:null})} format={fmt} unit=" mph"/>}
+      <SpeedBars title="Average crossing timing error (Crossing MAE)" description="Mean absolute frame difference from the independent manual mark on the same timing line, using saved benchmark predictions."
+        metric={id=>{
+          const m=metric(id,'frame_mae');
+          return {...m,count:result?`${m?.predicted??0} of ${m?.eligible??0} marked crossings paired`:null};
+        }} format={fmt} unit=" frames"/>
+      <section className="speed-chart">
+        <h3>Accuracy across all eligible references</h3>
+        <p className="speed-chart-legend">Green · within ±2 mph &nbsp; Orange · outside ±2 mph &nbsp; Gray · missing</p>
+        {core.map(id=>{
+          const s=result?.primary[id];
+          if(!s)return null;
+          const counts=[s.within_tolerance,s.predicted-s.within_tolerance,s.without_speed];
+          return <div key={id} className="speed-chart-method">
+            <span title={registry[id].description}>{names[id]}</span>
+            <div className="speed-stacked" role="img" aria-label={`${counts[0]} correct, ${counts[1]} incorrect, ${counts[2]} missing`}>
+              {counts.map((count,i)=><span key={i} style={{width:`${s.eligible?100*count/s.eligible:0}%`,background:['#158064','#ad5615','#b7c4cd'][i]}}/>)}
+            </div>
+            <small>{counts[0]} within ±2 · {counts[1]} outside · {counts[2]} missing
+              {` · ${counts[0]} / ${s.eligible} eligible · ${percent(s.metrics.within_2_all.value)} overall`}
+              {interval(s.metrics.within_2_all,percent)&&` · ${interval(s.metrics.within_2_all,percent)}`}</small>
+          </div>;
+        })}
+      </section>
+    </div>
+    {result&&<details className="speed-result-notes">
+      <summary>Detailed analysis · Predicted vs. Manual Speed</summary>
+      <SpeedScatter result={result} videos={videos}/>
+    </details>}
+  </>;
 }
 
 export default function LocationSpeedMethods({location,timeOfDay,segment,videos,revision,inventory,references}){
@@ -130,11 +147,15 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
   const url=`/api/location-speed-methods?${query}`;
   useEffect(()=>{
     const controller=new AbortController();
-    setResult(null);setError('');
+    setResult(benchmarkSnapshots.get(url)??null);setError('');
     fetch(url,{signal:controller.signal,cache:'no-store'}).then(r=>{
       if(!r.ok)throw Error('Could not load the independent comparison.');
       return r.json();
-    }).then(data=>{if(!controller.signal.aborted)setResult(data);})
+    }).then(data=>{
+      if(controller.signal.aborted)return;
+      benchmarkSnapshots.set(url,data);
+      setResult(data);
+    })
       .catch(e=>{if(!controller.signal.aborted)setError(e.message);});
     return ()=>controller.abort();
   },[url,revision]);
@@ -143,25 +164,28 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
   const ref=references.find(r=>r.location===reference)??references[0];
   
   const stats=id=>{const speeds=rows.map(r=>r.speeds[id]).filter(Number.isFinite);
-    return {n:speeds.length,mean:speeds.length?speeds.reduce((a,b)=>a+b,0)/speeds.length:null};};
+    return {n:speeds.length,mean:speeds.length?speeds.reduce((a,b)=>a+b,0)/speeds.length:null,
+      recovered:rows.filter(r=>r.recovered_methods?.includes(id)).length,
+      assisted:rows.filter(r=>r.assisted_methods?.includes(id)).length};};
   const matched=result?.reference_riders??0;
+  const development=rows.filter(r=>r.split==='development');
+  const holdoutCount=rows.filter(r=>r.split==='test').length;
   const candidates=core.map(id=>({id,...stats(id)})).filter(item=>item.n>0);
   const closest=ref&&candidates.length?Math.min(...candidates.map(m=>Math.abs(m.mean-ref.mean_mph))):null;
   const winners=closest==null?[]:candidates.filter(m=>Math.abs(Math.abs(m.mean-ref.mean_mph)-closest)<1e-9);
   const columns=[
-    ['name','Method'],['mean','Mean mph'],['excel',`Δ from ${names.excel} · mph`],
-    ['coverage','All reviewed coverage'],['paired','Manual reference coverage'],['mae','Speed MAE · mph'],
-    ['bias','Signed bias · mph'],['frame','Crossing MAE · frames'],['frameWithin','Within ±2 frames'],['accuracy','Within ±2 mph · estimates'],
-    ['overall','Within ±2 mph · all references'],['missing','Benchmark abstentions'],
+    ['name','Method'],['mean','Mean mph'],['excel','Δ Excel (mph)'],
+    ['coverage','Overall coverage'],['paired','Benchmark coverage'],['mae','Speed MAE (mph)'],
+    ['bias','Bias (mph)'],['frame','Crossing MAE (frames)'],['overall','Within ±2 mph'],
   ];
   const report=core.map(id=>{
-    const observed=stats(id), benchmark=core.includes(id)?result?.primary[id]:null;
+    const observed=stats(id), benchmark=result?.primary[id];
     const s=benchmark?.benchmark_available?benchmark:null;
     const error=s?.metrics;
     return {id,name:names[id],mean:observed.mean,excel:ref&&observed.mean!=null?observed.mean-ref.mean_mph:null,
-      coverage:rows.length?observed.n/rows.length:null,observed,paired:error?.coverage.value,
-      mae:error?.mae.value,bias:error?.bias.value,frame:error?.frame_mae.value,frameWithin:error?.frame_mae.within_2,accuracy:error?.within_2.value,
-      overall:error?.within_2_all.value,missing:s?.without_speed,s,benchmark};
+      coverage:rows.length?observed.n/rows.length:null,observed,paired:benchmark?.metrics.coverage.value,
+      mae:error?.mae.value,bias:error?.bias.value,frame:error?.frame_mae.value,
+      overall:error?.within_2_all.value,s,benchmark};
   });
   const sortRows=(a,b)=>{
     const x=a[sort.key],y=b[sort.key];
@@ -170,16 +194,22 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
     return sort.ascending?cmp:-cmp;
   };
   const cell=(m,key)=>{
-    const pct=['coverage','paired','accuracy','overall','frameWithin'].includes(key);
-    const format=pct?percent:['excel','bias'].includes(key)?signed:key==='missing'?String:fmt;
+    const pct=['coverage','paired','overall'].includes(key);
+    const format=pct?percent:['excel','bias'].includes(key)?signed:fmt;
     const summary=m.s;
-    const ciKey={paired:'coverage',mae:'mae',bias:'bias',frame:'frame_mae',accuracy:'within_2',overall:'within_2_all'}[key];
-    const ci=key==='frameWithin'?interval(summary?.metrics.frame_mae.within_2_ci,percent):summary&&ciKey?interval(summary.metrics[ciKey].ci,pct?percent:fmt):null;
+    const ciKey={paired:'coverage',mae:'mae',bias:'bias',frame:'frame_mae',overall:'within_2_all'}[key];
+    const ci=ciKey?interval(summary?.metrics[ciKey],pct?percent:fmt):null;
     const count=key==='mean'?`n=${m.observed.n}`:key==='coverage'?`${m.observed.n} / ${rows.length}`:
-      ['paired','overall','missing'].includes(key)&&summary?`${key==='paired'?summary.predicted:key==='overall'?summary.within_tolerance:summary.without_speed} / ${summary.eligible}`:
-      ['frame','frameWithin'].includes(key)&&summary?`${summary.metrics.frame_mae.predicted} / ${summary.metrics.frame_mae.eligible} crossings`:
-      ['mae','bias','accuracy'].includes(key)&&summary?`${summary.predicted} paired cyclists`:null;
-    return <td key={key}>{m[key]==null?'—':format(m[key])}{count&&<small>{count}</small>}{ci&&<small>{ci}</small>}</td>;
+      key==='paired'&&m.benchmark?`${m.benchmark.predicted} / ${m.benchmark.eligible}`:
+      key==='overall'&&summary?`${summary.within_tolerance} / ${summary.eligible}`:
+      key==='frame'&&summary?`${summary.metrics.frame_mae.predicted} / ${summary.metrics.frame_mae.eligible} crossings`:
+      ['mae','bias'].includes(key)&&summary?`${summary.predicted} paired cyclists`:null;
+    return <td key={key}>{format(m[key])}{count&&<small>{count}</small>}
+      {key==='coverage'&&holdoutCount>0&&development.length>0&&
+        <small>{development.filter(r=>Number.isFinite(r.speeds[m.id])).length} / {development.length} development</small>}
+      {key==='coverage'&&m.observed.recovered>0&&<small>{m.observed.recovered} recovered automatically</small>}
+      {key==='coverage'&&m.observed.assisted>0&&<small>{m.observed.assisted} additional manual-assisted</small>}
+      {ci&&<small>{ci}</small>}</td>;
   };
   return <section className="results-block speed-results">
     <h2>Speed results</h2>
@@ -193,7 +223,7 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
       </select></label>}
       {(matched>0||result?.reference_crossings>0)&&<a className="btn" href={url+'&format=csv'} download>Download metrics</a>}
     </div>
-    <p className="speed-brief"><strong>{rows.length} reviewed cyclists</strong> · {matched} independent {names.manual} references
+    <p className="speed-brief"><strong>{rows.length} reviewed cyclists</strong> · {development.length} development · {holdoutCount} reserved holdout · {matched} independent {names.manual} references
       {ref&&<> · {names.excel} {fmt(ref.mean_mph)} mph (n={ref.sample})</>}</p>
     <section aria-label="Review and reference speeds">
       <h3>Review and reference speeds</h3>
@@ -213,10 +243,10 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
     {winners.length>0&&<div className="excel-speed-winner">
       <strong>Closest to the Excel facility mean</strong>
       {winners.map(winner=><span key={winner.id}>{names[winner.id]} · {fmt(winner.mean)} mph · {winner.n} of {rows.length} cyclists · {fmt(closest)} mph absolute difference</span>)}
-      <small>Methods can cover different cyclists. Use the independent Manual Speed columns for individual accuracy.</small>
+      <small>Operational means include labeled automatic recoveries for review. Independent error metrics use the frozen benchmark. Manual-assisted candidates are listed separately.</small>
     </div>}
     <div className="results-table-wrap"><table className="atomic-speed-table">
-      <caption>Speed by methodology · confidence intervals are 95% video bootstrap</caption>
+      <caption>Speed by methodology</caption>
       <thead><tr>{columns.map(([key,label])=><th key={key} scope="col" aria-sort={sort.key===key?(sort.ascending?'ascending':'descending'):undefined}>
         <button type="button" className="link" onClick={()=>setSort({key,ascending:sort.key!==key||!sort.ascending})}>{label}{sort.key===key?(sort.ascending?' ↑':' ↓'):''}</button>
       </th>)}</tr></thead>
@@ -227,7 +257,7 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
         </th>{columns.slice(1).map(([key])=>cell(m,key))}
       </tr>)}</tbody>
     </table></div>
-    <p className="results-note">Development rank uses the number within ±2 mph across all eligible Manual Speed references. Lower paired MAE breaks ties.</p>
+    <p className="results-note">Development rank uses the number within ±2 mph across all eligible Manual Speed references. Lower paired MAE breaks ties. Exact binomial intervals assume independent cyclists. Video-bootstrap intervals resample whole videos.</p>
     {result?.common_riders>0&&<details className="speed-result-notes">
       <summary>Shared independent riders · n={result.common_riders}</summary>
       <ul>{core.map(id=><li key={id}>{names[id]} · {fmt(result.common[id].metrics.mae.value)} mph MAE</li>)}</ul>
@@ -242,12 +272,9 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
         <option value="independent">Independent manual comparisons</option>
         <option value="available">All available speeds</option>
       </select></label></div>
-      {chartSample==='available'?<AvailableSpeedCharts rows={rows} stats={stats} reference={ref}/>:
-        error?<p role="alert">{error}</p>:!result?<p role="status">Loading charts…</p>:
-        matched>0||result.reference_crossings>0?<>{<p className="speed-brief">
-          Based on {matched} independent manual speeds and {result.reference_crossings} marked crossings.
-        </p>}<SpeedCharts result={result} videos={videos}/></>:
-        <p>No independent manual comparisons for this selection. Choose All available speeds to see estimates.</p>}
+      {error?<p role="alert">{error}</p>:!result?<p role="status">Loading manual comparisons…</p>:
+        <p className="speed-brief">{matched} independent manual speeds · {result.reference_crossings} marked crossings</p>}
+      <SpeedCharts result={result} videos={videos} rows={rows} stats={stats} reference={ref} available={chartSample==='available'}/>
     </section>
     <details className="speed-result-notes">
       <summary>Speed methods and reference definitions</summary>
@@ -256,7 +283,7 @@ export default function LocationSpeedMethods({location,timeOfDay,segment,videos,
         <div className="method-definition"><dt>Independent annotations</dt><dd>A reviewer marks front-tire contact on each timing line without seeing the estimates. These marks support individual accuracy comparisons. All available speeds includes riders without manual marks.</dd></div>
         <div className="method-definition"><dt>Historical strategies</dt><dd>Hybrid, Routed and Ensemble remain in research exports. The original frozen Direction Shift configuration and results are preserved.</dd></div>
       </dl>
-      <p>Independent charts use saved development validation predictions. All available speeds summarizes the results currently available from saved or live runs. The Excel reference is a facility-level speed sample.</p>
+      <p>Manual comparison metrics use saved development validation predictions. The mean and coverage charts use all speeds currently available from saved or live runs. The Excel reference is a facility-level speed sample.</p>
     </details>
   </section>;
 }

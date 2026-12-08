@@ -285,8 +285,9 @@ def resume_remote_jobs():
     shutdown.clear()
     pending=[]
     for directory in DATA.iterdir():
-        if (directory/'state.json').exists():
-            state=library.read(directory/'state.json')
+        path=directory/'state.json'
+        if path.exists() and library.header_status(path) in (None,'queued','processing'):
+            state=library.read(path)
             if state.get('processing_target')=='hipergator' and state.get('status') in ('queued','processing'):
                 # Library summaries omit the import audit used to select the
                 # result-only pool when recovery survives an API restart.
@@ -345,10 +346,15 @@ def current_speed_comparison(location: str):
 
 
 @app.get('/api/location-review-results')
-def location_review_results(location: str, time_of_day: str = 'all', segment: str | None = None):
+def location_review_results(location: str, time_of_day: str = 'all', segment: str | None = None,
+                            include_quality: bool = True, include_speed_inventory: bool = True,
+                            prefer_cached_overview: bool = False, allow_stale: bool = False, cache_only: bool = False):
     from . import location_results
     if time_of_day not in ('all','day','night'):raise HTTPException(422,'time_of_day must be all, day or night')
-    return location_results.collect(repository.ROOT,DATA,location,time_of_day,segment)
+    return location_results.collect(repository.ROOT,DATA,location,time_of_day,segment,
+                                    include_quality=include_quality,
+                                    include_speed_inventory=include_speed_inventory,
+                                    prefer_cached_overview=prefer_cached_overview,allow_stale=allow_stale,cache_only=cache_only)
 
 
 @app.get('/api/location-speed-methods')
@@ -357,18 +363,22 @@ def location_speed_methods(location: str, time_of_day: Literal['all','day','nigh
                            format: Literal['json','csv']='json'):
     from . import location_results, speed_method_results
     known=speed_method_results.development_pairs()+speed_method_results.development_crossings()
+    aliases=location_results.location_aliases(repository.ROOT,location)
     eligible=set()
     segment_members={}
     for vid in {r['video'] for r in known if not video or r['video']==video}:
         path=DATA/vid/'state.json'
         if not path.is_file():
             continue
+        hint=location_results.header_location(path)
+        if hint is not None and location_results.current_speed_comparison.normalized(hint) not in aliases:
+            continue
         brief=library.read(path)
         if brief['location']!=location or not brief['review_complete'] or not location_results.matches_time_of_day(brief,time_of_day):
             continue
         eligible.add(vid)
         if segment:
-            segment_members[vid]=set(location_results.video_result(repository.ROOT,path)['segments'].get(segment,[]))
+            segment_members[vid]=set(location_results.video_result(repository.ROOT,path,include_quality=False)['segments'].get(segment,[]))
     allowed={(r['video'],r['track']) for r in known if r['video'] in eligible
              and (not segment or r['track'] in segment_members[r['video']])}
     report=speed_method_results.collect_atomic(allowed,video)

@@ -102,6 +102,7 @@ export function SpeedReviewQueue({inventory,initialFilter='manual'}){
             </td>
           <td>{r.speeds.current==null?'—':`${r.speeds.current.toFixed(2)} mph`}</td>
           <td>{r.reason}
+            {!!r.assisted_methods?.length&&<small>Manual-assisted candidates: {r.assisted_methods.map(id=>registry[id].name).join(', ')}</small>}
             {filter==='crossing'&&r.crossing_details?.length>0&&<details>
               <summary>Why methods are missing speed</summary>
               <ul>{r.crossing_details.map(m=><li key={m.name}><strong>{m.name}</strong> · {m.count}/2 crossings. {m.reason}</li>)}</ul>

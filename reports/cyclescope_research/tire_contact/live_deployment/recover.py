@@ -3,6 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 import json
 import sys
+from time import perf_counter
 
 import cv2
 import numpy as np
@@ -93,10 +94,13 @@ def observe_pose(model,samples,images,records):
     return points
 
 
-def recover_geometry(track,meta,gate,pts,order,windows,methods,recovered_boxes=None):
+def recover_geometry(track,meta,gate,pts,order,windows,methods,recovered_boxes=None,progress=None):
     results={}
     for name,max_gap,shift,corrections in [('original_box',1,0,False),('track_based',12,0,True),
                                           ('direction_shift',12,.4,True)]:
+        started=perf_counter()
+        if progress:
+            progress(dict(stage='geometry',method=name,status='started'))
         anchors=live_speed.anchors(track,corrections=corrections,recovered_boxes=recovered_boxes)
         for line,(center,mode) in windows.items():
             if str(line) in methods.get(name,{}):
@@ -130,10 +134,19 @@ def recover_geometry(track,meta,gate,pts,order,windows,methods,recovered_boxes=N
                                            source=mode,center=center,review_reason='Review local crossing from bounded box evidence'))
             if len(candidates)==1:
                 results.setdefault(name,{})[str(line)]=candidates[0]
+        if progress:
+            progress(dict(stage='geometry',method=name,status='complete',elapsed_s=perf_counter()-started,
+                          crossings=len(results.get(name,{}))))
     return results
 
 
-def recover(task,weights=None,pose_model=None):
+def recover(task,weights=None,pose_model=None,progress=None):
+    total_started=perf_counter()
+    def report(stage,method=None,status='complete',started=None,**details):
+        if progress:
+            progress(dict(stage=stage,method=method,status=status,
+                          elapsed_s=perf_counter()-started if started is not None else None,**details))
+
     video=task['id']
     if task.get('protected') or speed_methods.partition(video)=='test':
         raise PermissionError('Reserved video cannot be processed')
@@ -142,10 +155,13 @@ def recover(task,weights=None,pose_model=None):
     pts=task['times']
     order=original.physical_lines(lines)
     design=original.load(original.DESIGN)
+    setup_started=perf_counter()
     recovered_boxes={str(frame):box for frame,box in task.get('recovered_boxes',{}).items()}
     recovered_frames={int(frame) for frame in recovered_boxes}
     boxes,track_windows,size=candidate_boxes(track,meta,lines,design['support_upgrade'],recovered_boxes)
     if len(boxes)<2:
+        report('recovery_setup',started=setup_started,usable_boxes=len(boxes))
+        report('recovery_complete',started=total_started,outputs=0)
         return {}
     manual=task.get('manual_guides',{})
     methods=task['methods']
@@ -167,11 +183,16 @@ def recover(task,weights=None,pose_model=None):
         middle=round(center)
         for frame in range(max(0,middle-20),min(meta['frames'],middle+21)):
             queue[frame].append(line)
-    output=recover_geometry(track,meta,gate,pts,order,windows,methods,recovered_boxes)
+    report('recovery_setup',started=setup_started,windows=len(records),frames=len(queue),
+           targets=sorted({method for record in records.values() for method in record['targets']}))
+    output=recover_geometry(track,meta,gate,pts,order,windows,methods,recovered_boxes,progress)
     if not queue:
+        report('recovery_complete',started=total_started,outputs=sum(map(len,output.values())))
         return output
     samples=[];images=[];masks=[];cnn=[];strip_ids=[];strips=[]
     transforms={k:original.strip_matrix(r['geometry'],r['polarity']) for k,r in records.items()}
+    decode_started=perf_counter()
+    report('video_decode',status='started',frames_requested=len(queue))
     cap=cv2.VideoCapture(task['video'])
     try:
         if not cap.isOpened() or [round(cap.get(k)) for k in (cv2.CAP_PROP_FRAME_WIDTH,cv2.CAP_PROP_FRAME_HEIGHT)]!=size:
@@ -197,21 +218,39 @@ def recover(task,weights=None,pose_model=None):
                                     else 'saved' if origin=='saved' else 'trajectory'))
     finally:
         cap.release()
+    report('video_decode',started=decode_started,decoded_samples=len(samples),
+           decoded_frames=len(queue),status='complete')
     if weights is None:
         weights=np.load(original.LINEAR)
     traces=defaultdict(lambda:defaultdict(list))
+    method_started=perf_counter()
+    report('classifier',method='line_strip',status='started',samples=len(strips))
     if strips and 'strip' in weights:
         for (line,f),p in zip(strip_ids,expit(original.strip_features(strips)@weights['strip'])):
             traces['line_strip'][line].append((f,float(p)))
+    report('classifier',method='line_strip',started=method_started,samples=len(strips),
+           transitions=sum(len(rows) for rows in traces['line_strip'].values()))
+    method_started=perf_counter()
+    report('classifier',method='logistic',status='started',samples=len(images))
     if images and any('logistic' in rec['targets'] for rec in records.values()) and 'classifier' in weights:
         for s,p in zip(samples,expit(original.features(images,masks)@weights['classifier'])):
             traces['logistic'][s['mark']].append((s['frame'],float(p)))
+    report('classifier',method='logistic',started=method_started,samples=len(images),
+           transitions=sum(len(rows) for rows in traces['logistic'].values()))
+    method_started=perf_counter()
+    report('classifier',method='resnet18',status='started',samples=len(cnn))
     if cnn and any('resnet18' in rec['targets'] for rec in records.values()):
         for s,p in zip(samples,original.cnn_prob(np.asarray(cnn))):
             traces['resnet18'][s['mark']].append((s['frame'],float(p)))
+    report('classifier',method='resnet18',started=method_started,samples=len(cnn),
+           transitions=sum(len(rows) for rows in traces['resnet18'].values()))
+    method_started=perf_counter()
+    report('pose',method='pose',status='started',samples=len(images))
     if images and any('pose' in rec['targets'] for rec in records.values()):
         model=pose_model if pose_model is not None else original.YOLO(str(original.POSE))
         traces['pose']=observe_pose(model,samples,images,records)
+    report('pose',method='pose',started=method_started,samples=len(images),
+           contacts=sum(len(rows) for rows in traces['pose'].values()))
     support=observed(track); policy=original.load(original.POLICY)['acceptance']
     for method,group in traces.items():
         for line,trace in group.items():
@@ -233,6 +272,8 @@ def recover(task,weights=None,pose_model=None):
     width=gate.get('distance_feet')
     direct_speed=original.speed([dict(distance_ft=width,fps=meta['fps'])]*2,
                                [direct.get(1),direct.get(2)]) if width else None
+    method_started=perf_counter()
+    report('regression',method='ridge',status='started')
     if 'weights' in weights and not track.get('keys') and track['source']!='manual':
         for line,rec in records.items():
             prior=direct.get(line)
@@ -248,6 +289,8 @@ def recover(task,weights=None,pose_model=None):
                 output.setdefault('ridge',{})[str(line)]=dict(frame=frame,pts=original.frame_pts(frame,pts),
                     point=original.location(boxes,frame,rec['geometry']),source=rec['mode'],center=rec['center'],
                     review_reason='Ridge correction of the original geometric prior in a recovered window')
+    report('regression',method='ridge',started=method_started,crossings=len(output.get('ridge',{})))
+    report('recovery_complete',started=total_started,outputs=sum(map(len,output.values())))
     return output
 
 

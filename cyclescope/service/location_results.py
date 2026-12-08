@@ -1,6 +1,9 @@
 """Read-only summaries of explicitly finished location reviews."""
 import csv
+import hashlib
+import tempfile
 import json
+import re
 import threading
 from collections import Counter
 from datetime import datetime
@@ -10,6 +13,36 @@ from . import camera_regions, coverage, gate_speed, library, current_speed_compa
 
 _cache = {}
 _guard = threading.RLock()
+_refresh_locks = {}
+
+
+def header_location(path):
+    """Read the location prefix from the small state header without parsing tracks."""
+    with Path(path).open('rb') as stream:
+        header=stream.read(4096).decode('utf-8','ignore')
+    match=re.search(r'"name"\s*:\s*("(?:\\.|[^"\\])*")',header)
+    if not match:
+        return None
+    name=json.loads(match.group(1))
+    if name.startswith('Timing lines · '):
+        return name.split(' · ',1)[1]
+    if ' · ' in name:
+        return name.split(' · ',1)[0]
+    match=re.match(r's\d+_(.+?)_\d{4}-\d{2}-\d{2}',name)
+    return match.group(1).replace('_',' ').title() if match else None
+
+
+def location_aliases(root,location):
+    aliases={current_speed_comparison.normalized(location)}
+    mapping=Path(root)/'manual/analysis/recording_durations.csv'
+    if mapping.exists():
+        with mapping.open() as stream:
+            for row in csv.DictReader(stream):
+                names={current_speed_comparison.normalized(row['location']),
+                       current_speed_comparison.normalized(row['camera'])}
+                if aliases & names:
+                    aliases.update(names)
+    return aliases
 
 
 def cyclist_segments(root, state, cyclists):
@@ -34,33 +67,45 @@ def cyclist_segments(root, state, cyclists):
     return {name: sorted(ids) for name, ids in memberships.items()}
 
 
-def video_result(root, path):
+def video_result(root, path, *, include_quality=True, state=None):
     stat = path.stat()
     region_file = camera_regions.path(root)
     region_revision = region_file.stat().st_mtime_ns if region_file.exists() else None
     token = (stat.st_mtime_ns, stat.st_size, str(root), region_revision)
     with _guard:
         old = _cache.get(str(path))
-        if old and old[0] == token:
+        if old and old[0] == token and (not include_quality or old[2]):
             return old[1]
-    state = json.loads(path.read_text())
+    state = state if state is not None else json.loads(path.read_text())
     active = [t for t in state.get('tracks', []) if not t.get('deleted') and not t.get('suppressed')]
     cyclists = [t for t in active if t['cls']=='cyclist']
-    score = quality.scorecard(path.parent, state)
+    score = quality.scorecard(path.parent, state) if include_quality else None
+    from . import speed_methods
+
+    gate=gate_speed.config(root,state)
+    manual=[]
+    if gate:
+        for track in cyclists:
+            points=speed_methods.manual_points(state,track,gate)
+            speed_methods.attach_manual_pts(points,state['meta'],path.parent)
+            _,mph,_=speed_methods.pair_clock(points,state['meta'],gate.get('distance_feet'))
+            if mph is not None:
+                manual.append(dict(track_id=track['id'],mph=mph))
     excel = library.summary(state)['count_comparison']
     row = dict(id=state['id'], name=state.get('name', state['id']),
                counts=dict(cyclist=len(cyclists)),
-               segments=cyclist_segments(root,state,cyclists),
-               cyclist_review=score.get('counts',{}).get('cyclist',{}),
+               segments=cyclist_segments(root,state,cyclists),manual_speeds=manual,
+               cyclist_review=score.get('counts',{}).get('cyclist',{}) if score else {},
                speeds=current_speed_comparison.summarize(root, state),
                excel=excel, interval_start=excel.get('interval_start'),
                decisions=dict(Counter(state.get('decisions', {}).values())),
                interactions_pending=bool(state.get('analysis', {}).get('interactions_pending', True)),
-               quality=score.get('review_scores'), quality_reason=score.get('baseline_reason', score.get('pending_reason')),
-               model_key=score.get('model_key'),
+               quality=score.get('review_scores') if score else None,
+               quality_reason=score.get('baseline_reason', score.get('pending_reason')) if score else None,
+               model_key=score.get('model_key') if score else None,
                review_classes=(state.get('review_completion') or {}).get('classes', []))
     with _guard:
-        _cache[str(path)] = (token, row)
+        _cache[str(path)] = (token, row, include_quality)
     return row
 
 
@@ -86,10 +131,97 @@ def gis_sites(root, location):
             if site['attributes']['ID'] in ids and site['coordinates']]
 
 
-def collect(root, data, location, time_of_day='all', segment=None):
-    paths=[]; ready=0; pending=0; reviewed=0
+def _queue_revision(root, data, location, include_speed_inventory):
+    from . import speed_method_jobs, speed_methods
+
+    def stamp(path):
+        try:
+            info=path.stat()
+            return (info.st_mtime_ns,info.st_size)
+        except FileNotFoundError:
+            return None
+
+    aliases=location_aliases(root,location)
+    jobs=[]
     for path in sorted(Path(data).glob('*/state.json')):
-        brief=library.read(path)
+        hint=header_location(path)
+        if hint is not None and current_speed_comparison.normalized(hint) not in aliases:
+            continue
+        folder=path.parent
+        jobs.append((folder.name,stamp(path),stamp(folder/'speed-method-cache') if include_speed_inventory else None,
+                     stamp(folder/'video.mp4'),stamp(folder/'interaction_frame_times.json')))
+    configs=[*sorted((Path(root)/'cyclescope/config').glob('*.json')),
+             *sorted(Path(__file__).parent.glob('*.py')),
+             Path(root)/'manual/analysis/recording_durations.csv',
+             speed_methods.RESEARCH/'split_manifest.json',
+             speed_methods.RESEARCH/'round3/physical_marks.json',
+             speed_methods.RESEARCH/'speed_review_checkpoint/development_website_predictions.json']
+    return hashlib.sha256(json.dumps((jobs,[(str(path),stamp(path)) for path in configs],
+                                      speed_method_jobs.versions() if include_speed_inventory else None),sort_keys=True).encode()).hexdigest()
+
+
+def collect(root, data, location, time_of_day='all', segment=None, *,
+            include_quality=True, include_speed_inventory=True,prefer_cached_overview=False,allow_stale=False,cache_only=False):
+    options=dict(include_quality=include_quality,include_speed_inventory=include_speed_inventory,
+                 prefer_cached_overview=prefer_cached_overview)
+    if prefer_cached_overview:
+        return _collect(root,data,location,time_of_day,segment,**options)
+    revision=_queue_revision(root,data,location,include_speed_inventory)
+    identity=hashlib.sha256(json.dumps((location,time_of_day,segment,include_quality,include_speed_inventory)).encode()).hexdigest()
+    folder=Path(data).parent/'location-queue-cache'
+    path=folder/f'{identity}.json'
+    try:
+        cached=json.loads(path.read_text())
+        if cached.get('revision')==revision:
+            return cached['result']
+        if allow_stale:
+            saved=datetime.fromtimestamp(path.stat().st_mtime).isoformat(timespec='minutes')
+            return {**cached['result'],'cached_snapshot':dict(as_of=saved,refreshing=True)}
+    except (OSError,ValueError):
+        pass
+    if cache_only:
+        return None
+    with _guard:
+        refresh_lock=_refresh_locks.setdefault(str(path),threading.Lock())
+    with refresh_lock:
+        revision=_queue_revision(root,data,location,include_speed_inventory)
+        try:
+            cached=json.loads(path.read_text())
+            if cached.get('revision')==revision:
+                return cached['result']
+        except (OSError,ValueError):
+            pass
+        result=_collect(root,data,location,time_of_day,segment,**options)
+        if revision==_queue_revision(root,data,location,include_speed_inventory):
+            try:
+                folder.mkdir(exist_ok=True)
+                with tempfile.NamedTemporaryFile(mode='w',dir=folder,delete=False) as stream:
+                    json.dump(dict(revision=revision,result=result),stream)
+                Path(stream.name).replace(path)
+            except OSError:
+                pass
+        return result
+
+
+def _collect(root, data, location, time_of_day='all', segment=None, *,
+            include_quality=True, include_speed_inventory=True,prefer_cached_overview=False):
+    if (prefer_cached_overview and location=='Pleasant Hill Path' and time_of_day=='all'
+            and segment is None and not include_quality and not include_speed_inventory):
+        cached=cached_overview(root,location)
+        if cached is not None:
+            return cached
+    ready=0; pending=0; reviewed=0
+    aliases=location_aliases(root,location)
+    rows=[]
+    rider_rows=[]
+    if include_speed_inventory:
+        from . import location_speed_inventory
+    for path in sorted(Path(data).glob('*/state.json')):
+        hint=header_location(path)
+        if hint is not None and current_speed_comparison.normalized(hint) not in aliases:
+            continue
+        state=json.loads(path.read_text())
+        brief=library.remember(path,state)
         if brief['location'] != location or brief.get('research_label_only'):
             continue
         if brief['status'] != 'ready':
@@ -98,8 +230,11 @@ def collect(root, data, location, time_of_day='all', segment=None):
         ready += 1
         if brief['review_complete']:
             reviewed+=1
-            if matches_time_of_day(brief,time_of_day):paths.append(path)
-    rows=[video_result(root, path) for path in paths]
+            if matches_time_of_day(brief,time_of_day):
+                row=video_result(root,path,include_quality=include_quality,state=state)
+                rows.append(row)
+                if include_speed_inventory and row['counts']['cyclist']:
+                    rider_rows.extend(location_speed_inventory.riders_for_video(root,path.parent,row,segment,state))
     segment_counts=Counter()
     region_file=camera_regions.path(root)
     if region_file.exists():
@@ -126,13 +261,37 @@ def collect(root, data, location, time_of_day='all', segment=None):
     summary=aggregate(rows)
     if segment:
         rows=[row for row in rows if row['counts']['cyclist']]
-    from . import location_speed_inventory
-    speed_inventory=location_speed_inventory.collect(root,data,rows,summary['included_ids'],segment)
+    if include_speed_inventory:
+        included=set(summary['included_ids'])
+        speed_inventory=location_speed_inventory.summarize([r for r in rider_rows if r['video_id'] in included])
+    else:
+        speed_inventory=None
     return dict(segments=[dict(name=name, cyclists=count) for name,count in sorted(segment_counts.items())],
                 cyclist_agreement=agreement, selected_segment=segment,location=location,gis_sites=gis_sites(root,location), reviewed=reviewed, filtered_reviewed=len(rows), ready=ready, processing_or_failed=pending,
                 aggregate=summary, speed_references=references(root,location), speed_inventory=speed_inventory,
                 videos=rows, scope='Aggregates include complete source-linked study intervals without overlapping times. Counts sum reviewed identities; riders spanning adjacent clips can still appear twice.',
                 quality_note='Assisted pipeline agreement with your edits, not independent detector accuracy or mAP.')
+
+
+def cached_overview(root,location):
+    cache_dir=Path(root)/'reports/location_review_results'
+    candidates=sorted(cache_dir.glob('pleasant_hill_*.json'),key=lambda p:p.stat().st_mtime_ns)
+    if not candidates:
+        return None
+    path=candidates[-1]
+    snapshot=json.loads(path.read_text())
+    if snapshot.get('location')!=location:
+        return None
+    snapshot_mtime=path.stat().st_mtime_ns
+    changed=[]
+    for video in snapshot.get('aggregate',{}).get('included_ids',[]):
+        state=Path(root)/'cyclescope/data/jobs'/video/'state.json'
+        if not state.is_file() or state.stat().st_mtime_ns>snapshot_mtime:
+            changed.append(video)
+    stamp=datetime.fromtimestamp(path.stat().st_mtime).isoformat(timespec='minutes')
+    return {**snapshot,'cached_snapshot':dict(as_of=stamp,changed_video_ids=changed),
+            'speed_inventory':None,'cyclist_agreement':None,'segments':[],
+            'selected_segment':None,'gis_sites':[]}
 
 
 def segment_result(row, segment):
@@ -142,7 +301,8 @@ def segment_result(row, segment):
                 speed_sample=len(measurements), without_speed=len(ids)-len(measurements),
                 missing_details={tid:reason for tid,reason in row['speeds'].get('missing_details',{}).items() if int(tid) in ids},
                 sources=dict(Counter(m['source'] for m in measurements)))
-    return {**row, 'counts': {'cyclist': len(ids)}, 'speeds': speeds}
+    return {**row, 'counts': {'cyclist': len(ids)}, 'speeds': speeds,
+            'manual_speeds':[m for m in row.get('manual_speeds',[]) if m['track_id'] in ids]}
 
 
 
@@ -173,6 +333,7 @@ def aggregate(rows):
             excluded.append(dict(id=row['id'],reason='Overlaps another reviewed study interval; excluded to avoid double counting.'))
         else:selected.append(row)
     values=[m['mph'] for row in selected for m in row['speeds'].get('measurements',[])]
+    manual=[m['mph'] for row in selected for m in row.get('manual_speeds',[])]
     current=sum(row['counts'].get('cyclist',0) for row in selected)
     expected=sum(row['excel']['expected_cyclists'] for row in selected)
     return dict(included_ids=[r['id'] for r in selected],excluded=excluded,
@@ -182,6 +343,7 @@ def aggregate(rows):
                 count_difference=current-expected if selected else None,
                 pedestrians=sum(r['counts'].get('person',0) for r in selected) if selected else None,
                 mean_mph=mean(values) if values else None,median_mph=median(values) if values else None,
+                manual_mean_mph=mean(manual) if manual else None,manual_sample=len(manual),
                 speed_sample=len(values),without_speed=sum(r['speeds'].get('without_speed',0) for r in selected),
                 speed_sources=dict(sum((Counter(r['speeds'].get('sources',{})) for r in selected),Counter())))
 

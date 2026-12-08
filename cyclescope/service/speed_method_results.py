@@ -208,6 +208,12 @@ def collect_atomic(allowed=None, video=None):
         within=summary['metrics']['within_2']['value']
         summary['within_tolerance']=round(n*within) if n and within is not None else 0
         summary['benchmark_available']=name!='track_based' or bool(track_benchmark)
+        for key, successes in (('coverage', n), ('within_2_all', summary['within_tolerance'])):
+            metric = summary['metrics'][key]
+            ci = metric['ci']
+            if summary['benchmark_available'] and ci and ci[0] == ci[1]:
+                exact = binomtest(successes, summary['eligible']).proportion_ci(method='exact')
+                metric['exact_ci'] = [exact.low, exact.high]
     ranked=sorted((name for name in ATOMIC if primary[name]['predicted']),
                   key=lambda name:(-primary[name]['within_tolerance'],primary[name]['metrics']['mae']['value']))
     for rank,name in enumerate(ranked,1):

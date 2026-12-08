@@ -4,8 +4,8 @@
     "sites": {
       "Rinehart Path": {
         "riders": 100,
-        "automatic_speed_before": 96,
-        "automatic_speed_after": 98
+        "automatic_speed_before": 95,
+        "automatic_speed_after": 97
       },
       "West Orange Path": {
         "riders": 41,
@@ -21,19 +21,19 @@
     "methods": {
       "original_box": {
         "before_speeds": 54,
-        "after_speeds": 57,
+        "after_speeds": 56,
         "before_crossings": 202,
-        "after_crossings": 206,
-        "recovered_automatic_crossings": 4,
+        "after_crossings": 205,
+        "recovered_automatic_crossings": 3,
         "manual_assisted_crossings": 0,
         "manual_assisted_speed_pairs": 0
       },
       "track_based": {
-        "before_speeds": 46,
-        "after_speeds": 49,
-        "before_crossings": 175,
-        "after_crossings": 180,
-        "recovered_automatic_crossings": 5,
+        "before_speeds": 63,
+        "after_speeds": 67,
+        "before_crossings": 207,
+        "after_crossings": 213,
+        "recovered_automatic_crossings": 6,
         "manual_assisted_crossings": 0,
         "manual_assisted_speed_pairs": 0
       },
@@ -56,38 +56,38 @@
         "manual_assisted_speed_pairs": 0
       },
       "logistic": {
-        "before_speeds": 137,
-        "after_speeds": 137,
-        "before_crossings": 297,
-        "after_crossings": 297,
-        "recovered_automatic_crossings": 0,
+        "before_speeds": 134,
+        "after_speeds": 135,
+        "before_crossings": 294,
+        "after_crossings": 295,
+        "recovered_automatic_crossings": 1,
         "manual_assisted_crossings": 1,
         "manual_assisted_speed_pairs": 1
       },
       "resnet18": {
-        "before_speeds": 139,
-        "after_speeds": 139,
+        "before_speeds": 140,
+        "after_speeds": 142,
         "before_crossings": 298,
-        "after_crossings": 298,
-        "recovered_automatic_crossings": 0,
+        "after_crossings": 300,
+        "recovered_automatic_crossings": 2,
         "manual_assisted_crossings": 2,
         "manual_assisted_speed_pairs": 2
       },
       "line_strip": {
-        "before_speeds": 60,
-        "after_speeds": 130,
-        "before_crossings": 193,
-        "after_crossings": 280,
-        "recovered_automatic_crossings": 87,
-        "manual_assisted_crossings": 9,
-        "manual_assisted_speed_pairs": 6
+        "before_speeds": 63,
+        "after_speeds": 131,
+        "before_crossings": 198,
+        "after_crossings": 282,
+        "recovered_automatic_crossings": 84,
+        "manual_assisted_crossings": 7,
+        "manual_assisted_speed_pairs": 4
       },
       "pose": {
-        "before_speeds": 87,
-        "after_speeds": 102,
-        "before_crossings": 239,
-        "after_crossings": 256,
-        "recovered_automatic_crossings": 17,
+        "before_speeds": 96,
+        "after_speeds": 113,
+        "before_crossings": 251,
+        "after_crossings": 271,
+        "recovered_automatic_crossings": 20,
         "manual_assisted_crossings": 1,
         "manual_assisted_speed_pairs": 0
       }
@@ -100,13 +100,18 @@
       ],
       [
         "Rinehart Path",
+        "3e01893319",
+        1
+      ],
+      [
+        "Rinehart Path",
         "48ab20c30b",
         5
       ],
       [
         "Rinehart Path",
-        "8d8a7f7ee1",
-        3
+        "9cd1987d01",
+        493
       ],
       [
         "Rinehart Path",
@@ -127,6 +132,11 @@
       ],
       [
         "Rinehart Path",
+        "9cd1987d01",
+        493
+      ],
+      [
+        "Rinehart Path",
         "eaa6b9cbc7",
         4
       ],
@@ -143,99 +153,99 @@
     "methods": {
       "original_box": {
         "before_crossings": 140,
-        "after_crossings": 143,
+        "after_crossings": 156,
         "eligible_crossings": 248,
         "before_frame_mae": 4.889179915240941,
         "before_frame_mae_ci": [
           4.3069753320609,
           5.4688598827545825
         ],
-        "after_frame_mae": 4.920972378072814,
+        "after_frame_mae": 4.803355844753431,
         "after_frame_mae_ci": [
-          4.365492434960969,
-          5.527506742677416
+          4.277927418194956,
+          5.377898300378896
         ],
         "before_within_2_frames": 21,
-        "after_within_2_frames": 21,
+        "after_within_2_frames": 27,
         "before_speed_pairs": 27,
-        "after_speed_pairs": 29,
+        "after_speed_pairs": 40,
         "eligible_riders": 124,
         "before_speed_mae": 1.2990606815546784,
         "before_speed_mae_ci": [
           0.9879193708816502,
           1.6459458354225946
         ],
-        "after_speed_mae": 1.218300200810875,
+        "after_speed_mae": 1.183472279626075,
         "after_speed_mae_ci": [
-          0.904857044881312,
-          1.5439544961171698
+          0.9266398901926526,
+          1.4697976001913304
         ],
         "before_within_2_mph": 21,
-        "after_within_2_mph": 23
+        "after_within_2_mph": 32
       },
       "track_based": {
         "before_crossings": 96,
-        "after_crossings": 100,
+        "after_crossings": 131,
         "eligible_crossings": 248,
         "before_frame_mae": 4.153327333666318,
         "before_frame_mae_ci": [
           3.6332456450506667,
           4.667602269336741
         ],
-        "after_frame_mae": 4.219671683122166,
+        "after_frame_mae": 4.064100775302236,
         "after_frame_mae_ci": [
-          3.722477752452193,
-          4.759855456095466
+          3.6522408299554487,
+          4.465794303807518
         ],
         "before_within_2_frames": 13,
-        "after_within_2_frames": 13,
+        "after_within_2_frames": 23,
         "before_speed_pairs": 4,
-        "after_speed_pairs": 6,
+        "after_speed_pairs": 24,
         "eligible_riders": 124,
         "before_speed_mae": 0.627167427651689,
         "before_speed_mae_ci": [
           0.45814902406909397,
           0.7689103294307151
         ],
-        "after_speed_mae": 0.4608414940289947,
+        "after_speed_mae": 1.052518681715889,
         "after_speed_mae_ci": [
-          0.19199101577283706,
-          0.6608879198771705
+          0.6643598037852043,
+          1.493368498767588
         ],
         "before_within_2_mph": 4,
-        "after_within_2_mph": 6
+        "after_within_2_mph": 19
       },
       "direction_shift": {
         "before_crossings": 153,
-        "after_crossings": 153,
+        "after_crossings": 162,
         "eligible_crossings": 248,
         "before_frame_mae": 1.5079616419560735,
         "before_frame_mae_ci": [
           1.246962708529739,
           1.8076588035156786
         ],
-        "after_frame_mae": 1.5079616419560735,
+        "after_frame_mae": 1.7256593388613504,
         "after_frame_mae_ci": [
-          1.2388804999990841,
-          1.8048713204840672
+          1.4113577037942673,
+          2.041226634788407
         ],
         "before_within_2_frames": 110,
-        "after_within_2_frames": 110,
+        "after_within_2_frames": 113,
         "before_speed_pairs": 36,
-        "after_speed_pairs": 36,
+        "after_speed_pairs": 45,
         "eligible_riders": 124,
         "before_speed_mae": 0.5334818011128561,
         "before_speed_mae_ci": [
           0.4085930051990865,
           0.642275914580725
         ],
-        "after_speed_mae": 0.5334818011128561,
+        "after_speed_mae": 0.7036051686376378,
         "after_speed_mae_ci": [
-          0.40777018074135657,
-          0.6374230507655062
+          0.5387817006701382,
+          0.8862744972376754
         ],
         "before_within_2_mph": 36,
-        "after_within_2_mph": 36
+        "after_within_2_mph": 43
       },
       "ridge": {
         "before_crossings": 186,
@@ -271,35 +281,35 @@
       },
       "logistic": {
         "before_crossings": 205,
-        "after_crossings": 208,
+        "after_crossings": 212,
         "eligible_crossings": 248,
         "before_frame_mae": 2.788631941055129,
         "before_frame_mae_ci": [
           2.3832871042515076,
           3.2325400057004443
         ],
-        "after_frame_mae": 2.840376582260464,
+        "after_frame_mae": 2.7989807620589775,
         "after_frame_mae_ci": [
-          2.392466669885277,
-          3.319192819302098
+          2.3618199546244694,
+          3.2544130930243784
         ],
         "before_within_2_frames": 112,
-        "after_within_2_frames": 112,
+        "after_within_2_frames": 116,
         "before_speed_pairs": 83,
-        "after_speed_pairs": 85,
+        "after_speed_pairs": 89,
         "eligible_riders": 124,
         "before_speed_mae": 1.1263275912069983,
         "before_speed_mae_ci": [
           0.9035553209887874,
           1.3657278587017563
         ],
-        "after_speed_mae": 1.1376674472960953,
+        "after_speed_mae": 1.1070119043233073,
         "after_speed_mae_ci": [
-          0.8935955238924016,
-          1.4438165304913784
+          0.875697666015174,
+          1.3536976630443078
         ],
         "before_within_2_mph": 71,
-        "after_within_2_mph": 73
+        "after_within_2_mph": 76
       },
       "resnet18": {
         "before_crossings": 207,
@@ -335,35 +345,35 @@
       },
       "line_strip": {
         "before_crossings": 118,
-        "after_crossings": 197,
+        "after_crossings": 201,
         "eligible_crossings": 248,
         "before_frame_mae": 2.810951009317524,
         "before_frame_mae_ci": [
           2.1127041865774396,
           3.6727840892165937
         ],
-        "after_frame_mae": 2.666513774166556,
+        "after_frame_mae": 2.6961164643121602,
         "after_frame_mae_ci": [
-          2.2164104247502294,
-          3.216871891732523
+          2.265687377674639,
+          3.220666430804156
         ],
         "before_within_2_frames": 64,
-        "after_within_2_frames": 106,
+        "after_within_2_frames": 107,
         "before_speed_pairs": 34,
-        "after_speed_pairs": 79,
+        "after_speed_pairs": 83,
         "eligible_riders": 124,
         "before_speed_mae": 0.8246196687167756,
         "before_speed_mae_ci": [
           0.6352470064870215,
           1.0173883905178425
         ],
-        "after_speed_mae": 0.9795020571037173,
+        "after_speed_mae": 0.9771512724351209,
         "after_speed_mae_ci": [
-          0.8098174407530391,
-          1.153537324820441
+          0.8220356190040784,
+          1.1324497296618061
         ],
         "before_within_2_mph": 32,
-        "after_within_2_mph": 70
+        "after_within_2_mph": 74
       },
       "pose": {
         "before_crossings": 138,

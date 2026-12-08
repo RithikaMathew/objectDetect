@@ -75,3 +75,30 @@ def test_queue_decision_preserves_crossings_and_completed_review(monkeypatch):
     assert state['review_completion']=={'saved':'earlier'}
     main.set_speed_queue_decision('video',12,main.SpeedQueueDecision(status='pending'))
     assert state['speed_queue_decisions']=={}
+
+
+def test_location_inventory_counts_automatic_recovery_separately_from_assisted(tmp_path, monkeypatch):
+    from cyclescope.service import location_speed_inventory as inventory
+
+    video_id='review-test-video'
+    state={'id':video_id,'tracks':[{'id':4,'cls':'cyclist'}]}
+    row={'id':video_id,'name':'Test video','speeds':{},'segments':{}}
+    baseline={'methods':[
+        {'id':'original_box','mph':None,'crossings':[{'slot':0}],'reason':'One crossing','line_notes':{}},
+        {'id':'pose','mph':None,'crossings':[{'slot':0}],'reason':'One crossing','line_notes':{}},
+    ]}
+    proposals={
+        'original_box':{'automatic':{'mph':10.5,'crossings':[{'slot':1}]}},
+        'pose':{'assisted':{'mph':10.1,'crossings':[{'slot':1}]}},
+    }
+    monkeypatch.setattr(inventory.gate_speed,'config',lambda *args: {})
+    monkeypatch.setattr(inventory.speed_method_results,'development_pairs',lambda: [])
+    monkeypatch.setattr(inventory.speed_method_jobs,'inspect',lambda *args: ({'status':'ready'},{}))
+    monkeypatch.setattr(inventory.atomic_speed,'comparison',lambda *args: baseline)
+    monkeypatch.setattr(inventory.guided_recovery,'review',lambda *args: proposals)
+
+    rider,=inventory.riders_for_video(tmp_path,tmp_path,row,None,state)
+    assert rider['speeds']=={'original_box':10.5}
+    assert rider['recovered_methods']==['original_box']
+    assert rider['assisted_methods']==['pose']
+    assert rider['missing_crossing']==['YOLO11n-Pose']

@@ -8,8 +8,25 @@ import ArchiveExplorer from "./ArchiveExplorer";
 export default function Home({page='overview'}){
   const [jobs,setJobs]=useState([]),[data,setData]=useState(null),[err,setErr]=useState('');
   const [deleting,setDeleting]=useState(null),[removing,setRemoving]=useState(null);
+  const [jobRevision,setJobRevision]=useState(0);
   const [recording,setRecording]=useState(''),[date,setDate]=useState('');
-  useEffect(()=>{let stop=false,timer;const refresh=async()=>{try{const rows=await api.list();if(!stop)setJobs(rows);}catch(e){if(!stop)setErr(e.message);}if(!stop)timer=setTimeout(refresh,5000);};refresh();api.dashboard().then(setData).catch(e=>setErr(e.message));return()=>{stop=true;clearTimeout(timer);};},[]);
+  useEffect(()=>{
+    let stopped=false,timer;
+    if(page!=='library')api.dashboard().then(value=>{if(!stopped)setData(value);})
+      .catch(e=>{if(!stopped)setErr(e.message);});
+    const refresh=async()=>{
+      try{
+        const rows=await api.list();
+        if(stopped)return;
+        setJobs(rows);
+        if(rows.some(row=>['queued','processing','cancelling'].includes(row.status))){
+          timer=setTimeout(refresh,5000);
+        }
+      }catch(e){if(!stopped)setErr(e.message);}
+    };
+    if(page!=='overview')refresh();
+    return()=>{stopped=true;clearTimeout(timer);};
+  },[page,jobRevision]);
   const sessions=(data?.sessions||[]).filter(s=>`${s.collection}|${s.location}|${s.device}`===recording),selected=sessions.find(s=>s.date===date);
   const recordings=[...new Map((data?.sessions||[]).map(s=>[`${s.collection}|${s.location}|${s.device}`,s])).entries()];
   const remove=async id=>{setRemoving(id);setErr('');try{await api.remove(id);setJobs(j=>j.filter(x=>x.id!==id));setDeleting(null);}catch(e){setErr(e.message);}finally{setRemoving(null);}};
@@ -18,7 +35,7 @@ export default function Home({page='overview'}){
     {page==='analyze'&&<><section className="page-heading"><p className="eyebrow">VIDEO REVIEW</p><h1>Analyze videos</h1><p className="lede">Upload clips, review detections, and save your results.</p></section><ConnectionStatus/><section className="analyze-section"><div className="section-heading"><div><h2>New review</h2></div><span className="chip">RT-DETR + X-CLIP</span></div>
       <details className="recording-context"><summary>Associate with a known archive recording (optional)</summary><p>Archive entries are an inventory, not locally downloaded video. Select a session for context, then choose its local file below.</p><div className="toolbar"><label className="field">Available recording<select aria-label="Available recording" value={recording} onChange={e=>{setRecording(e.target.value);setDate('');}}><option value="">Choose a recording, or upload another video</option>{recordings.map(([key,s])=><option key={key} value={key}>{s.location} · {s.device} · {s.collection}</option>)}</select></label><label className="field">Available date<select aria-label="Available date" value={date} disabled={!recording} onChange={e=>setDate(e.target.value)}><option value="">Choose a date</option>{sessions.map(s=><option key={s.date} value={s.date}>{s.date} · {s.listed_files} listed video files</option>)}</select></label></div></details>
       {selected&&<p className="hint">{selected.location} · {selected.device} · {selected.date}. {selected.listed_files} files appear in the saved listing.</p>}
-      <UploadVideos jobs={jobs} recordingLabel={selected?`Archive context: ${selected.location}, ${selected.date}.`:''} onQueued={()=>api.list().then(setJobs).catch(e=>setErr(e.message))}/>
+      <UploadVideos jobs={jobs} recordingLabel={selected?`Archive context: ${selected.location}, ${selected.date}.`:''} onQueued={()=>setJobRevision(value=>value+1)}/>
     </section></>}
     {page==='library'&&<><section className="page-heading"><p className="eyebrow">YOUR WORKSPACE</p><h1>Video library</h1><p className="lede">Open a saved video or check review progress.</p></section><VideoLibrary jobs={jobs} remove={remove} deleting={deleting} setDeleting={setDeleting} removing={removing}/></>}
     {err&&<p className="error" role="alert">{err}</p>}

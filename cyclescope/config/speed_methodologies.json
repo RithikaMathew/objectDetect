@@ -1,5 +1,5 @@
 {
-  "current": {"name":"Current Speed","color":"#475569","description":"Speed currently used in review. Its source can be manual, automatic, mixed, or a reviewed override."},
+  "current": {"name":"Current Speed","color":"#475569","description":"A saved speed override takes precedence. Otherwise, Current Speed is the configured distance between the two timing lines divided by elapsed crossing time and converted to mph (feet ÷ seconds × 3,600 ÷ 5,280). Crossings can come from manual marks, automatic box crossings, or a mix. The mean averages cyclists with an available Current Speed."},
   "excel": {"name":"Excel Validation Speed","color":"#64748b","description":"Workbook speed observations summarized at facility level."},
   "manual": {"name":"Manual Speed","color":"#b24153","description":"Two saved front-tire crossing marks. Independence is annotation provenance."},
   "original_box":{"name":"Original Bounding Box","color":"#3977aa","description":"Bottom-center crossings using original observed detector boxes."},

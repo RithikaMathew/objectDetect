@@ -16,7 +16,7 @@ from prepare_experiment import CFG, signed
 pilot.OUT=HERE
 
 
-def infer(model,samples,images,records,device,size=128):
+def infer(model,samples,images,records,device,size=128,*,include_point=False):
     counts=Counter()
     detections=[]
     confidences=[]
@@ -67,8 +67,8 @@ def infer(model,samples,images,records,device,size=128):
             by_mark['repeated_upcrossing' if brackets else 'unsupported_bracket']+=1
             continue
         i=brackets[0]
-        f0,t0,d0,c0,_=track[i-1]
-        f1,t1,d1,c1,_=track[i]
+        f0,t0,d0,c0,p0=track[i-1]
+        f1,t1,d1,c1,p1=track[i]
         gap=f1-f0
         if abs(d1-d0)/gap>18:
             by_mark['abrupt_jump']+=1
@@ -78,6 +78,12 @@ def infer(model,samples,images,records,device,size=128):
         pts=t0+fraction*(t1-t0) if t0 is not None and t1 is not None else None
         proposal=dict(frame=f0+fraction*gap,pts=pts,bracket=gap,residual=residual,
                       score=min(c0,c1)/(gap*(1+residual)))
+        if include_point:
+            contact=(1-fraction)*np.asarray(p0)+fraction*np.asarray(p1)
+            a,b=np.asarray(records[key]['line_geometry'])
+            direction=b-a
+            # Median filtering can shift the zero relative to the raw keypoints.
+            proposal['point']=(a+direction*((contact-a)@direction)/(direction@direction)).tolist()
         predictions[key]=proposal
         by_mark['predicted']+=1
     summary=dict(frames=len(samples),marks=len(mark_ids),detection_count_histogram=dict(Counter(detections)),

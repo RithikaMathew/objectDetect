@@ -1,9 +1,11 @@
 """Run the named automatic crossing methods on a single unlabelled rider."""
 from collections import defaultdict
+from functools import lru_cache
 import json
 import os
 from pathlib import Path
 import sys
+from time import perf_counter
 
 HERE=Path(__file__).resolve().parent
 TIRE=HERE.parent
@@ -67,22 +69,52 @@ def location(points, frame, line):
     return signature(center,line)
 
 
-def cnn_prob(images):
+@lru_cache(maxsize=1)
+def load_cnn():
     network=resnet18(weights=None)
     network.conv1=nn.Conv2d(4,64,kernel_size=7,stride=2,padding=3,bias=False)
     network.fc=nn.Linear(512,1)
     network.load_state_dict(torch.load(CNN,map_location='cpu',weights_only=True))
     network.eval()
+    return network
+
+
+def cnn_prob(images):
+    network=load_cnn()
     with torch.inference_mode():
         return torch.cat([network(prep(torch.from_numpy(batch),False)).flatten().sigmoid()
                           for batch in np.array_split(images,max(1,(len(images)+31)//32))]).numpy()
+
+
+@lru_cache(maxsize=2)
+def load_detector(checkpoint):
+    return RTDETR(checkpoint)
+
+
+@lru_cache(maxsize=1)
+def load_linear():
+    return np.load(LINEAR)
+
+
+@lru_cache(maxsize=1)
+def load_pose():
+    return YOLO(str(POSE))
 
 
 def annotate(pred, point, reason=None):
     return {**pred,'point':point,'review_reason':reason}
 
 
-def evaluate(task):
+def evaluate(task,progress=None):
+    timings={}
+    def report(method,stage,started=None,**details):
+        elapsed=perf_counter()-started if started is not None else None
+        if elapsed is not None:
+            timings[f'{method}:{stage}']=elapsed
+        if progress:
+            progress(dict(stage=stage,method=method,status='complete' if started is not None else 'started',
+                          elapsed_s=elapsed,**details))
+
     if task['protected']:
         raise PermissionError('Protected video cannot be processed by live inference')
     track,gate,meta=task['track'],task['gate'],task['meta']
@@ -96,7 +128,9 @@ def evaluate(task):
     timestamps=task['times']
     boxes=box_index(track)
     ordered=physical_lines(lines)
+    started=perf_counter();report('direction_shift','geometry')
     direct=predict_track(track,lines,meta,timestamps,params)
+    report('direction_shift','geometry',started,crossings=len(direct))
     saved={name:{int(line):hit for line,hit in points.items()} for name,points in task.get('saved',{}).items()}
     original_frozen={str(track['id']):direct}
     recovered_boxes={}
@@ -104,10 +138,12 @@ def evaluate(task):
     if len(boxes)>1 and 'direction_shift' not in saved:
         has_support=len(direct)==2 and all(q.get('review_reason') in (None,'track_gap') for q in direct.values())
         if not has_support:
-            det=RTDETR(str(ROOT/supplement['checkpoint']))
+            started=perf_counter();report('direction_shift','supplemental_detection')
+            det=load_detector(str(ROOT/supplement['checkpoint']))
             original_frozen,recovered=upgrade([track],original_frozen,lines,meta,timestamps,path,det,'cpu',
-                supplement,reference_tracks=task['other_tracks'],return_boxes=True)
+                supplement,return_boxes=True,reference_boxes=task.get('other_boxes',{}))
             recovered_boxes=recovered.get(str(track['id']),{})
+            report('direction_shift','supplemental_detection',started,recovered_boxes=len(recovered_boxes))
     frozen={k:annotate(p,location(boxes,p['frame'],lines[ordered[k-1]]),p.get('review_reason'))
             for k,p in original_frozen.get(str(track['id']),{}).items()}
     def track_crossings(allow_gap,corrections,share_recovered=False):
@@ -118,15 +154,20 @@ def evaluate(task):
                 'Crossing interpolated across missing boxes' if hit['gap'] is not None else None)
                 for slot,hit in hits.items()}
 
-    methods=dict(original_box=saved.get('original_box') or track_crossings(False,False),
-                 track_based=track_crossings(True,True,True),
+    started=perf_counter();report('original_box','geometry')
+    original_hits=saved.get('original_box') or track_crossings(False,False)
+    report('original_box','geometry',started,crossings=len(original_hits))
+    started=perf_counter();report('track_based','geometry')
+    track_hits=track_crossings(True,True,True)
+    report('track_based','geometry',started,crossings=len(track_hits))
+    methods=dict(original_box=original_hits,track_based=track_hits,
                  direction_shift=frozen, ridge={}, logistic={}, resnet18={}, line_strip={}, pose={})
     methods.update(saved)
     shared_boxes={**boxes,**{int(frame):list(map(float,box)) for frame,box in recovered_boxes.items()}}
     shared_track={**track,'boxes':[[frame,*box] for frame,box in sorted(shared_boxes.items())]}
     tasks=windows(shared_track,lines,meta,supplement)
     if not tasks or len(shared_boxes)<2:
-        return dict(methods=methods,recovered_boxes=recovered_boxes)
+        return dict(methods=methods,recovered_boxes=recovered_boxes,timings=timings)
     frames=sorted(shared_boxes)
     a,b=shared_boxes[frames[0]],shared_boxes[frames[-1]]
     before=[(a[0]+a[2])/2,a[3]]
@@ -143,6 +184,7 @@ def evaluate(task):
         for frame in range(max(0,anchor-24),min(meta['frames'],anchor+25)):
             queue[frame].append((slot,t['slots'].get(frame),transform))
     samples=[];images=[];masks=[];native=[];strip_samples=[];strips=[]
+    started=perf_counter();report('video_decode','decode',None,requested_frames=len(queue))
     cap=cv2.VideoCapture(str(path))
     try:
         if not cap.isOpened() or [round(cap.get(key)) for key in (cv2.CAP_PROP_FRAME_WIDTH,cv2.CAP_PROP_FRAME_HEIGHT)]!=[meta['width'],meta['height']]:
@@ -168,11 +210,20 @@ def evaluate(task):
                 native.append(full)
     finally:
         cap.release()
-    weights=np.load(LINEAR)
+    report('video_decode','decode',started,frames_decoded=len(queue),rider_crops=len(samples),line_strips=len(strips))
+    weights=load_linear()
+    started=perf_counter();report('line_strip','classifier',None,samples=len(strips))
     strips_pred=classifier_predictions(strip_samples,expit(strip_features(strips)@weights['strip'])) if strips and 'line_strip' not in saved else {}
+    report('line_strip','classifier',started,predictions=len(strips_pred))
+    started=perf_counter();report('logistic','classifier',None,samples=len(images))
     logistic=classifier_predictions(samples,expit(features(images,masks)@weights['classifier'])) if samples and 'logistic' not in saved else {}
-    cnn=classifier_predictions(samples,cnn_prob(np.asarray(native))) if samples and 'resnet18' not in saved else {}
-    pose=pose_infer(YOLO(str(POSE)),samples,images,records,'cpu')[0] if samples and 'pose' not in saved else {}
+    report('logistic','classifier',started,predictions=len(logistic))
+    started=perf_counter();report('resnet18','classifier',None,samples=len(native))
+    cnn=classifier_predictions(samples,cnn_prob(np.asarray(native))) if native and 'resnet18' not in saved else {}
+    report('resnet18','classifier',started,predictions=len(cnn))
+    started=perf_counter();report('pose','keypoint_inference',None,samples=len(images))
+    pose=pose_infer(load_pose(),samples,images,records,'cpu',include_point=True)[0] if images and 'pose' not in saved else {}
+    report('pose','keypoint_inference',started,predictions=len(pose))
     meta_rows=[dict(distance_ft=gate.get('distance_feet'),fps=meta['fps'])]*2
     direct_speed=speed(meta_rows,[direct.get(1),direct.get(2)]) if gate.get('distance_feet') else None
     footprint={t['mark'][1]:t['slots'] for t in tasks}
@@ -182,6 +233,7 @@ def evaluate(task):
     observed_trace=observed(track)
     # The ridge was fitted to unredetected Direction Shift inputs.
     same_prior=set(frozen)==set(direct) and all(p['frame']==direct[k]['frame'] for k,p in frozen.items())
+    started=perf_counter();report('ridge','residual_correction')
     for k,r in records.items():
         line=r['line_geometry']
         prior=frozen.get(k)
@@ -199,8 +251,12 @@ def evaluate(task):
             if k in methods[name] and name not in saved:
                 hit=methods[name][k]
                 reason,_=check_support(observed_trace,hit['frame'],line,[meta['width'],meta['height']],settings)
-                methods[name][k]=annotate(hit,location(shared_boxes|footprint[k],hit['frame'],line),reason)
-    return dict(methods=methods,recovered_boxes=recovered_boxes)
+                point=hit.get('point')
+                if point is None:
+                    point=location(shared_boxes|footprint[k],hit['frame'],line)
+                methods[name][k]=annotate(hit,point,reason)
+    report('ridge','residual_correction',started,predictions=len(methods['ridge']))
+    return dict(methods=methods,recovered_boxes=recovered_boxes,timings=timings)
 
 
 if __name__=='__main__':

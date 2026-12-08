@@ -12,6 +12,7 @@ const statusLabel=j=>{
 
 export default function VideoLibrary({jobs,remove,deleting,setDeleting,removing}){
   const [query,setQuery]=useState('');
+  const [openFolders,setOpenFolders]=useState({});
   const folders=useMemo(()=>{
     const groups=new Map();
     for(const job of jobs){const name=job.location;if(!name||name==='Other videos')continue;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(job);}
@@ -33,7 +34,7 @@ export default function VideoLibrary({jobs,remove,deleting,setDeleting,removing}
     {folders.map(([name,all])=>{
       const videos=all.filter(j=>`${name} ${j.name}`.toLowerCase().includes(query.toLowerCase()));if(!videos.length)return null;
       const done=all.filter(j=>j.review_complete).length,complete=done===all.length;
-      return <details className="video-folder" key={name}><summary><span aria-hidden="true">📁</span><strong>{name}</strong><span className={`folder-status ${complete?'complete':'pending'}`}>{complete?'✓ All reviewed':`✕ ${all.length-done} pending`}</span><span className="muted">{done}/{all.length} reviewed</span></summary><div className="btns"><a className="btn" href={`#/location-results/${encodeURIComponent(name)}`}>Analyze reviewed videos</a><a className="btn" href={`#/location-setup/lines/${encodeURIComponent(name)}`}>Draw yellow lines</a><a className="btn" href={`#/location-setup/segments/${encodeURIComponent(name)}`}>Draw road segments</a></div><ul className="jobs">{videos.map(renderVideo)}</ul></details>;
+      return <details className="video-folder" key={name} onToggle={e=>{const open=e.currentTarget.open;setOpenFolders(previous=>previous[name]===open?previous:{...previous,[name]:open});}}><summary><span aria-hidden="true">📁</span><strong>{name}</strong><span className={`folder-status ${complete?'complete':'pending'}`}>{complete?'✓ All reviewed':`✕ ${all.length-done} pending`}</span><span className="muted">{done}/{all.length} reviewed</span></summary><div className="btns"><a className="btn" href={`#/location-results/${encodeURIComponent(name)}`}>Analyze reviewed videos</a><a className="btn" href={`#/location-setup/lines/${encodeURIComponent(name)}`}>Draw yellow lines</a><a className="btn" href={`#/location-setup/segments/${encodeURIComponent(name)}`}>Draw road segments</a></div>{openFolders[name]&&<ul className="jobs">{videos.map(renderVideo)}</ul>}</details>;
     })}
   </section>;
 }
