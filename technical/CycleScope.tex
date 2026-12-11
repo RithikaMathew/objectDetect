@@ -738,7 +738,7 @@ No new test inference, model fitting or model selection is part of this audit. T
 
 
 \paragraph{Approved retrospective run status and Excel reference.}
-The user approved a three-site retrospective run on the original 31 holdout videos, with Baxter reserved separately. \path{retrospective_holdout/freeze.json} records the eight method IDs, pinned input and artifact SHA-256 values, verified raw snapshot per video, gate geometry, and scoring choices. The preflight verified all 31 raw snapshots and located two local playable clips. The other 29 playbacks require archive access. HiPerGator rejected the SSH connection during authentication. The eight-method prediction pass has not started. No new holdout scores, shared eight-method sample or comparable inference times are available. Historical results and their clocks remain separate from the pending run.
+The user approved a three-site retrospective run on the original 31 holdout videos, with Baxter reserved separately. \path{retrospective_holdout/freeze.json} records the eight method IDs, pinned input and artifact SHA-256 values, verified raw snapshot per video, gate geometry, and scoring choices. The preflight verified all 31 raw snapshots and located two local playable clips. The other 29 playbacks require archive access. HiPerGator rejected the SSH connection during authentication. After access was restored, the approved prediction pass ran with the same frozen inputs. The results appear below. Historical results and their clocks remain separate from the pending run.
 
 For primary speed validation, read the cached \emph{MPH} values in column I of the workbook's \texttt{Path} sheet. This retains the exact reported workbook speeds. The archived dashboard's distance/time recomputation uses a slightly different conversion and is supplementary. Pleasant Hill Path maps to Pleasant Hill, Rinehart Path to Rinehart/CST, and West Orange Path to West Orange/Park. The matches agree on named facility and path distance (25, 30 and 29 ft, respectively). The workbook has no per-row recording date/time or video key, and its compass and cyclist-direction fields are blank for these records. Therefore comparisons pool directions and periods within each facility. They cannot establish a paired rider error or date/direction-specific agreement. Keep the 34 eligible manual pairs only as the frozen speed coverage denominator and supplementary rider-level research benchmark. The 70 eligible manual marks remain the crossing reference.
 
@@ -754,7 +754,7 @@ West Orange & 10.7662 & 25 & 9.3800--12.3396 \\
 \end{center}
 
 \paragraph{Available four-method historical comparison.}
-Pending the new run, \path{retrospective_holdout/audit_saved.py} reads saved Round 2 crossing frames and the original workbook without model inference. It derives archived predicted speeds from the two saved fractional frames, using saved or validated playback PTS when available, otherwise nominal FPS. In the table, absolute and signed gaps are in mph, and percent error is $100|\bar v_{\mathrm{pred}}-\bar v_{\mathrm{Excel}}|/\bar v_{\mathrm{Excel}}$. Pleasant Hill had no returned speed for any of these historical methods (0 of 1 eligible cyclist per method), so its mean and gap are unavailable. Site weights and rider composition vary across methods, so there is no raw pooled Excel gap.
+For the historical baseline, \path{retrospective_holdout/audit_saved.py} reads saved Round 2 crossing frames and the original workbook without model inference. It derives archived predicted speeds from the two saved fractional frames, using saved or validated playback PTS when available, otherwise nominal FPS. In the table, absolute and signed gaps are in mph, and percent error is $100|\bar v_{\mathrm{pred}}-\bar v_{\mathrm{Excel}}|/\bar v_{\mathrm{Excel}}$. Pleasant Hill had no returned speed for any of these historical methods (0 of 1 eligible cyclist per method), so its mean and gap are unavailable. Site weights and rider composition vary across methods, so there is no raw pooled Excel gap.
 \begin{center}\small
 \begin{tabular}{@{}llrrrrrr@{}}\toprule
 Site & Archived method & Excel & Predicted & Abs.\ gap & Signed gap & Error (\%) & Speed $n/N$ \\
@@ -772,6 +772,347 @@ West Orange & Pose & 10.77 & 9.33 & 1.44 & -1.44 & 13.38 & 3/5 \\
 \end{center}
 
 \path{retrospective_holdout/archived_round2_excel.csv} contains the per-site point estimates, coverage, 95\% intervals and the four-method common speed comparison (two eligible returned speeds each at Rinehart and West Orange, none at Pleasant Hill). \path{retrospective_holdout/archived_round2_crossings.csv} reports the overall and per-site MAE, RMSE, signed frame bias, fraction within two frames and coverage, with an additional 29-crossing common subset. Intersections use the four displayed Round 2 methods. The older historical seven-method common evaluation remains above. For the archival supplement, intervals use 10,000 video-cluster bootstrap draws within site, seed 20261208. Excel means resample observations within each facility independently of the video draw. Percentile intervals for an absolute gap describe the resampled magnitude, while signed-gap intervals preserve direction and are appropriate for assessing compatibility with zero. The workbook intervals treat rows as exchangeable observations and cannot account for unrecorded session clustering. Empty, single-cluster and collapsed intervals are blank. The old predictions carry no comparable methods-by-video timing measurements.
+
+\paragraph{Completed frozen eight-method retrospective holdout.}
+
+The eight-method run used all 31 verified detector snapshots (73 detector-classified cyclist tracks) and no test marks, manual boxes, prior method predictions or guided recovery at inference. HiPerGator copied each verified archive playback into the isolated run directory. All 31 playback hashes and frame dimensions/counts matched the pinned inputs. Packet timestamps were finite and strictly increasing. Of these, 29 also had a saved PTS series. The largest elapsed-clock discrepancy was 0.000 ms. The other 2 clips use validated playback timestamps. The scoring join uses the existing detector-track identity audit. 17 of 70 marks and 8 of 34 speed-eligible cyclists had no matched detector cyclist and remain in coverage denominators.
+
+
+The new results use workbook MPH values as the primary facility-level speed reference, with the 70 manual marks serving as the crossing-frame reference. For speed coverage, a method returns a usable pair when both lines have predictions and elapsed time exceeds one frame. Mean speeds and gaps use only returned eligible speeds. The overall speed mean describes each method's returned sample. An overall gap to a pooled Excel mean would conflate different facility mixtures, so Excel gaps are site-specific. Historical manual speed comparisons remain above as supplementary evidence.
+
+Crossing timing below uses signed predicted minus manual frame. Within-two-frame rates use returned crossings. Each fraction shows predictions over eligible references, so coverage can be read directly. The full per-location and overall intervals are in \path{retrospective_holdout/evaluation_20261208/crossings.csv} and \path{retrospective_holdout/evaluation_20261208/excel_speeds.csv}. Intervals use the pre-registered 10,000 video-cluster bootstrap draws stratified by site, with independent workbook row draws for Excel gaps. Empty, single-cluster and collapsed intervals are N/A.
+
+Direction Shift had the lowest paired crossing MAE (1.22 frames on 30/70 marks). ResNet18 returned the most crossings (48/70) and usable speeds (22/34). At Rinehart, every method with a speed averaged above the Excel mean. At West Orange, every method with a speed averaged below it. Pleasant Hill had no usable two-crossing speed across any method. These are facility-level descriptive comparisons on varying returned samples. The eight-method intersection has 12 crossings and one speed, too few for a reliable shared-sample speed ranking.
+
+The inference receipts preserve recovery from Python 3.10 syntax, dependency staging and a full cluster home volume. The compatibility edits in the staging directory preserve the values and ordering of the ridge descriptor. Completed prediction files were carried forward when the run moved to Blue storage. The source checkpoints and thresholds were frozen throughout. The verified raw predictions and file checksums are in \path{retrospective_holdout/blind_predictions_20261208.tar.gz}.
+
+\subparagraph{Crossing results on all eligible references}
+\textbf{Overall}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 18/70 & 4.31 & 3.29 to 5.33 & 4.84 & +4.31 & 5.56 \\
+Track-Based & 34/70 & 4.52 & 3.49 to 5.62 & 5.32 & +3.73 & 14.71 \\
+Direction Shift & 30/70 & 1.22 & 0.94 to 1.52 & 1.65 & +0.25 & 83.33 \\
+Ridge & 30/70 & 1.33 & 0.98 to 1.67 & 1.88 & +0.32 & 80.00 \\
+Crop LR & 46/70 & 2.46 & 1.54 to 3.47 & 3.86 & -0.29 & 63.04 \\
+ResNet18 & 48/70 & 2.35 & 1.65 to 3.10 & 3.70 & -0.61 & 68.75 \\
+Strip LR & 36/70 & 2.86 & 2.06 to 3.64 & 3.62 & +0.10 & 47.22 \\
+Pose & 40/70 & 2.21 & 1.72 to 2.69 & 2.82 & +1.02 & 60.00 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Pleasant Hill Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 1/2 & 2.48 & N/A & 2.48 & +2.48 & 0.00 \\
+Track-Based & 1/2 & 2.48 & N/A & 2.48 & +2.48 & 0.00 \\
+Direction Shift & 1/2 & 0.54 & N/A & 0.54 & +0.54 & 100.00 \\
+Ridge & 1/2 & 1.16 & N/A & 1.16 & -1.16 & 100.00 \\
+Crop LR & 1/2 & 3.59 & N/A & 3.59 & +3.59 & 0.00 \\
+ResNet18 & 1/2 & 2.50 & N/A & 2.50 & +2.50 & 0.00 \\
+Strip LR & 1/2 & 3.05 & N/A & 3.05 & +3.05 & 0.00 \\
+Pose & 1/2 & 2.76 & N/A & 2.76 & +2.76 & 0.00 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Rinehart Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 13/56 & 3.81 & 2.87 to 4.70 & 4.19 & +3.81 & 7.69 \\
+Track-Based & 28/56 & 4.36 & 3.23 to 5.63 & 5.20 & +3.39 & 17.86 \\
+Direction Shift & 22/56 & 1.10 & 0.77 to 1.49 & 1.41 & +0.21 & 90.91 \\
+Ridge & 22/56 & 0.96 & 0.68 to 1.27 & 1.28 & +0.34 & 86.36 \\
+Crop LR & 37/56 & 2.27 & 1.16 to 3.53 & 3.84 & -0.75 & 70.27 \\
+ResNet18 & 39/56 & 2.20 & 1.45 to 3.06 & 3.66 & -0.93 & 74.36 \\
+Strip LR & 28/56 & 2.66 & 1.77 to 3.58 & 3.43 & -0.63 & 53.57 \\
+Pose & 31/56 & 2.10 & 1.57 to 2.60 & 2.70 & +0.64 & 64.52 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{West Orange Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 4/12 & 6.39 & 4.25 to 8.27 & 6.82 & +6.39 & 0.00 \\
+Track-Based & 5/12 & 5.84 & 3.93 to 8.27 & 6.31 & +5.84 & 0.00 \\
+Direction Shift & 7/12 & 1.70 & 1.31 to 2.11 & 2.33 & +0.33 & 57.14 \\
+Ridge & 7/12 & 2.53 & 2.06 to 3.07 & 3.12 & +0.48 & 57.14 \\
+Crop LR & 8/12 & 3.17 & 2.87 to 3.27 & 3.98 & +1.36 & 37.50 \\
+ResNet18 & 8/12 & 3.07 & 0.55 to 4.21 & 4.04 & +0.56 & 50.00 \\
+Strip LR & 7/12 & 3.63 & 1.54 to 5.99 & 4.38 & +2.57 & 28.57 \\
+Pose & 8/12 & 2.58 & 0.88 to 4.58 & 3.26 & +2.26 & 50.00 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\subparagraph{Speed results on all eligible references}
+\textbf{Pleasant Hill Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Track-Based & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Direction Shift & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Ridge & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Crop LR & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+ResNet18 & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Strip LR & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Pose & 0/1 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Rinehart Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 0/28 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Track-Based & 7/28 & 12.92 (25) & 13.20 & 0.27 & +0.27 & 2.12 \\
+Direction Shift & 3/28 & 12.92 (25) & 13.14 & 0.22 & +0.22 & 1.69 \\
+Ridge & 3/28 & 12.92 (25) & 13.87 & 0.95 & +0.95 & 7.35 \\
+Crop LR & 16/28 & 12.92 (25) & 13.28 & 0.36 & +0.36 & 2.78 \\
+ResNet18 & 18/28 & 12.92 (25) & 13.18 & 0.25 & +0.25 & 1.97 \\
+Strip LR & 10/28 & 12.92 (25) & 13.29 & 0.36 & +0.36 & 2.82 \\
+Pose & 11/28 & 12.92 (25) & 13.18 & 0.25 & +0.25 & 1.96 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{West Orange Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 1/5 & 10.77 (25) & 7.21 & 3.55 & -3.55 & 33.00 \\
+Track-Based & 1/5 & 10.77 (25) & 7.21 & 3.55 & -3.55 & 33.00 \\
+Direction Shift & 3/5 & 10.77 (25) & 8.36 & 2.41 & -2.41 & 22.34 \\
+Ridge & 3/5 & 10.77 (25) & 8.38 & 2.39 & -2.39 & 22.19 \\
+Crop LR & 4/5 & 10.77 (25) & 9.48 & 1.28 & -1.28 & 11.93 \\
+ResNet18 & 4/5 & 10.77 (25) & 9.12 & 1.64 & -1.64 & 15.27 \\
+Strip LR & 3/5 & 10.77 (25) & 9.23 & 1.53 & -1.53 & 14.24 \\
+Pose & 4/5 & 10.77 (25) & 9.74 & 1.03 & -1.03 & 9.57 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Overall}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 1/34 & N/A & 7.21 & N/A & N/A & N/A \\
+Track-Based & 8/34 & N/A & 12.45 & N/A & N/A & N/A \\
+Direction Shift & 6/34 & N/A & 10.75 & N/A & N/A & N/A \\
+Ridge & 6/34 & N/A & 11.13 & N/A & N/A & N/A \\
+Crop LR & 20/34 & N/A & 12.52 & N/A & N/A & N/A \\
+ResNet18 & 22/34 & N/A & 12.44 & N/A & N/A & N/A \\
+Strip LR & 13/34 & N/A & 12.35 & N/A & N/A & N/A \\
+Pose & 15/34 & N/A & 12.26 & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}\end{center}
+
+\subparagraph{Crossing results on common predictions across all eight methods}
+\textbf{Overall}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 12/12 & 4.51 & 3.41 to 5.58 & 5.08 & +4.51 & 0.00 \\
+Track-Based & 12/12 & 4.51 & 3.41 to 5.58 & 5.08 & +4.51 & 0.00 \\
+Direction Shift & 12/12 & 0.98 & 0.57 to 1.37 & 1.32 & +0.05 & 91.67 \\
+Ridge & 12/12 & 1.23 & 0.58 to 1.88 & 1.65 & +0.55 & 83.33 \\
+Crop LR & 12/12 & 1.63 & 0.98 to 2.29 & 2.21 & +1.45 & 66.67 \\
+ResNet18 & 12/12 & 1.70 & 1.02 to 2.36 & 2.19 & +0.60 & 66.67 \\
+Strip LR & 12/12 & 2.38 & 1.18 to 3.51 & 3.35 & +2.04 & 58.33 \\
+Pose & 12/12 & 2.07 & 1.17 to 2.89 & 2.53 & +1.57 & 66.67 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Pleasant Hill Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 1/1 & 2.48 & N/A & 2.48 & +2.48 & 0.00 \\
+Track-Based & 1/1 & 2.48 & N/A & 2.48 & +2.48 & 0.00 \\
+Direction Shift & 1/1 & 0.54 & N/A & 0.54 & +0.54 & 100.00 \\
+Ridge & 1/1 & 1.16 & N/A & 1.16 & -1.16 & 100.00 \\
+Crop LR & 1/1 & 3.59 & N/A & 3.59 & +3.59 & 0.00 \\
+ResNet18 & 1/1 & 2.50 & N/A & 2.50 & +2.50 & 0.00 \\
+Strip LR & 1/1 & 3.05 & N/A & 3.05 & +3.05 & 0.00 \\
+Pose & 1/1 & 2.76 & N/A & 2.76 & +2.76 & 0.00 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Rinehart Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 8/8 & 3.80 & 2.90 to 4.96 & 4.12 & +3.80 & 0.00 \\
+Track-Based & 8/8 & 3.80 & 2.90 to 4.96 & 4.12 & +3.80 & 0.00 \\
+Direction Shift & 8/8 & 0.89 & 0.49 to 1.40 & 1.11 & -0.37 & 100.00 \\
+Ridge & 8/8 & 0.98 & 0.45 to 1.80 & 1.34 & +0.35 & 87.50 \\
+Crop LR & 8/8 & 1.24 & 0.65 to 2.05 & 1.57 & +0.97 & 75.00 \\
+ResNet18 & 8/8 & 1.36 & 0.82 to 2.08 & 1.63 & -0.19 & 75.00 \\
+Strip LR & 8/8 & 1.54 & 0.75 to 2.62 & 2.05 & +1.03 & 75.00 \\
+Pose & 8/8 & 1.59 & 1.06 to 2.27 & 1.80 & +0.89 & 87.50 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{West Orange Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & MAE & 95\% CI for MAE & RMSE & Bias & $\pm2$ fr.\,\% \\
+\midrule
+Original Box & 3/3 & 7.11 & 4.79 to 8.27 & 7.49 & +7.11 & 0.00 \\
+Track-Based & 3/3 & 7.11 & 4.79 to 8.27 & 7.49 & +7.11 & 0.00 \\
+Direction Shift & 3/3 & 1.37 & 0.38 to 1.86 & 1.89 & +1.03 & 66.67 \\
+Ridge & 3/3 & 1.91 & 0.35 to 2.68 & 2.37 & +1.67 & 66.67 \\
+Crop LR & 3/3 & 2.02 & 0.32 to 2.87 & 2.93 & +2.02 & 66.67 \\
+ResNet18 & 3/3 & 2.35 & 0.42 to 3.31 & 3.16 & +2.07 & 66.67 \\
+Strip LR & 3/3 & 4.37 & 1.14 to 5.99 & 5.52 & +4.37 & 33.33 \\
+Pose & 3/3 & 3.11 & 0.18 to 4.58 & 3.79 & +2.99 & 33.33 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\subparagraph{Speed results on common predictions across all eight methods}
+\textbf{Pleasant Hill Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Track-Based & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Direction Shift & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Ridge & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Crop LR & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+ResNet18 & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Strip LR & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+Pose & 0/0 & 9.86 (41) & N/A & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Rinehart Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Track-Based & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Direction Shift & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Ridge & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Crop LR & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+ResNet18 & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Strip LR & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+Pose & 0/0 & 12.92 (25) & N/A & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{West Orange Path}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 1/1 & 10.77 (25) & 7.21 & 3.55 & -3.55 & 33.00 \\
+Track-Based & 1/1 & 10.77 (25) & 7.21 & 3.55 & -3.55 & 33.00 \\
+Direction Shift & 1/1 & 10.77 (25) & 7.25 & 3.51 & -3.51 & 32.64 \\
+Ridge & 1/1 & 10.77 (25) & 7.39 & 3.37 & -3.37 & 31.32 \\
+Crop LR & 1/1 & 10.77 (25) & 8.04 & 2.73 & -2.73 & 25.34 \\
+ResNet18 & 1/1 & 10.77 (25) & 8.00 & 2.76 & -2.76 & 25.67 \\
+Strip LR & 1/1 & 10.77 (25) & 8.24 & 2.53 & -2.53 & 23.47 \\
+Pose & 1/1 & 10.77 (25) & 7.74 & 3.02 & -3.02 & 28.07 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\textbf{Overall}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Coverage & Excel ($n$) & Pred. mph & Abs. gap & Signed gap & Error (\%) \\
+\midrule
+Original Box & 1/1 & N/A & 7.21 & N/A & N/A & N/A \\
+Track-Based & 1/1 & N/A & 7.21 & N/A & N/A & N/A \\
+Direction Shift & 1/1 & N/A & 7.25 & N/A & N/A & N/A \\
+Ridge & 1/1 & N/A & 7.39 & N/A & N/A & N/A \\
+Crop LR & 1/1 & N/A & 8.04 & N/A & N/A & N/A \\
+ResNet18 & 1/1 & N/A & 8.00 & N/A & N/A & N/A \\
+Strip LR & 1/1 & N/A & 8.24 & N/A & N/A & N/A \\
+Pose & 1/1 & N/A & 7.74 & N/A & N/A & N/A \\
+\bottomrule
+\end{tabular}\end{center}
+
+\subparagraph{Inference time}
+
+The activated production worker ran on CPU with two Torch threads. Bundle times include peer indexing for individual cyclists. Per-video bundle times omit staging and clock verification. The recorded method-stage timings include first-use model loading where it occurs. Shared decoding is measured separately, so component times are not standalone algorithm runtimes. Per-site timing summaries and stage sample sizes are in \path{retrospective_holdout/evaluation_20261208/inference_time.csv}.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}\toprule
+Stage & Observations & Median s & IQR s \\
+\midrule
+Bundle per cyclist & 73 & 23.5155 & 0.8439--27.8071 \\
+Bundle per video & 31 & 30.0455 & 0.6906--53.9803 \\
+direction\_shift:geometry & 73 & 0.0040 & 0.0035--0.0044 \\
+direction\_shift:supplemental\_detection & 47 & 26.1732 & 23.3942--29.3173 \\
+line\_strip:classifier & 73 & 0.0049 & 0.0046--0.0051 \\
+logistic:classifier & 73 & 0.0033 & 0.0029--0.0035 \\
+original\_box:geometry & 73 & 0.0003 & 0.0002--0.0003 \\
+pose:keypoint\_inference & 73 & 0.0993 & 0.0891--0.1111 \\
+resnet18:classifier & 73 & 0.2464 & 0.2194--0.2699 \\
+ridge:residual\_correction & 73 & 0.0015 & 0.0012--0.0020 \\
+track\_based:geometry & 73 & 0.0002 & 0.0002--0.0003 \\
+video\_decode:decode & 73 & 0.1350 & 0.1133--0.1596 \\
+\bottomrule
+\end{tabular}\end{center}
+
+\subparagraph{Holdout follow-up audit}
+Pleasant Hill cyclist 2 in \path{5688d75391} is an exact lineage match to detector cyclist 2. The manual crossings are at playback frames 84879 and 84903. The original track has 15 observations, and its final box is at frame 84900 with bottom-centre $x=469.9$ px, well short of the second manual click at $x=573$ px. All eight methods returned line 1, between frames 84877.835 and 84882.585, and all abstained on line 2. Supplemental RT-DETR ran for 20.23 s and the final Direction Shift output still had only one crossing. The preserved output does not identify a specific failed second-line detection or association. The comparison has one speed-eligible Pleasant Hill cyclist, so this single outcome accounts for zero speed coverage there.
+
+At Rinehart the workbook mean is 12.9233 mph and the full manual holdout mean is 14.4403 mph ($n=28$). For every method with a speed, its returned subset's manual mean exceeds the workbook mean (13.133--14.643 mph). On those same riders the method-minus-manual biases span $-1.446$ to $+0.044$ mph. At West Orange the workbook mean is 10.7662 mph and the full manual holdout mean is 8.6102 mph ($n=5$). The returned subsets have manual means of 7.597--9.296 mph and method-minus-manual biases of $-0.507$ to $+0.440$ mph. Thus the shared directions of the Excel gaps are already present in the matched manual comparisons. The workbook lacks the recording periods, directions and cyclist IDs needed to determine which differences in sample composition explain those gaps. Every available Rinehart signed-gap interval includes zero. At West Orange, the Direction Shift and Ridge intervals lie below zero under the archival bootstrap assumptions, each on three returned speeds. The two methods with one returned speed have no interval.
+
+The frozen gates are 30 ft at Rinehart (18 videos) and 29 ft at West Orange (11 videos). There is one fixed pixel-line geometry per site. The distances agree with the workbook's \texttt{Path} zone lengths and the owner-confirmed gate settings. No independent field survey is recorded. The retained video audit compares frame count, hash and elapsed presentation timestamps against the source or trim receipt. All 29 source-to-playback mappings agree to within 1 ms, with a maximum absolute difference of 0.889 ms at both sites. The completed run's saved playback clocks match the probe. Recomputing all 68 Rinehart and 23 West Orange returned method speeds using frame delta divided by nominal FPS, instead of interpolated PTS, changes any speed by at most 0.000024 mph and 0.000013 mph respectively. The clock convention cannot account for the mph-scale gaps. The conversion uses $3600/5280$, while the comparison uses the original workbook MPH values.
+
+The identity join uses \path{track_matches.csv}. The eight missing speed identities are six manually added riders without a supported original match, one merged rider without a supported original match, and one rider reidentified with an original track labeled unscored. These are whole-pipeline coverage failures. The audit establishes an absent eligible identity, but cannot distinguish every missing detection from a detector or tracker fragmentation error for riders with no matching original track. The nine rider-mark groups missing from crossing evaluation include these eight speed-eligible riders and West Orange's single-line-only rider in \path{6e0937e749}.
+
+\begin{center}\small
+\begin{tabular}{@{}llrl@{}}\toprule
+Site & Video & Rider & Frozen identity audit \\
+\midrule
+Rinehart & \texttt{02fbc969bc} & 39 & Reidentified to original track 1, unscored \\
+Rinehart & \texttt{02fbc969bc} & 40 & Manually added, no supported match \\
+Rinehart & \texttt{0d4f91eab1} & 469 & Manually added, no supported match \\
+Rinehart & \texttt{0d4f91eab1} & 470 & Manually added, no supported match \\
+Rinehart & \texttt{50f0edf966} & 33 & Manually added, no supported match \\
+Rinehart & \texttt{7551f9cd0e} & 74 & Manually added, no supported match \\
+Rinehart & \texttt{7551f9cd0e} & 75 & Merged, no supported match \\
+West Orange & \texttt{0b2859e1f4} & 148 & Manually added, no supported match \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+End-to-end versus matched-only denominators are 70 versus 53 crossings and 34 versus 26 speeds. The site denominators are 2 versus 2 crossings and 1 versus 1 speeds at Pleasant Hill, 56 versus 42 and 28 versus 21 at Rinehart, and 12 versus 9 and 5 versus 4 at West Orange. Matched-only numerators are the same returned-prediction counts as end-to-end because the original run used a matched detector identity for every scored prediction. The separate \emph{Frozen Holdout} website tab displays both denominators alongside crossing and speed results.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Method & Crossing end-to-end & Crossing matched & Speed end-to-end & Speed matched \\
+\midrule
+Original Box & 18/70 & 18/53 & 1/34 & 1/26 \\
+Track-Based & 34/70 & 34/53 & 8/34 & 8/26 \\
+Direction Shift & 30/70 & 30/53 & 6/34 & 6/26 \\
+Ridge & 30/70 & 30/53 & 6/34 & 6/26 \\
+Crop LR & 46/70 & 46/53 & 20/34 & 20/26 \\
+ResNet18 & 48/70 & 48/53 & 22/34 & 22/26 \\
+Strip LR & 36/70 & 36/53 & 13/34 & 13/26 \\
+Pose & 40/70 & 40/53 & 15/34 & 15/26 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Supplemental detection ran 47 times for 73 original cyclist tracks. The median call took 26.17 s and the stage consumed 1216 of 1278 accumulated rider seconds (95.2\%). The timer covers model loading on first use, window decoding, CPU RT-DETR inference on full frames at 640 px input in ordered batches of up to 12, and association and fit. The archive does not time those operations individually. Reconstructed windows contain 2964 frame instances across 273 batches. There are 271 distinct video/frame batch keys, so exact batch memoization would skip only two batches on this cohort. A decoded-frame cache could avoid decoding up to 153 repeated frame requests if it returns byte-identical images, but leaves model-forward cost in place. Profile the stages on development media first. Any GPU, precision, image-size or batch-layout change needs an exact-output parity check before it can be called prediction-preserving. No inference path or model setting was changed for this audit.
 
 \paragraph{Was the .50 threshold optimal?}
 The classifier implementations fix .50 as the logistic or sigmoid decision boundary. The original selection logs do not establish a sweep of this threshold. To check the claim, a retrospective replay used only the saved OOF Crop LR logits in \path{round3/b1_probability.json} and the 250 eligible development marks after exposure exclusions. For each threshold from .05 to .95 in .05 increments, it applied sigmoid, the existing 3-sample median filter, increasing-end and unique-transition checks, and a maximum 3-frame bracket. The table contrasts the optimum of different objectives on that fixed grid.

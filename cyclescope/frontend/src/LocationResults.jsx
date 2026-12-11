@@ -1,5 +1,6 @@
 import {useEffect,useRef,useState} from 'react';
 import LocationSpeedMethods from './LocationSpeedMethods';
+import FrozenSpeedHoldout from './FrozenSpeedHoldout';
 import {SpeedReviewQueue} from './LocationSpeedSummary';
 import registry from '../../config/speed_methodologies.json';
 
@@ -42,13 +43,15 @@ export default function LocationResults({location}){
   const [queueIssue,setQueueIssue]=useState('manual');
   const [data,setData]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState('');
   const [timeOfDay,setTimeOfDay]=useState('all'),[segment,setSegment]=useState(''),[revision,setRevision]=useState(0);
+  const onHoldout=section==='holdout';
+  const hasHoldout=['Pleasant Hill Path','Rinehart Path','West Orange Path'].includes(location);
   const includeSpeedInventory=section==='speed'||section==='queue';
   const includeQuality=!includeSpeedInventory;
   const snapshots=useRef(new Map());
   const scopeKey=JSON.stringify([location,timeOfDay,segment]);
   const snapshotKey=JSON.stringify([scopeKey,includeSpeedInventory]);
   useEffect(()=>{
-    if(includeSpeedInventory||snapshots.current.has(JSON.stringify([scopeKey,true])))return;
+    if(onHoldout||includeSpeedInventory||snapshots.current.has(JSON.stringify([scopeKey,true])))return;
     const controller=new AbortController();
     const params=new URLSearchParams({location,time_of_day:timeOfDay,include_quality:'false',
       include_speed_inventory:'true',allow_stale:'true',cache_only:'true'});
@@ -60,8 +63,9 @@ export default function LocationResults({location}){
       }
     }).catch(()=>{});
     return()=>controller.abort();
-  },[scopeKey,location,timeOfDay,segment,includeSpeedInventory]);
+  },[scopeKey,location,timeOfDay,segment,includeSpeedInventory,onHoldout]);
   useEffect(()=>{
+    if(onHoldout){setBusy(false);setError('');return;}
     const controller=new AbortController();
     const load=async()=>{
       setBusy(true);setError('');
@@ -100,7 +104,7 @@ export default function LocationResults({location}){
     };
     load();
     return()=>controller.abort();
-  },[location,timeOfDay,segment,revision,includeQuality,includeSpeedInventory,snapshotKey]);
+  },[location,timeOfDay,segment,revision,includeQuality,includeSpeedInventory,snapshotKey,onHoldout]);
 
   const a=data?.aggregate, agreement=data?.cyclist_agreement;
   const segments=data?.segments||[], occupied=segments.filter(item=>item.cyclists>0);
@@ -117,7 +121,12 @@ export default function LocationResults({location}){
       Showing saved results from {data.cached_snapshot.as_of}. {busy?'Updating from current reviews…':'Select Refresh to retry the update.'}
     </p>}
     {error&&<p role="alert">{error}</p>}{busy&&!data&&<p role="status">Loading saved reviews…</p>}
-    {data&&<>
+      <nav className="results-section-tabs" aria-label="Reviewed Results sections">
+        {[['overview','Overview'],['detection','Detection'],['speed','Speed Analysis'],['holdout','Frozen Holdout'],['queue','Review Queue']].filter(([id])=>id!=='holdout'||hasHoldout).map(([id,label])=>
+          <button key={id} type="button" className="btn" aria-current={section===id?'page':undefined} onClick={()=>setSection(id)}>{label}</button>)}
+      </nav>
+    {section==='holdout'&&<FrozenSpeedHoldout key={location} location={location}/>}
+    {data&&section!=='holdout'&&<>
       <p className="results-summary">
         <strong>{data.reviewed}{data.reviewed!==data.ready&&<> of {data.ready}</>} videos reviewed</strong>
         <span>{data.filtered_reviewed!==data.reviewed&&<>Showing {data.filtered_reviewed} · </>}{a.videos!==data.reviewed&&<>{a.videos} comparable intervals · </>}{number(a.hours)} hours</span>
@@ -130,10 +139,6 @@ export default function LocationResults({location}){
           <option value="">All segments</option>{occupied.map(item=><option key={item.name} value={item.name}>{item.name}</option>)}
         </select></label>
       </div>
-      <nav className="results-section-tabs" aria-label="Reviewed Results sections">
-        {[['overview','Overview'],['detection','Detection'],['speed','Speed Analysis'],['queue','Review Queue']].map(([id,label])=>
-          <button key={id} type="button" className="btn" aria-current={section===id?'page':undefined} onClick={()=>setSection(id)}>{label}</button>)}
-      </nav>
       <div className="results-print-section" hidden={section!=='overview'}>
         <div className="results-cards">
           {[

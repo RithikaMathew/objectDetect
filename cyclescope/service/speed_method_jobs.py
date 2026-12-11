@@ -4,12 +4,13 @@ from collections import OrderedDict
 from functools import lru_cache
 import hashlib
 import json
+import logging
 import os
 from pathlib import Path
 import sys
 import tempfile
 import threading
-from time import perf_counter
+from time import monotonic, perf_counter
 
 from . import live_speed, speed_methods, speed_registry, video_cache
 
@@ -24,6 +25,8 @@ _pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='speed-methods')
 _lock=threading.Lock()
 _active=set()
 _errors={}
+_logger=logging.getLogger(__name__)
+_BACKGROUND_RETRY_SECONDS=600
 _peer_cache=OrderedDict()
 _peer_cache_lock=threading.Lock()
 
@@ -128,7 +131,7 @@ def cached_direction(folder,state,track,gate,artifacts):
 
 
 def can_run(state,track,gate):
-    return (track.get('cls')=='cyclist' and not track.get('deleted') and not track.get('suppressed')
+    return (not state.get('research_label_only') and track.get('cls')=='cyclist' and not track.get('deleted') and not track.get('suppressed')
             and speed_methods.partition(state['id'])!='test'
             and not speed_methods.manual_first(state)
             and bool(gate and len(gate.get('lines',[]))==2))
@@ -158,10 +161,10 @@ def inspect(folder,state,track,gate):
         if key in _active:
             return {'status':'running'},previous
         error=_errors.get(key)
-    return ({'status':'failed','reason':error} if error else {'status':'available'}),previous
+    return ({'status':'failed','reason':error[1]} if error else {'status':'available'}),previous
 
 
-def enqueue(folder,state,track,gate,executor=None):
+def enqueue(folder,state,track,gate,executor=None,*,background=False):
     if not can_run(state,track,gate):
         raise ValueError('Live inference is unavailable for this rider or video.')
     artifacts=versions()
@@ -171,11 +174,79 @@ def enqueue(folder,state,track,gate,executor=None):
     with _lock:
         if path.is_file():
             return {'status':'ready'}
+        if background:
+            if _active:
+                return {'status':'busy'}
+            failure=_errors.get(key)
+            if failure and monotonic()-failure[0]<_BACKGROUND_RETRY_SECONDS:
+                return {'status':'failed','reason':failure[1]}
         if key not in _active:
             _active.add(key)
             _errors.pop(key,None)
             (executor or _pool).submit(_run,key,path,folder,state,track,gate,artifacts)
     return {'status':'running'}
+
+
+def prefill(data,stop,*,idle_interval=20):
+    """Attempt every active cyclist with saved timing lines, one rider at a time."""
+    from . import gate_speed, library
+
+    data=Path(data)
+    gate_path=speed_methods.ROOT/'cyclescope/config/timing_gates.json'
+    completed={}
+    while not stop.is_set():
+        artifacts=versions()
+        if artifacts is None:
+            stop.wait(idle_interval)
+            continue
+        try:
+            gate_version=gate_path.stat().st_mtime_ns
+        except FileNotFoundError:
+            gate_version=None
+        for path in sorted(data.glob('*/state.json')):
+            if stop.is_set():
+                return
+            try:
+                if speed_methods.partition(path.parent.name)=='test':
+                    continue
+                stat=path.stat()
+                version=(stat.st_mtime_ns,stat.st_size,gate_version,artifacts)
+                if completed.get(path)==version:
+                    continue
+                if library.header_status(path) not in (None,'ready'):
+                    continue
+                state=json.loads(path.read_text())
+                if state.get('status')!='ready' or state.get('research_label_only') or speed_methods.manual_first(state):
+                    completed[path]=version
+                    continue
+                gate=gate_speed.config(speed_methods.ROOT,state)
+                if not gate or len(gate.get('lines',[]))!=2:
+                    completed[path]=version
+                    continue
+                retry_needed=False
+                for track in state.get('tracks',[]):
+                    if not can_run(state,track,gate):
+                        continue
+                    while True:
+                        if stop.is_set():
+                            return
+                        # An edit may change which rider and gate this job should use.
+                        current=path.stat()
+                        if (current.st_mtime_ns,current.st_size)!=version[:2]:
+                            break
+                        status=enqueue(path.parent,state,track,gate,background=True)['status']
+                        if status not in ('busy','running'):
+                            retry_needed=retry_needed or status=='failed'
+                            break
+                        stop.wait(1)
+                    if (current.st_mtime_ns,current.st_size)!=version[:2]:
+                        break
+                else:
+                    if not retry_needed:
+                        completed[path]=version
+            except (OSError,ValueError,KeyError,TypeError) as exc:
+                _logger.warning('Could not queue speed methods for %s: %s',path.parent.name,exc)
+        stop.wait(idle_interval)
 
 
 def _run(key,path,folder,state,track,gate,artifacts):
@@ -266,10 +337,11 @@ def _run(key,path,folder,state,track,gate,artifacts):
         Path(stream.name).replace(path)
         report(dict(stage='live_methods',status='complete',
                     methods={name:len(hits) for name,hits in output.items()}))
-    except (OSError,ValueError,RuntimeError,TypeError) as exc:
-        report(dict(stage='live_methods',status='failed',error=str(exc)))
+    except Exception as exc:
         with _lock:
-            _errors[key]=str(exc)
+            _errors[key]=(monotonic(),str(exc))
+        _logger.exception('Speed methods failed for %s cyclist %s',state['id'],track['id'])
+        report(dict(stage='live_methods',status='failed',error=str(exc)))
     finally:
         with _lock:
             _active.discard(key)

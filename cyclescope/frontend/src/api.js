@@ -15,6 +15,7 @@ export const api = {
   interactions:id=>fetch(`/api/jobs/${id}/interaction-analysis`).then(parse),
   quality: (id,session='') => fetch(`/api/jobs/${id}/quality${session?'?session_id='+encodeURIComponent(session):''}`).then(parse),
   speedContact: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-contact?compact=true`,body),
+  speedPreviews: (id,signal) => fetch(`/api/jobs/${id}/speed-previews`,{signal,cache:'no-store'}).then(parse),
   speedMethods: (id,tid,recordOpen=false) => {
     const path=`/api/jobs/${id}/tracks/${tid}/speed-methods`;
     return recordOpen?send('POST',path+'/open',{}):fetch(path).then(parse);

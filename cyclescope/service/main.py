@@ -283,6 +283,9 @@ def config():
 @app.on_event("startup")
 def resume_remote_jobs():
     shutdown.clear()
+    from . import speed_method_jobs
+    threading.Thread(target=speed_method_jobs.prefill,args=(DATA,shutdown),
+                     name='speed-method-prefill',daemon=True).start()
     pending=[]
     for directory in DATA.iterdir():
         path=directory/'state.json'
@@ -355,6 +358,16 @@ def location_review_results(location: str, time_of_day: str = 'all', segment: st
                                     include_quality=include_quality,
                                     include_speed_inventory=include_speed_inventory,
                                     prefer_cached_overview=prefer_cached_overview,allow_stale=allow_stale,cache_only=cache_only)
+
+
+@app.get('/api/speed-holdout')
+def speed_holdout():
+    from . import speed_methods
+
+    path=speed_methods.RESEARCH/'retrospective_holdout/holdout_website.json'
+    if not path.is_file():
+        raise HTTPException(404,'The frozen holdout report is unavailable.')
+    return FileResponse(path,media_type='application/json')
 
 
 @app.get('/api/location-speed-methods')
@@ -735,6 +748,26 @@ class SpeedContact(BaseModel):
     clear: bool = False
     clear_line: bool = False
     amend_after_reveal: bool = False
+
+
+@app.get('/api/jobs/{jid}/speed-previews')
+def speed_previews(jid: str):
+    from . import speed_method_jobs, speed_registry
+
+    state=load(jid)
+    gate=gate_speed.config(repository.ROOT,state) if state.get('status')=='ready' else None
+    previews={}
+    order=('track_based',*(m for m in speed_registry.ATOMIC if m!='track_based'))
+    for track in state.get('tracks',[]):
+        if not speed_method_jobs.can_run(state,track,gate):
+            continue
+        status,cached=speed_method_jobs.inspect(jdir(jid),state,track,gate)
+        details=(cached or {}).get('details',{})
+        method=next((m for m in order if details.get(m,{}).get('mph') is not None),None)
+        previews[track['id']]={'status':status['status']}
+        if method:
+            previews[track['id']].update(mph=details[method]['mph'],method=speed_registry.REGISTRY[method]['name'])
+    return previews
 
 
 @app.get('/api/jobs/{jid}/tracks/{tid}/speed-methods')

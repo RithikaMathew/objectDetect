@@ -64,6 +64,7 @@ export default function SpeedMethodComparison({result,method,jump,markLine,clear
   const manual=method?.id==='manual';
   const live=comparison?.live_inference;
   const current=comparison?.current;
+  const pending=live?.status==='available'||live?.status==='running';
   const source={reviewed_gate_contacts:registry.manual.name,reviewed_override:'Reviewed override',
     mixed_gate_contacts:'Manual mark + automatic crossing',automatic_gate:'Automatic gate timing',
     automatic_gate_coarse:'Automatic gate timing · interpolated',manual_path_gate:'Automatic gate timing · manual boxes'};
@@ -79,7 +80,7 @@ export default function SpeedMethodComparison({result,method,jump,markLine,clear
     {!result&&<p role="status">Loading speed and timing details…</p>}
     {current?.mph!=null&&<p className="speed-crossing-note"><strong>{registry.current.name}</strong> · {current.mph.toFixed(2)} mph · {source[current.source]||current.source?.replaceAll('_',' ')||'Source unavailable'}</p>}
     {method?.name&&<div className="speed-result-heading">
-      <div><strong>{method.mph==null?'Speed unavailable':`${method.mph.toFixed(2)} mph`}</strong>
+      <div><strong>{method.mph==null?(pending&&!manual?'Calculating speed…':'Speed unavailable'):`${method.mph.toFixed(2)} mph`}</strong>
         {method.difference_mph!=null&&<span>{signed(method.difference_mph,2)} mph vs manual</span>}
         {!manual&&<small className="speed-reliability">{method.accepted?'Accepted automatically':'Needs review'}</small>}</div>
       {comparison?.distance_feet!=null&&<small>{comparison.distance_feet} ft gate{method.elapsed_s!=null&&` · ${method.elapsed_s.toFixed(3)} s · ${method.clock}`}</small>}
