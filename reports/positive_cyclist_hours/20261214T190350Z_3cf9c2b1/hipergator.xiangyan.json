@@ -1,0 +1,13 @@
+{
+  "host": "hpg.rc.ufl.edu",
+  "user": "xiangyan",
+  "remote_root": "/blue/xiangyan/xiangyan/cyclescope_jobs",
+  "python": "/orange/xiangyan/rithika/vision/yolo_env/bin/python",
+  "weights": "/orange/xiangyan/rithika/vision/vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+  "account": "xiangyan",
+  "qos": "xiangyan",
+  "partition": "hpg-turin",
+  "time": "04:00:00",
+  "memory": "32G",
+  "cpus": 4
+}
