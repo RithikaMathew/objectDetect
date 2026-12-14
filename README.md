@@ -4,6 +4,8 @@ CycleScope reviews traffic-camera video with RT-DETR, ByteTrack, X-CLIP, and hum
 
 The [evidence JSON](reports/cyclescope_research/evidence.json) contains the underlying research audit results.
 
+For Professor Yan, follow the [VS Code setup guide](CycleScope-Getting-Started.md) to connect with your own HiPerGator account.
+
 ## Open or host the review
 
 Reviewers can open the [shared review site](https://cyclescope-review.tail130b41.ts.net/) while the host is online. From the project folder on the Mac that hosts the current workspace, run these in separate terminals, starting the local app first.

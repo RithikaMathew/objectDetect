@@ -89,3 +89,10 @@ cyclescope/hipergator.local.json
 
 # Private shared-review login and Tailscale device keys
 cyclescope/.share/
+
+# Rebuilt locally from review jobs and research data
+cyclescope/data/library-summary-cache/
+cyclescope/data/location-queue-cache/
+**/matplotlib_cache/
+reports/cyclescope_research/tire_contact/pose_dataset/*/labels/*.cache
+.ruff_cache/
