@@ -2,9 +2,25 @@
 
 ## First time
 
-**Mac** — Open Terminal. Install [Homebrew](https://brew.sh/) if needed. If Git prompts you to install Apple’s command line tools, finish installation and rerun the commands.
+### Mac · Install Homebrew once
 
-**Windows** — Open [Ubuntu 24.04 in WSL](https://learn.microsoft.com/en-us/windows/wsl/install). If Git is missing, run `sudo apt update && sudo apt install -y git`.
+1. Press **Command + Space**, type **Terminal**, and press **Return**.
+2. Type `brew --version` and press **Return**. If you see a version number, skip to **Download CycleScope**.
+3. If you see “command not found,” copy this [official Homebrew command](https://brew.sh/), paste it with **Command + V**, and press **Return**.
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+4. Enter your **Mac password** if asked. Nothing appears while you type. Press **Return** to continue and allow Apple’s Command Line Tools to install if prompted.
+5. When installation finishes, find **Next steps** in Terminal. Copy and run the commands shown there to add Homebrew to your PATH.
+6. Run `brew --version` again. Once you see a version number, continue to **Download CycleScope**.
+
+### Windows
+
+Open [Ubuntu 24.04 in WSL](https://learn.microsoft.com/en-us/windows/wsl/install). If Git is missing, run `sudo apt update && sudo apt install -y git`.
+
+### Download CycleScope
 
 Copy and paste this block into Terminal or Ubuntu.
 
