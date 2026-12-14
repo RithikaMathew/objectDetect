@@ -58,7 +58,7 @@ def comparison(state,track,gate,folder=None,live=None):
     manual=legacy.manual_points(state,track,gate)
     legacy.attach_manual_pts(manual,meta,folder)
     elapsed,mph,clock=legacy.pair_clock(manual,meta,distance)
-    independent=bool(mph is not None and split=='development' and not exposure
+    independent=bool(not gate.get('pair_id') and mph is not None and split=='development' and not exposure
         and not review.get('edited_after_reveal') and not review.get('accepted_from')
         and {(p['line'],p['frame'],tuple(p['point'])) for p in manual}==legacy.development_references().get((vid,tid),set()))
     status='Independent development reference' if independent else (
@@ -71,10 +71,10 @@ def comparison(state,track,gate,folder=None,live=None):
     methods=live.get('methods',{}) if live and split!='test' and not protocol else {}
     saved={}
     direction_approved=None
-    if split=='test':
+    if split=='test' and not gate.get('pair_id'):
         frozen=legacy.read(R3/'gate_c/final_independent_predictions.json').get(vid,{}).get(tid,{})
         saved={'direction_shift':frozen}
-    elif split=='development' and not protocol:
+    elif split=='development' and not protocol and not gate.get('pair_id'):
         rider=legacy.read(legacy.RESEARCH/'speed_review_checkpoint/development_website_predictions.json').get('videos',{}).get(vid,{}).get(tid,{})
         direction_approved=rider.get('accepted',False)
         saved={**recorded().get((vid,tid),{}),'direction_shift':rider.get('frozen',{}),
@@ -85,7 +85,7 @@ def comparison(state,track,gate,folder=None,live=None):
     unavailable=[]
     automatic_frames={p['line']:p['frame'] for p in manual}
     for key in ATOMIC:
-        if protocol or split=='test' and key!='direction_shift':
+        if protocol or split=='test' and (gate.get('pair_id') or key!='direction_shift'):
             unavailable.append(dict(id=key,**REGISTRY[key],reason='Locked by manual-first protocol' if protocol else 'Unavailable on holdout'))
             continue
         local_hits,local_notes,local_reason=local.get(key,({}, {}, None))
@@ -154,10 +154,10 @@ def comparison(state,track,gate,folder=None,live=None):
             reason=reason,line_notes=line_notes,
             reference_eligible=False,box_source=live_box_source or source,
             provenance=('Recorded frozen holdout result' if split=='test' else 'Saved development prediction' if archived else 'Reused compatible frozen cache' if reused else 'Generated from current track'),
-            difference_mph=estimate-reference_speed if independent and estimate is not None and reference_speed is not None else None)
+            difference_mph=estimate-reference_speed if estimate is not None and reference_speed is not None else None)
         results.append(result)
     review_box_crossings=[]
-    if split=='development' and not protocol and len(lines)==2:
+    if split=='development' and not protocol and len(lines)==2 and not gate.get('pair_id'):
         experiment=legacy.read(legacy.RESEARCH/'live_deployment/atomic_failure_audit.json')
         recorded_boxes=experiment.get('review_box_candidates',{}).get(vid,{}).get(tid,{})
         original=next(result for result in results if result['id']=='original_box')
@@ -168,6 +168,8 @@ def comparison(state,track,gate,folder=None,live=None):
             if number not in existing and cue['line_geometry']==lines[slot]:
                 review_box_crossings.append(dict(frame=cue['frame'],slot=slot,point=cue['point']))
     summary=state.get('analysis',{}).get('speeds',{}).get(tid) or {}
+    if summary.get('timing_pair_id')!=gate.get('pair_id'):
+        summary={}
     override=state.get('speed_overrides',{}).get(tid)
     current=dict(mph=override['mph'],source='reviewed_override') if override else dict(mph=summary.get('median_mph'),source=summary.get('source'))
     if protocol and not review.get('revealed_at') and current['source']!='reviewed_gate_contacts':
@@ -175,4 +177,4 @@ def comparison(state,track,gate,folder=None,live=None):
     return dict(methods=results,review_box_crossings=review_box_crossings,unavailable_methods=unavailable,distance_feet=distance,
         distance_source=gate.get('distance_basis') or gate.get('assumption'), current=current,
         manual_first=protocol,withheld=protocol and not review.get('revealed_at'),
-        manual_reference_exposure=exposure)
+        manual_reference_exposure=exposure,manual_reference_independent=independent)

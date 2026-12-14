@@ -1,0 +1,96 @@
+{
+  "evidence": "reports/positive_cyclist_hours/preflight_20261214T185919Z",
+  "basis": "Visible first-frame camera time, to the second. Durations from Slurm ffprobe job 55706932.",
+  "sources": [
+    {
+      "start": "2019-09-11T07:00:01",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.032.mp4",
+      "duration": 47.747744
+    },
+    {
+      "start": "2019-09-11T07:01:03",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "duration": 3600.133467
+    },
+    {
+      "start": "2019-09-11T08:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "duration": 3598.865522
+    },
+    {
+      "start": "2019-09-11T09:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+      "duration": 3599.032356
+    },
+    {
+      "start": "2019-09-11T10:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.004.mp4",
+      "duration": 3598.498489
+    },
+    {
+      "start": "2019-09-11T11:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "duration": 3598.331656
+    },
+    {
+      "start": "2019-09-11T12:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "duration": 3598.832156
+    },
+    {
+      "start": "2019-09-11T13:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "duration": 3598.732056
+    },
+    {
+      "start": "2019-09-11T14:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+      "duration": 3598.698689
+    },
+    {
+      "start": "2019-09-11T15:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "duration": 3598.932256
+    },
+    {
+      "start": "2019-09-11T16:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "duration": 3598.565222
+    },
+    {
+      "start": "2019-09-11T17:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "duration": 3598.465122
+    },
+    {
+      "start": "2019-09-11T18:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "duration": 3598.531856
+    },
+    {
+      "start": "2019-09-11T19:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+      "duration": 3598.465122
+    },
+    {
+      "start": "2019-09-11T20:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.014.mp4",
+      "duration": 3597.797789
+    },
+    {
+      "start": "2019-09-11T21:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "duration": 3599.132456
+    },
+    {
+      "start": "2019-09-11T22:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+      "duration": 3599.499489
+    },
+    {
+      "start": "2019-09-11T23:01:04",
+      "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.017.mp4",
+      "duration": 3537.0704
+    }
+  ]
+}

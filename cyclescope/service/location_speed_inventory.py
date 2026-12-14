@@ -24,7 +24,7 @@ def collect(root,data,rows,included_ids,segment,states=None):
 def riders_for_video(root,folder,row,segment,state):
     references={(r['video'],r['track']) for r in speed_method_results.development_pairs()}
     riders=[]
-    gate=gate_speed.config(root,state)
+    camera_gate=gate_speed.config(root,state)
     split=speed_methods.partition(state['id'])
     segment_ids=set(row['segments'].get(segment,[])) if segment else None
     measurements={m['track_id']:m for m in row['speeds'].get('measurements',[])}
@@ -35,6 +35,9 @@ def riders_for_video(root,folder,row,segment,state):
             segment_ids is not None and tid not in segment_ids
         ):
             continue
+        gate=camera_gate
+        if gate and gate.get('additional_pairs'):
+            gate,track,_=speed_methods.manual_timing_pair(state,track,gate,folder)
         status,live=speed_method_jobs.inspect(folder,state,track,gate)
         comparison=atomic_speed.comparison(state,track,gate,folder,live)
         estimates={m['id']:m for m in comparison['methods']}

@@ -1,0 +1,2247 @@
+{
+  "schema": "positive_quarters_v1",
+  "site": "Columbia Ave",
+  "intervals": [
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T00:00:00",
+      "interval_end": "2019-09-10T00:15:00",
+      "hour": "2019-09-10T00:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.001.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 8,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T00:45:00",
+      "interval_end": "2019-09-10T01:00:00",
+      "hour": "2019-09-10T00:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.001.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 11,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T04:45:00",
+      "interval_end": "2019-09-10T05:00:00",
+      "hour": "2019-09-10T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.005.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 27,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T05:45:00",
+      "interval_end": "2019-09-10T06:00:00",
+      "hour": "2019-09-10T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.006.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 31,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T06:00:00",
+      "interval_end": "2019-09-10T06:15:00",
+      "hour": "2019-09-10T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.007.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 32,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T06:30:00",
+      "interval_end": "2019-09-10T06:45:00",
+      "hour": "2019-09-10T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.007.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 34,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T06:45:00",
+      "interval_end": "2019-09-10T07:00:00",
+      "hour": "2019-09-10T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.007.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 35,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T07:00:00",
+      "interval_end": "2019-09-10T07:15:00",
+      "hour": "2019-09-10T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.008.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 36,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T07:45:00",
+      "interval_end": "2019-09-10T08:00:00",
+      "hour": "2019-09-10T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.008.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 39,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T08:00:00",
+      "interval_end": "2019-09-10T08:15:00",
+      "hour": "2019-09-10T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 40,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T08:15:00",
+      "interval_end": "2019-09-10T08:30:00",
+      "hour": "2019-09-10T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 41,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T08:30:00",
+      "interval_end": "2019-09-10T08:45:00",
+      "hour": "2019-09-10T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 42,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T08:45:00",
+      "interval_end": "2019-09-10T09:00:00",
+      "hour": "2019-09-10T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.009.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 43,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T09:00:00",
+      "interval_end": "2019-09-10T09:15:00",
+      "hour": "2019-09-10T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 44,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T09:15:00",
+      "interval_end": "2019-09-10T09:30:00",
+      "hour": "2019-09-10T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 45,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T09:30:00",
+      "interval_end": "2019-09-10T09:45:00",
+      "hour": "2019-09-10T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 46,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T09:45:00",
+      "interval_end": "2019-09-10T10:00:00",
+      "hour": "2019-09-10T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.010.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 47,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T10:00:00",
+      "interval_end": "2019-09-10T10:15:00",
+      "hour": "2019-09-10T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 48,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T10:15:00",
+      "interval_end": "2019-09-10T10:30:00",
+      "hour": "2019-09-10T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 49,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T10:30:00",
+      "interval_end": "2019-09-10T10:45:00",
+      "hour": "2019-09-10T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 50,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T10:45:00",
+      "interval_end": "2019-09-10T11:00:00",
+      "hour": "2019-09-10T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.011.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 51,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T11:00:00",
+      "interval_end": "2019-09-10T11:15:00",
+      "hour": "2019-09-10T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.012.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 52,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T11:30:00",
+      "interval_end": "2019-09-10T11:45:00",
+      "hour": "2019-09-10T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.012.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 54,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T11:45:00",
+      "interval_end": "2019-09-10T12:00:00",
+      "hour": "2019-09-10T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.012.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 55,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T12:00:00",
+      "interval_end": "2019-09-10T12:15:00",
+      "hour": "2019-09-10T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 56,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T12:15:00",
+      "interval_end": "2019-09-10T12:30:00",
+      "hour": "2019-09-10T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 57,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T12:30:00",
+      "interval_end": "2019-09-10T12:45:00",
+      "hour": "2019-09-10T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 58,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T12:45:00",
+      "interval_end": "2019-09-10T13:00:00",
+      "hour": "2019-09-10T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.013.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 59,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T13:00:00",
+      "interval_end": "2019-09-10T13:15:00",
+      "hour": "2019-09-10T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 60,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T13:15:00",
+      "interval_end": "2019-09-10T13:30:00",
+      "hour": "2019-09-10T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 61,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T13:30:00",
+      "interval_end": "2019-09-10T13:45:00",
+      "hour": "2019-09-10T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 62,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T13:45:00",
+      "interval_end": "2019-09-10T14:00:00",
+      "hour": "2019-09-10T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.014.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 63,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T14:00:00",
+      "interval_end": "2019-09-10T14:15:00",
+      "hour": "2019-09-10T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 64,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T14:15:00",
+      "interval_end": "2019-09-10T14:30:00",
+      "hour": "2019-09-10T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 65,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T14:30:00",
+      "interval_end": "2019-09-10T14:45:00",
+      "hour": "2019-09-10T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 66,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T14:45:00",
+      "interval_end": "2019-09-10T15:00:00",
+      "hour": "2019-09-10T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.015.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 67,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T15:00:00",
+      "interval_end": "2019-09-10T15:15:00",
+      "hour": "2019-09-10T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.016.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 68,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T15:15:00",
+      "interval_end": "2019-09-10T15:30:00",
+      "hour": "2019-09-10T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.016.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 69,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T15:45:00",
+      "interval_end": "2019-09-10T16:00:00",
+      "hour": "2019-09-10T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.016.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 71,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T16:15:00",
+      "interval_end": "2019-09-10T16:30:00",
+      "hour": "2019-09-10T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.017.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.017.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 73,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T16:30:00",
+      "interval_end": "2019-09-10T16:45:00",
+      "hour": "2019-09-10T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.017.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.017.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 74,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T16:45:00",
+      "interval_end": "2019-09-10T17:00:00",
+      "hour": "2019-09-10T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.017.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.017.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 75,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T17:15:00",
+      "interval_end": "2019-09-10T17:30:00",
+      "hour": "2019-09-10T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.018.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.018.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 77,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T17:30:00",
+      "interval_end": "2019-09-10T17:45:00",
+      "hour": "2019-09-10T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.018.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.018.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 78,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T17:45:00",
+      "interval_end": "2019-09-10T18:00:00",
+      "hour": "2019-09-10T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.018.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.018.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 79,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T18:00:00",
+      "interval_end": "2019-09-10T18:15:00",
+      "hour": "2019-09-10T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 80,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T18:15:00",
+      "interval_end": "2019-09-10T18:30:00",
+      "hour": "2019-09-10T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 81,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T18:30:00",
+      "interval_end": "2019-09-10T18:45:00",
+      "hour": "2019-09-10T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 82,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T18:45:00",
+      "interval_end": "2019-09-10T19:00:00",
+      "hour": "2019-09-10T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.019.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 83,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T19:00:00",
+      "interval_end": "2019-09-10T19:15:00",
+      "hour": "2019-09-10T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 84,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T19:15:00",
+      "interval_end": "2019-09-10T19:30:00",
+      "hour": "2019-09-10T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 85,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T19:30:00",
+      "interval_end": "2019-09-10T19:45:00",
+      "hour": "2019-09-10T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 7,
+      "study_interval_count": 1,
+      "workbook_row": 86,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T19:45:00",
+      "interval_end": "2019-09-10T20:00:00",
+      "hour": "2019-09-10T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.020.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 87,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T20:00:00",
+      "interval_end": "2019-09-10T20:15:00",
+      "hour": "2019-09-10T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 88,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T20:15:00",
+      "interval_end": "2019-09-10T20:30:00",
+      "hour": "2019-09-10T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 89,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T20:30:00",
+      "interval_end": "2019-09-10T20:45:00",
+      "hour": "2019-09-10T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 90,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T20:45:00",
+      "interval_end": "2019-09-10T21:00:00",
+      "hour": "2019-09-10T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.021.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 91,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T21:00:00",
+      "interval_end": "2019-09-10T21:15:00",
+      "hour": "2019-09-10T21:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.022.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.022.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 92,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T22:15:00",
+      "interval_end": "2019-09-10T22:30:00",
+      "hour": "2019-09-10T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.023.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.023.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 97,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T22:45:00",
+      "interval_end": "2019-09-10T23:00:00",
+      "hour": "2019-09-10T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.023.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.023.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 99,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T23:00:00",
+      "interval_end": "2019-09-10T23:15:00",
+      "hour": "2019-09-10T23:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.024.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.024.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 100,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T23:30:00",
+      "interval_end": "2019-09-10T23:45:00",
+      "hour": "2019-09-10T23:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.024.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.024.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 102,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-10T23:45:00",
+      "interval_end": "2019-09-11T00:00:00",
+      "hour": "2019-09-10T23:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.024.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.024.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 103,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T00:45:00",
+      "interval_end": "2019-09-11T01:00:00",
+      "hour": "2019-09-11T00:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.025.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.025.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 107,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T03:45:00",
+      "interval_end": "2019-09-11T04:00:00",
+      "hour": "2019-09-11T03:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.028.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.028.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 119,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T04:00:00",
+      "interval_end": "2019-09-11T04:15:00",
+      "hour": "2019-09-11T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.029.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.029.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 120,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T04:45:00",
+      "interval_end": "2019-09-11T05:00:00",
+      "hour": "2019-09-11T04:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.029.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.029.mp4",
+      "source_window": {
+        "start_s": 2700.0,
+        "end_s": 3600.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 123,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T05:30:00",
+      "interval_end": "2019-09-11T05:45:00",
+      "hour": "2019-09-11T05:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.030.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.030.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 126,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T06:00:00",
+      "interval_end": "2019-09-11T06:15:00",
+      "hour": "2019-09-11T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.031.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 128,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T06:15:00",
+      "interval_end": "2019-09-11T06:30:00",
+      "hour": "2019-09-11T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.031.mp4",
+      "source_window": {
+        "start_s": 900.0,
+        "end_s": 1800.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 129,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "nominal_interval_matched",
+      "interval_start": "2019-09-11T06:30:00",
+      "interval_end": "2019-09-11T06:45:00",
+      "hour": "2019-09-11T06:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.031.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.031.mp4",
+      "source_window": {
+        "start_s": 1800.0,
+        "end_s": 2700.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 130,
+      "clock_alignment": "filename_inferred_not_verified"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 884.747744,
+      "interval_start": "2019-09-11T07:00:00",
+      "interval_end": "2019-09-11T07:15:00",
+      "hour": "2019-09-11T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.032.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.032.mp4",
+      "source_window": {
+        "start_s": 0.0,
+        "end_s": 900.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.032.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000/Standard_SCU8PM_2019-09-10_0000.032.mp4",
+            "start_s": 0.0,
+            "end_s": 47.747744,
+            "clock": "2019-09-11T07:00:01"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+            "start_s": 0.0,
+            "end_s": 837.0,
+            "clock": "2019-09-11T07:01:03"
+          }
+        ]
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 132,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T07:30:00",
+      "interval_end": "2019-09-11T07:45:00",
+      "hour": "2019-09-11T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "source_window": {
+        "start_s": 1737.0,
+        "end_s": 2637.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 134,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T07:45:00",
+      "interval_end": "2019-09-11T08:00:00",
+      "hour": "2019-09-11T07:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "source_window": {
+        "start_s": 2637.0,
+        "end_s": 3537.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 135,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 899.1334670000001,
+      "interval_start": "2019-09-11T08:00:00",
+      "interval_end": "2019-09-11T08:15:00",
+      "hour": "2019-09-11T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+      "source_window": {
+        "start_s": 3537.0,
+        "end_s": 4437.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.001.mp4",
+            "start_s": 3537.0,
+            "end_s": 3600.133467,
+            "clock": "2019-09-11T07:01:03"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T08:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 136,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T08:15:00",
+      "interval_end": "2019-09-11T08:30:00",
+      "hour": "2019-09-11T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 137,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T08:30:00",
+      "interval_end": "2019-09-11T08:45:00",
+      "hour": "2019-09-11T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 138,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T08:45:00",
+      "interval_end": "2019-09-11T09:00:00",
+      "hour": "2019-09-11T08:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 139,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.865522,
+      "interval_start": "2019-09-11T09:00:00",
+      "interval_end": "2019-09-11T09:15:00",
+      "hour": "2019-09-11T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.002.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.865522,
+            "clock": "2019-09-11T08:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T09:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 140,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T09:15:00",
+      "interval_end": "2019-09-11T09:30:00",
+      "hour": "2019-09-11T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 141,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T09:30:00",
+      "interval_end": "2019-09-11T09:45:00",
+      "hour": "2019-09-11T09:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.003.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 142,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T10:15:00",
+      "interval_end": "2019-09-11T10:30:00",
+      "hour": "2019-09-11T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.004.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.004.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 145,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T10:45:00",
+      "interval_end": "2019-09-11T11:00:00",
+      "hour": "2019-09-11T10:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.004.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.004.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 147,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T11:15:00",
+      "interval_end": "2019-09-11T11:30:00",
+      "hour": "2019-09-11T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 149,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T11:30:00",
+      "interval_end": "2019-09-11T11:45:00",
+      "hour": "2019-09-11T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 150,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T11:45:00",
+      "interval_end": "2019-09-11T12:00:00",
+      "hour": "2019-09-11T11:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.005.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 151,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T12:15:00",
+      "interval_end": "2019-09-11T12:30:00",
+      "hour": "2019-09-11T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 153,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T12:30:00",
+      "interval_end": "2019-09-11T12:45:00",
+      "hour": "2019-09-11T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 154,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T12:45:00",
+      "interval_end": "2019-09-11T13:00:00",
+      "hour": "2019-09-11T12:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 155,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.8321559999999,
+      "interval_start": "2019-09-11T13:00:00",
+      "interval_end": "2019-09-11T13:15:00",
+      "hour": "2019-09-11T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.006.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.832156,
+            "clock": "2019-09-11T12:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T13:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 156,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T13:15:00",
+      "interval_end": "2019-09-11T13:30:00",
+      "hour": "2019-09-11T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 157,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T13:30:00",
+      "interval_end": "2019-09-11T13:45:00",
+      "hour": "2019-09-11T13:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 158,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.7320559999998,
+      "interval_start": "2019-09-11T14:00:00",
+      "interval_end": "2019-09-11T14:15:00",
+      "hour": "2019-09-11T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.007.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.732056,
+            "clock": "2019-09-11T13:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T14:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 160,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T14:15:00",
+      "interval_end": "2019-09-11T14:30:00",
+      "hour": "2019-09-11T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 3,
+      "study_interval_count": 1,
+      "workbook_row": 161,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T14:30:00",
+      "interval_end": "2019-09-11T14:45:00",
+      "hour": "2019-09-11T14:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.008.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 162,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T15:15:00",
+      "interval_end": "2019-09-11T15:30:00",
+      "hour": "2019-09-11T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 6,
+      "study_interval_count": 1,
+      "workbook_row": 165,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T15:30:00",
+      "interval_end": "2019-09-11T15:45:00",
+      "hour": "2019-09-11T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 166,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T15:45:00",
+      "interval_end": "2019-09-11T16:00:00",
+      "hour": "2019-09-11T15:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 167,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.932256,
+      "interval_start": "2019-09-11T16:00:00",
+      "interval_end": "2019-09-11T16:15:00",
+      "hour": "2019-09-11T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.009.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.932256,
+            "clock": "2019-09-11T15:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T16:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 6,
+      "study_interval_count": 1,
+      "workbook_row": 168,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T16:15:00",
+      "interval_end": "2019-09-11T16:30:00",
+      "hour": "2019-09-11T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 169,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T16:30:00",
+      "interval_end": "2019-09-11T16:45:00",
+      "hour": "2019-09-11T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 170,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T16:45:00",
+      "interval_end": "2019-09-11T17:00:00",
+      "hour": "2019-09-11T16:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 171,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.5652220000002,
+      "interval_start": "2019-09-11T17:00:00",
+      "interval_end": "2019-09-11T17:15:00",
+      "hour": "2019-09-11T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.010.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.565222,
+            "clock": "2019-09-11T16:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T17:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 172,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T17:15:00",
+      "interval_end": "2019-09-11T17:30:00",
+      "hour": "2019-09-11T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 173,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T17:30:00",
+      "interval_end": "2019-09-11T17:45:00",
+      "hour": "2019-09-11T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 174,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T17:45:00",
+      "interval_end": "2019-09-11T18:00:00",
+      "hour": "2019-09-11T17:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 5,
+      "study_interval_count": 1,
+      "workbook_row": 175,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.4651220000001,
+      "interval_start": "2019-09-11T18:00:00",
+      "interval_end": "2019-09-11T18:15:00",
+      "hour": "2019-09-11T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.011.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.465122,
+            "clock": "2019-09-11T17:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T18:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 176,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T18:15:00",
+      "interval_end": "2019-09-11T18:30:00",
+      "hour": "2019-09-11T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 177,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T18:45:00",
+      "interval_end": "2019-09-11T19:00:00",
+      "hour": "2019-09-11T18:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 179,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.5318560000001,
+      "interval_start": "2019-09-11T19:00:00",
+      "interval_end": "2019-09-11T19:15:00",
+      "hour": "2019-09-11T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.012.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.531856,
+            "clock": "2019-09-11T18:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T19:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 180,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T19:30:00",
+      "interval_end": "2019-09-11T19:45:00",
+      "hour": "2019-09-11T19:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 182,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 898.4651220000001,
+      "interval_start": "2019-09-11T20:00:00",
+      "interval_end": "2019-09-11T20:15:00",
+      "hour": "2019-09-11T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.013.mp4",
+            "start_s": 3536.0,
+            "end_s": 3598.465122,
+            "clock": "2019-09-11T19:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.014.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.014.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T20:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 4,
+      "study_interval_count": 1,
+      "workbook_row": 184,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T20:45:00",
+      "interval_end": "2019-09-11T21:00:00",
+      "hour": "2019-09-11T20:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.014.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.014.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 187,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T21:30:00",
+      "interval_end": "2019-09-11T21:45:00",
+      "hour": "2019-09-11T21:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "source_window": {
+        "start_s": 1736.0,
+        "end_s": 2636.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 190,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T21:45:00",
+      "interval_end": "2019-09-11T22:00:00",
+      "hour": "2019-09-11T21:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 191,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "partial",
+      "available_seconds": 899.1324559999998,
+      "interval_start": "2019-09-11T22:00:00",
+      "interval_end": "2019-09-11T22:15:00",
+      "hour": "2019-09-11T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+      "source_window": {
+        "start_s": 3536.0,
+        "end_s": 4436.0,
+        "parts": [
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.015.mp4",
+            "start_s": 3536.0,
+            "end_s": 3599.132456,
+            "clock": "2019-09-11T21:01:04"
+          },
+          {
+            "member": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+            "path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+            "start_s": 0.0,
+            "end_s": 836.0,
+            "clock": "2019-09-11T22:01:04"
+          }
+        ]
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 192,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T22:15:00",
+      "interval_end": "2019-09-11T22:30:00",
+      "hour": "2019-09-11T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+      "source_window": {
+        "start_s": 836.0,
+        "end_s": 1736.0
+      },
+      "study_bicycles": 2,
+      "study_interval_count": 1,
+      "workbook_row": 193,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    },
+    {
+      "source_duration_s": null,
+      "source_coverage": "camera_matched",
+      "available_seconds": 900.0,
+      "interval_start": "2019-09-11T22:45:00",
+      "interval_end": "2019-09-11T23:00:00",
+      "hour": "2019-09-11T22:00:00",
+      "source_path": "/orange/xiangyan/rithika/vision/pilot_clips/MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+      "source_archive_path": "MioVision Data/Bike Lane Study/MioVision Video/BL Columbia/Standard_SCU8PM_2019-09-10_0000.02/Standard_SCU8PM_2019-09-10_0000.02.016.mp4",
+      "source_window": {
+        "start_s": 2636.0,
+        "end_s": 3536.0
+      },
+      "study_bicycles": 1,
+      "study_interval_count": 1,
+      "workbook_row": 195,
+      "clock_alignment": "first_frame_camera_clock_seconds"
+    }
+  ],
+  "total_study_bicycles": 243,
+  "selected_study_bicycles": 243,
+  "unavailable_intervals": [],
+  "unavailable_study_bicycles": 0,
+  "source_sha256": {
+    "Bike Lane Study Counts/Columbia_Ave_693688_09-10-2019.xls": "2c26ee485387e58c5f27c604f6dd4b6e3e300b3247e0b10634eedcc59c050665",
+    "reports/cluster_returns/20261024/recording_lengths/per_source.csv": "274f967a648affa736e2a22304e316a307f0879aaafa51797090201547913001",
+    "tools/columbia_camera_clock.json": "4049ace718bbc6e8f61effe72d17a2dca8f890afb4325141c16acc6bcfc30074"
+  },
+  "scope": "Cyclist-positive 15-minute intervals only; not whole-recording recall or false-positive-rate evaluation.",
+  "clock_note": "Nominal filename hours unless the interval specifies a first-frame camera clock.",
+  "detection_only": true
+}

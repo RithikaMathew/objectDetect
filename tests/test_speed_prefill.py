@@ -26,6 +26,7 @@ def test_prefill_discovers_multiple_videos_and_skips_protected_jobs(tmp_path, mo
     write('a-reviewed')
     write('b-holdout')
     write('c-baxter', camera_view_name='Baxter')
+    write('cc-blind', speed_review_protocol='manual_first')
     write('d-new-location')
     write('e-no-gate', timing_gate=None)
     write('f-research', research_label_only=True)
@@ -42,4 +43,5 @@ def test_prefill_discovers_multiple_videos_and_skips_protected_jobs(tmp_path, mo
     monkeypatch.setattr(jobs, 'enqueue', enqueue)
     jobs.prefill(tmp_path, stop, idle_interval=0)
     assert calls == [('a-reviewed', 1), ('a-reviewed', 2),
+                     ('c-baxter', 1), ('c-baxter', 2),
                      ('d-new-location', 1), ('d-new-location', 2)]

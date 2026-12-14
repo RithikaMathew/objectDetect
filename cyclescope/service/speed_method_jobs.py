@@ -12,7 +12,7 @@ import tempfile
 import threading
 from time import monotonic, perf_counter
 
-from . import live_speed, speed_methods, speed_registry, video_cache
+from . import gate_speed, live_speed, speed_methods, speed_registry, video_cache
 
 DEPLOYMENT = speed_methods.RESEARCH/'live_deployment'
 REQUIRED = ('infer.py','linear_models.npz','live-resnet18-128.pt')
@@ -100,6 +100,7 @@ def clock_identity(folder):
 
 
 def key_and_path(folder,state,track,gate,artifacts,*,legacy=False):
+    gate=gate_speed.pairs(gate)[0]
     identity={key:track.get(key) for key in ('id','source','boxes','keys','observations')}
     peers=_serialized_peers(folder,state)
     meta=state['meta']
@@ -142,7 +143,7 @@ def inspect(folder,state,track,gate):
         if speed_methods.partition(state['id'])=='test':
             reason='This is a reserved holdout video. The Speed tab shows its recorded research results.'
         elif speed_methods.manual_first(state):
-            reason='Baxter automatic methods are withheld during the manual-first protocol.'
+            reason='Automatic methods are withheld during the manual-first protocol.'
         elif not gate or len(gate.get('lines',[]))!=2:
             reason='Save both timing lines for this camera to generate automatic crossing points.'
         else:
@@ -224,8 +225,9 @@ def prefill(data,stop,*,idle_interval=20):
                     completed[path]=version
                     continue
                 retry_needed=False
-                for track in state.get('tracks',[]):
-                    if not can_run(state,track,gate):
+                targets=((track,pair) for track in state.get('tracks',[]) for pair in gate_speed.pairs(gate))
+                for track,pair in targets:
+                    if not can_run(state,track,pair):
                         continue
                     while True:
                         if stop.is_set():
@@ -234,7 +236,7 @@ def prefill(data,stop,*,idle_interval=20):
                         current=path.stat()
                         if (current.st_mtime_ns,current.st_size)!=version[:2]:
                             break
-                        status=enqueue(path.parent,state,track,gate,background=True)['status']
+                        status=enqueue(path.parent,state,track,pair,background=True)['status']
                         if status not in ('busy','running'):
                             retry_needed=retry_needed or status=='failed'
                             break
@@ -269,13 +271,13 @@ def _run(key,path,folder,state,track,gate,artifacts):
         peers=[model_track(t) for t in state['tracks'] if not t.get('deleted') and not t.get('suppressed')]
         from . import atomic_speed
         archived={}
-        if speed_methods.partition(state['id'])=='development':
+        if speed_methods.partition(state['id'])=='development' and not gate.get('pair_id'):
             key_id=str(track['id'])
             archived=dict(atomic_speed.recorded().get((state['id'],key_id),{}))
             checkpoint=speed_methods.read(speed_methods.RESEARCH/'speed_review_checkpoint/development_website_predictions.json')
             prior=checkpoint.get('videos',{}).get(state['id'],{}).get(key_id,{})
             archived.update(direction_shift=prior.get('frozen',{}),original_box=prior.get('original_box',{}))
-        old_direction=cached_direction(folder,state,track,gate,artifacts)
+        old_direction={} if gate.get('pair_id') else cached_direction(folder,state,track,gate,artifacts)
         if len(archived.get('direction_shift',{}))<2 and len(old_direction)==2:
             archived['direction_shift']=old_direction
         saved={method:hits for method,hits in archived.items() if len(hits)==2}

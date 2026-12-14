@@ -4,7 +4,7 @@ Original workbooks/videos are read only. The standard RT-DETR/X-CLIP worker trim
 inside Slurm, before inference. Clock associations remain filename-inferred.
 """
 import argparse
-from datetime import datetime,timezone
+from datetime import datetime,timezone,timedelta
 import hashlib,json,csv,math
 from pathlib import Path
 import uuid
@@ -13,6 +13,11 @@ from tools import queue_positive_cyclist_hours as hourly
 
 ROOT=hourly.ROOT
 SITES={
+ 'University SW Speed':'University_SW_Speed_701118_09-25-2019.xls',
+ 'Lee Road N':'Lee_Road_N_676809_07-10-2019.xls',
+ 'Colonial North':'Colonial_North_676806_07-10-2019.xls',
+ 'Carroll NBL':'Carroll_NBL_693689_09-10-2019.xls',
+ 'Columbia Ave':'Columbia_Ave_693688_09-10-2019.xls',
  'Aloma Path':'Aloma_Path_716686_10-30-2019.xls',
  'Edgewater N':'Edgewater_N_697168_09-18-2019.xls',
  'Daniels Path':'Daniels_Path_713788_10-23-2019.xls',
@@ -49,14 +54,52 @@ def eligibility(site, *, detection_only=False):
         visibility_scope=review.get('scope'),policy='Only submit cameras with reviewed visible yellow lines and one unique reference distance; do not choose among multiple distances.')
 
 
+COLUMBIA_CLOCK = Path(__file__).with_name('columbia_camera_clock.json')
+
+
+def columbia_sources(inventory):
+    with inventory.open() as f:
+        files = {r['archive_path']:r['video'] for r in csv.DictReader(f) if r['site']=='Columbia Ave'}
+    return [(datetime.fromisoformat(r['start']), r['duration'], r['member'], files[r['member']])
+            for r in json.loads(COLUMBIA_CLOCK.read_text())['sources']]
+
+
+def camera_interval(quarter, sources):
+    start = datetime.fromisoformat(quarter['start'])
+    end = datetime.fromisoformat(quarter['end'])
+    parts = []
+    for clock,duration,member,path in sources:
+        left = max(start,clock)
+        right = min(end,clock+timedelta(seconds=duration))
+        if right > left:
+            parts.append(dict(member=member, path=path, start_s=(left-clock).total_seconds(),
+                              end_s=(right-clock).total_seconds(), clock=clock.isoformat()))
+    if not 1 <= len(parts) <= 2:
+        raise ValueError(f'No unique camera coverage for {start}')
+    first = parts[0]
+    seconds = sum(p['end_s']-p['start_s'] for p in parts)
+    window = dict(start_s=first['start_s'],end_s=first['start_s']+900)
+    if len(parts)>1:
+        window['parts']=parts
+    return dict(source_duration_s=None,source_coverage='partial' if seconds<900 else 'camera_matched',
+                available_seconds=seconds,interval_start=quarter['start'],interval_end=quarter['end'],
+                hour=quarter['hour'],source_path=first['path'],source_archive_path=first['member'],
+                source_window=window,study_bicycles=quarter['total'],study_interval_count=1,
+                workbook_row=quarter['workbook_row'],clock_alignment='first_frame_camera_clock_seconds')
+
+
 def build_manifest(site,availability=None):
     workbook=ROOT/'Bike Lane Study Counts'/SITES[site]
     if not workbook.exists():raise FileNotFoundError(workbook)
     inventory=ROOT/'reports/cluster_returns/20261024/recording_lengths/per_source.csv'
     hours=planner.plan(workbook,site,inventory);intervals=[];unavailable=[]
     known={r['path']:r for r in json.loads(Path(availability).read_text()).get('sources',[])} if availability else {}
+    restart = columbia_sources(inventory) if site=='Columbia Ave' else []
     for hour in hours:
         for quarter in hour['positive_15min_bins']:
+            if restart and quarter['start'] >= '2019-09-11T07:00:00':
+                intervals.append(camera_interval(quarter,restart))
+                continue
             if hour['source_status']!='nominal_hour_source_matched':
                 unavailable.append(dict(interval_start=quarter['start'],interval_end=quarter['end'],study_bicycles=quarter['total'],reason='No unique matching source video',workbook_row=quarter['workbook_row']));continue
             start=(datetime.fromisoformat(quarter['start'])-datetime.fromisoformat(hour['hour'])).total_seconds()
@@ -67,12 +110,15 @@ def build_manifest(site,availability=None):
                 source_path=hour['source_path'],source_archive_path=hour['source_archive_path'],
                 source_window=dict(start_s=start,end_s=start+900),study_bicycles=quarter['total'],study_interval_count=1,
                 workbook_row=quarter['workbook_row'],clock_alignment=hour['clock_alignment']))
+    sources=[workbook,inventory]
+    if availability:sources.append(Path(availability).resolve())
+    if restart:sources.append(COLUMBIA_CLOCK)
     return dict(schema='positive_quarters_v1',site=site,intervals=intervals,
         total_study_bicycles=sum(h['study_bicycles'] for h in hours),selected_study_bicycles=sum(q['study_bicycles'] for q in intervals),unavailable_intervals=unavailable,
         unavailable_study_bicycles=sum(q['study_bicycles'] for q in unavailable),
-        source_sha256={(str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p.resolve())):hourly.sha(p) for p in ((workbook,inventory,Path(availability).resolve()) if availability else (workbook,inventory))},
+        source_sha256={(str(p.relative_to(ROOT)) if p.is_relative_to(ROOT) else str(p.resolve())):hourly.sha(p) for p in sources},
         scope='Cyclist-positive 15-minute intervals only; not whole-recording recall or false-positive-rate evaluation.',
-        clock_note='Source filename nominal hour plus offset; visible camera clock not yet verified.')
+        clock_note='Nominal filename hours unless the interval specifies a first-frame camera clock.')
 
 
 def create(sites,availability=None,*,detection_only=False,reuse_cancelled=False):
@@ -117,7 +163,7 @@ def create(sites,availability=None,*,detection_only=False,reuse_cancelled=False)
             hourly.persist(local/'state.json',dict(id=jid,name=f'{m["site"]} · {n:02d}/{len(m["intervals"]):02d} · {start:%Y-%m-%d %H:%M}–{end:%H:%M} · {q["study_bicycles"]} Excel cyclists',
                 camera_view_name=m['site'],status='failed',error='Prepared 15-minute batch; awaiting HiPerGator submission',progress=0,
                 tracks=[],calibration=None,research_raw_capture=True,research_purpose='detection_only_cyclist_quarter' if detection_only else 'positive_cyclist_quarter',
-                processing_target='hipergator',session_start=q['interval_start'],session_start_source='filename_inferred_not_verified',
+                processing_target='hipergator',session_start=q['interval_start'],session_start_source=q['clock_alignment'],
                 source_media=None,clip_start_s=0,clip_end_s=900,
                 remote_source=dict(path=q['source_path'],manifest=str(path.relative_to(ROOT)),manifest_sha256=digest,
                     hour=q['hour'],interval_start=q['interval_start'],interval_end=q['interval_end'],source_window=q['source_window'],

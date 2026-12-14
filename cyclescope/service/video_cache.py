@@ -66,6 +66,20 @@ def ensure(directory, state, pinned=None):
         return video
 
 
+def review_playback(source):
+    """Use a frame-aligned review copy only for the exact source it was checked against."""
+    preview=source.with_name('review-playback.mp4')
+    receipt=source.with_name('review-playback.json')
+    try:
+        stat=source.stat()
+        expected=json.loads(receipt.read_text())['source_stat']
+        if preview.is_file() and expected==[stat.st_size,stat.st_mtime_ns]:
+            return preview
+    except (OSError,ValueError,KeyError,TypeError):
+        pass
+    return source
+
+
 def remote_media(remote):
     from . import hipergator, media
     cfg = remote.get('config') or hipergator.settings()

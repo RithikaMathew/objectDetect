@@ -62,3 +62,26 @@ def test_registry_scope_dimensions_and_reviewed_override_priority(tmp_path,monke
     assert out['computed_speeds']['1']['source']=='automatic_gate'
     s['meta']['width']=1280;assert gate_speed.config(tmp_path,s) is None
     s['meta']['width']=720;s['remote_source']['path']='/archive/other/session/hour.mp4';assert gate_speed.config(tmp_path,s) is None
+
+
+def test_current_speed_prefers_manual_second_pair_over_first_pair_tracking(tmp_path):
+    rider = track([-2.5, 2.5, 7.5, 12.5])
+    marks = {'0_crossing': dict(frame=0, point=[0, 5]),
+             '1_crossing': dict(frame=3, point=[10, 5])}
+    rider['timing_pair_contacts'] = {'second': marks}
+    camera = dict(gate(), image_size=[720, 480], additional_pairs=[
+        dict(id='second', lines=gate()['lines'], distance_feet=44)])
+    state = dict(id='fixture', tracks=[rider], timing_gate=camera,
+                 meta=dict(fps=1, width=720, height=480))
+
+    def measure():
+        out = dict(speeds={}, speed_status={})
+        gate_speed.apply(tmp_path, state, out)
+        return out['speeds']['1']
+
+    speed = measure()
+    assert speed['source'] == 'reviewed_gate_contacts'
+    assert speed['timing_pair_id'] == 'second'
+    assert speed['median_mph'] == 10
+    marks['1_crossing']['frame'] = 1
+    assert measure()['source'] == 'automatic_gate'

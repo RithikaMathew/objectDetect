@@ -1,14 +1,17 @@
-The completed holdout results look good. Please preserve them without modifying any model configurations.
+Proceed with improving coverage by standardizing input availability across all eight methodologies and implementing independent crossing recovery.
 
-I would like to investigate the following:
+I want each methodology to have sufficient access to the original video frames, cyclist information, and timing-line geometry before concluding that a crossing cannot be detected.
 
-1. Why did all eight methodologies fail to calculate a speed for the Pleasant Hill holdout cyclist?
-2. Why do all methods with available speeds overestimate the Excel mean at Rinehart and underestimate it at West Orange?
-3. Verify the physical gate distances and timestamp calculations at both locations.
-4. Identify why eight speed-eligible cyclists had no matched detector track.
-5. Report both end-to-end coverage and coverage conditional on having a matched detector cyclist.
-6. Investigate why supplemental detection takes approximately 26 seconds per cyclist and whether it can be optimized without changing predictions.
+Please investigate:
+- Recovering missing detector observations through shared preprocessing.
+- Expanding each methodology's search window independently.
+- Improving cyclist isolation and crop availability.
+- Recording the exact rejection reasons for classifiers and YOLO11n-Pose.
 
-Display the completed holdout results separately from the development and historical results on the website. Use Excel as the primary facility-level speed reference and manual annotations for crossing-frame accuracy.
+Do not use manual crossing annotations or another methodology's predicted crossing to recover individual automatic predictions.
 
-Keep Baxter separate. Do not retrain, tune, or overwrite the frozen holdout results.
+Validate any changes using development data only. Keep Baxter separate from optimization and preserve the frozen holdout results and existing model versions.
+
+Report before-and-after crossing accuracy, crossing coverage, speed coverage, facility-level speed agreement against Excel, and inference time. Paired manual speed errors can be included as supplementary metrics where independent references are available.
+
+Also, do not replace the original methodologies until we establish that the proposed improvements increase coverage without significantly sacrificing accuracy.

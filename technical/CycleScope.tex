@@ -9,7 +9,7 @@
 \newcommand{\src}[1]{\texttt{#1}}
 \title{CycleScope\\\large Technical Manual and Research Methods}
 \author{CycleScope research project}
-\date{7 December 2026}
+\date{14 December 2026}
 \begin{document}
 \maketitle
 \tableofcontents
@@ -113,13 +113,13 @@ The speed workbook extract is \path{vision3/best/test_colonial/exp_results/speed
 
 \section{Crossing speed and calibrated trajectory speed}
 \subsection{Yellow lines: pixel positions establish crossing times}
-Two lines are saved in source image coordinates. A separate physical separation is supplied from the corresponding workbook for that camera: 25 ft at Pleasant Hill Path, 30 ft at Rinehart Path, and 29 ft at West Orange Path. The image separation is never converted from pixels into feet by this method. It also does not sum the cyclist's travelled pixel distance.
+A camera can have several timing pairs. Each pair has two lines in source image coordinates and its own physical separation. A crossing on one pair cannot complete a measurement on another. A separate physical separation is supplied from the corresponding workbook for that camera: 25 ft at Pleasant Hill Path, 30 ft at Rinehart Path, and 29 ft at West Orange Path. The image separation is never converted from pixels into feet by this method. It also does not sum the cyclist's travelled pixel distance.
 
 For line through image points $A,B$, write $s(P)=(B-A)\times(P-A)$. A crossing occurs when usable positions $P_0,P_1$ bracket the line. The intersection fraction is $\alpha=s(P_0)/(s(P_0)-s(P_1))$. The crossing point is $P_0+\alpha(P_1-P_0)$ and the crossing frame is $f_0+\alpha(f_1-f_0)$. Normal pipeline crossings use observed noncoasted bottom centres. A manual track can use its saved display boxes, including interpolated and assisted positions. For a merged track, corrected display frames supplement the observations. A crossing can be estimated across missing frames when the timing support is adequate. Coarse timing is rejected if any crossing bracket exceeds 1 s, if the brackets overlap or leave no positive lower travel time, or if the combined widths exceed half the estimated elapsed time. An ambiguous uncorrected line with repeated crossings needs review.
 
 A red marker appears for each unambiguous crossing, with the estimated review frame rounded up to the next decoded frame as needed. Keeping those markers visible during playback does not change either time. A reviewer can replace a line's estimate by choosing the initial front-tire contact frame and clicking the ground-contact point. Editing one line leaves the other usable estimate in place. An estimate based on a first box already crossing the line has less direct timing evidence than a visible tire touch.
 
-For zero-based crossing frames $f_1,f_2$ and reported rate $F$:
+For Current Speed, using zero-based crossing frames $f_1,f_2$ and reported rate $F$:
 \[
  t_i=f_i/F,\qquad \Delta t=|t_2-t_1|,\qquad
  v_{\mathrm{mph}}=\frac{D_{\mathrm{ft}}}{\Delta t}\frac{3600}{5280}.
@@ -128,6 +128,38 @@ One frame of separation or less is rejected. When a crossing has before/after su
 
 Saved manual line clicks take precedence over automatic crossing estimates for their respective lines. A numeric reviewed speed takes precedence over calculated mph while preserving the computed estimate. The interaction velocity calculation remains independent of those edits to speed values. See \path{cyclescope/service/gate_speed.py}, \path{cyclescope/service/review_fast.py}, \path{cyclescope/service/current_speed_comparison.py}, and \path{cyclescope/frontend/src/Review.jsx}.
 
+\clearpage
+\subsection{Reviewing a rider and interpreting speed coverage}\label{sec:pair-review}
+\textbf{Replay a cyclist.} Select the cyclist and click \textbf{Speed} beside \textbf{Object review}. Clicking Speed again pauses the video at the first frame of the selected track, even when the rider is already near the exit. Use the speed method dropdown to inspect Track-Based Speed. For a camera without timing lines, use \textbf{Set timing lines} in the review banner.
+
+\textbf{Read the rider check mark.} A check mark means that both crossing slots have saved points on the same timing pair. It does not certify the distance, elapsed time, independence of the annotation or completion of the video review. Check the pair and its distance if a marked cyclist has no usable speed.
+
+\textbf{Manual Speed.} The location report checks each configured pair in camera order and uses the first usable pair of manual front-tire marks. It filters invalid marks and uses playback timestamps when available, falling back to the saved frame rate. Each included cyclist contributes at most one speed. Coverage divides the number of cyclists with usable manual speeds by the included cyclist count. The mean uses only those usable measurements, with equal weight per cyclist.
+
+\textbf{Current Speed.} A saved numeric override takes precedence. Otherwise, the system tries every pair with two manual marks before considering pairs with fewer marks. It keeps camera order within each group and selects the first usable result. For a partially marked pair, a tracked crossing can supply the missing time. For an unmarked pair, the track can supply both times. If none qualifies, the speed remains unavailable. The system never draws a speed at random from the eight comparison methods.
+
+\textbf{Location audit, 14 December 2026.} These counts cover completed reviews in comparable, non-overlapping intervals. Each row counts cyclist tracks within videos. A person appearing in two videos can contribute twice.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Location & Videos & Cyclists & Manual Speed & Current Speed\\
+\midrule
+Baxter & 16 & 38 & 38 & 38\\
+Rinehart Path & 88 & 159 & 114 & 159\\
+West Orange Path & 51 & 71 & 32 & 71\\
+Pleasant Hill Path & 13 & 54 & 12 & 51\\
+\midrule
+Total & 168 & 322 & 196 & 319\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At Baxter, six riders used the primary pair and 32 used the second. The earlier summary counted only the primary pair, and Current Speed could accept a tracking estimate before examining the second pair. Both calculations now use all 38 manual pairs. Both means round to 20.84 mph. The small difference before rounding comes from the clocks used. Agreement here cannot establish automatic accuracy because the two measures share the same marks.
+
+West Orange had one additional marked rider in a video that fell outside the interval-duration tolerance. The saved marks remain available in that video. See \path{cyclescope/service/location_results.py}, \path{cyclescope/service/location_speed_inventory.py} and \path{cyclescope/service/speed_methods.py}.
+
+\clearpage
 \subsection{Calibrated trajectory: image pixels become ground metres}
 With at least four nondegenerate measured image/ground landmark pairs, OpenCV fits a homography $H$. A pixel $[x,y,1]^\mathsf{T}$ maps to ground $[X,Y]$ by dividing the first two entries of $H[x,y,1]^\mathsf{T}$ by the third. Measured ground inputs are in metres. Points outside the image convex hull of the calibration pairs are excluded. The fit assumes a fixed view and common plane. A different viewpoint, raised surface, slope, or poor landmark geometry can invalidate it. A facility polygon, GIS point, or one longitudinal timing distance cannot by itself provide a homography.
 
@@ -461,7 +493,7 @@ The reviewed-location batch utility reuses complete results or queues missing pr
 \section{Speed estimators and decision rules}
 
 \subsection{Evidence, line identity and the timebase}
-A detector observation, an explicit correction box, a redetected box and an interpolated box carry different provenance. Track samples shown on the canvas can be predicted or interpolated even where no detector observation exists. A box is a region in image pixels. Its bottom centre approximates ground contact, while the tire-contact branches estimate where the front tire touches the ground. Gate speed divides the saved physical gate distance by elapsed time, so a change in image pixels is used to locate the two events. Neither apparent box width nor pixel travel is converted directly to feet. For a crossing at fractional frame \(f+u(g-f)\), elapsed time uses interpolation between playback presentation timestamps (PTS) when available, with saved FPS as the fallback. The stored UI slot and arrival order are separate. Research uses left-to-right physical line identity, and manual auditing uses the click coordinates against line geometry to resolve historical slot swaps. A candidate on the dashed extension can provide a gate-distance equivalent if the crossing path lies outside the calibrated corridor. The actual distance travelled on that detour remains unknown.
+A detector observation, an explicit correction box, a redetected box and an interpolated box carry different provenance. Track samples shown on the canvas can be predicted or interpolated even where no detector observation exists. A box is a region in image pixels. Its bottom centre approximates ground contact, while the tire-contact branches estimate where the front tire touches the ground. Gate speed divides the saved physical gate distance by elapsed time, so a change in image pixels is used to locate the two events. Neither apparent box width nor pixel travel is converted directly to feet. For the method comparison, a crossing at fractional frame \(f+u(g-f)\) uses interpolation between playback presentation timestamps (PTS) when available, with saved FPS as the fallback. The stored UI slot and arrival order are separate. Research uses left-to-right physical line identity, and manual auditing uses the click coordinates against line geometry to resolve historical slot swaps. A candidate on the dashed extension can provide a gate-distance equivalent if the crossing path lies outside the calibrated corridor. The actual distance travelled on that detour remains unknown.
 
 \path{media_audit/probe.py} and \path{media_audit/build_table.py}, relative to the tire-contact research directory, produce \path{media_audit/video_timebases.csv}. The audit keeps each original and playback clip's \texttt{avg\_frame\_rate}, \texttt{r\_frame\_rate}, frame count, duration, inter-frame PTS statistics, and mapping checks together. Use the mapping and PTS evidence to assess elapsed-time preservation. The audit verified 153 of 153 video pairs. There were 13 byte-identical playbacks and 140 trimmed, H.264 re-encoded clips with rebased timestamps and frame passthrough. The audit checks aligned elapsed PTS against the source selection to within 1 ms and requires both PTS counts to match their frame counts. All had regular spacing under the reported test, with zero repeated timestamps and no interval exceeding 1.5 nominal frames. The nominal rate was \(30000/1001\) fps, approximately 0.033367 s per frame. FFprobe average-rate rational values for source files vary slightly around the nominal rate. The per-video table retains each exact rational and inter-frame interval.
 
@@ -1243,6 +1275,38 @@ In \path{live_deployment/recover.py}, prior automatic estimates contribute one m
 
 The Speed workspace exposes recovered automatic and manual-assisted candidates separately. Sidecars are bound to the source evidence fingerprint. A manual-assisted proposal requires its guiding saved mark to remain current. Review Queue filters include missing manual marks, missing crossing and method-specific failures. Reviewed and rejected decisions can carry an optional reason and save automatically; they are separate from crossing edits and video-review completion. Cyclist-only save advisories flag marks on the same physical line, zero elapsed time, elapsed time below 0.10 s, and a saved or implied speed outside 3--35 mph. These advisories allow saving so a reviewer can retain and explain exceptional evidence.
 
+\clearpage
+\subsection{Missing second crossing: operational audit, 14 December 2026}
+\textbf{Which queue should I use?} Select the manual filter to find cyclists with fewer than two saved manual marks on a pair. Select \textbf{Missing second crossing} to find a comparison method with evidence on exactly one timing line and no usable speed. Either line can be missing. A cyclist with complete manual marks can still appear here.
+
+The audit covered 262 cyclists outside the reserved test split. Of the 322 in Section~\ref{sec:pair-review}, 60 belonged to that split. The remaining sample comprised 224 development cyclists and 38 Baxter cyclists outside the training split. Of 222 cyclists flagged by at least one method, 213 had a speed from another automatic method. All 222 had completed live runs. Another method's success establishes availability, not accuracy.
+
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+Method & Cases & Evidence needed for a crossing\\
+\midrule
+Direction Shift & 116 & A supported crossing after shifting the box contact point along the direction of travel.\\
+Track-Based Speed & 111 & A unique crossing within the allowed time and displacement gaps.\\
+Original Bounding Box & 106 & Adjacent original detections on opposite sides of the line.\\
+Line-Strip Classifier & 103 & A clear transition in the image strip around the line, which may also contain other riders.\\
+YOLO11n-Pose & 92 & A consistent sequence of confident tire-contact points.\\
+Ridge Regression & 70 & A compatible Direction Shift estimate and rider crops.\\
+Logistic Regression & 33 & A supported before/after transition in rider-crop features.\\
+ResNet18 & 25 & A supported transition in the network's rider-crop probabilities.\\
+\midrule
+Total & 656 & Each cyclist can contribute one case per method.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\textbf{What the evidence establishes.} Of 106 original-box cases, 72 paths did not span the line, 14 had a detection gap, 13 lacked enough positions and seven allowed multiple crossings. In a replay of Direction Shift before supplemental detection, 66 cases lacked a valid shifted crossing. In the other 50, the unshifted path had no supported crossing and the nearest box was over 40 pixels from the line. The saved classifier and pose summaries do not identify every failed threshold. The case list is in \path{crossing_failure_audit.csv} at the repository root.
+
+\textbf{Exploratory replay.} Allowing bounded interpolation between original observations recovered 13 of the 106 incomplete original-box speeds. Only two additions had manual comparisons. This is insufficient to estimate accuracy reliably. The deployed baseline still requires adjacent detections.
+
+\textbf{Preserving independence.} Record the source of boxes and search windows. Some live crop windows use Direction Shift for centring, and Ridge explicitly corrects its estimate. Evaluate any revised search on development videos using windows derived from the input track alone. Report coverage and error together. Keep consensus-guided and manual-assisted results separate from independent benchmarks.
+
+\clearpage
 \subsection{Development coverage and error}
 The Phase 3 queue audit covered 160 pending development riders (19 Pleasant Hill, 100 Rinehart, 41 West Orange). The independent replay resampled whole videos for error intervals and scored 248 physical-line crossings across 124 paired riders. Manual-assisted suggestions are outside both automatic coverage and the independent replay. The archived baseline, guided proposal results and underlying cohort identifiers are supplied in \path{live_deployment/GUIDED_RECOVERY_REPORT.md}, \path{live_deployment/guided_recovery_queue.csv}, and \path{live_deployment/guided_recovery_summary.json}.
 

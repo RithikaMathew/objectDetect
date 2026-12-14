@@ -1,5 +1,209 @@
 [
   {
+    "id": "camera_9612351789a9",
+    "name": "Baxter",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          138.22125813449023,
+          315.67853375192243
+        ],
+        [
+          130.412147505423,
+          380.49442657955944
+        ]
+      ],
+      [
+        [
+          602.8633405639913,
+          268.0427570954663
+        ],
+        [
+          633.3188720173536,
+          311.77396189483585
+        ]
+      ]
+    ],
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000",
+    "distance_feet": 25.0,
+    "assumption": "User marked timing lines; supplied distance is assumed to equal their separation. Reuse assumes an unchanged camera view. Automatic speeds use box-bottom contact proxy; not independently validated.",
+    "provenance": {
+      "job_id": "21a293e4a1",
+      "saved": "2026-12-14T02:58:04.092955+00:00",
+      "source": "owner_camera_timing_setup",
+      "distance_note": "Confirmed matching workbook timing zone (owner)"
+    },
+    "additional_pairs": [
+      {
+        "id": "a0a09d6955d041c0830d2f5a44af45ed",
+        "lines": [
+          [
+            [
+              24.989154013015185,
+              209.47417923916774
+            ],
+            [
+              1.561822125813449,
+              242.27258283869492
+            ]
+          ],
+          [
+            [
+              572.407809110629,
+              144.6582864115307
+            ],
+            [
+              604.4251626898048,
+              174.3330325253886
+            ]
+          ]
+        ],
+        "distance_feet": 48.0,
+        "distance_note": "Confirmed matching workbook timing zone (owner)"
+      }
+    ]
+  },
+  {
+    "id": "camera_9b25b4043a6e",
+    "name": "Baxter",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          138.22125813449023,
+          315.67853375192243
+        ],
+        [
+          130.412147505423,
+          380.49442657955944
+        ]
+      ],
+      [
+        [
+          602.8633405639913,
+          268.0427570954663
+        ],
+        [
+          633.3188720173536,
+          311.77396189483585
+        ]
+      ]
+    ],
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000",
+    "distance_feet": 25.0,
+    "assumption": "User marked timing lines; supplied distance is assumed to equal their separation. Reuse assumes an unchanged camera view. Automatic speeds use box-bottom contact proxy; not independently validated.",
+    "provenance": {
+      "job_id": "21a293e4a1",
+      "saved": "2026-12-14T02:57:57.917726+00:00",
+      "source": "owner_camera_timing_setup",
+      "distance_note": "Confirmed matching workbook timing zone (owner)"
+    },
+    "additional_pairs": [
+      {
+        "id": "a0a09d6955d041c0830d2f5a44af45ed",
+        "lines": [
+          [
+            [
+              24.989154013015185,
+              209.47417923916774
+            ],
+            [
+              1.561822125813449,
+              242.27258283869492
+            ]
+          ],
+          [
+            [
+              572.407809110629,
+              144.6582864115307
+            ],
+            [
+              604.4251626898048,
+              174.3330325253886
+            ]
+          ]
+        ],
+        "distance_feet": null,
+        "distance_note": "User supplied distance; source not independently verified"
+      }
+    ]
+  },
+  {
+    "id": "camera_5d55461855fe",
+    "name": "Baxter",
+    "image_size": [
+      720,
+      480
+    ],
+    "lines": [
+      [
+        [
+          138.22125813449023,
+          315.67853375192243
+        ],
+        [
+          130.412147505423,
+          380.49442657955944
+        ]
+      ],
+      [
+        [
+          602.8633405639913,
+          268.0427570954663
+        ],
+        [
+          633.3188720173536,
+          311.77396189483585
+        ]
+      ]
+    ],
+    "source_directory": "MioVision Data/Bike Lane Study/MioVision Video/TL Speed Baxter/Standard_SCU8PM_2019-09-18_0000",
+    "distance_feet": null,
+    "assumption": "User marked timing lines; supplied distance is assumed to equal their separation. Reuse assumes an unchanged camera view. Automatic speeds use box-bottom contact proxy; not independently validated.",
+    "provenance": {
+      "job_id": "21a293e4a1",
+      "saved": "2026-12-14T02:57:43.192910+00:00",
+      "source": "owner_camera_timing_setup",
+      "distance_note": "User supplied distance; source not independently verified"
+    },
+    "additional_pairs": [
+      {
+        "id": "a0a09d6955d041c0830d2f5a44af45ed",
+        "lines": [
+          [
+            [
+              24.989154013015185,
+              209.47417923916774
+            ],
+            [
+              1.561822125813449,
+              242.27258283869492
+            ]
+          ],
+          [
+            [
+              572.407809110629,
+              144.6582864115307
+            ],
+            [
+              604.4251626898048,
+              174.3330325253886
+            ]
+          ]
+        ],
+        "distance_feet": null,
+        "distance_note": "User supplied distance; source not independently verified"
+      }
+    ]
+  },
+  {
     "id": "camera_1755e8849f75",
     "name": "Aloma Path",
     "image_size": [

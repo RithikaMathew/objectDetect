@@ -54,9 +54,6 @@ export default function Job({ id, riderId }) {
       {job.meta?.source_offset_s != null && <p className="muted">Review timeline starts at 0. Selected original-file interval: {job.meta.source_offset_s.toFixed(1)}–{(job.meta.source_offset_s+job.meta.selected_duration_s).toFixed(1)} seconds. Camera clock: {job.meta.clip_camera_clock || "unknown; elapsed time is used"}.</p>}
       <nav className="tabs main" aria-label="Workflow">
         <button className={view === "review" ? "on" : ""} onClick={() => setView("review")}>Review</button>
-        <button className={view === "calibrate" ? "on" : ""} onClick={() => setView("calibrate")}>
-          Timing lines{job.timing_gate ? " ✓" : " (set once)"}
-        </button>
         <button className={view==="quality"?"on":""} onClick={()=>setView("quality")}>Model quality</button>
         <span className="file">{job.name}</span>
       </nav>

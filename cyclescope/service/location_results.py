@@ -86,9 +86,7 @@ def video_result(root, path, *, include_quality=True, state=None):
     manual=[]
     if gate:
         for track in cyclists:
-            points=speed_methods.manual_points(state,track,gate)
-            speed_methods.attach_manual_pts(points,state['meta'],path.parent)
-            _,mph,_=speed_methods.pair_clock(points,state['meta'],gate.get('distance_feet'))
+            _,_,mph=speed_methods.manual_timing_pair(state,track,gate,path.parent)
             if mph is not None:
                 manual.append(dict(track_id=track['id'],mph=mph))
     excel = library.summary(state)['count_comparison']

@@ -47,7 +47,7 @@ def partitions():
 
 
 def manual_first(state):
-    return (state.get('camera_view_name') or '').strip().casefold()=='baxter' and partition(state['id']) is None
+    return state.get('speed_review_protocol')=='manual_first' and partition(state['id']) is None
 
 
 def unrevealed(state,tid):
@@ -120,7 +120,7 @@ def manual_points(state,track,gate):
         mark=saved.get(f'{slot}_crossing')
         if not mark:
             continue
-        line=speed_warnings.physical_line(mark['point'],gate)
+        line=slot if mark.get('line_confirmed') else speed_warnings.physical_line(mark['point'],gate)
         # Keep explicit slot identity if it is ambiguous. Warnings never discard a saved point.
         physical=order.index(line if line is not None else slot)+1
         points.append(dict(frame=mark['frame'],line=physical,slot=slot,**contact_point(mark['point'])))
@@ -128,6 +128,24 @@ def manual_points(state,track,gate):
         for point in points:
             point['line']=order.index(point['slot'])+1
     return sorted(points,key=lambda p:p['line'])
+
+
+def manual_timing_pair(state,track,gate,folder):
+    """Pick one usable pair per rider, or the most complete pair for follow-up."""
+    best=(gate,track,None)
+    most_marks=-1
+    for pair in gate_speed.pairs(gate):
+        candidate=gate_speed.pair_track(track,pair)
+        points=manual_points(state,candidate,pair)
+        if len(points)==2:
+            attach_manual_pts(points,state['meta'],folder)
+            _,mph,_=pair_clock(points,state['meta'],pair.get('distance_feet'))
+            if mph is not None:
+                return pair,candidate,mph
+        if len(points)>most_marks:
+            best=(pair,candidate,None)
+            most_marks=len(points)
+    return best
 
 
 def playback_pts(meta,folder):

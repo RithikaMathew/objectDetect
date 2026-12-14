@@ -544,13 +544,14 @@ def get_job(jid: str, compact: bool = False, rider: int | None = None):
 
 
 @app.get('/api/jobs/{jid}/review-geometry')
-def review_geometry(jid: str, classes: str = 'car,truck,bus,motorcycle'):
+def review_geometry(jid: str, classes: str = 'car,truck,bus,motorcycle', rider: int | None = None):
     from .review_payload import payload
     selected=set(classes.split(','))
     if not selected <= {'cyclist','person','car','truck','bus','motorcycle'}:raise HTTPException(422,'Unknown object class')
     state=load(jid)
-    subset={**state,'tracks':[t for t in state['tracks'] if t.get('cls') in selected]}
-    projected=payload(subset,gate_speed.config(repository.ROOT,state),selected)
+    subset={**state,'tracks':[t for t in state['tracks']
+                             if t.get('cls') in selected and (rider is None or t['id']==rider)]}
+    projected=payload(subset,gate_speed.config(repository.ROOT,state),selected,rider_id=rider)
     return {k:projected.get(k) for k in ('id','review_revision','edit_version','tracks','analysis','review_payload_version')}
 
 
@@ -628,11 +629,12 @@ def colonial_clean_video():
 
 
 @app.get("/api/jobs/{jid}/video")
-def get_video(jid: str):
+def get_video(jid: str, review: bool=False):
     try:
         directory=jdir(jid)
         path=video_cache.ensure(directory, {} if (directory/'video.mp4').is_file() else load(jid))
     except (RuntimeError,OSError,subprocess.TimeoutExpired) as exc: raise HTTPException(503, 'Video download unavailable. Reconnect HiPerGator and retry. '+str(exc))
+    if review:path=video_cache.review_playback(path)
     return FileResponse(path, media_type="video/mp4")  # Range requests supported
 
 
@@ -741,6 +743,10 @@ def add_keyframe(jid: str, tid: int, body: KeyBox):
 
 
 class SpeedContact(BaseModel):
+    identify_line: bool = False
+    confirm_line: bool = False
+    other_than_line: int | None = Field(default=None,ge=0,le=1)
+    pair_id: Optional[str] = None
     line: int = Field(ge=0,le=1)
     side: Literal['crossing']
     frame: int = Field(ge=0)
@@ -761,20 +767,42 @@ def speed_previews(jid: str):
     for track in state.get('tracks',[]):
         if not speed_method_jobs.can_run(state,track,gate):
             continue
-        status,cached=speed_method_jobs.inspect(jdir(jid),state,track,gate)
-        details=(cached or {}).get('details',{})
-        method=next((m for m in order if details.get(m,{}).get('mph') is not None),None)
-        previews[track['id']]={'status':status['status']}
-        if method:
-            previews[track['id']].update(mph=details[method]['mph'],method=speed_registry.REGISTRY[method]['name'])
+        pending=None
+        for pair in gate_speed.pairs(gate):
+            status,cached=speed_method_jobs.inspect(jdir(jid),state,track,pair)
+            details=(cached or {}).get('details',{})
+            method=next((m for m in order if details.get(m,{}).get('mph') is not None),None)
+            if method:
+                label=speed_registry.REGISTRY[method]['name']
+                if pair.get('pair_id'):
+                    offset=pair['line_offset']
+                    label+=f' · lines {offset+1}–{offset+2}'
+                previews[track['id']]={'status':status['status'],'mph':details[method]['mph'],'method':label}
+                break
+            if pending is None or status['status'] in ('available','running'):
+                pending=status['status']
+        else:
+            previews[track['id']]={'status':pending}
     return previews
+
+
+def selected_timing_pair(state,pair_id=None):
+    gate=gate_speed.config(repository.ROOT,state)
+    if not pair_id:
+        return next(iter(gate_speed.pairs(gate)),None)
+    pair=next((g for g in gate_speed.pairs(gate) if g.get('pair_id')==pair_id),None)
+    if not pair:
+        raise HTTPException(422,'Choose a saved timing pair')
+    return pair
 
 
 @app.get('/api/jobs/{jid}/tracks/{tid}/speed-methods')
 @app.post('/api/jobs/{jid}/tracks/{tid}/speed-methods/open')
-def speed_method_comparison(jid: str, tid: int, request: Request):
+def speed_method_comparison(jid: str, tid: int, request: Request, pair_id: str | None=None):
+    from contextlib import nullcontext
     from . import atomic_speed,guided_recovery,speed_method_jobs,speed_methods
-    with lock:
+    # State files are replaced atomically. Read-only polling needs no edit lock.
+    with lock if request.method=='POST' else nullcontext():
         state=load(jid)
         track=get_track(state,tid)
         if state.get('status')!='ready' or track.get('cls')!='cyclist' or track.get('deleted') or track.get('suppressed'):
@@ -784,10 +812,10 @@ def speed_method_comparison(jid: str, tid: int, request: Request):
             if not review.get('opened_at'):
                 review['opened_at']=datetime.now(timezone.utc).isoformat()
                 save(jid,state)
-    gate=gate_speed.config(repository.ROOT,state)
+    gate=selected_timing_pair(state,pair_id)
     status,live_result=speed_method_jobs.inspect(jdir(jid),state,track,gate)
-    baseline=atomic_speed.comparison(state,track,gate,jdir(jid),live_result)
-    baseline['guided_recovery']=guided_recovery.review(jdir(jid),state,track,gate,baseline)
+    baseline=atomic_speed.comparison(state,gate_speed.pair_track(track,gate or {}),gate,jdir(jid),live_result)
+    baseline['guided_recovery']={} if pair_id else guided_recovery.review(jdir(jid),state,track,gate,baseline)
     return {**baseline,'live_inference':status}
 
 
@@ -814,14 +842,14 @@ def set_speed_queue_decision(jid: str, tid: int, body: SpeedQueueDecision):
 
 
 @app.post('/api/jobs/{jid}/tracks/{tid}/speed-methods/run')
-def run_speed_methods(jid: str, tid: int):
+def run_speed_methods(jid: str, tid: int, pair_id: str | None=None):
     from . import speed_method_jobs
     state=load(jid)
     if state.get('status')!='ready':
         raise HTTPException(409,'Wait until video processing finishes.')
     track=get_track(state,tid)
     try:
-        return speed_method_jobs.enqueue(jdir(jid),state,track,gate_speed.config(repository.ROOT,state))
+        return speed_method_jobs.enqueue(jdir(jid),state,track,selected_timing_pair(state,pair_id))
     except ValueError as exc:
         raise HTTPException(409,str(exc))
 
@@ -868,18 +896,53 @@ def save_blind_speed_pair(jid: str, tid: int, body: BlindSpeedPair):
 @app.put('/api/jobs/{jid}/tracks/{tid}/speed-contact')
 def save_speed_contact(jid: str,tid: int,body: SpeedContact,compact: bool=False):
     import math
-    from . import invalid_marks, speed_warnings
+    from . import invalid_marks, speed_methods, speed_warnings
     with lock:
         s=load(jid);track=get_track(s,tid)
         review=(s.get('speed_method_review') or {}).get(str(tid))
-        if review and review.get('revealed_at') and not body.amend_after_reveal:
-            raise HTTPException(409,'Manual marks are locked after prediction reveal. Explicitly amend them to record a non-independent edit.')
         if track['cls'] not in gate_speed.SPEED_CLASSES or track.get('deleted') or track.get('suppressed'):raise HTTPException(422,'Select an active cyclist or vehicle')
-        gate=gate_speed.config(repository.ROOT,s)
-        if not gate:raise HTTPException(422,'Set timing lines for this camera first')
         x,y=body.point;meta=s['meta']
         if not all(math.isfinite(v)for v in body.point) or not (0<=x<=meta['width'] and 0<=y<=meta['height']) or body.frame>=meta['frames']:
             raise HTTPException(422,'Choose a valid frame and contact point inside the image')
+        if body.identify_line and not (body.clear or body.clear_line):
+            hit=gate_speed.timing_line_at_point(body.point,gate_speed.config(repository.ROOT,s))
+            if hit is None:
+                raise HTTPException(422,'Click close to one solid timing line. To mark a crossing farther along a dashed extension, set that line explicitly.')
+            gate,slot=hit
+            if body.other_than_line is not None and (
+                gate.get('pair_id')!=body.pair_id or slot==body.other_than_line
+            ):
+                raise HTTPException(422,'Click the other solid line in the same timing pair. Your first point is saved.')
+            body=body.model_copy(update={'pair_id':gate.get('pair_id'),'line':slot})
+        else:
+            gate=selected_timing_pair(s,body.pair_id)
+        if not gate:raise HTTPException(422,'Set timing lines for this camera first')
+        if speed_methods.manual_first(s) and review and review.get('revealed_at') and not body.amend_after_reveal and not body.pair_id:
+            raise HTTPException(409,'Manual marks are locked after prediction reveal. Explicitly amend them to record a non-independent edit.')
+        assignment=dict(pair_id=body.pair_id,line=body.line,line_offset=gate.get('line_offset',0))
+        mark=dict(frame=body.frame,point=body.point,saved=datetime.now(timezone.utc).isoformat())
+        if body.confirm_line or body.identify_line:
+            mark['line_confirmed']=True
+        if body.pair_id:
+            contacts=track.setdefault('timing_pair_contacts',{})
+            before=contacts.get(body.pair_id,{}).copy()
+            marks=before.copy()
+            if body.clear:
+                marks.clear()
+            elif body.clear_line:
+                marks.pop(f'{body.line}_crossing',None)
+            else:
+                marks[f'{body.line}_crossing']=mark
+            contacts[body.pair_id]=marks
+            s.setdefault('speed_contact_audit',[]).append(dict(track_id=tid,pair_id=body.pair_id,before=before,after=marks,
+                saved=datetime.now(timezone.utc).isoformat(),source='owner_assisted_speed_contact'))
+            if compact:
+                from . import review_fast
+                s.pop('review_completion',None)
+                result=review_fast.response(s,track,{'timing_pair_contacts':contacts},recompute_speed=True)
+                save(jid,s)
+                return {**result,'contact_assignment':assignment}
+            return {**refresh(jid,s),'contact_assignment':assignment}
         before=json.loads(json.dumps(track.get('speed_contacts',{})))
         # Only the two current crossing points are active; old bracket clicks are retired.
         track['speed_contacts']={k:v for k,v in track.get('speed_contacts',{}).items() if k in ('0_crossing','1_crossing')}
@@ -888,7 +951,7 @@ def save_speed_contact(jid: str,tid: int,body: SpeedContact,compact: bool=False)
         elif body.clear_line:
             track['speed_contacts'].pop(f'{body.line}_crossing',None)
         else:
-            track.setdefault('speed_contacts',{})[f'{body.line}_crossing']=dict(frame=body.frame,point=body.point,saved=datetime.now(timezone.utc).isoformat())
+            track.setdefault('speed_contacts',{})[f'{body.line}_crossing']=mark
         s.setdefault('speed_contact_audit',[]).append(dict(track_id=tid,before=before,after=track.get('speed_contacts',{}).copy(),saved=datetime.now(timezone.utc).isoformat(),source='owner_assisted_speed_contact'))
         if review:
             operation=review.setdefault('entries',[])
@@ -901,8 +964,8 @@ def save_speed_contact(jid: str,tid: int,body: SpeedContact,compact: bool=False)
             active_track=invalid_marks.filtered_track(jid,track)
             result=review_fast.response(s,track,dict(speed_contacts=active_track.get('speed_contacts',{}),
                 speed_review_warnings=speed_warnings.for_track(s,active_track,gate)),recompute_speed=True)
-            save(jid,s);return result
-        return refresh(jid,s)
+            save(jid,s);return {**result,'contact_assignment':assignment}
+        return {**refresh(jid,s),'contact_assignment':assignment}
 
 
 class TrackingRequest(BaseModel):
@@ -924,7 +987,15 @@ def follow_manual(jid: str,tid: int,body: TrackingRequest):
         return refresh(jid,s)
 
 
+class AdditionalTimingPair(BaseModel):
+    id: Optional[str] = None
+    lines: list[list[list[float]]]
+    distance_feet: Optional[float] = None
+    distance_note: str = Field(default='',max_length=500)
+
+
 class TimingSetup(BaseModel):
+    additional_pairs: list[AdditionalTimingPair] = Field(default_factory=list,max_length=15)
     lines: list[list[list[float]]] = Field(default_factory=list)
     name: str = Field(default='',max_length=150)
     reuse_id: Optional[str] = None
