@@ -5,7 +5,7 @@ import Independent from "./Independent";
 import TimingSetup from "./TimingSetup";
 import Quality from "./Quality";
 
-export default function Job({ id }) {
+export default function Job({ id, riderId }) {
   const [job, setJob] = useState(null);
   const [view, setView] = useState("review");
   const [err, setErr] = useState("");
@@ -16,7 +16,7 @@ export default function Job({ id }) {
     let stop = false, timer;
     const tick = async () => {
       try {
-        const j = await api.get(id);
+        const j = await api.get(id,riderId);
         if (stop) return;
         setJob(j);
         if (j.status === "queued" || j.status === "processing" || j.status === "cancelling") timer = setTimeout(tick, 1500);
@@ -24,7 +24,7 @@ export default function Job({ id }) {
     };
     tick();
     return () => { stop = true; clearTimeout(timer); };
-  }, [id]);
+  }, [id,riderId]);
 
   const resultRecovery=job?.processing_target==='hipergator'&&job?.remote?.job_id&&['completed','reconnecting','downloading'].includes(job?.remote?.phase);
   const reprocess = async () => {
@@ -54,14 +54,11 @@ export default function Job({ id }) {
       {job.meta?.source_offset_s != null && <p className="muted">Review timeline starts at 0. Selected original-file interval: {job.meta.source_offset_s.toFixed(1)}–{(job.meta.source_offset_s+job.meta.selected_duration_s).toFixed(1)} seconds. Camera clock: {job.meta.clip_camera_clock || "unknown; elapsed time is used"}.</p>}
       <nav className="tabs main" aria-label="Workflow">
         <button className={view === "review" ? "on" : ""} onClick={() => setView("review")}>Review</button>
-        <button className={view === "calibrate" ? "on" : ""} onClick={() => setView("calibrate")}>
-          Timing lines{job.timing_gate ? " ✓" : " (set once)"}
-        </button>
         <button className={view==="quality"?"on":""} onClick={()=>setView("quality")}>Model quality</button>
         <span className="file">{job.name}</span>
       </nav>
       {view === "quality" ? <Quality job={job} setJob={setJob}/> : view === "review"
-        ? <Review job={job} setJob={setJob} onCalibrate={() => setView("calibrate")} />
+        ? <Review key={riderId??'review'} job={job} setJob={setJob} riderId={riderId} onCalibrate={() => setView("calibrate")} />
         : <TimingSetup job={job} setJob={setJob} done={() => setView("review")} />}
     </>
   );

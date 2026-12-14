@@ -1,0 +1,907 @@
+{
+  "02fbc969bc": {
+    "39": {
+      "1": {
+        "frame": 1552.2807930655083,
+        "pts": 51.79443594142375,
+        "score": 1.0,
+        "review_reason": "unverified_detected_support"
+      },
+      "2": {
+        "frame": 1524.2661565625697,
+        "pts": 50.85968084602326,
+        "score": 1.0,
+        "review_reason": "unverified_detected_support"
+      }
+    },
+    "40": {
+      "1": {
+        "frame": 1588.2979325820206,
+        "pts": 52.9962078185317,
+        "score": 1.0,
+        "track_gap": 1,
+        "edge": 53.91262011285267,
+        "edge_clearance_px": 53.91262011285267,
+        "track_gap_frames": 1,
+        "review_reason": null,
+        "source": "low_confidence_redetection"
+      },
+      "2": {
+        "frame": 1558.9389699627143,
+        "pts": 52.01659667177593,
+        "score": 1.0,
+        "track_gap": 1,
+        "edge": 146.58531540332388,
+        "edge_clearance_px": 146.58531540332388,
+        "track_gap_frames": 1,
+        "review_reason": null,
+        "source": "low_confidence_redetection"
+      }
+    }
+  },
+  "0b2859e1f4": {
+    "148": {
+      "1": {
+        "frame": 17187.01986298041,
+        "pts": 573.4735627680674,
+        "score": 1.0,
+        "track_gap": 1,
+        "edge": 60.01352202318119,
+        "edge_clearance_px": 60.01352202318119,
+        "track_gap_frames": 1,
+        "review_reason": null,
+        "source": "low_confidence_redetection"
+      },
+      "2": {
+        "frame": 17284.68223727444,
+        "pts": 576.732230528899,
+        "score": 0.5,
+        "track_gap": 2,
+        "edge": 140.771301077334,
+        "edge_clearance_px": 140.771301077334,
+        "track_gap_frames": 2,
+        "review_reason": null,
+        "source": "low_confidence_redetection"
+      }
+    }
+  },
+  "0d4f91eab1": {
+    "1": {
+      "2": {
+        "frame": 4895.89970744746,
+        "pts": 163.35985353839942,
+        "score": 1.0,
+        "edge_clearance_px": 47.15765114224905,
+        "track_gap_frames": 1.0,
+        "review_reason": "edge_under_48px"
+      }
+    },
+    "4": {
+      "2": {
+        "frame": 8468.088497028846,
+        "pts": 282.5518858803615,
+        "score": 1.0,
+        "edge_clearance_px": 144.1822472392206,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "469": {
+      "1": {
+        "frame": 6452.277769892161,
+        "pts": 215.29100134799174,
+        "score": 1.0,
+        "track_gap": 1,
+        "edge": 67.33317761782956,
+        "edge_clearance_px": 67.33317761782956,
+        "track_gap_frames": 1,
+        "review_reason": null,
+        "source": "low_confidence_redetection"
+      },
+      "2": {
+        "frame": 6410.371161311252,
+        "pts": 213.89271753947256,
+        "score": 1.0,
+        "track_gap": 1,
+        "edge": 156.30226907573285,
+        "edge_clearance_px": 156.30226907573285,
+        "track_gap_frames": 1,
+        "review_reason": null,
+        "source": "low_confidence_redetection"
+      }
+    },
+    "470": {}
+  },
+  "0e2a80d83d": {
+    "2": {
+      "2": {
+        "frame": 24469.449662736504,
+        "pts": 816.4639704468663,
+        "score": 1.0,
+        "edge_clearance_px": 132.52753455786979,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "0faaff3388": {
+    "1": {
+      "1": {
+        "frame": 2682.3929920120395,
+        "pts": 89.50251296446572,
+        "score": 1.0,
+        "edge_clearance_px": 45.60619925129045,
+        "track_gap_frames": 1.0,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 2743.417685060612,
+        "pts": 91.53870347973238,
+        "score": 1.0,
+        "edge_clearance_px": 115.93280788375876,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "159ae3948b": {
+    "1": {
+      "1": {
+        "frame": 4230.789004943716,
+        "pts": 141.16745972795695,
+        "score": 1.0,
+        "edge_clearance_px": 133.95184987653406,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 4135.419557918216,
+        "pts": 137.98529938905713,
+        "score": 1.0,
+        "edge_clearance_px": 129.01843490824854,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "1a33dc44d5": {
+    "2": {
+      "1": {
+        "frame": 14200.219878796763,
+        "pts": 473.8140034759328,
+        "score": 1.0,
+        "edge_clearance_px": 101.78208415836144,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 14144.407919445288,
+        "pts": 471.95174404813093,
+        "score": 1.0,
+        "edge_clearance_px": 132.52005483801224,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "4": {
+      "1": {
+        "frame": 19706.146898492025,
+        "pts": 657.5284345619834,
+        "score": 1.0,
+        "edge_clearance_px": 49.5645821125926,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 19765.376618329577,
+        "pts": 659.5047332471847,
+        "score": 1.0,
+        "edge_clearance_px": 104.93488850444521,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "6": {
+      "1": {
+        "frame": 24339.917864301107,
+        "pts": 812.141926378135,
+        "score": 1.0,
+        "edge_clearance_px": 85.62877679241743,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 24294.1450101137,
+        "pts": 810.6146385524638,
+        "score": 1.0,
+        "edge_clearance_px": 117.11725161113884,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "50f0edf966": {
+    "33": {
+      "2": {
+        "frame": 16345.89929340992,
+        "pts": 545.4081728239154,
+        "score": 1.0,
+        "review_reason": "unverified_detected_support"
+      }
+    }
+  },
+  "5688d75391": {
+    "2": {
+      "1": {
+        "frame": 84879.54163097133,
+        "pts": 2832.1501946006206,
+        "score": 0.5,
+        "edge_clearance_px": 136.0754921489386,
+        "track_gap_frames": 2.0,
+        "review_reason": null
+      }
+    },
+    "4": {
+      "1": {
+        "frame": 101279.90120629809,
+        "pts": 3379.3760815505484,
+        "score": 1.0,
+        "edge_clearance_px": 136.17404036918947,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 101246.82182353505,
+        "pts": 3378.272332785894,
+        "score": 1.0,
+        "edge_clearance_px": 142.13153703341982,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "5da20e2df8": {
+    "1": {
+      "2": {
+        "frame": 3691.688962533306,
+        "pts": 123.1793549238863,
+        "score": 1.0,
+        "edge_clearance_px": 99.09304548581235,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "2": {
+      "1": {
+        "frame": 10426.550610542618,
+        "pts": 347.899238671365,
+        "score": 1.0,
+        "edge_clearance_px": 52.96319700169648,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 10360.966608821056,
+        "pts": 345.7109188699234,
+        "score": 1.0,
+        "edge_clearance_px": 147.4168671047397,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "6e0937e749": {
+    "2": {
+      "2": {
+        "frame": 17479.104363688115,
+        "pts": 583.2194491988176,
+        "score": 1.0,
+        "review_reason": "unverified_detected_support"
+      }
+    }
+  },
+  "7551f9cd0e": {
+    "74": {
+      "2": {
+        "frame": 11744.906950148392,
+        "pts": 391.8883952056014,
+        "score": 1.0,
+        "review_reason": "unverified_detected_support"
+      }
+    },
+    "75": {
+      "2": {
+        "frame": 11737.557007312633,
+        "pts": 391.6431521059933,
+        "score": 1.0,
+        "review_reason": "unverified_detected_support"
+      }
+    }
+  },
+  "757b743546": {
+    "5": {
+      "1": {
+        "frame": 10505.211870630956,
+        "pts": 350.5239024873431,
+        "score": 1.0,
+        "edge_clearance_px": 29.31492531128258,
+        "track_gap_frames": 1.0,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 10555.055018670142,
+        "pts": 352.18700275294793,
+        "score": 1.0,
+        "edge_clearance_px": 94.15949869242331,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "7": {
+      "2": {
+        "frame": 14894.581632464611,
+        "pts": 496.9825403304467,
+        "score": 1.0,
+        "edge_clearance_px": 147.04386554296502,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "7773ecf05f": {
+    "1": {
+      "1": {
+        "frame": 4050.8196530711375,
+        "pts": 135.16234936402464,
+        "score": 1.0,
+        "edge_clearance_px": 97.44783617336552,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 4136.2589697050535,
+        "pts": 138.01317404214853,
+        "score": 1.0,
+        "edge_clearance_px": 78.28447867837673,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "2": {
+      "1": {
+        "frame": 11842.937995009466,
+        "pts": 395.15936414148587,
+        "score": 1.0,
+        "edge_clearance_px": 45.103060875749165,
+        "track_gap_frames": 1.0,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 11803.456223692254,
+        "pts": 393.84198935971574,
+        "score": 1.0,
+        "edge_clearance_px": 146.9108181446436,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "3": {
+      "1": {
+        "frame": 17401.6939784642,
+        "pts": 580.6365222854366,
+        "score": 0.2,
+        "edge_clearance_px": 25.55524344296797,
+        "track_gap_frames": 5.0,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 17460.965845243813,
+        "pts": 582.6142273582503,
+        "score": 1.0,
+        "edge_clearance_px": 142.09740239004168,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "8be1ad2411": {
+    "3": {
+      "1": {
+        "frame": 3890.5145138128883,
+        "pts": 129.81350078239464,
+        "score": 1.0,
+        "edge_clearance_px": 105.06119525842044,
+        "track_gap_frames": 4.514513812888254,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 3814.791942233317,
+        "pts": 127.28689094455686,
+        "score": 1.0,
+        "edge_clearance_px": 115.75922107314341,
+        "track_gap_frames": 3.0,
+        "review_reason": null
+      }
+    },
+    "5": {
+      "2": {
+        "frame": 4492.7858471238815,
+        "pts": 149.90928757513544,
+        "score": 1.0,
+        "edge_clearance_px": 111.46870346971161,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "953ccbcaf0": {
+    "1": {
+      "2": {
+        "frame": 8935.4166842244,
+        "pts": 298.1450700858313,
+        "score": 1.0,
+        "edge_clearance_px": 146.24637942466904,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "2": {
+      "1": {
+        "frame": 11837.813795289194,
+        "pts": 394.9883869074145,
+        "score": 1.0,
+        "edge_clearance_px": 59.834960534407415,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 11794.320875156645,
+        "pts": 393.53717332047665,
+        "score": 1.0,
+        "edge_clearance_px": 152.66230396924675,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "3": {
+      "2": {
+        "frame": 14607.416203927567,
+        "pts": 487.40078747645117,
+        "score": 1.0,
+        "edge_clearance_px": 88.68999123710921,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "4": {
+      "2": {
+        "frame": 20031.810479583834,
+        "pts": 668.3947432722738,
+        "score": 1.0,
+        "edge_clearance_px": 109.87078553197438,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "96f50873ef": {
+    "1": {
+      "1": {
+        "frame": 23996.20922788949,
+        "pts": 800.6735143069885,
+        "score": 1.0,
+        "edge_clearance_px": 100.09764017575624,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 23914.49083518163,
+        "pts": 797.9468442066703,
+        "score": 1.0,
+        "edge_clearance_px": 125.24728027577771,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "a8bb3729ce": {
+    "1": {
+      "1": {
+        "frame": 16189.336886559588,
+        "pts": 540.1842075569472,
+        "score": 1.0,
+        "edge_clearance_px": 58.16690955870546,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 16149.832302254605,
+        "pts": 538.8660714293294,
+        "score": 1.0,
+        "edge_clearance_px": 142.41834872439608,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "abc38b9a60": {
+    "1": {
+      "2": {
+        "frame": 8113.483942563091,
+        "pts": 270.7199142275601,
+        "score": 1.0,
+        "edge_clearance_px": 47.49402504482384,
+        "track_gap_frames": 1.0,
+        "review_reason": "edge_under_48px"
+      }
+    },
+    "4": {
+      "1": {
+        "frame": 19965.21776317847,
+        "pts": 666.172766103976,
+        "score": 1.0,
+        "edge_clearance_px": 59.38518073370013,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 19916.561838356738,
+        "pts": 664.5492798604492,
+        "score": 1.0,
+        "edge_clearance_px": 152.4803903514172,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "5": {
+      "1": {
+        "frame": 21088.78969858303,
+        "pts": 703.6626160829213,
+        "score": 1.0,
+        "edge_clearance_px": 60.26487986269769,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 21045.476456131593,
+        "pts": 702.2173979117429,
+        "score": 1.0,
+        "edge_clearance_px": 151.34190520108268,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "6": {
+      "2": {
+        "frame": 25723.50949326831,
+        "pts": 858.3077667523904,
+        "score": 1.0,
+        "edge_clearance_px": 114.56030224002188,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "b69ee4e971": {
+    "1": {
+      "1": {
+        "frame": 2170.269660000958,
+        "pts": 72.41466447559196,
+        "score": 1.0,
+        "edge_clearance_px": 66.82813499033333,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 2252.7110314337365,
+        "pts": 75.16545798584949,
+        "score": 1.0,
+        "edge_clearance_px": 136.51156774046592,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "ba60337466": {
+    "1": {
+      "1": {
+        "frame": 6783.213570344985,
+        "pts": 226.3332262017011,
+        "score": 1.0,
+        "edge_clearance_px": 34.33674212668819,
+        "track_gap_frames": 1.2135703449848734,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 6739.903917862081,
+        "pts": 224.88812712338617,
+        "score": 1.0,
+        "edge_clearance_px": 139.21171993621158,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "3": {
+      "2": {
+        "frame": 11708.191725172903,
+        "pts": 390.66333029384424,
+        "score": 1.0,
+        "edge_clearance_px": 65.91792663352192,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "8": {}
+  },
+  "bb623ca62f": {
+    "2": {
+      "1": {
+        "frame": 22968.706846049132,
+        "pts": 766.3891853321213,
+        "score": 1.0,
+        "edge_clearance_px": 54.53048602965112,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 22932.293527211186,
+        "pts": 765.1741941224557,
+        "score": 1.0,
+        "edge_clearance_px": 153.33279857227626,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "bde071e3a5": {
+    "5": {
+      "2": {
+        "frame": 24848.504568878696,
+        "pts": 829.1117689497754,
+        "score": 1.0,
+        "edge_clearance_px": 115.113576301752,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "c1742f9a71": {
+    "1": {
+      "1": {
+        "frame": 1075.172821465444,
+        "pts": 35.874933361016005,
+        "score": 1.0,
+        "edge_clearance_px": 58.5636519778696,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 1120.9676491543134,
+        "pts": 37.40295358168282,
+        "score": 1.0,
+        "edge_clearance_px": 120.0377117876227,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "ce0e73fe7f": {
+    "1": {
+      "1": {
+        "frame": 16143.83615840422,
+        "pts": 538.6660000974736,
+        "score": 1.0,
+        "edge_clearance_px": 49.008072789887116,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 16098.330399367678,
+        "pts": 537.1476244357013,
+        "score": 1.0,
+        "edge_clearance_px": 149.4035268442292,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "ce5dca2d43": {
+    "3": {
+      "1": {
+        "frame": 3818.7247962990805,
+        "pts": 127.41811727811142,
+        "score": 1.0,
+        "edge_clearance_px": 67.65291766082507,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 3755.7420445486996,
+        "pts": 125.31659280045646,
+        "score": 1.0,
+        "edge_clearance_px": 157.1884536723768,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "4": {
+      "1": {
+        "frame": 3822.778704326524,
+        "pts": 127.55338302726312,
+        "score": 1.0,
+        "edge_clearance_px": 20.60716095525862,
+        "track_gap_frames": 2.0,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 3759.3851898192256,
+        "pts": 125.4381526286981,
+        "score": 1.0,
+        "edge_clearance_px": 73.43710499175648,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "7": {
+      "1": {
+        "frame": 9541.648230504576,
+        "pts": 318.37299585901565,
+        "score": 1.0,
+        "edge_clearance_px": 58.042315044057744,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 9510.573851606408,
+        "pts": 317.33614770655106,
+        "score": 1.0,
+        "edge_clearance_px": 153.11208205045716,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "8": {},
+    "9": {
+      "1": {
+        "frame": 16880.7542796314,
+        "pts": 563.254501048461,
+        "score": 1.0,
+        "edge_clearance_px": 45.60392966151103,
+        "track_gap_frames": 3.7542796314010047,
+        "review_reason": "edge_under_48px"
+      }
+    }
+  },
+  "d97e2cb478": {
+    "1": {
+      "1": {
+        "frame": 22907.360071021478,
+        "pts": 764.3422474897736,
+        "score": 1.0,
+        "edge_clearance_px": 49.47266626371895,
+        "track_gap_frames": 7.360071021477779,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 22865.29904397405,
+        "pts": 762.9388112002822,
+        "score": 0.5,
+        "edge_clearance_px": 128.99558698892452,
+        "track_gap_frames": 2.0,
+        "review_reason": null
+      }
+    }
+  },
+  "dfff3cf94b": {
+    "1": {
+      "2": {
+        "frame": 17467.145938721256,
+        "pts": 582.8204363913734,
+        "score": 1.0,
+        "edge_clearance_px": 59.245747520276325,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "3": {
+      "2": {
+        "frame": 23817.821691802445,
+        "pts": 794.7213173903722,
+        "score": 1.0,
+        "edge_clearance_px": 119.68900054191329,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "4": {
+      "1": {
+        "frame": 26930.4356010517,
+        "pts": 898.5788677002921,
+        "score": 1.0,
+        "edge_clearance_px": 59.441272954746815,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 26902.118514875197,
+        "pts": 897.6340213673259,
+        "score": 1.0,
+        "edge_clearance_px": 149.9082090477641,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "e377a69141": {
+    "5": {
+      "2": {
+        "frame": 12435.03751191018,
+        "pts": 414.9157516599069,
+        "score": 1.0,
+        "edge_clearance_px": 74.37301602364425,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "9": {
+      "1": {
+        "frame": 20119.52807103697,
+        "pts": 671.3215866182195,
+        "score": 1.0,
+        "edge_clearance_px": 42.57615882167495,
+        "track_gap_frames": 1.0,
+        "review_reason": "edge_under_48px"
+      },
+      "2": {
+        "frame": 20062.20507880632,
+        "pts": 669.4089096594516,
+        "score": 1.0,
+        "edge_clearance_px": 150.0428302258274,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "f51abe9b0a": {
+    "3": {
+      "2": {
+        "frame": 11684.68310224007,
+        "pts": 389.8789260724444,
+        "score": 1.0,
+        "edge_clearance_px": 100.68431579453431,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    },
+    "4": {
+      "2": {
+        "frame": 24989.615341049983,
+        "pts": 833.8201650848148,
+        "score": 1.0,
+        "edge_clearance_px": 117.62923236826327,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  },
+  "f73ad9b258": {
+    "4": {
+      "1": {
+        "frame": 15911.274707317216,
+        "pts": 530.9061991590535,
+        "score": 1.0,
+        "edge_clearance_px": 50.43591809789753,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      },
+      "2": {
+        "frame": 15986.0092639548,
+        "pts": 533.3998421103798,
+        "score": 1.0,
+        "edge_clearance_px": 112.13014130932117,
+        "track_gap_frames": 1.0,
+        "review_reason": null
+      }
+    }
+  }
+}

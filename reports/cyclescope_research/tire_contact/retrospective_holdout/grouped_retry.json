@@ -1,0 +1,5 @@
+{
+  "job": "54598634",
+  "initial_job": "54598295",
+  "reason": "Reuse scientific Python startup across videos. The initial array was stopped before any media staging or predictions."
+}

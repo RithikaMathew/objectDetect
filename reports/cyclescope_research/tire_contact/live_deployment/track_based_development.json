@@ -1,0 +1,2644 @@
+{
+  "provenance": "Development-only deterministic geometry on saved tracks",
+  "source_sha256": "4398676ac605e5502f9de3b077d354e1b6b4da84dfe72b75f619b6d240ebfc7a",
+  "videos": {
+    "0057923696": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.2095829986501485,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 3835.0541736454934,
+            "point": [
+              610.1008849766508,
+              446.6679383010294
+            ],
+            "pts": 127.96297455785553,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "01b7c3f03b": {
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.08845800766721368,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 26107.833860389328,
+            "point": [
+              574.8403548753026,
+              319.23417662292434
+            ],
+            "pts": 871.1313895857503,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "0321cfc27c": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.04920799983665347,
+        "box_source": "corrected",
+        "crossings": {
+          "2": {
+            "frame": 1418.401132871836,
+            "point": [
+              601.0450396756377,
+              413.9395468512657
+            ],
+            "pts": 47.327317466823594,
+            "gap": 0.10010000000000474,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.10 s between anchors. Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "0366a8a1e5": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.23029098520055413,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 12458.995978897137,
+            "point": [
+              622.6722543902497,
+              392.60160844114495
+            ],
+            "pts": 415.7151658278608,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "06417bbef1": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.15820801490917802,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 16808.75547457557,
+            "point": [
+              630.2149644016545,
+              410.4956203395447
+            ],
+            "pts": 560.852140920163,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.08787499973550439,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 18791.448433255784,
+            "point": [
+              95.90267704665747,
+              286.50672341863736
+            ],
+            "pts": 627.0079958724457,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "082603bec6": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.20454198238439858,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 3593.685499295601,
+            "point": [
+              593.1323938012895,
+              385.34274964780053
+            ],
+            "pts": 119.90930605499632,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "088a64a5b9": {
+      "22": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.11412499588914216,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 9001.546991423791,
+            "point": [
+              590.0616617487026,
+              315.23759313903304
+            ],
+            "pts": 300.35161791584625,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "0b819a462b": {
+      "20": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.15820801490917802,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "106f56e8a1": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12133299605920911,
+        "box_source": "corrected",
+        "crossings": {
+          "2": {
+            "frame": 9682.174486162929,
+            "point": [
+              582.3292840678872,
+              296.89362154073206
+            ],
+            "pts": 323.0618888893661,
+            "gap": 0.26693299999999454,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The crossing bracket needs closer or more consistent anchors.",
+          "1": "Interpolated across 0.27 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "11": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.23662499734200537,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "16f2efafd3": {
+      "45": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.17916702199727297,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 103189.27000168432,
+            "point": [
+              140.83100892684513,
+              268.8910055582243
+            ],
+            "pts": 3443.0854091462,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "4562": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.006792019121348858,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "16f958a74b": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.05470900214277208,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5690.275942257607,
+            "point": [
+              578.9990698117532,
+              288.99315958032525
+            ],
+            "pts": 189.86554036530958,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.059707992477342486,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 19674.006576536354,
+            "point": [
+              608.76247709536,
+              359.6026306145415
+            ],
+            "pts": 656.4560194392884,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "17425844b2": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.11558298137970269,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 3139.448013023109,
+            "point": [
+              589.3442018581887,
+              371.65198697689107
+            ],
+            "pts": 104.75291540252906,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "1adeea04e4": {
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.23087498266249895,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5523.428878649521,
+            "point": [
+              601.9448935617619,
+              343.42887864952075
+            ],
+            "pts": 184.2984102713618,
+            "gap": 0.23356699999999364,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Several crossings are possible. Review the passage and mark the correct one.",
+          "1": "Interpolated across 0.23 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "1c842c0277": {
+      "8": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.012459000572562218,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "1d6c49a945": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.2667079970706254,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 26054.373552022276,
+            "point": [
+              605.2918913247377,
+              429.28793439331764
+            ],
+            "pts": 869.3475973103273,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "212773d5f0": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.15220898785628378,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 1864.332640074694,
+            "point": [
+              607.426608724531,
+              356.4334719850612
+            ],
+            "pts": 62.20656586873224,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "21b7f81a6b": {
+      "6": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.14283397467806935,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 8761.232979106797,
+            "point": [
+              570.048604100942,
+              301.9164895533985
+            ],
+            "pts": 292.3331405808774,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "16": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.16958301421254873,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 22978.737729186487,
+            "point": [
+              579.4463044957107,
+              335.88036669838175
+            ],
+            "pts": 766.7238820720363,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "223a46d739": {
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.15287499991245568,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 19616.91482119046,
+            "point": [
+              599.6182291188626,
+              408.78296423809235
+            ],
+            "pts": 654.5510578386621,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "25872f6e54": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.0907079956959933,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 3375.4828510947787,
+            "point": [
+              61.30605503751272,
+              245.4102893431327
+            ],
+            "pts": 112.62861129247948,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "Crossing on the line extension. Actual path distance is unknown.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.20395798492245376,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5398.676564589718,
+            "point": [
+              572.368295669053,
+              310.3
+            ],
+            "pts": 180.13584125410054,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "5": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.07587499567307532,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "7": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1203749852720648,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 7360.111345762366,
+            "point": [
+              606.4019006751682,
+              433.2995776277404
+            ],
+            "pts": 245.58238221838,
+            "gap": 0.06673299999999927,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.07 s between anchors. Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "11": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1059159985743463,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 21966.497515154424,
+            "point": [
+              601.4124788317911,
+              415.2674949485256
+            ],
+            "pts": 732.9488007556525,
+            "gap": 0.10009999999999764,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.10 s between anchors. Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "2769948800": {
+      "1": {
+        "mph": 7.143824329191112,
+        "clock": "playback PTS",
+        "runtime_ms": 0.2741670177783817,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 3525.1657242431925,
+            "point": [
+              43.23710302723026,
+              365.91713787840376
+            ],
+            "pts": 117.62302972082261,
+            "gap": null,
+            "extension": false
+          },
+          "2": {
+            "frame": 3442.2144602457893,
+            "point": [
+              613.7775765990008,
+              371.50024434410506
+            ],
+            "pts": 114.85522268056101,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {},
+        "reason": null
+      },
+      "2": {
+        "mph": 7.5536774640200255,
+        "clock": "playback PTS",
+        "runtime_ms": 0.235624989727512,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 3745.374467950204,
+            "point": [
+              55.94000063404237,
+              346.7634044846536
+            ],
+            "pts": 124.97066149762651,
+            "gap": null,
+            "extension": false
+          },
+          "2": {
+            "frame": 3666.9240333693456,
+            "point": [
+              614.186186436189,
+              372.4696133477382
+            ],
+            "pts": 122.35303222143494,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {},
+        "reason": null
+      }
+    },
+    "29c0c05c4e": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.11129199992865324,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 7565.6182749673835,
+            "point": [
+              590.4300596607847,
+              375.57634500652335
+            ],
+            "pts": 252.43946298083668,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "2c2200c4c0": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.2145000034943223,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "9": {
+        "mph": 10.123803380693055,
+        "clock": "playback PTS",
+        "runtime_ms": 0.09520800085738301,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 6004.798496270718,
+            "point": [
+              103.21837783445343,
+              275.4759344746449
+            ],
+            "pts": 200.36010981126267,
+            "gap": 0.9342670000000055,
+            "extension": false
+          },
+          "2": {
+            "frame": 5946.264244099475,
+            "point": [
+              575.4388960240937,
+              280.54715118010495
+            ],
+            "pts": 198.4070170328672,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.93 s between anchors."
+        },
+        "reason": null
+      }
+    },
+    "2cffedb30c": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.16399999731220305,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 1180.1807980339383,
+            "point": [
+              601.4441399461706,
+              415.38192019660613
+            ],
+            "pts": 39.37869950720039,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "2fae2e6042": {
+      "5": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12195800081826746,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 4321.532386201,
+            "point": [
+              600.2594259958012,
+              411.1002898644989
+            ],
+            "pts": 144.19513059798257,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "7": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12433301890268922,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 11898.13645035319,
+            "point": [
+              589.4190836731777,
+              371.9226145408528
+            ],
+            "pts": 397.0011529389349,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "2fc551d7ac": {
+      "249": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.011666008504107594,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "30d6c305c6": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.05316699389368296,
+        "box_source": "corrected",
+        "crossings": {
+          "2": {
+            "frame": 26763.968459975138,
+            "point": [
+              587.5805176693235,
+              365.277921982596
+            ],
+            "pts": 893.0244146039904,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "36779e7785": {
+      "6": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.3269170119892806,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 12959.63987197217,
+            "point": [
+              95.05562871929217,
+              287.7839231833018
+            ],
+            "pts": 432.4199836080954,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "3e01893319": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.06049999501556158,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The crossing bracket needs closer or more consistent anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "5": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1066249969881028,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 23617.477992922366,
+            "point": [
+              573.7260347546862,
+              315.2069539953687
+            ],
+            "pts": 788.0365155703423,
+            "gap": 0.133466999999996,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.13 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "3e07e8f6e3": {
+      "4": {
+        "mph": 13.596567328344133,
+        "clock": "playback PTS",
+        "runtime_ms": 0.1462909858673811,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 13202.06609355252,
+            "point": [
+              91.36550189581955,
+              293.3479848292068
+            ],
+            "pts": 440.5089383435669,
+            "gap": null,
+            "extension": false
+          },
+          "2": {
+            "frame": 13158.482341344252,
+            "point": [
+              585.4437880231719,
+              304.2823413442524
+            ],
+            "pts": 439.05469428363364,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {},
+        "reason": null
+      }
+    },
+    "440d790852": {
+      "6": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.14216601266525686,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 25367.170307492965,
+            "point": [
+              586.7524278987149,
+              362.28515374648316
+            ],
+            "pts": 846.4179156501178,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "44a9cdab1b": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10225002188235521,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 1597.423630594044,
+            "point": [
+              588.5322862478042,
+              311.6093662326802
+            ],
+            "pts": 53.30070207021617,
+            "gap": 0.06673299999999927,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.07 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "4796df1516": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.06612500874325633,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5808.710050853951,
+            "point": [
+              591.0075247071131,
+              377.66333981005425
+            ],
+            "pts": 193.81729191181836,
+            "gap": 0.06673299999999927,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.07 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.16174998017959297,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 6402.699858425717,
+            "point": [
+              602.6887683037406,
+              419.8800849445696
+            ],
+            "pts": 213.6367521760909,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.19408398657105863,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 16862.25511062798,
+            "point": [
+              597.6623075842516,
+              401.7141414499415
+            ],
+            "pts": 562.6372452763238,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "6": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12187499669380486,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 20468.953735944975,
+            "point": [
+              593.9281066387467,
+              388.2185056220099
+            ],
+            "pts": 682.980756307276,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "48ab20c30b": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10491602006368339,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 3613.973663378335,
+            "point": [
+              563.3581780546417,
+              277.73687127033077
+            ],
+            "pts": 120.58625425228152,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.018624996300786734,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12841698480769992,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 11655.605751676721,
+            "point": [
+              574.769706690872,
+              318.97884966465557
+            ],
+            "pts": 388.90871191427993,
+            "gap": 0.8008000000000379,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.80 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "5": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.07737500709481537,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "6": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.09874999523162842,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 25362.112692054987,
+            "point": [
+              563.9321575862193,
+              279.81126920549855
+            ],
+            "pts": 846.2491601957987,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "4b07d88cec": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.16220801626332104,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 25026.44409140642,
+            "point": [
+              605.3961871893479,
+              429.6648661727476
+            ],
+            "pts": 835.0490179979581,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "4ff86993fe": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.13595802010968328,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 18208.0022115792,
+            "point": [
+              596.8272024241824,
+              398.6960191574367
+            ],
+            "pts": 607.5403407915517,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "51796bbea4": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.06600000779144466,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 3244.1049652362126,
+            "point": [
+              599.3146895835655,
+              407.6859533681551
+            ],
+            "pts": 108.2449693225541,
+            "gap": 0.13346599999999853,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.13 s between anchors. Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "5183935748": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.11558301048353314,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 19114.52964180945,
+            "point": [
+              601.8315971897991,
+              416.7822149143285
+            ],
+            "pts": 637.7881390286143,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "54b848d73d": {
+      "26": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.2762080112006515,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 58936.35107700244,
+            "point": [
+              564.0935379853727,
+              266.5415697148711
+            ],
+            "pts": 1966.5115363863404,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "581af49912": {
+      "13": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.13791598030366004,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 16177.896945532482,
+            "point": [
+              584.9832139531294,
+              303.1896945532483
+            ],
+            "pts": 539.8024944846368,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "58289c7906": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1544170081615448,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5179.17543096592,
+            "point": [
+              583.5876284944453,
+              350.847370710224
+            ],
+            "pts": 172.8118204296089,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "593d78bcae": {
+      "544": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.012458011042326689,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      },
+      "545": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.003249995643272996,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "594ec64546": {
+      "18": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1347920042462647,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 24434.648012121215,
+            "point": [
+              574.6114957576907,
+              318.4070654544932
+            ],
+            "pts": 815.3027552204486,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "5f6b60084e": {
+      "10": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.011041003745049238,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "64c1071e31": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.03491700044833124,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "8": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.0838330015540123,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 9153.069720343892,
+            "point": [
+              556.7818804579194,
+              253.9697203438913
+            ],
+            "pts": 305.40742635871464,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "12": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1311670057475567,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 14456.81058072498,
+            "point": [
+              561.6326694791313,
+              271.5007753309587
+            ],
+            "pts": 482.37557974176,
+            "gap": 0.06673299999999927,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.07 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "16": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.09733298793435097,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 24507.46641282935,
+            "point": [
+              566.8527333784734,
+              290.36641282935256
+            ],
+            "pts": 817.732462796877,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "466": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.005333014996722341,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      },
+      "467": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.009500014130026102,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "470": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.001834006980061531,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      },
+      "471": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.005499983672052622,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "68da73c295": {
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1443750225007534,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 14926.996974576034,
+            "point": [
+              595.8603669460365,
+              395.20181525438
+            ],
+            "pts": 498.06413205370393,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "6f5ceba6d0": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.11079100659117103,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 12825.164622688935,
+            "point": [
+              586.1754722672118,
+              360.2
+            ],
+            "pts": 427.9329929652617,
+            "gap": 0.06673399999999674,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.07 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "70c1e4163c": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1449999981559813,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 13407.842046687592,
+            "point": [
+              576.6737486436479,
+              325.86017639847756
+            ],
+            "pts": 447.3749965718249,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "5": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12954100384376943,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 23092.27837695888,
+            "point": [
+              608.9405235065433,
+              442.4743193560751
+            ],
+            "pts": 770.51235532561,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "7": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.110041000880301,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 25533.871292148902,
+            "point": [
+              508.3614383485964,
+              78.97521338745622
+            ],
+            "pts": 851.9801724051324,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "70fa5dc53d": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10599999222904444,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 551.3609614414609,
+            "point": [
+              571.9377125763682,
+              308.7438457658437
+            ],
+            "pts": 18.397077200417225,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "78696495c7": {
+      "757": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.009915995178744197,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      },
+      "758": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.00300002284348011,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "83fd17b4cc": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.04199999966658652,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "85aedb7b01": {
+      "19": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.20808298722840846,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 88572.99078284363,
+            "point": [
+              590.7792675447857,
+              343.4963131374518
+            ],
+            "pts": 2955.3884034511434,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "Crossing on the line extension. Actual path distance is unknown.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "899c257896": {
+      "118": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.01983399852178991,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "8d8a7f7ee1": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.03837500116787851,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 10201.739326539013,
+            "point": [
+              602.8818103561272,
+              420.57775099856735
+            ],
+            "pts": 340.39803536930066,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "93309a5d80": {
+      "11": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.04504100070334971,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 16191.078054872083,
+            "point": [
+              595.6000386659216,
+              394.26097256395883
+            ],
+            "pts": 540.2423046103513,
+            "gap": 0.36703299999999217,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.37 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "96067652c4": {
+      "267": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.011458003427833319,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "9cd1987d01": {
+      "493": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.02679100725799799,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The crossing bracket needs closer or more consistent anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "9cec4f7bb8": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.14200000441633165,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 868.5963495343734,
+            "point": [
+              571.4722016584597,
+              307.0614601862506
+            ],
+            "pts": 28.982164798563904,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "9dca3bbe47": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.13987498823553324,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 16729.961998260547,
+            "point": [
+              560.2458158290199,
+              266.4885994781642
+            ],
+            "pts": 558.2230650339615,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.062332983361557126,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 16737.4932059935,
+            "point": [
+              581.637642683849,
+              343.8
+            ],
+            "pts": 558.4743568043851,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10674999793991446,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 17782.897527484303,
+            "point": [
+              603.9494850711617,
+              424.43639421222247
+            ],
+            "pts": 593.3560140751869,
+            "gap": 0.133466999999996,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.13 s between anchors. Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "9fbf299e62": {
+      "14": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.05687499651685357,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 13733.735726434226,
+            "point": [
+              610.2773323739428,
+              363.19641034865936
+            ],
+            "pts": 458.24898198393083,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "a3f40cedbc": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.19112500012852252,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 21140.32884239764,
+            "point": [
+              583.3240027775995,
+              349.89461087717046
+            ],
+            "pts": 705.3823054842821,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "a46a183a77": {
+      "601": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.012542004697024822,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "aa64d19a76": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.07891599670983851,
+        "box_source": "corrected",
+        "crossings": {
+          "2": {
+            "frame": 24949.98773352632,
+            "point": [
+              591.8914699474005,
+              380.8579732078935
+            ],
+            "pts": 832.4979242107058,
+            "gap": 0.06673299999999927,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.07 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "b13b4a833d": {
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.07766700582578778,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 10069.485550269152,
+            "point": [
+              580.5751582567352,
+              339.9601148115938
+            ],
+            "pts": 335.9851678702805,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "6": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10191701585426927,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 15679.367988452239,
+            "point": [
+              584.6807064631313,
+              354.79782287179825
+            ],
+            "pts": 523.1682453026974,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "490": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.011333992006257176,
+        "box_source": "corrected",
+        "crossings": {
+          "2": {
+            "frame": 1014.616661873351,
+            "point": [
+              567.8898024189597,
+              294.1144452205051
+            ],
+            "pts": 33.85437595117414,
+            "gap": 0.7006999999999977,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.70 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "b3b30b356e": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10599999222904444,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 1439.8731061000076,
+            "point": [
+              606.1534095400852,
+              432.40151511999403
+            ],
+            "pts": 48.04376593123895,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "b52088ad55": {
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.16691701603122056,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 17775.342844448383,
+            "point": [
+              599.2055289464228,
+              407.2914399964534
+            ],
+            "pts": 593.1039396907092,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "bf676158f5": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1412079727742821,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 1014.8737631401151,
+            "point": [
+              609.7683363869472,
+              445.46608689366616
+            ],
+            "pts": 33.86295485469622,
+            "gap": null,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "bf6b984d9d": {
+      "339": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.020708015654236078,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "bfbd4f0f1e": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.06629200652241707,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 3830.6327053450354,
+            "point": [
+              611.1107007778353,
+              365.173458930993
+            ],
+            "pts": 127.81544447924779,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.023957982193678617,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 15447.239267693198,
+            "point": [
+              612.282799727922,
+              367.9540977898701
+            ],
+            "pts": 515.4228836490215,
+            "gap": 0.36703299999999217,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.37 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "c56e915d02": {
+      "7": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.18649999401532114,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 15920.9948209865,
+            "point": [
+              586.1466561609387,
+              360.09585678919916
+            ],
+            "pts": 531.2305271918565,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "ca55ae466b": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1324170152656734,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 14816.48646991502,
+            "point": [
+              600.746384710059,
+              412.86018912186853
+            ],
+            "pts": 494.37676554616445,
+            "gap": 0.3002999999999929,
+            "extension": true
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.30 s between anchors. Crossing on the line extension. Actual path distance is unknown."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "d35d82d1d2": {
+      "8": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.24237498291768134,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "d9e18c5806": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.09883299935609102,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 4068.586818665342,
+            "point": [
+              615.5387815757551,
+              375.6784538685215
+            ],
+            "pts": 135.75518037840646,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "ddeee83755": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.20879198564216495,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5715.8245352313415,
+            "point": [
+              596.6734565126727,
+              398.14037181492665
+            ],
+            "pts": 190.71801226706418,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "e4a6197bd6": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.09070901433005929,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "e7bbe8c614": {
+      "81": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.02591600059531629,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The crossing bracket needs closer or more consistent anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "eaa6b9cbc7": {
+      "4": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.04841701593250036,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 20170.30041672833,
+            "point": [
+              596.4822543018116,
+              397.4493550633021
+            ],
+            "pts": 673.0156909048352,
+            "gap": 0.7006999999999834,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Interpolated across 0.70 s between anchors."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "5": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.2009590098168701,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 26912.57968170146,
+            "point": [
+              54.116328860149885,
+              260.56712460650095
+            ],
+            "pts": 897.9830752393326,
+            "gap": 0.06673399999999674,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.07 s between anchors.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "eccdb06372": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.1137500221375376,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 728.4556174381217,
+            "point": [
+              593.1076320346997,
+              385.2532590742539
+            ],
+            "pts": 24.30613558705781,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "2": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.17795900930650532,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "eda207209a": {
+      "526": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.012208009138703346,
+        "box_source": "corrected",
+        "crossings": {},
+        "notes": {},
+        "reason": "Add correction boxes or use a track with at least two observed positions."
+      }
+    },
+    "f17cdd0ecc": {
+      "1": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.12570898979902267,
+        "box_source": "original",
+        "crossings": {
+          "1": {
+            "frame": 1537.9083701337127,
+            "point": [
+              66.52149738492149,
+              330.8083701337127
+            ],
+            "pts": 51.31487567788145,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "f3c566b1c6": {
+      "33": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.2014579949900508,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "Several crossings are possible. Review the passage and mark the correct one."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "f86a103d27": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.13808300718665123,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 21593.639411859855,
+            "point": [
+              584.1301774125598,
+              352.80817644204365
+            ],
+            "pts": 720.5077682555278,
+            "gap": null,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    },
+    "fb2a07a08f": {
+      "3": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.13699999544769526,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 5517.037122806978,
+            "point": [
+              577.7671849621651,
+              305.97283174603535
+            ],
+            "pts": 184.0853159976595,
+            "gap": 0.7006999999999834,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.70 s between anchors.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "11": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.02679199678823352,
+        "box_source": "original",
+        "crossings": {},
+        "notes": {
+          "0": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "18": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.10120798833668232,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 13246.038742453624,
+            "point": [
+              576.7504090174895,
+              303.0407128483092
+            ],
+            "pts": 441.97659237320255,
+            "gap": 0.7006999999999834,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.70 s between anchors.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "20": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.09099999442696571,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 13338.72201047189,
+            "point": [
+              569.4973319458319,
+              282.12471413705345
+            ],
+            "pts": 445.0691354624104,
+            "gap": 0.06673299999999927,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.07 s between anchors.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "21": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.09037498966790736,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 13382.018258889693,
+            "point": [
+              569.4912944484656,
+              282.10730355587725
+            ],
+            "pts": 446.51378673524295,
+            "gap": 0.06673299999999927,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.07 s between anchors.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "43": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.05974998930469155,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 27951.1536816676,
+            "point": [
+              572.8587020980718,
+              291.8180364439453
+            ],
+            "pts": 932.6377498449756,
+            "gap": 0.10009999999999764,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.10 s between anchors.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      },
+      "71": {
+        "mph": null,
+        "clock": null,
+        "runtime_ms": 0.07254199590533972,
+        "box_source": "original",
+        "crossings": {
+          "2": {
+            "frame": 55756.9981126137,
+            "point": [
+              583.8798049665942,
+              323.6000471846575
+            ],
+            "pts": 1860.4270260240532,
+            "gap": 0.1334670000001097,
+            "extension": false
+          }
+        },
+        "notes": {
+          "0": "Interpolated across 0.13 s between anchors.",
+          "1": "The saved path does not bracket a crossing here. Add a correction box if the rider is visible."
+        },
+        "reason": "Missing or ambiguous crossing"
+      }
+    }
+  }
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "a1f55e1b49-4-0_crossing",
+    "video_id": "a1f55e1b49",
+    "track_id": 4,
+    "slot": "0_crossing",
+    "stored_line_id": 1,
+    "physical_line_id": null,
+    "frame": 16485,
+    "point": [
+      99.99652099609375,
+      279.032958984375
+    ],
+    "mark_saved_at": "2026-12-02T22:06:39.870134+00:00",
+    "saved_speed_mph": null,
+    "reason": "Both gate contacts were saved on the same frame and cleared together",
+    "date": "2026-12-02T22:06:55.421280+00:00",
+    "source": "speed_contact_audit clear event",
+    "research_mark_id": null,
+    "split": "development",
+    "status": "unresolved",
+    "review_exposure": "re-reviewed with automatic estimate visible",
+    "independent_manual_reference": false,
+    "exposure_source": "owner-confirmed at checkpoint"
+  },
+  {
+    "id": "a1f55e1b49-4-1_crossing",
+    "video_id": "a1f55e1b49",
+    "track_id": 4,
+    "slot": "1_crossing",
+    "stored_line_id": 2,
+    "physical_line_id": null,
+    "frame": 16485,
+    "point": [
+      76.99652099609375,
+      315.3385314941406
+    ],
+    "mark_saved_at": "2026-12-02T22:06:43.947087+00:00",
+    "saved_speed_mph": null,
+    "reason": "Both gate contacts were saved on the same frame and cleared together",
+    "date": "2026-12-02T22:06:55.421280+00:00",
+    "source": "speed_contact_audit clear event",
+    "research_mark_id": null,
+    "split": "development",
+    "status": "unresolved",
+    "review_exposure": "re-reviewed with automatic estimate visible",
+    "independent_manual_reference": false,
+    "exposure_source": "owner-confirmed at checkpoint"
+  },
+  {
+    "id": "16f2efafd3-12-0_crossing",
+    "video_id": "16f2efafd3",
+    "track_id": 12,
+    "slot": "0_crossing",
+    "stored_line_id": 1,
+    "physical_line_id": 1,
+    "frame": 72346,
+    "point": [
+      131.0,
+      285.0
+    ],
+    "mark_saved_at": "2026-11-24T18:13:28.012723+00:00",
+    "saved_speed_mph": 85.14204545462405,
+    "reason": "Both saved slots refer to the same physical timing stripe",
+    "date": "2026-11-24T18:13:28.012744+00:00",
+    "source": "speed_contact_audit and Round 3 physical-line audit",
+    "research_mark_id": 37,
+    "split": "development",
+    "status": "unresolved",
+    "review_exposure": "re-reviewed with automatic estimate visible",
+    "independent_manual_reference": false,
+    "exposure_source": "owner-confirmed at checkpoint"
+  },
+  {
+    "id": "16f2efafd3-12-1_crossing",
+    "video_id": "16f2efafd3",
+    "track_id": 12,
+    "slot": "1_crossing",
+    "stored_line_id": 2,
+    "physical_line_id": 1,
+    "frame": 72352,
+    "point": [
+      125.0,
+      299.2734375
+    ],
+    "mark_saved_at": "2026-11-22T05:08:44.057173+00:00",
+    "saved_speed_mph": 85.14204545462405,
+    "reason": "Both saved slots refer to the same physical timing stripe",
+    "date": "2026-11-24T18:13:28.012744+00:00",
+    "source": "speed_contact_audit and Round 3 physical-line audit",
+    "research_mark_id": 38,
+    "split": "development",
+    "status": "unresolved",
+    "review_exposure": "re-reviewed with automatic estimate visible",
+    "independent_manual_reference": false,
+    "exposure_source": "owner-confirmed at checkpoint"
+  }
+]

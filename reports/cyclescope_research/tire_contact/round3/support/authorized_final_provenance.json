@@ -1,0 +1,18 @@
+{
+  "job": "54334945",
+  "remote": "/home/rmathew1/cyclescope-final.cSYnh7bY",
+  "design_sha256": "90109626a0bdbc4ae34fbb342b2f133ce55d1b0c4200803b5ad7ad7abda1cb60",
+  "authorized_candidate": "direction_shift_with_low_confidence_supplement",
+  "failed_pre_inference_job": "54334850",
+  "compatibility_launcher_sha256": "78816732f04e12d8ebffabb8b049364188b4d73f959bb1be97200fdedc1c80cd",
+  "completed_final_scoring_runs": 1,
+  "total_holdout_scoring_runs": 3,
+  "sha256": {
+    "reports/cyclescope_research/tire_contact/round3/b2/final_evaluation_design.json": "90109626a0bdbc4ae34fbb342b2f133ce55d1b0c4200803b5ad7ad7abda1cb60",
+    "reports/cyclescope_research/tire_contact/round3/ROUND3.md": "217d5b61d9eaae442c9e6e26dc2a88ea00914ff40ac73af4a579c05996f1e7f9",
+    "reports/cyclescope_research/tire_contact/round3/support/authorized_final_report_data.json": "e4162bd3e7fd6f7068ceed7fc61249f564019e125e335959e928d35cff326ace",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/final_holdout_started.json": "23851493a8bba44ebf4bd4016ae9235cd5dcdf3385fa4233208d82c216d502e6",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/final_independent_predictions.json": "4b087bda16b51b039edcc88daf9925aa942575b815d18fe2d82e48d914634a3e",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/final_holdout_results.json": "90e85dbb1702eb74e2afe9caf46bc523e7b39b7cc146c44c8e325fa0e76122a2"
+  }
+}

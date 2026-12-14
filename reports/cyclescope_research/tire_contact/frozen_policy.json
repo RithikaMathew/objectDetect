@@ -1,0 +1,53 @@
+{
+  "frozen_utc": "2026-12-05T04:06:03.477831+00:00",
+  "baseline_development_loss": {
+    "box": 13.267020851077623,
+    "smooth3": 13.267020851077623,
+    "smooth5": 12.739673096055688,
+    "smooth9": 12.595269259591623
+  },
+  "classifier_development_loss": {
+    "0.01": 4.045505673644106,
+    "0.1": 4.835783833882163,
+    "1.0": 5.6521423946156775
+  },
+  "matched_development_losses": {
+    "smooth9": 9.346159709670568,
+    "classifier_a": 4.045505673644106,
+    "pose_b": 24.0
+  },
+  "chosen_baseline": "smooth9",
+  "chosen_l2": 0.01,
+  "chosen_policy_model": "classifier_a",
+  "targets": {
+    "0.9": {
+      "threshold": null,
+      "development": null
+    },
+    "0.95": {
+      "threshold": null,
+      "development": null
+    },
+    "0.99": {
+      "threshold": null,
+      "development": null
+    }
+  },
+  "threshold": null,
+  "risk_thresholds": [
+    0.04684655174513108,
+    0.44538121532289654,
+    0.7821623125815563,
+    0.8250784764932346,
+    0.9728458184373036,
+    0.9824865653243564,
+    0.9883281802030568,
+    0.9923069526128647,
+    0.9937992830547091,
+    0.9960220564645635,
+    0.9980079669025582
+  ],
+  "development_crossings": 251,
+  "development_video_model_crossings": 85,
+  "scope": "Development-only selection. Test held out by video."
+}

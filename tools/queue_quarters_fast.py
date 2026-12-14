@@ -27,7 +27,7 @@ def launch(folder):
             for item in plan['jobs']:
                 jid=item['website_job_id'];local=hourly.DATA/jid;directory=item['remote_directory']
                 request=dict(session_start=item['interval_start'].replace('T',' '),raw_capture=True,
-                    clock_source='filename_inferred_not_verified',source_path=item['source_path'],manifest_sha256=plan['manifest_sha256'],
+                    clock_source=item.get('clock_alignment','filename_inferred_not_verified'),source_path=item['source_path'],manifest_sha256=plan['manifest_sha256'],
                     source_archive='/orange/xiangyan/rithika/vision/MioVision_Data.zip',source_archive_member=item['source_archive_path'],
                     source_window=item['source_window'],legacy_ffmpeg=True)
                 hourly.persist(local/'remote-request.json',request)

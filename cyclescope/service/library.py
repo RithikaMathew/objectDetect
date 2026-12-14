@@ -1,8 +1,9 @@
 """Small, cached library summaries; no track arrays sent to the library."""
 import json
-from . import count_comparison
+from . import count_comparison, invalid_marks
 import re
 import threading
+import tempfile
 from pathlib import Path
 
 _cache={}
@@ -24,11 +25,13 @@ def location(state):
 
 def summary(state):
     active=[t for t in state.get('tracks',[]) if not t.get('deleted') and not t.get('suppressed')]
+    invalid_pending=bool(invalid_marks.unresolved(state))
     return dict(recording_clock=(state.get('remote_source') or {}).get('interval_start') or (state.get('remote_source') or {}).get('hour') or state.get('session_start'),count_comparison=count_comparison.summarize(state),research_purpose=state.get('research_purpose'),research_label_only=state.get('research_label_only',False),
         error=state.get('error'),id=state.get('id'),name=state.get('name'),location=location(state),status=state.get('status'),progress=state.get('progress',0),
         processing_target=state.get('processing_target','local'),remote={k:state.get('remote',{}).get(k) for k in ('job_id','phase','connection_error')},
         clip_start_s=state.get('clip_start_s',0),clip_end_s=state.get('clip_end_s'),
-        review_complete=bool(state.get('review_completion')) and state.get('status')=='ready',
+        review_complete=bool(state.get('review_completion')) and state.get('status')=='ready' and not invalid_pending,
+        invalid_mark_review_pending=invalid_pending,
         reviewed_objects=sum(bool(t.get('reviewed'))for t in active),total_objects=len(active))
 
 
@@ -41,7 +44,67 @@ def remember(path,state):
 
 def read(path):
     path=Path(path)
+    stat=path.stat()
+    token=(stat.st_mtime_ns,stat.st_size)
     with _guard:
-        stat=path.stat();token=(stat.st_mtime_ns,stat.st_size);entry=_cache.get(str(path))
-        if entry and entry[0]==token:return dict(entry[1])
-        return remember(path,json.loads(path.read_text()))
+        entry=_cache.get(str(path))
+        if entry and entry[0]==token:
+            return dict(entry[1])
+    folder=path.parent.parent.parent/'library-summary-cache'
+    cache=folder/f'{path.parent.name}.json'
+    version=[token[0],token[1],Path(__file__).stat().st_mtime_ns,
+             invalid_marks.REGISTRY.stat().st_mtime_ns]
+    try:
+        stored=json.loads(cache.read_text())
+        if stored['version']==version and stored['source']==str(path):
+            with _guard:
+                _cache[str(path)]=(token,stored['summary'])
+            return dict(stored['summary'])
+    except (OSError,ValueError,KeyError):
+        pass
+    state=json.loads(path.read_text())
+    row=summary(state)
+    row.update(modified_at=stat.st_mtime,uploaded_at=path.parent.stat().st_birthtime
+               if hasattr(stat,'st_birthtime') else path.parent.stat().st_mtime)
+    current=path.stat()
+    if (current.st_mtime_ns,current.st_size)==token:
+        with _guard:
+            _cache[str(path)]=(token,row)
+        try:
+            folder.mkdir(exist_ok=True)
+            with tempfile.NamedTemporaryFile(mode='w',dir=folder,delete=False) as stream:
+                json.dump(dict(version=version,source=str(path),summary=row),stream)
+            Path(stream.name).replace(cache)
+        except OSError:
+            pass
+    return dict(row)
+
+
+def header_status(path):
+    """Read top-level status before the large track arrays in normal job files."""
+    with Path(path).open('rb') as stream:
+        header=stream.read(4096).decode('utf-8',errors='ignore')
+    decoder=json.JSONDecoder()
+    header=header.lstrip()
+    if not header.startswith('{'):
+        return None
+    header=header[1:].lstrip()
+    try:
+        while header:
+            key,end=decoder.raw_decode(header)
+            field=header[end:].lstrip()
+            if not field.startswith(':'):
+                return None
+            field=field[1:].lstrip()
+            if key=='tracks':
+                return None
+            value,end=decoder.raw_decode(field)
+            if key=='status':
+                return value if isinstance(value,str) else None
+            remainder=field[end:].lstrip()
+            if not remainder.startswith(','):
+                return None
+            header=remainder[1:].lstrip()
+    except ValueError:
+        return None
+    return None

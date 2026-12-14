@@ -1,0 +1,52 @@
+{
+  "exploratory": true,
+  "flags": [
+    {
+      "video": "bfbd4f0f1e",
+      "track": "4",
+      "method": "line_strip",
+      "anchor_frames": [
+        15438,
+        15450
+      ],
+      "proposed_frames": [
+        15442.208241061131,
+        15437.427255669114
+      ]
+    }
+  ],
+  "metrics": {
+    "direction_shift": {
+      "speeds": 43,
+      "mae": 0.9345911718696962
+    },
+    "line_strip": {
+      "speeds": 77,
+      "mae": 0.8154149795859837
+    },
+    "logistic": {
+      "speeds": 91,
+      "mae": 1.0928726604958041
+    },
+    "original_box": {
+      "speeds": 32,
+      "mae": 1.138664100548601
+    },
+    "pose": {
+      "speeds": 58,
+      "mae": 0.7198532006033166
+    },
+    "resnet18": {
+      "speeds": 92,
+      "mae": 0.8021209728930726
+    },
+    "ridge_direct": {
+      "speeds": 46,
+      "mae": 0.7481523093060567
+    },
+    "track_based": {
+      "speeds": 45,
+      "mae": 1.3243159708988643
+    }
+  }
+}

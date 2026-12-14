@@ -1,0 +1,5 @@
+{
+  "original_runner_sha256": "2c9910b729dca808c98547307af5f8ef9d5f9198c86c8fc3f050e8c4ed6b8ad5",
+  "worker_sha256": "996c2db8bbe7de36b38c77a52b27d34e4b686336b6f68f7f9188be81c8b47fde",
+  "reason": "HiPerGator Python 3.10 requires a streaming SHA-256 implementation. Frozen estimator and parameters are unchanged."
+}

@@ -1,0 +1,9589 @@
+{
+  "samples": [
+    {
+      "mark": 44,
+      "frame": 5705,
+      "pts": 190.356833,
+      "rect": [
+        319,
+        165,
+        508,
+        334
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5706,
+      "pts": 190.3902,
+      "rect": [
+        306,
+        163,
+        498,
+        335
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5707,
+      "pts": 190.423567,
+      "rect": [
+        293,
+        162,
+        489,
+        336
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5708,
+      "pts": 190.456933,
+      "rect": [
+        279,
+        161,
+        479,
+        338
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5709,
+      "pts": 190.4903,
+      "rect": [
+        266,
+        160,
+        470,
+        339
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5710,
+      "pts": 190.523667,
+      "rect": [
+        253,
+        158,
+        460,
+        340
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5711,
+      "pts": 190.557033,
+      "rect": [
+        240,
+        157,
+        451,
+        341
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5712,
+      "pts": 190.5904,
+      "rect": [
+        227,
+        156,
+        441,
+        343
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5713,
+      "pts": 190.623767,
+      "rect": [
+        214,
+        155,
+        431,
+        344
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5714,
+      "pts": 190.657133,
+      "rect": [
+        201,
+        153,
+        422,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5715,
+      "pts": 190.6905,
+      "rect": [
+        187,
+        152,
+        412,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5716,
+      "pts": 190.723867,
+      "rect": [
+        174,
+        151,
+        403,
+        347
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5717,
+      "pts": 190.757233,
+      "rect": [
+        161,
+        150,
+        393,
+        349
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5718,
+      "pts": 190.7906,
+      "rect": [
+        148,
+        149,
+        384,
+        350
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5719,
+      "pts": 190.823967,
+      "rect": [
+        135,
+        147,
+        374,
+        351
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5720,
+      "pts": 190.857333,
+      "rect": [
+        122,
+        146,
+        364,
+        352
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5721,
+      "pts": 190.8907,
+      "rect": [
+        109,
+        145,
+        355,
+        354
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5722,
+      "pts": 190.924067,
+      "rect": [
+        95,
+        144,
+        345,
+        355
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5723,
+      "pts": 190.957433,
+      "rect": [
+        82,
+        142,
+        336,
+        356
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5724,
+      "pts": 190.9908,
+      "rect": [
+        69,
+        141,
+        326,
+        357
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5725,
+      "pts": 191.024167,
+      "rect": [
+        56,
+        140,
+        317,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5726,
+      "pts": 191.057533,
+      "rect": [
+        43,
+        139,
+        307,
+        360
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5727,
+      "pts": 191.0909,
+      "rect": [
+        30,
+        137,
+        298,
+        361
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5728,
+      "pts": 191.124267,
+      "rect": [
+        17,
+        136,
+        288,
+        362
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5729,
+      "pts": 191.157633,
+      "rect": [
+        3,
+        135,
+        278,
+        364
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5730,
+      "pts": 191.191,
+      "rect": [
+        0,
+        134,
+        269,
+        365
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5731,
+      "pts": 191.224367,
+      "rect": [
+        0,
+        133,
+        259,
+        366
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5732,
+      "pts": 191.257733,
+      "rect": [
+        0,
+        131,
+        250,
+        367
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 44,
+      "frame": 5733,
+      "pts": 191.2911,
+      "rect": [
+        0,
+        130,
+        240,
+        368
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19634,
+      "pts": 655.121133,
+      "rect": [
+        0,
+        0,
+        122,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19635,
+      "pts": 655.1545,
+      "rect": [
+        0,
+        0,
+        146,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19636,
+      "pts": 655.187867,
+      "rect": [
+        0,
+        3,
+        170,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19637,
+      "pts": 655.221233,
+      "rect": [
+        0,
+        12,
+        193,
+        479
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19638,
+      "pts": 655.2546,
+      "rect": [
+        0,
+        22,
+        216,
+        475
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19639,
+      "pts": 655.287967,
+      "rect": [
+        0,
+        31,
+        238,
+        472
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19640,
+      "pts": 655.321333,
+      "rect": [
+        0,
+        40,
+        260,
+        468
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19641,
+      "pts": 655.3547,
+      "rect": [
+        0,
+        49,
+        281,
+        465
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19642,
+      "pts": 655.388067,
+      "rect": [
+        0,
+        58,
+        302,
+        462
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19643,
+      "pts": 655.421433,
+      "rect": [
+        0,
+        66,
+        322,
+        458
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19644,
+      "pts": 655.4548,
+      "rect": [
+        10,
+        75,
+        342,
+        455
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19645,
+      "pts": 655.488167,
+      "rect": [
+        30,
+        83,
+        362,
+        452
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19646,
+      "pts": 655.521533,
+      "rect": [
+        51,
+        91,
+        381,
+        449
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19647,
+      "pts": 655.5549,
+      "rect": [
+        71,
+        98,
+        399,
+        446
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19648,
+      "pts": 655.588267,
+      "rect": [
+        91,
+        106,
+        417,
+        443
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19649,
+      "pts": 655.621633,
+      "rect": [
+        111,
+        113,
+        435,
+        441
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19650,
+      "pts": 655.655,
+      "rect": [
+        128,
+        119,
+        453,
+        439
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19651,
+      "pts": 655.688367,
+      "rect": [
+        145,
+        123,
+        472,
+        439
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19652,
+      "pts": 655.721733,
+      "rect": [
+        161,
+        128,
+        491,
+        439
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19653,
+      "pts": 655.7551,
+      "rect": [
+        177,
+        132,
+        508,
+        439
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19654,
+      "pts": 655.788467,
+      "rect": [
+        193,
+        137,
+        526,
+        438
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19655,
+      "pts": 655.821833,
+      "rect": [
+        209,
+        141,
+        542,
+        438
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19656,
+      "pts": 655.8552,
+      "rect": [
+        225,
+        145,
+        558,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19657,
+      "pts": 655.888567,
+      "rect": [
+        240,
+        149,
+        573,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19658,
+      "pts": 655.921933,
+      "rect": [
+        256,
+        154,
+        588,
+        436
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 45,
+      "frame": 19659,
+      "pts": 655.9553,
+      "rect": [
+        271,
+        158,
+        602,
+        435
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7516,
+      "pts": 250.783867,
+      "rect": [
+        0,
+        260,
+        37,
+        377
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7517,
+      "pts": 250.817233,
+      "rect": [
+        0,
+        260,
+        54,
+        379
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7518,
+      "pts": 250.8506,
+      "rect": [
+        0,
+        260,
+        71,
+        380
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7519,
+      "pts": 250.883967,
+      "rect": [
+        0,
+        261,
+        88,
+        381
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7520,
+      "pts": 250.917333,
+      "rect": [
+        0,
+        258,
+        108,
+        386
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7521,
+      "pts": 250.9507,
+      "rect": [
+        0,
+        253,
+        130,
+        392
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7522,
+      "pts": 250.984067,
+      "rect": [
+        0,
+        248,
+        151,
+        399
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7523,
+      "pts": 251.017433,
+      "rect": [
+        0,
+        243,
+        173,
+        406
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7524,
+      "pts": 251.0508,
+      "rect": [
+        0,
+        239,
+        193,
+        411
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7525,
+      "pts": 251.084167,
+      "rect": [
+        0,
+        238,
+        210,
+        413
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7526,
+      "pts": 251.117533,
+      "rect": [
+        0,
+        238,
+        226,
+        415
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7527,
+      "pts": 251.1509,
+      "rect": [
+        0,
+        237,
+        242,
+        416
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7528,
+      "pts": 251.184267,
+      "rect": [
+        3,
+        237,
+        258,
+        418
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7529,
+      "pts": 251.217633,
+      "rect": [
+        15,
+        237,
+        273,
+        420
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7530,
+      "pts": 251.251,
+      "rect": [
+        28,
+        237,
+        289,
+        421
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7531,
+      "pts": 251.284367,
+      "rect": [
+        40,
+        237,
+        304,
+        422
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7532,
+      "pts": 251.317733,
+      "rect": [
+        52,
+        237,
+        319,
+        424
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7533,
+      "pts": 251.3511,
+      "rect": [
+        65,
+        237,
+        333,
+        425
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7534,
+      "pts": 251.384467,
+      "rect": [
+        77,
+        237,
+        348,
+        426
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7535,
+      "pts": 251.417833,
+      "rect": [
+        90,
+        237,
+        362,
+        427
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7536,
+      "pts": 251.4512,
+      "rect": [
+        102,
+        237,
+        376,
+        428
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7537,
+      "pts": 251.484567,
+      "rect": [
+        115,
+        237,
+        390,
+        429
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7538,
+      "pts": 251.517933,
+      "rect": [
+        127,
+        237,
+        403,
+        430
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7539,
+      "pts": 251.5513,
+      "rect": [
+        140,
+        237,
+        416,
+        430
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7540,
+      "pts": 251.584667,
+      "rect": [
+        152,
+        238,
+        429,
+        431
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 79,
+      "frame": 7541,
+      "pts": 251.618033,
+      "rect": [
+        165,
+        238,
+        442,
+        431
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7696,
+      "pts": 256.789867,
+      "rect": [
+        124,
+        273,
+        173,
+        363
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7696,
+      "pts": 256.789867,
+      "rect": [
+        3,
+        248,
+        194,
+        397
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7697,
+      "pts": 256.823233,
+      "rect": [
+        125,
+        271,
+        193,
+        368
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7697,
+      "pts": 256.823233,
+      "rect": [
+        22,
+        248,
+        212,
+        398
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7698,
+      "pts": 256.8566,
+      "rect": [
+        127,
+        270,
+        213,
+        373
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7698,
+      "pts": 256.8566,
+      "rect": [
+        42,
+        249,
+        231,
+        399
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7699,
+      "pts": 256.889967,
+      "rect": [
+        131,
+        268,
+        233,
+        377
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7699,
+      "pts": 256.889967,
+      "rect": [
+        61,
+        249,
+        249,
+        400
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7700,
+      "pts": 256.923333,
+      "rect": [
+        136,
+        266,
+        253,
+        382
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7700,
+      "pts": 256.923333,
+      "rect": [
+        80,
+        250,
+        268,
+        402
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7701,
+      "pts": 256.9567,
+      "rect": [
+        141,
+        262,
+        276,
+        389
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7701,
+      "pts": 256.9567,
+      "rect": [
+        100,
+        250,
+        286,
+        403
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7702,
+      "pts": 256.990067,
+      "rect": [
+        147,
+        259,
+        298,
+        395
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7702,
+      "pts": 256.990067,
+      "rect": [
+        119,
+        251,
+        305,
+        404
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7703,
+      "pts": 257.023433,
+      "rect": [
+        155,
+        256,
+        319,
+        400
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7703,
+      "pts": 257.023433,
+      "rect": [
+        139,
+        251,
+        323,
+        406
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7704,
+      "pts": 257.0568,
+      "rect": [
+        164,
+        254,
+        340,
+        405
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7704,
+      "pts": 257.0568,
+      "rect": [
+        158,
+        252,
+        342,
+        407
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7705,
+      "pts": 257.090167,
+      "rect": [
+        176,
+        252,
+        360,
+        409
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7705,
+      "pts": 257.090167,
+      "rect": [
+        178,
+        252,
+        360,
+        408
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7706,
+      "pts": 257.123533,
+      "rect": [
+        189,
+        251,
+        380,
+        412
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7706,
+      "pts": 257.123533,
+      "rect": [
+        197,
+        253,
+        378,
+        409
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7707,
+      "pts": 257.1569,
+      "rect": [
+        205,
+        250,
+        400,
+        415
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7707,
+      "pts": 257.1569,
+      "rect": [
+        217,
+        254,
+        397,
+        411
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7708,
+      "pts": 257.190267,
+      "rect": [
+        222,
+        250,
+        419,
+        417
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7708,
+      "pts": 257.190267,
+      "rect": [
+        236,
+        254,
+        415,
+        412
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7709,
+      "pts": 257.223633,
+      "rect": [
+        241,
+        250,
+        438,
+        418
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7709,
+      "pts": 257.223633,
+      "rect": [
+        256,
+        255,
+        434,
+        413
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7710,
+      "pts": 257.257,
+      "rect": [
+        261,
+        251,
+        456,
+        419
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7710,
+      "pts": 257.257,
+      "rect": [
+        275,
+        255,
+        452,
+        414
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7711,
+      "pts": 257.290367,
+      "rect": [
+        284,
+        253,
+        473,
+        419
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7711,
+      "pts": 257.290367,
+      "rect": [
+        294,
+        256,
+        471,
+        416
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7712,
+      "pts": 257.323733,
+      "rect": [
+        308,
+        255,
+        491,
+        419
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7712,
+      "pts": 257.323733,
+      "rect": [
+        314,
+        256,
+        489,
+        417
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 117,
+      "frame": 7713,
+      "pts": 257.3571,
+      "rect": [
+        335,
+        257,
+        507,
+        418
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7713,
+      "pts": 257.3571,
+      "rect": [
+        333,
+        257,
+        508,
+        418
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7714,
+      "pts": 257.390467,
+      "rect": [
+        353,
+        257,
+        526,
+        420
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7715,
+      "pts": 257.423833,
+      "rect": [
+        372,
+        258,
+        544,
+        421
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7716,
+      "pts": 257.4572,
+      "rect": [
+        392,
+        258,
+        563,
+        422
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7717,
+      "pts": 257.490567,
+      "rect": [
+        411,
+        259,
+        581,
+        423
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7718,
+      "pts": 257.523933,
+      "rect": [
+        431,
+        259,
+        600,
+        425
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7719,
+      "pts": 257.5573,
+      "rect": [
+        450,
+        260,
+        618,
+        426
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7720,
+      "pts": 257.590667,
+      "rect": [
+        470,
+        261,
+        637,
+        427
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7721,
+      "pts": 257.624033,
+      "rect": [
+        489,
+        261,
+        656,
+        429
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7722,
+      "pts": 257.6574,
+      "rect": [
+        507,
+        261,
+        675,
+        431
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7723,
+      "pts": 257.690767,
+      "rect": [
+        526,
+        260,
+        694,
+        433
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7724,
+      "pts": 257.724133,
+      "rect": [
+        545,
+        260,
+        713,
+        435
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7725,
+      "pts": 257.7575,
+      "rect": [
+        564,
+        260,
+        720,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7726,
+      "pts": 257.790867,
+      "rect": [
+        583,
+        260,
+        720,
+        438
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7727,
+      "pts": 257.824233,
+      "rect": [
+        602,
+        260,
+        720,
+        440
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7728,
+      "pts": 257.8576,
+      "rect": [
+        620,
+        260,
+        720,
+        442
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7729,
+      "pts": 257.890967,
+      "rect": [
+        639,
+        260,
+        720,
+        444
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7730,
+      "pts": 257.924333,
+      "rect": [
+        658,
+        260,
+        720,
+        446
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 118,
+      "frame": 7731,
+      "pts": 257.9577,
+      "rect": [
+        677,
+        260,
+        720,
+        448
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11629,
+      "pts": 388.020967,
+      "rect": [
+        695,
+        249,
+        720,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11630,
+      "pts": 388.054333,
+      "rect": [
+        686,
+        248,
+        720,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11631,
+      "pts": 388.0877,
+      "rect": [
+        678,
+        247,
+        720,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11632,
+      "pts": 388.121067,
+      "rect": [
+        670,
+        246,
+        720,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11633,
+      "pts": 388.154433,
+      "rect": [
+        661,
+        245,
+        720,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11634,
+      "pts": 388.1878,
+      "rect": [
+        653,
+        244,
+        720,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11635,
+      "pts": 388.221167,
+      "rect": [
+        645,
+        243,
+        720,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11636,
+      "pts": 388.254533,
+      "rect": [
+        637,
+        242,
+        720,
+        347
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11637,
+      "pts": 388.2879,
+      "rect": [
+        626,
+        238,
+        720,
+        349
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11638,
+      "pts": 388.321267,
+      "rect": [
+        616,
+        236,
+        720,
+        351
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11639,
+      "pts": 388.354633,
+      "rect": [
+        608,
+        234,
+        720,
+        352
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11640,
+      "pts": 388.388,
+      "rect": [
+        599,
+        233,
+        720,
+        353
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11641,
+      "pts": 388.421367,
+      "rect": [
+        591,
+        231,
+        720,
+        353
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11642,
+      "pts": 388.454733,
+      "rect": [
+        582,
+        230,
+        720,
+        354
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11643,
+      "pts": 388.4881,
+      "rect": [
+        574,
+        229,
+        718,
+        354
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11644,
+      "pts": 388.521467,
+      "rect": [
+        566,
+        227,
+        713,
+        355
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11645,
+      "pts": 388.554833,
+      "rect": [
+        558,
+        226,
+        708,
+        355
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11646,
+      "pts": 388.5882,
+      "rect": [
+        549,
+        225,
+        702,
+        356
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11647,
+      "pts": 388.621567,
+      "rect": [
+        541,
+        223,
+        697,
+        356
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11648,
+      "pts": 388.654933,
+      "rect": [
+        533,
+        222,
+        692,
+        357
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11649,
+      "pts": 388.6883,
+      "rect": [
+        525,
+        221,
+        686,
+        357
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11650,
+      "pts": 388.721667,
+      "rect": [
+        517,
+        220,
+        681,
+        357
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11651,
+      "pts": 388.755033,
+      "rect": [
+        509,
+        219,
+        675,
+        358
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11652,
+      "pts": 388.7884,
+      "rect": [
+        501,
+        217,
+        670,
+        358
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11653,
+      "pts": 388.821767,
+      "rect": [
+        493,
+        216,
+        664,
+        358
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11654,
+      "pts": 388.855133,
+      "rect": [
+        485,
+        215,
+        659,
+        358
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11655,
+      "pts": 388.8885,
+      "rect": [
+        478,
+        214,
+        653,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11656,
+      "pts": 388.921867,
+      "rect": [
+        470,
+        213,
+        647,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11657,
+      "pts": 388.955233,
+      "rect": [
+        462,
+        212,
+        642,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11658,
+      "pts": 388.9886,
+      "rect": [
+        454,
+        211,
+        636,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11659,
+      "pts": 389.021967,
+      "rect": [
+        447,
+        210,
+        630,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11660,
+      "pts": 389.055333,
+      "rect": [
+        439,
+        209,
+        624,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11661,
+      "pts": 389.0887,
+      "rect": [
+        432,
+        208,
+        619,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11662,
+      "pts": 389.122067,
+      "rect": [
+        424,
+        207,
+        613,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11663,
+      "pts": 389.155433,
+      "rect": [
+        417,
+        206,
+        607,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11664,
+      "pts": 389.1888,
+      "rect": [
+        409,
+        205,
+        601,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11665,
+      "pts": 389.222167,
+      "rect": [
+        402,
+        204,
+        595,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11666,
+      "pts": 389.255533,
+      "rect": [
+        395,
+        204,
+        589,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11667,
+      "pts": 389.2889,
+      "rect": [
+        388,
+        203,
+        583,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11668,
+      "pts": 389.322267,
+      "rect": [
+        380,
+        202,
+        577,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11669,
+      "pts": 389.355633,
+      "rect": [
+        373,
+        201,
+        571,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11670,
+      "pts": 389.389,
+      "rect": [
+        366,
+        200,
+        565,
+        359
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11671,
+      "pts": 389.422367,
+      "rect": [
+        359,
+        200,
+        559,
+        358
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 119,
+      "frame": 11672,
+      "pts": 389.455733,
+      "rect": [
+        352,
+        199,
+        552,
+        358
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24375,
+      "pts": 813.3125,
+      "rect": [
+        0,
+        226,
+        32,
+        343
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24376,
+      "pts": 813.345867,
+      "rect": [
+        0,
+        224,
+        43,
+        347
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24377,
+      "pts": 813.379233,
+      "rect": [
+        0,
+        222,
+        55,
+        350
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24378,
+      "pts": 813.4126,
+      "rect": [
+        0,
+        221,
+        66,
+        354
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24379,
+      "pts": 813.445967,
+      "rect": [
+        0,
+        219,
+        77,
+        357
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24380,
+      "pts": 813.479333,
+      "rect": [
+        0,
+        218,
+        89,
+        360
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24381,
+      "pts": 813.5127,
+      "rect": [
+        0,
+        216,
+        100,
+        364
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24382,
+      "pts": 813.546067,
+      "rect": [
+        0,
+        215,
+        111,
+        367
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24383,
+      "pts": 813.579433,
+      "rect": [
+        0,
+        214,
+        122,
+        370
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24384,
+      "pts": 813.6128,
+      "rect": [
+        0,
+        210,
+        135,
+        375
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24385,
+      "pts": 813.646167,
+      "rect": [
+        0,
+        206,
+        149,
+        381
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24386,
+      "pts": 813.679533,
+      "rect": [
+        0,
+        202,
+        163,
+        386
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24387,
+      "pts": 813.7129,
+      "rect": [
+        0,
+        198,
+        177,
+        392
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24388,
+      "pts": 813.746267,
+      "rect": [
+        0,
+        194,
+        191,
+        397
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24389,
+      "pts": 813.779633,
+      "rect": [
+        0,
+        193,
+        202,
+        400
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24390,
+      "pts": 813.813,
+      "rect": [
+        0,
+        192,
+        212,
+        402
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24391,
+      "pts": 813.846367,
+      "rect": [
+        0,
+        191,
+        223,
+        405
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24392,
+      "pts": 813.879733,
+      "rect": [
+        0,
+        190,
+        234,
+        407
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24393,
+      "pts": 813.9131,
+      "rect": [
+        0,
+        189,
+        245,
+        409
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24394,
+      "pts": 813.946467,
+      "rect": [
+        0,
+        188,
+        255,
+        411
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24395,
+      "pts": 813.979833,
+      "rect": [
+        4,
+        187,
+        266,
+        413
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24396,
+      "pts": 814.0132,
+      "rect": [
+        12,
+        187,
+        276,
+        415
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24397,
+      "pts": 814.046567,
+      "rect": [
+        20,
+        186,
+        287,
+        417
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24398,
+      "pts": 814.079933,
+      "rect": [
+        29,
+        185,
+        297,
+        419
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24399,
+      "pts": 814.1133,
+      "rect": [
+        38,
+        185,
+        308,
+        421
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24400,
+      "pts": 814.146667,
+      "rect": [
+        46,
+        184,
+        318,
+        422
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24401,
+      "pts": 814.180033,
+      "rect": [
+        55,
+        184,
+        328,
+        424
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 147,
+      "frame": 24402,
+      "pts": 814.2134,
+      "rect": [
+        64,
+        184,
+        338,
+        425
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8525,
+      "pts": 284.450833,
+      "rect": [
+        299,
+        243,
+        416,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8526,
+      "pts": 284.4842,
+      "rect": [
+        290,
+        242,
+        405,
+        344
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8527,
+      "pts": 284.517567,
+      "rect": [
+        280,
+        242,
+        394,
+        343
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8528,
+      "pts": 284.550933,
+      "rect": [
+        271,
+        242,
+        383,
+        341
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8529,
+      "pts": 284.5843,
+      "rect": [
+        261,
+        242,
+        372,
+        340
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8530,
+      "pts": 284.617667,
+      "rect": [
+        252,
+        242,
+        361,
+        339
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8531,
+      "pts": 284.651033,
+      "rect": [
+        242,
+        242,
+        350,
+        338
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8532,
+      "pts": 284.6844,
+      "rect": [
+        233,
+        242,
+        339,
+        336
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8533,
+      "pts": 284.717767,
+      "rect": [
+        223,
+        242,
+        328,
+        335
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8534,
+      "pts": 284.751133,
+      "rect": [
+        214,
+        242,
+        318,
+        334
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8535,
+      "pts": 284.7845,
+      "rect": [
+        204,
+        242,
+        307,
+        333
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8536,
+      "pts": 284.817867,
+      "rect": [
+        195,
+        242,
+        296,
+        331
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8537,
+      "pts": 284.851233,
+      "rect": [
+        185,
+        242,
+        285,
+        330
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8538,
+      "pts": 284.8846,
+      "rect": [
+        176,
+        242,
+        274,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8539,
+      "pts": 284.917967,
+      "rect": [
+        166,
+        242,
+        263,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8540,
+      "pts": 284.951333,
+      "rect": [
+        157,
+        242,
+        252,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8541,
+      "pts": 284.9847,
+      "rect": [
+        147,
+        242,
+        241,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8542,
+      "pts": 285.018067,
+      "rect": [
+        138,
+        242,
+        230,
+        324
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8543,
+      "pts": 285.051433,
+      "rect": [
+        128,
+        242,
+        219,
+        323
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8544,
+      "pts": 285.0848,
+      "rect": [
+        119,
+        242,
+        208,
+        321
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8545,
+      "pts": 285.118167,
+      "rect": [
+        109,
+        242,
+        197,
+        320
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8546,
+      "pts": 285.151533,
+      "rect": [
+        99,
+        242,
+        186,
+        319
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8547,
+      "pts": 285.1849,
+      "rect": [
+        90,
+        242,
+        175,
+        318
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8548,
+      "pts": 285.218267,
+      "rect": [
+        80,
+        242,
+        165,
+        316
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8549,
+      "pts": 285.251633,
+      "rect": [
+        71,
+        242,
+        154,
+        315
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8550,
+      "pts": 285.285,
+      "rect": [
+        61,
+        242,
+        143,
+        314
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8551,
+      "pts": 285.318367,
+      "rect": [
+        52,
+        242,
+        132,
+        313
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8552,
+      "pts": 285.351733,
+      "rect": [
+        42,
+        242,
+        121,
+        311
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8553,
+      "pts": 285.3851,
+      "rect": [
+        33,
+        242,
+        110,
+        310
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8554,
+      "pts": 285.418467,
+      "rect": [
+        23,
+        242,
+        99,
+        309
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8555,
+      "pts": 285.451833,
+      "rect": [
+        14,
+        242,
+        88,
+        308
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8556,
+      "pts": 285.4852,
+      "rect": [
+        4,
+        241,
+        77,
+        306
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8557,
+      "pts": 285.518567,
+      "rect": [
+        0,
+        241,
+        66,
+        305
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8558,
+      "pts": 285.551933,
+      "rect": [
+        0,
+        241,
+        55,
+        304
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8559,
+      "pts": 285.5853,
+      "rect": [
+        0,
+        244,
+        42,
+        300
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8560,
+      "pts": 285.618667,
+      "rect": [
+        0,
+        244,
+        31,
+        299
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 191,
+      "frame": 8561,
+      "pts": 285.652033,
+      "rect": [
+        0,
+        244,
+        20,
+        298
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17737,
+      "pts": 591.824567,
+      "rect": [
+        0,
+        281,
+        38,
+        391
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17738,
+      "pts": 591.857933,
+      "rect": [
+        0,
+        281,
+        54,
+        396
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17739,
+      "pts": 591.8913,
+      "rect": [
+        0,
+        281,
+        70,
+        400
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17740,
+      "pts": 591.924667,
+      "rect": [
+        0,
+        282,
+        85,
+        404
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17741,
+      "pts": 591.958033,
+      "rect": [
+        0,
+        281,
+        102,
+        408
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17742,
+      "pts": 591.9914,
+      "rect": [
+        0,
+        277,
+        122,
+        417
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17743,
+      "pts": 592.024767,
+      "rect": [
+        0,
+        273,
+        142,
+        425
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17744,
+      "pts": 592.058133,
+      "rect": [
+        0,
+        269,
+        162,
+        433
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17745,
+      "pts": 592.0915,
+      "rect": [
+        0,
+        264,
+        182,
+        441
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17746,
+      "pts": 592.124867,
+      "rect": [
+        0,
+        263,
+        199,
+        446
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17747,
+      "pts": 592.158233,
+      "rect": [
+        0,
+        262,
+        215,
+        450
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17748,
+      "pts": 592.1916,
+      "rect": [
+        0,
+        262,
+        231,
+        454
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17749,
+      "pts": 592.224967,
+      "rect": [
+        0,
+        261,
+        247,
+        458
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17750,
+      "pts": 592.258333,
+      "rect": [
+        0,
+        261,
+        262,
+        461
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17751,
+      "pts": 592.2917,
+      "rect": [
+        5,
+        260,
+        278,
+        465
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17752,
+      "pts": 592.325067,
+      "rect": [
+        15,
+        260,
+        293,
+        468
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17753,
+      "pts": 592.358433,
+      "rect": [
+        26,
+        260,
+        308,
+        471
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17754,
+      "pts": 592.3918,
+      "rect": [
+        37,
+        260,
+        323,
+        473
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17755,
+      "pts": 592.425167,
+      "rect": [
+        48,
+        260,
+        338,
+        476
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17756,
+      "pts": 592.458533,
+      "rect": [
+        59,
+        260,
+        353,
+        478
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17757,
+      "pts": 592.4919,
+      "rect": [
+        71,
+        260,
+        368,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17758,
+      "pts": 592.525267,
+      "rect": [
+        83,
+        260,
+        382,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17759,
+      "pts": 592.558633,
+      "rect": [
+        95,
+        261,
+        396,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17760,
+      "pts": 592.592,
+      "rect": [
+        108,
+        261,
+        410,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 222,
+      "frame": 17761,
+      "pts": 592.625367,
+      "rect": [
+        121,
+        262,
+        424,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1395,
+      "pts": 46.5465,
+      "rect": [
+        0,
+        245,
+        53,
+        436
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1396,
+      "pts": 46.579867,
+      "rect": [
+        0,
+        244,
+        71,
+        441
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1397,
+      "pts": 46.613233,
+      "rect": [
+        0,
+        244,
+        90,
+        445
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1398,
+      "pts": 46.6466,
+      "rect": [
+        0,
+        243,
+        109,
+        449
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1399,
+      "pts": 46.679967,
+      "rect": [
+        0,
+        243,
+        127,
+        453
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1400,
+      "pts": 46.713333,
+      "rect": [
+        0,
+        243,
+        145,
+        457
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1401,
+      "pts": 46.7467,
+      "rect": [
+        0,
+        243,
+        163,
+        461
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1402,
+      "pts": 46.780067,
+      "rect": [
+        4,
+        243,
+        180,
+        464
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1403,
+      "pts": 46.813433,
+      "rect": [
+        14,
+        243,
+        198,
+        468
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1404,
+      "pts": 46.8468,
+      "rect": [
+        23,
+        243,
+        215,
+        471
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1405,
+      "pts": 46.880167,
+      "rect": [
+        33,
+        243,
+        232,
+        474
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1406,
+      "pts": 46.913533,
+      "rect": [
+        43,
+        243,
+        249,
+        476
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1407,
+      "pts": 46.9469,
+      "rect": [
+        53,
+        243,
+        265,
+        479
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1408,
+      "pts": 46.980267,
+      "rect": [
+        64,
+        244,
+        282,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1409,
+      "pts": 47.013633,
+      "rect": [
+        75,
+        244,
+        298,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1410,
+      "pts": 47.047,
+      "rect": [
+        86,
+        245,
+        314,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1411,
+      "pts": 47.080367,
+      "rect": [
+        97,
+        245,
+        330,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1412,
+      "pts": 47.113733,
+      "rect": [
+        108,
+        246,
+        345,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1413,
+      "pts": 47.1471,
+      "rect": [
+        119,
+        247,
+        361,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1414,
+      "pts": 47.180467,
+      "rect": [
+        131,
+        247,
+        376,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1415,
+      "pts": 47.213833,
+      "rect": [
+        142,
+        247,
+        392,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1416,
+      "pts": 47.2472,
+      "rect": [
+        153,
+        247,
+        408,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1417,
+      "pts": 47.280567,
+      "rect": [
+        164,
+        247,
+        423,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 243,
+      "frame": 1418,
+      "pts": 47.313933,
+      "rect": [
+        176,
+        247,
+        439,
+        480
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4038,
+      "pts": 134.7346,
+      "rect": [
+        0,
+        104,
+        83,
+        404
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4039,
+      "pts": 134.767967,
+      "rect": [
+        0,
+        119,
+        108,
+        405
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4040,
+      "pts": 134.801333,
+      "rect": [
+        0,
+        132,
+        132,
+        405
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4041,
+      "pts": 134.8347,
+      "rect": [
+        0,
+        146,
+        157,
+        406
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4042,
+      "pts": 134.868067,
+      "rect": [
+        0,
+        158,
+        180,
+        406
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4043,
+      "pts": 134.901433,
+      "rect": [
+        0,
+        164,
+        210,
+        412
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4044,
+      "pts": 134.9348,
+      "rect": [
+        0,
+        169,
+        240,
+        419
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4045,
+      "pts": 134.968167,
+      "rect": [
+        0,
+        177,
+        265,
+        422
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4046,
+      "pts": 135.001533,
+      "rect": [
+        0,
+        184,
+        290,
+        425
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4047,
+      "pts": 135.0349,
+      "rect": [
+        22,
+        191,
+        315,
+        428
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4048,
+      "pts": 135.068267,
+      "rect": [
+        45,
+        198,
+        338,
+        430
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4049,
+      "pts": 135.101633,
+      "rect": [
+        68,
+        204,
+        362,
+        432
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4050,
+      "pts": 135.135,
+      "rect": [
+        91,
+        210,
+        385,
+        433
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4051,
+      "pts": 135.168367,
+      "rect": [
+        114,
+        216,
+        407,
+        435
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4052,
+      "pts": 135.201733,
+      "rect": [
+        137,
+        221,
+        428,
+        436
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4053,
+      "pts": 135.2351,
+      "rect": [
+        160,
+        225,
+        449,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4054,
+      "pts": 135.268467,
+      "rect": [
+        183,
+        230,
+        470,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4055,
+      "pts": 135.301833,
+      "rect": [
+        206,
+        234,
+        490,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4056,
+      "pts": 135.3352,
+      "rect": [
+        229,
+        237,
+        509,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4057,
+      "pts": 135.368567,
+      "rect": [
+        252,
+        240,
+        528,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4058,
+      "pts": 135.401933,
+      "rect": [
+        275,
+        243,
+        546,
+        437
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4059,
+      "pts": 135.4353,
+      "rect": [
+        298,
+        245,
+        564,
+        436
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4060,
+      "pts": 135.468667,
+      "rect": [
+        322,
+        247,
+        581,
+        435
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4061,
+      "pts": 135.502033,
+      "rect": [
+        345,
+        248,
+        598,
+        433
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4062,
+      "pts": 135.5354,
+      "rect": [
+        368,
+        249,
+        614,
+        431
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4063,
+      "pts": 135.568767,
+      "rect": [
+        391,
+        250,
+        629,
+        430
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 275,
+      "frame": 4064,
+      "pts": 135.602133,
+      "rect": [
+        414,
+        250,
+        644,
+        427
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5442,
+      "pts": 181.581578,
+      "rect": [
+        0,
+        266,
+        37,
+        292
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5443,
+      "pts": 181.614944,
+      "rect": [
+        0,
+        261,
+        51,
+        296
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5444,
+      "pts": 181.648311,
+      "rect": [
+        0,
+        255,
+        66,
+        301
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5445,
+      "pts": 181.681678,
+      "rect": [
+        0,
+        252,
+        77,
+        302
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5446,
+      "pts": 181.715044,
+      "rect": [
+        0,
+        249,
+        89,
+        304
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5447,
+      "pts": 181.748411,
+      "rect": [
+        3,
+        246,
+        100,
+        306
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5448,
+      "pts": 181.781778,
+      "rect": [
+        10,
+        243,
+        111,
+        307
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5449,
+      "pts": 181.815144,
+      "rect": [
+        17,
+        240,
+        123,
+        309
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5450,
+      "pts": 181.848511,
+      "rect": [
+        23,
+        238,
+        134,
+        310
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5451,
+      "pts": 181.881878,
+      "rect": [
+        30,
+        235,
+        145,
+        311
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5452,
+      "pts": 181.915244,
+      "rect": [
+        37,
+        232,
+        156,
+        313
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5453,
+      "pts": 181.948611,
+      "rect": [
+        44,
+        230,
+        166,
+        314
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5454,
+      "pts": 181.981978,
+      "rect": [
+        51,
+        227,
+        177,
+        316
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5455,
+      "pts": 182.015344,
+      "rect": [
+        58,
+        225,
+        188,
+        317
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5456,
+      "pts": 182.048711,
+      "rect": [
+        65,
+        222,
+        198,
+        318
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5457,
+      "pts": 182.082078,
+      "rect": [
+        72,
+        220,
+        209,
+        319
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5458,
+      "pts": 182.115444,
+      "rect": [
+        78,
+        218,
+        219,
+        321
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5459,
+      "pts": 182.148811,
+      "rect": [
+        85,
+        216,
+        229,
+        322
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5460,
+      "pts": 182.182178,
+      "rect": [
+        92,
+        213,
+        240,
+        323
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5461,
+      "pts": 182.215544,
+      "rect": [
+        99,
+        211,
+        250,
+        324
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5462,
+      "pts": 182.248911,
+      "rect": [
+        106,
+        209,
+        260,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5463,
+      "pts": 182.282278,
+      "rect": [
+        113,
+        207,
+        270,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5464,
+      "pts": 182.315644,
+      "rect": [
+        120,
+        205,
+        279,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5465,
+      "pts": 182.349011,
+      "rect": [
+        127,
+        203,
+        289,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5466,
+      "pts": 182.382378,
+      "rect": [
+        134,
+        202,
+        299,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5467,
+      "pts": 182.415744,
+      "rect": [
+        141,
+        200,
+        308,
+        330
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5468,
+      "pts": 182.449111,
+      "rect": [
+        148,
+        198,
+        318,
+        331
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5469,
+      "pts": 182.482478,
+      "rect": [
+        155,
+        196,
+        327,
+        332
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5470,
+      "pts": 182.515844,
+      "rect": [
+        162,
+        195,
+        336,
+        333
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5471,
+      "pts": 182.549211,
+      "rect": [
+        169,
+        193,
+        345,
+        334
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5472,
+      "pts": 182.582578,
+      "rect": [
+        176,
+        192,
+        354,
+        335
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5473,
+      "pts": 182.615944,
+      "rect": [
+        183,
+        190,
+        363,
+        336
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5474,
+      "pts": 182.649311,
+      "rect": [
+        190,
+        189,
+        372,
+        336
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5475,
+      "pts": 182.682678,
+      "rect": [
+        197,
+        188,
+        381,
+        337
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5476,
+      "pts": 182.716044,
+      "rect": [
+        204,
+        187,
+        390,
+        338
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 310,
+      "frame": 5477,
+      "pts": 182.749411,
+      "rect": [
+        211,
+        185,
+        398,
+        338
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9752,
+      "pts": 325.392056,
+      "rect": [
+        229,
+        188,
+        428,
+        285
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9753,
+      "pts": 325.425422,
+      "rect": [
+        240,
+        187,
+        437,
+        293
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9754,
+      "pts": 325.458789,
+      "rect": [
+        250,
+        185,
+        445,
+        300
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9755,
+      "pts": 325.492156,
+      "rect": [
+        261,
+        184,
+        454,
+        307
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9756,
+      "pts": 325.525522,
+      "rect": [
+        271,
+        184,
+        462,
+        314
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9757,
+      "pts": 325.558889,
+      "rect": [
+        281,
+        183,
+        470,
+        321
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9758,
+      "pts": 325.592256,
+      "rect": [
+        291,
+        183,
+        478,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9759,
+      "pts": 325.625622,
+      "rect": [
+        301,
+        183,
+        486,
+        333
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9760,
+      "pts": 325.658989,
+      "rect": [
+        311,
+        183,
+        494,
+        338
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9761,
+      "pts": 325.692356,
+      "rect": [
+        321,
+        184,
+        502,
+        343
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 312,
+      "frame": 9762,
+      "pts": 325.725722,
+      "rect": [
+        331,
+        185,
+        509,
+        348
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13304,
+      "pts": 443.910567,
+      "rect": [
+        0,
+        225,
+        28,
+        319
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13305,
+      "pts": 443.943933,
+      "rect": [
+        0,
+        223,
+        38,
+        318
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13306,
+      "pts": 443.9773,
+      "rect": [
+        0,
+        221,
+        48,
+        318
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13307,
+      "pts": 444.010667,
+      "rect": [
+        0,
+        220,
+        59,
+        318
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13308,
+      "pts": 444.044033,
+      "rect": [
+        0,
+        218,
+        69,
+        317
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13309,
+      "pts": 444.0774,
+      "rect": [
+        0,
+        217,
+        79,
+        317
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13310,
+      "pts": 444.110767,
+      "rect": [
+        0,
+        212,
+        92,
+        320
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13311,
+      "pts": 444.144133,
+      "rect": [
+        0,
+        208,
+        105,
+        323
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13312,
+      "pts": 444.1775,
+      "rect": [
+        0,
+        203,
+        118,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13313,
+      "pts": 444.210867,
+      "rect": [
+        0,
+        198,
+        131,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13314,
+      "pts": 444.244233,
+      "rect": [
+        0,
+        196,
+        142,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13315,
+      "pts": 444.2776,
+      "rect": [
+        0,
+        195,
+        152,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13316,
+      "pts": 444.310967,
+      "rect": [
+        0,
+        193,
+        162,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13317,
+      "pts": 444.344333,
+      "rect": [
+        0,
+        192,
+        171,
+        329
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13318,
+      "pts": 444.3777,
+      "rect": [
+        5,
+        191,
+        181,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13319,
+      "pts": 444.411067,
+      "rect": [
+        13,
+        189,
+        190,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13320,
+      "pts": 444.444444,
+      "rect": [
+        21,
+        188,
+        200,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13321,
+      "pts": 444.477811,
+      "rect": [
+        29,
+        187,
+        209,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13322,
+      "pts": 444.511178,
+      "rect": [
+        37,
+        185,
+        219,
+        328
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13323,
+      "pts": 444.544544,
+      "rect": [
+        45,
+        184,
+        228,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13324,
+      "pts": 444.577911,
+      "rect": [
+        53,
+        183,
+        237,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13325,
+      "pts": 444.611278,
+      "rect": [
+        62,
+        182,
+        246,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13326,
+      "pts": 444.644644,
+      "rect": [
+        70,
+        181,
+        255,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13327,
+      "pts": 444.678011,
+      "rect": [
+        78,
+        180,
+        264,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13328,
+      "pts": 444.711378,
+      "rect": [
+        86,
+        179,
+        273,
+        327
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13329,
+      "pts": 444.744744,
+      "rect": [
+        94,
+        178,
+        282,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13330,
+      "pts": 444.778111,
+      "rect": [
+        102,
+        177,
+        291,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13331,
+      "pts": 444.811478,
+      "rect": [
+        110,
+        176,
+        300,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13332,
+      "pts": 444.844844,
+      "rect": [
+        118,
+        175,
+        308,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13333,
+      "pts": 444.878211,
+      "rect": [
+        126,
+        174,
+        317,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13334,
+      "pts": 444.911578,
+      "rect": [
+        134,
+        173,
+        325,
+        326
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13335,
+      "pts": 444.944944,
+      "rect": [
+        141,
+        172,
+        334,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13336,
+      "pts": 444.978311,
+      "rect": [
+        149,
+        172,
+        342,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13337,
+      "pts": 445.011678,
+      "rect": [
+        157,
+        171,
+        350,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13338,
+      "pts": 445.045044,
+      "rect": [
+        165,
+        170,
+        358,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13339,
+      "pts": 445.078411,
+      "rect": [
+        173,
+        169,
+        367,
+        325
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13340,
+      "pts": 445.111778,
+      "rect": [
+        181,
+        169,
+        375,
+        324
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 317,
+      "frame": 13341,
+      "pts": 445.145144,
+      "rect": [
+        188,
+        168,
+        383,
+        324
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55713,
+      "pts": 1858.958956,
+      "rect": [
+        113,
+        136,
+        203,
+        341
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55714,
+      "pts": 1858.992322,
+      "rect": [
+        122,
+        139,
+        217,
+        342
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55715,
+      "pts": 1859.025689,
+      "rect": [
+        131,
+        142,
+        232,
+        343
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55716,
+      "pts": 1859.059056,
+      "rect": [
+        139,
+        145,
+        246,
+        343
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55717,
+      "pts": 1859.092422,
+      "rect": [
+        148,
+        148,
+        260,
+        344
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55718,
+      "pts": 1859.125789,
+      "rect": [
+        157,
+        151,
+        273,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55719,
+      "pts": 1859.159156,
+      "rect": [
+        166,
+        153,
+        287,
+        345
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55720,
+      "pts": 1859.192522,
+      "rect": [
+        175,
+        156,
+        300,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55721,
+      "pts": 1859.225889,
+      "rect": [
+        184,
+        159,
+        313,
+        346
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55722,
+      "pts": 1859.259256,
+      "rect": [
+        193,
+        161,
+        326,
+        347
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55723,
+      "pts": 1859.292622,
+      "rect": [
+        202,
+        164,
+        339,
+        347
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55724,
+      "pts": 1859.325989,
+      "rect": [
+        210,
+        166,
+        352,
+        348
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55725,
+      "pts": 1859.359356,
+      "rect": [
+        219,
+        169,
+        364,
+        348
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55726,
+      "pts": 1859.392722,
+      "rect": [
+        228,
+        171,
+        377,
+        349
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55727,
+      "pts": 1859.426089,
+      "rect": [
+        237,
+        173,
+        389,
+        349
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55728,
+      "pts": 1859.459456,
+      "rect": [
+        246,
+        175,
+        401,
+        350
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55729,
+      "pts": 1859.492822,
+      "rect": [
+        255,
+        178,
+        412,
+        350
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55730,
+      "pts": 1859.526189,
+      "rect": [
+        264,
+        180,
+        424,
+        351
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55731,
+      "pts": 1859.559556,
+      "rect": [
+        272,
+        182,
+        435,
+        351
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55732,
+      "pts": 1859.592922,
+      "rect": [
+        281,
+        184,
+        447,
+        351
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55733,
+      "pts": 1859.626289,
+      "rect": [
+        289,
+        185,
+        458,
+        352
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55734,
+      "pts": 1859.659656,
+      "rect": [
+        297,
+        186,
+        470,
+        354
+      ],
+      "box_origin": "trajectory"
+    },
+    {
+      "mark": 321,
+      "frame": 55735,
+      "pts": 1859.693022,
+      "rect": [
+        305,
+        186,
+        482,
+        355
+      ],
+      "box_origin": "trajectory"
+    }
+  ],
+  "strip": [
+    {
+      "mark": 44,
+      "frame": 5705,
+      "pts": 190.356833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5706,
+      "pts": 190.3902,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5707,
+      "pts": 190.423567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5708,
+      "pts": 190.456933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5709,
+      "pts": 190.4903,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5710,
+      "pts": 190.523667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5711,
+      "pts": 190.557033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5712,
+      "pts": 190.5904,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5713,
+      "pts": 190.623767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5714,
+      "pts": 190.657133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5715,
+      "pts": 190.6905,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5716,
+      "pts": 190.723867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5717,
+      "pts": 190.757233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5718,
+      "pts": 190.7906,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5719,
+      "pts": 190.823967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5720,
+      "pts": 190.857333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5721,
+      "pts": 190.8907,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5722,
+      "pts": 190.924067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5723,
+      "pts": 190.957433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5724,
+      "pts": 190.9908,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5725,
+      "pts": 191.024167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5726,
+      "pts": 191.057533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5727,
+      "pts": 191.0909,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5728,
+      "pts": 191.124267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5729,
+      "pts": 191.157633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5730,
+      "pts": 191.191,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5731,
+      "pts": 191.224367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5732,
+      "pts": 191.257733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5733,
+      "pts": 191.2911,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5734,
+      "pts": 191.324467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5735,
+      "pts": 191.357833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5736,
+      "pts": 191.3912,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5737,
+      "pts": 191.424567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5738,
+      "pts": 191.457933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5739,
+      "pts": 191.4913,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5740,
+      "pts": 191.524667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5741,
+      "pts": 191.558033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5742,
+      "pts": 191.5914,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5743,
+      "pts": 191.624767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5744,
+      "pts": 191.658133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5745,
+      "pts": 191.6915,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5746,
+      "pts": 191.724867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5747,
+      "pts": 191.758233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5748,
+      "pts": 191.7916,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5749,
+      "pts": 191.824967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5750,
+      "pts": 191.858333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5751,
+      "pts": 191.8917,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5752,
+      "pts": 191.925067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 44,
+      "frame": 5753,
+      "pts": 191.958433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19611,
+      "pts": 654.3537,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19612,
+      "pts": 654.387067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19613,
+      "pts": 654.420433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19614,
+      "pts": 654.4538,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19615,
+      "pts": 654.487167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19616,
+      "pts": 654.520533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19617,
+      "pts": 654.5539,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19618,
+      "pts": 654.587267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19619,
+      "pts": 654.620633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19620,
+      "pts": 654.654,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19621,
+      "pts": 654.687367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19622,
+      "pts": 654.720733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19623,
+      "pts": 654.7541,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19624,
+      "pts": 654.787467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19625,
+      "pts": 654.820833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19626,
+      "pts": 654.8542,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19627,
+      "pts": 654.887567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19628,
+      "pts": 654.920933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19629,
+      "pts": 654.9543,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19630,
+      "pts": 654.987667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19631,
+      "pts": 655.021033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19632,
+      "pts": 655.0544,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19633,
+      "pts": 655.087767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19634,
+      "pts": 655.121133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19635,
+      "pts": 655.1545,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19636,
+      "pts": 655.187867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19637,
+      "pts": 655.221233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19638,
+      "pts": 655.2546,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19639,
+      "pts": 655.287967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19640,
+      "pts": 655.321333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19641,
+      "pts": 655.3547,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19642,
+      "pts": 655.388067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19643,
+      "pts": 655.421433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19644,
+      "pts": 655.4548,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19645,
+      "pts": 655.488167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19646,
+      "pts": 655.521533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19647,
+      "pts": 655.5549,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19648,
+      "pts": 655.588267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19649,
+      "pts": 655.621633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19650,
+      "pts": 655.655,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19651,
+      "pts": 655.688367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19652,
+      "pts": 655.721733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19653,
+      "pts": 655.7551,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19654,
+      "pts": 655.788467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19655,
+      "pts": 655.821833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19656,
+      "pts": 655.8552,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19657,
+      "pts": 655.888567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19658,
+      "pts": 655.921933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 45,
+      "frame": 19659,
+      "pts": 655.9553,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7493,
+      "pts": 250.016433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7494,
+      "pts": 250.0498,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7495,
+      "pts": 250.083167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7496,
+      "pts": 250.116533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7497,
+      "pts": 250.1499,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7498,
+      "pts": 250.183267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7499,
+      "pts": 250.216633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7500,
+      "pts": 250.25,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7501,
+      "pts": 250.283367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7502,
+      "pts": 250.316733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7503,
+      "pts": 250.3501,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7504,
+      "pts": 250.383467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7505,
+      "pts": 250.416833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7506,
+      "pts": 250.4502,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7507,
+      "pts": 250.483567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7508,
+      "pts": 250.516933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7509,
+      "pts": 250.5503,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7510,
+      "pts": 250.583667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7511,
+      "pts": 250.617033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7512,
+      "pts": 250.6504,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7513,
+      "pts": 250.683767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7514,
+      "pts": 250.717133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7515,
+      "pts": 250.7505,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7516,
+      "pts": 250.783867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7517,
+      "pts": 250.817233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7518,
+      "pts": 250.8506,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7519,
+      "pts": 250.883967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7520,
+      "pts": 250.917333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7521,
+      "pts": 250.9507,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7522,
+      "pts": 250.984067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7523,
+      "pts": 251.017433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7524,
+      "pts": 251.0508,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7525,
+      "pts": 251.084167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7526,
+      "pts": 251.117533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7527,
+      "pts": 251.1509,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7528,
+      "pts": 251.184267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7529,
+      "pts": 251.217633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7530,
+      "pts": 251.251,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7531,
+      "pts": 251.284367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7532,
+      "pts": 251.317733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7533,
+      "pts": 251.3511,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7534,
+      "pts": 251.384467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7535,
+      "pts": 251.417833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7536,
+      "pts": 251.4512,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7537,
+      "pts": 251.484567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7538,
+      "pts": 251.517933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7539,
+      "pts": 251.5513,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7540,
+      "pts": 251.584667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 79,
+      "frame": 7541,
+      "pts": 251.618033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7665,
+      "pts": 255.7555,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7666,
+      "pts": 255.788867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7667,
+      "pts": 255.822233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7668,
+      "pts": 255.8556,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7669,
+      "pts": 255.888967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7670,
+      "pts": 255.922333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7671,
+      "pts": 255.9557,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7672,
+      "pts": 255.989067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7673,
+      "pts": 256.022433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7674,
+      "pts": 256.0558,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7675,
+      "pts": 256.089167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7676,
+      "pts": 256.122533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7677,
+      "pts": 256.1559,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7678,
+      "pts": 256.189267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7679,
+      "pts": 256.222633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7680,
+      "pts": 256.256,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7681,
+      "pts": 256.289367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7682,
+      "pts": 256.322733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7683,
+      "pts": 256.3561,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7684,
+      "pts": 256.389467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7685,
+      "pts": 256.422833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7686,
+      "pts": 256.4562,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7687,
+      "pts": 256.489567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7688,
+      "pts": 256.522933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7689,
+      "pts": 256.5563,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7690,
+      "pts": 256.589667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7691,
+      "pts": 256.623033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7692,
+      "pts": 256.6564,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7693,
+      "pts": 256.689767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7694,
+      "pts": 256.723133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7695,
+      "pts": 256.7565,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7696,
+      "pts": 256.789867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7696,
+      "pts": 256.789867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7697,
+      "pts": 256.823233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7697,
+      "pts": 256.823233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7698,
+      "pts": 256.8566,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7698,
+      "pts": 256.8566,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7699,
+      "pts": 256.889967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7699,
+      "pts": 256.889967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7700,
+      "pts": 256.923333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7700,
+      "pts": 256.923333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7701,
+      "pts": 256.9567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7701,
+      "pts": 256.9567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7702,
+      "pts": 256.990067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7702,
+      "pts": 256.990067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7703,
+      "pts": 257.023433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7703,
+      "pts": 257.023433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7704,
+      "pts": 257.0568,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7704,
+      "pts": 257.0568,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7705,
+      "pts": 257.090167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7705,
+      "pts": 257.090167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7706,
+      "pts": 257.123533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7706,
+      "pts": 257.123533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7707,
+      "pts": 257.1569,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7707,
+      "pts": 257.1569,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7708,
+      "pts": 257.190267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7708,
+      "pts": 257.190267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7709,
+      "pts": 257.223633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7709,
+      "pts": 257.223633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7710,
+      "pts": 257.257,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7710,
+      "pts": 257.257,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7711,
+      "pts": 257.290367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7711,
+      "pts": 257.290367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7712,
+      "pts": 257.323733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7712,
+      "pts": 257.323733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 117,
+      "frame": 7713,
+      "pts": 257.3571,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7713,
+      "pts": 257.3571,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7714,
+      "pts": 257.390467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7715,
+      "pts": 257.423833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7716,
+      "pts": 257.4572,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7717,
+      "pts": 257.490567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7718,
+      "pts": 257.523933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7719,
+      "pts": 257.5573,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7720,
+      "pts": 257.590667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7721,
+      "pts": 257.624033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7722,
+      "pts": 257.6574,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7723,
+      "pts": 257.690767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7724,
+      "pts": 257.724133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7725,
+      "pts": 257.7575,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7726,
+      "pts": 257.790867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7727,
+      "pts": 257.824233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7728,
+      "pts": 257.8576,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7729,
+      "pts": 257.890967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7730,
+      "pts": 257.924333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7731,
+      "pts": 257.9577,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7732,
+      "pts": 257.991067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7733,
+      "pts": 258.024433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7734,
+      "pts": 258.0578,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7735,
+      "pts": 258.091167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7736,
+      "pts": 258.124533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7737,
+      "pts": 258.1579,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7738,
+      "pts": 258.191267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7739,
+      "pts": 258.224633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7740,
+      "pts": 258.258,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7741,
+      "pts": 258.291367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7742,
+      "pts": 258.324733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7743,
+      "pts": 258.3581,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 118,
+      "frame": 7744,
+      "pts": 258.391467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11624,
+      "pts": 387.854133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11625,
+      "pts": 387.8875,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11626,
+      "pts": 387.920867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11627,
+      "pts": 387.954233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11628,
+      "pts": 387.9876,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11629,
+      "pts": 388.020967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11630,
+      "pts": 388.054333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11631,
+      "pts": 388.0877,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11632,
+      "pts": 388.121067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11633,
+      "pts": 388.154433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11634,
+      "pts": 388.1878,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11635,
+      "pts": 388.221167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11636,
+      "pts": 388.254533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11637,
+      "pts": 388.2879,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11638,
+      "pts": 388.321267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11639,
+      "pts": 388.354633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11640,
+      "pts": 388.388,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11641,
+      "pts": 388.421367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11642,
+      "pts": 388.454733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11643,
+      "pts": 388.4881,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11644,
+      "pts": 388.521467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11645,
+      "pts": 388.554833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11646,
+      "pts": 388.5882,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11647,
+      "pts": 388.621567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11648,
+      "pts": 388.654933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11649,
+      "pts": 388.6883,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11650,
+      "pts": 388.721667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11651,
+      "pts": 388.755033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11652,
+      "pts": 388.7884,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11653,
+      "pts": 388.821767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11654,
+      "pts": 388.855133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11655,
+      "pts": 388.8885,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11656,
+      "pts": 388.921867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11657,
+      "pts": 388.955233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11658,
+      "pts": 388.9886,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11659,
+      "pts": 389.021967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11660,
+      "pts": 389.055333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11661,
+      "pts": 389.0887,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11662,
+      "pts": 389.122067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11663,
+      "pts": 389.155433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11664,
+      "pts": 389.1888,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11665,
+      "pts": 389.222167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11666,
+      "pts": 389.255533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11667,
+      "pts": 389.2889,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11668,
+      "pts": 389.322267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11669,
+      "pts": 389.355633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11670,
+      "pts": 389.389,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11671,
+      "pts": 389.422367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 119,
+      "frame": 11672,
+      "pts": 389.455733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24354,
+      "pts": 812.6118,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24355,
+      "pts": 812.645167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24356,
+      "pts": 812.678533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24357,
+      "pts": 812.7119,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24358,
+      "pts": 812.745267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24359,
+      "pts": 812.778633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24360,
+      "pts": 812.812,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24361,
+      "pts": 812.845367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24362,
+      "pts": 812.878733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24363,
+      "pts": 812.9121,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24364,
+      "pts": 812.945467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24365,
+      "pts": 812.978833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24366,
+      "pts": 813.0122,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24367,
+      "pts": 813.045567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24368,
+      "pts": 813.078933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24369,
+      "pts": 813.1123,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24370,
+      "pts": 813.145667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24371,
+      "pts": 813.179033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24372,
+      "pts": 813.2124,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24373,
+      "pts": 813.245767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24374,
+      "pts": 813.279133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24375,
+      "pts": 813.3125,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24376,
+      "pts": 813.345867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24377,
+      "pts": 813.379233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24378,
+      "pts": 813.4126,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24379,
+      "pts": 813.445967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24380,
+      "pts": 813.479333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24381,
+      "pts": 813.5127,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24382,
+      "pts": 813.546067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24383,
+      "pts": 813.579433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24384,
+      "pts": 813.6128,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24385,
+      "pts": 813.646167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24386,
+      "pts": 813.679533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24387,
+      "pts": 813.7129,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24388,
+      "pts": 813.746267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24389,
+      "pts": 813.779633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24390,
+      "pts": 813.813,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24391,
+      "pts": 813.846367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24392,
+      "pts": 813.879733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24393,
+      "pts": 813.9131,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24394,
+      "pts": 813.946467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24395,
+      "pts": 813.979833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24396,
+      "pts": 814.0132,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24397,
+      "pts": 814.046567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24398,
+      "pts": 814.079933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24399,
+      "pts": 814.1133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24400,
+      "pts": 814.146667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24401,
+      "pts": 814.180033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 147,
+      "frame": 24402,
+      "pts": 814.2134,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8525,
+      "pts": 284.450833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8526,
+      "pts": 284.4842,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8527,
+      "pts": 284.517567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8528,
+      "pts": 284.550933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8529,
+      "pts": 284.5843,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8530,
+      "pts": 284.617667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8531,
+      "pts": 284.651033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8532,
+      "pts": 284.6844,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8533,
+      "pts": 284.717767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8534,
+      "pts": 284.751133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8535,
+      "pts": 284.7845,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8536,
+      "pts": 284.817867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8537,
+      "pts": 284.851233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8538,
+      "pts": 284.8846,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8539,
+      "pts": 284.917967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8540,
+      "pts": 284.951333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8541,
+      "pts": 284.9847,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8542,
+      "pts": 285.018067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8543,
+      "pts": 285.051433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8544,
+      "pts": 285.0848,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8545,
+      "pts": 285.118167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8546,
+      "pts": 285.151533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8547,
+      "pts": 285.1849,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8548,
+      "pts": 285.218267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8549,
+      "pts": 285.251633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8550,
+      "pts": 285.285,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8551,
+      "pts": 285.318367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8552,
+      "pts": 285.351733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8553,
+      "pts": 285.3851,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8554,
+      "pts": 285.418467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8555,
+      "pts": 285.451833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8556,
+      "pts": 285.4852,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8557,
+      "pts": 285.518567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8558,
+      "pts": 285.551933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8559,
+      "pts": 285.5853,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8560,
+      "pts": 285.618667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8561,
+      "pts": 285.652033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8562,
+      "pts": 285.6854,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8563,
+      "pts": 285.718767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8564,
+      "pts": 285.752133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8565,
+      "pts": 285.7855,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8566,
+      "pts": 285.818867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8567,
+      "pts": 285.852233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8568,
+      "pts": 285.8856,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8569,
+      "pts": 285.918967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8570,
+      "pts": 285.952333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8571,
+      "pts": 285.9857,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8572,
+      "pts": 286.019067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 191,
+      "frame": 8573,
+      "pts": 286.052433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17713,
+      "pts": 591.023767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17714,
+      "pts": 591.057133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17715,
+      "pts": 591.0905,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17716,
+      "pts": 591.123867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17717,
+      "pts": 591.157233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17718,
+      "pts": 591.1906,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17719,
+      "pts": 591.223967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17720,
+      "pts": 591.257333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17721,
+      "pts": 591.2907,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17722,
+      "pts": 591.324067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17723,
+      "pts": 591.357433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17724,
+      "pts": 591.3908,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17725,
+      "pts": 591.424167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17726,
+      "pts": 591.457533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17727,
+      "pts": 591.4909,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17728,
+      "pts": 591.524267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17729,
+      "pts": 591.557633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17730,
+      "pts": 591.591,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17731,
+      "pts": 591.624367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17732,
+      "pts": 591.657733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17733,
+      "pts": 591.6911,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17734,
+      "pts": 591.724467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17735,
+      "pts": 591.757833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17736,
+      "pts": 591.7912,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17737,
+      "pts": 591.824567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17738,
+      "pts": 591.857933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17739,
+      "pts": 591.8913,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17740,
+      "pts": 591.924667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17741,
+      "pts": 591.958033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17742,
+      "pts": 591.9914,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17743,
+      "pts": 592.024767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17744,
+      "pts": 592.058133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17745,
+      "pts": 592.0915,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17746,
+      "pts": 592.124867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17747,
+      "pts": 592.158233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17748,
+      "pts": 592.1916,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17749,
+      "pts": 592.224967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17750,
+      "pts": 592.258333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17751,
+      "pts": 592.2917,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17752,
+      "pts": 592.325067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17753,
+      "pts": 592.358433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17754,
+      "pts": 592.3918,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17755,
+      "pts": 592.425167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17756,
+      "pts": 592.458533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17757,
+      "pts": 592.4919,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17758,
+      "pts": 592.525267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17759,
+      "pts": 592.558633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17760,
+      "pts": 592.592,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 222,
+      "frame": 17761,
+      "pts": 592.625367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1370,
+      "pts": 45.712333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1371,
+      "pts": 45.7457,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1372,
+      "pts": 45.779067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1373,
+      "pts": 45.812433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1374,
+      "pts": 45.8458,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1375,
+      "pts": 45.879167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1376,
+      "pts": 45.912533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1377,
+      "pts": 45.9459,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1378,
+      "pts": 45.979267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1379,
+      "pts": 46.012633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1380,
+      "pts": 46.046,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1381,
+      "pts": 46.079367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1382,
+      "pts": 46.112733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1383,
+      "pts": 46.1461,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1384,
+      "pts": 46.179467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1385,
+      "pts": 46.212833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1386,
+      "pts": 46.2462,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1387,
+      "pts": 46.279567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1388,
+      "pts": 46.312933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1389,
+      "pts": 46.3463,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1390,
+      "pts": 46.379667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1391,
+      "pts": 46.413033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1392,
+      "pts": 46.4464,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1393,
+      "pts": 46.479767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1394,
+      "pts": 46.513133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1395,
+      "pts": 46.5465,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1396,
+      "pts": 46.579867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1397,
+      "pts": 46.613233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1398,
+      "pts": 46.6466,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1399,
+      "pts": 46.679967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1400,
+      "pts": 46.713333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1401,
+      "pts": 46.7467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1402,
+      "pts": 46.780067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1403,
+      "pts": 46.813433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1404,
+      "pts": 46.8468,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1405,
+      "pts": 46.880167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1406,
+      "pts": 46.913533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1407,
+      "pts": 46.9469,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1408,
+      "pts": 46.980267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1409,
+      "pts": 47.013633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1410,
+      "pts": 47.047,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1411,
+      "pts": 47.080367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1412,
+      "pts": 47.113733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1413,
+      "pts": 47.1471,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1414,
+      "pts": 47.180467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1415,
+      "pts": 47.213833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1416,
+      "pts": 47.2472,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1417,
+      "pts": 47.280567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 243,
+      "frame": 1418,
+      "pts": 47.313933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4016,
+      "pts": 134.000533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4017,
+      "pts": 134.0339,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4018,
+      "pts": 134.067267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4019,
+      "pts": 134.100633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4020,
+      "pts": 134.134,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4021,
+      "pts": 134.167367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4022,
+      "pts": 134.200733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4023,
+      "pts": 134.2341,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4024,
+      "pts": 134.267467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4025,
+      "pts": 134.300833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4026,
+      "pts": 134.3342,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4027,
+      "pts": 134.367567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4028,
+      "pts": 134.400933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4029,
+      "pts": 134.4343,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4030,
+      "pts": 134.467667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4031,
+      "pts": 134.501033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4032,
+      "pts": 134.5344,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4033,
+      "pts": 134.567767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4034,
+      "pts": 134.601133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4035,
+      "pts": 134.6345,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4036,
+      "pts": 134.667867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4037,
+      "pts": 134.701233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4038,
+      "pts": 134.7346,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4039,
+      "pts": 134.767967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4040,
+      "pts": 134.801333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4041,
+      "pts": 134.8347,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4042,
+      "pts": 134.868067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4043,
+      "pts": 134.901433,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4044,
+      "pts": 134.9348,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4045,
+      "pts": 134.968167,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4046,
+      "pts": 135.001533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4047,
+      "pts": 135.0349,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4048,
+      "pts": 135.068267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4049,
+      "pts": 135.101633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4050,
+      "pts": 135.135,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4051,
+      "pts": 135.168367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4052,
+      "pts": 135.201733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4053,
+      "pts": 135.2351,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4054,
+      "pts": 135.268467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4055,
+      "pts": 135.301833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4056,
+      "pts": 135.3352,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4057,
+      "pts": 135.368567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4058,
+      "pts": 135.401933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4059,
+      "pts": 135.4353,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4060,
+      "pts": 135.468667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4061,
+      "pts": 135.502033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4062,
+      "pts": 135.5354,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4063,
+      "pts": 135.568767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 275,
+      "frame": 4064,
+      "pts": 135.602133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5429,
+      "pts": 181.147811,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5430,
+      "pts": 181.181178,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5431,
+      "pts": 181.214544,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5432,
+      "pts": 181.247911,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5433,
+      "pts": 181.281278,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5434,
+      "pts": 181.314644,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5435,
+      "pts": 181.348011,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5436,
+      "pts": 181.381378,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5437,
+      "pts": 181.414744,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5438,
+      "pts": 181.448111,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5439,
+      "pts": 181.481478,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5440,
+      "pts": 181.514844,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5441,
+      "pts": 181.548211,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5442,
+      "pts": 181.581578,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5443,
+      "pts": 181.614944,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5444,
+      "pts": 181.648311,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5445,
+      "pts": 181.681678,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5446,
+      "pts": 181.715044,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5447,
+      "pts": 181.748411,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5448,
+      "pts": 181.781778,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5449,
+      "pts": 181.815144,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5450,
+      "pts": 181.848511,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5451,
+      "pts": 181.881878,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5452,
+      "pts": 181.915244,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5453,
+      "pts": 181.948611,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5454,
+      "pts": 181.981978,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5455,
+      "pts": 182.015344,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5456,
+      "pts": 182.048711,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5457,
+      "pts": 182.082078,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5458,
+      "pts": 182.115444,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5459,
+      "pts": 182.148811,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5460,
+      "pts": 182.182178,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5461,
+      "pts": 182.215544,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5462,
+      "pts": 182.248911,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5463,
+      "pts": 182.282278,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5464,
+      "pts": 182.315644,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5465,
+      "pts": 182.349011,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5466,
+      "pts": 182.382378,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5467,
+      "pts": 182.415744,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5468,
+      "pts": 182.449111,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5469,
+      "pts": 182.482478,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5470,
+      "pts": 182.515844,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5471,
+      "pts": 182.549211,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5472,
+      "pts": 182.582578,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5473,
+      "pts": 182.615944,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5474,
+      "pts": 182.649311,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5475,
+      "pts": 182.682678,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5476,
+      "pts": 182.716044,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 310,
+      "frame": 5477,
+      "pts": 182.749411,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9714,
+      "pts": 324.124122,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9715,
+      "pts": 324.157489,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9716,
+      "pts": 324.190856,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9717,
+      "pts": 324.224222,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9718,
+      "pts": 324.257589,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9719,
+      "pts": 324.290956,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9720,
+      "pts": 324.324322,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9721,
+      "pts": 324.357689,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9722,
+      "pts": 324.391056,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9723,
+      "pts": 324.424422,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9724,
+      "pts": 324.457789,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9725,
+      "pts": 324.491156,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9726,
+      "pts": 324.524522,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9727,
+      "pts": 324.557889,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9728,
+      "pts": 324.591256,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9729,
+      "pts": 324.624622,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9730,
+      "pts": 324.657989,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9731,
+      "pts": 324.691356,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9732,
+      "pts": 324.724722,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9733,
+      "pts": 324.758089,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9734,
+      "pts": 324.791456,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9735,
+      "pts": 324.824822,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9736,
+      "pts": 324.858189,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9737,
+      "pts": 324.891556,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9738,
+      "pts": 324.924922,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9739,
+      "pts": 324.958289,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9740,
+      "pts": 324.991656,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9741,
+      "pts": 325.025022,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9742,
+      "pts": 325.058389,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9743,
+      "pts": 325.091756,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9744,
+      "pts": 325.125122,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9745,
+      "pts": 325.158489,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9746,
+      "pts": 325.191856,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9747,
+      "pts": 325.225222,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9748,
+      "pts": 325.258589,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9749,
+      "pts": 325.291956,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9750,
+      "pts": 325.325322,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9751,
+      "pts": 325.358689,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9752,
+      "pts": 325.392056,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9753,
+      "pts": 325.425422,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9754,
+      "pts": 325.458789,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9755,
+      "pts": 325.492156,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9756,
+      "pts": 325.525522,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9757,
+      "pts": 325.558889,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9758,
+      "pts": 325.592256,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9759,
+      "pts": 325.625622,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9760,
+      "pts": 325.658989,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9761,
+      "pts": 325.692356,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 312,
+      "frame": 9762,
+      "pts": 325.725722,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13293,
+      "pts": 443.543533,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13294,
+      "pts": 443.5769,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13295,
+      "pts": 443.610267,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13296,
+      "pts": 443.643633,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13297,
+      "pts": 443.677,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13298,
+      "pts": 443.710367,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13299,
+      "pts": 443.743733,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13300,
+      "pts": 443.7771,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13301,
+      "pts": 443.810467,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13302,
+      "pts": 443.843833,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13303,
+      "pts": 443.8772,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13304,
+      "pts": 443.910567,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13305,
+      "pts": 443.943933,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13306,
+      "pts": 443.9773,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13307,
+      "pts": 444.010667,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13308,
+      "pts": 444.044033,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13309,
+      "pts": 444.0774,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13310,
+      "pts": 444.110767,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13311,
+      "pts": 444.144133,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13312,
+      "pts": 444.1775,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13313,
+      "pts": 444.210867,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13314,
+      "pts": 444.244233,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13315,
+      "pts": 444.2776,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13316,
+      "pts": 444.310967,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13317,
+      "pts": 444.344333,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13318,
+      "pts": 444.3777,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13319,
+      "pts": 444.411067,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13320,
+      "pts": 444.444444,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13321,
+      "pts": 444.477811,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13322,
+      "pts": 444.511178,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13323,
+      "pts": 444.544544,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13324,
+      "pts": 444.577911,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13325,
+      "pts": 444.611278,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13326,
+      "pts": 444.644644,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13327,
+      "pts": 444.678011,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13328,
+      "pts": 444.711378,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13329,
+      "pts": 444.744744,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13330,
+      "pts": 444.778111,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13331,
+      "pts": 444.811478,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13332,
+      "pts": 444.844844,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13333,
+      "pts": 444.878211,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13334,
+      "pts": 444.911578,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13335,
+      "pts": 444.944944,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13336,
+      "pts": 444.978311,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13337,
+      "pts": 445.011678,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13338,
+      "pts": 445.045044,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13339,
+      "pts": 445.078411,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13340,
+      "pts": 445.111778,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 317,
+      "frame": 13341,
+      "pts": 445.145144,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55687,
+      "pts": 1858.091422,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55688,
+      "pts": 1858.124789,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55689,
+      "pts": 1858.158156,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55690,
+      "pts": 1858.191522,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55691,
+      "pts": 1858.224889,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55692,
+      "pts": 1858.258256,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55693,
+      "pts": 1858.291622,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55694,
+      "pts": 1858.324989,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55695,
+      "pts": 1858.358356,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55696,
+      "pts": 1858.391722,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55697,
+      "pts": 1858.425089,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55698,
+      "pts": 1858.458456,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55699,
+      "pts": 1858.491822,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55700,
+      "pts": 1858.525189,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55701,
+      "pts": 1858.558556,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55702,
+      "pts": 1858.591922,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55703,
+      "pts": 1858.625289,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55704,
+      "pts": 1858.658656,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55705,
+      "pts": 1858.692022,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55706,
+      "pts": 1858.725389,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55707,
+      "pts": 1858.758756,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55708,
+      "pts": 1858.792122,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55709,
+      "pts": 1858.825489,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55710,
+      "pts": 1858.858856,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55711,
+      "pts": 1858.892222,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55712,
+      "pts": 1858.925589,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55713,
+      "pts": 1858.958956,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55714,
+      "pts": 1858.992322,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55715,
+      "pts": 1859.025689,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55716,
+      "pts": 1859.059056,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55717,
+      "pts": 1859.092422,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55718,
+      "pts": 1859.125789,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55719,
+      "pts": 1859.159156,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55720,
+      "pts": 1859.192522,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55721,
+      "pts": 1859.225889,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55722,
+      "pts": 1859.259256,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55723,
+      "pts": 1859.292622,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55724,
+      "pts": 1859.325989,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55725,
+      "pts": 1859.359356,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55726,
+      "pts": 1859.392722,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55727,
+      "pts": 1859.426089,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55728,
+      "pts": 1859.459456,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55729,
+      "pts": 1859.492822,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55730,
+      "pts": 1859.526189,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55731,
+      "pts": 1859.559556,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55732,
+      "pts": 1859.592922,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55733,
+      "pts": 1859.626289,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55734,
+      "pts": 1859.659656,
+      "box_origin": "line_strip"
+    },
+    {
+      "mark": 321,
+      "frame": 55735,
+      "pts": 1859.693022,
+      "box_origin": "line_strip"
+    }
+  ],
+  "pose": {
+    "79": {
+      "frame": 7517.239455363352,
+      "pts": 250.82522290710895,
+      "bracket": 1,
+      "residual": 0.0,
+      "score": 0.9443021416664124
+    },
+    "44": {
+      "frame": 5730.825558085633,
+      "pts": 191.2185463966433,
+      "bracket": 1,
+      "residual": 0.0,
+      "score": 0.9494011998176575
+    },
+    "119": {
+      "frame": 11648.352735304392,
+      "pts": 388.66670271890166,
+      "bracket": 1,
+      "residual": 0.0,
+      "score": 0.9714105725288391
+    },
+    "191": {
+      "frame": 8551.778819846575,
+      "pts": 285.34435310300086,
+      "bracket": 1,
+      "residual": 0.0,
+      "score": 0.9667210578918457
+    },
+    "317": {
+      "frame": 13326.274979118578,
+      "pts": 444.65381922824963,
+      "bracket": 1,
+      "residual": 0.0,
+      "score": 0.9713051319122314
+    }
+  }
+}

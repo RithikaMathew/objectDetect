@@ -1,0 +1,326 @@
+[
+  {
+    "video": "11c8f6e6cd",
+    "track": 1,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "159ae3948b",
+    "track": 1,
+    "status": "unavailable",
+    "reason": "This is a reserved holdout video. The Speed tab shows its recorded research results."
+  },
+  {
+    "video": "16f2efafd3",
+    "track": 8,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "16f2efafd3",
+    "track": 10,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "16f2efafd3",
+    "track": 11,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "16f2efafd3",
+    "track": 12,
+    "status": "previously_available",
+    "reason": null
+  },
+  {
+    "video": "16f2efafd3",
+    "track": 45,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "16f2efafd3",
+    "track": 4562,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "3b65fdaa22",
+    "track": 1,
+    "status": "previously_available",
+    "reason": null
+  },
+  {
+    "video": "3ee3c416cb",
+    "track": 1,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 4,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 13,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 16,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 17,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 20,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 21,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 23,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 24,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 26,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 27,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 28,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 31,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 32,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 34,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 35,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "54b848d73d",
+    "track": 45,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "5688d75391",
+    "track": 2,
+    "status": "unavailable",
+    "reason": "This is a reserved holdout video. The Speed tab shows its recorded research results."
+  },
+  {
+    "video": "5688d75391",
+    "track": 4,
+    "status": "unavailable",
+    "reason": "This is a reserved holdout video. The Speed tab shows its recorded research results."
+  },
+  {
+    "video": "5e5fd6466d",
+    "track": 2,
+    "status": "previously_available",
+    "reason": null
+  },
+  {
+    "video": "5e5fd6466d",
+    "track": 6,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "5e5fd6466d",
+    "track": 8,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "5e5fd6466d",
+    "track": 10,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "5e5fd6466d",
+    "track": 11,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "85aedb7b01",
+    "track": 9,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "85aedb7b01",
+    "track": 10,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "85aedb7b01",
+    "track": 19,
+    "status": "previously_available",
+    "reason": null
+  },
+  {
+    "video": "a5ae4ba78a",
+    "track": 2,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "a5ae4ba78a",
+    "track": 7,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "a5ae4ba78a",
+    "track": 9,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "a5ae4ba78a",
+    "track": 13,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "d01631903d",
+    "track": 5,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "d01631903d",
+    "track": 6,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "d01631903d",
+    "track": 16,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "f3c566b1c6",
+    "track": 33,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 3,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 4,
+    "status": "previously_available",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 11,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 18,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 20,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 21,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 33,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 43,
+    "status": "previously_available",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 71,
+    "status": "ready",
+    "reason": null
+  },
+  {
+    "video": "fb2a07a08f",
+    "track": 72,
+    "status": "ready",
+    "reason": null
+  }
+]

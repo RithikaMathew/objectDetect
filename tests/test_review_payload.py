@@ -21,3 +21,20 @@ def test_projection_preserves_display_rows_and_keeps_originals(monkeypatch):
     vehicles=review_payload.payload(state,None,{'car'})
     assert vehicles['tracks'][1]['boxes']==state['tracks'][1]['boxes']
     assert vehicles['tracks'][1]['geometry_loaded']
+
+
+def test_rider_deep_link_loads_only_the_selected_geometry(monkeypatch):
+    analyzed=[]
+    def analyze(state,include_interactions):
+        analyzed.extend(t['id'] for t in state['tracks'])
+        return {'speed_status':{'17':'inspect crossing'}}
+    monkeypatch.setattr(repository,'analyze',analyze)
+    state={'id':'test','meta':{'fps':30},'tracks':[
+        {'id':17,'cls':'cyclist','boxes':[[20,1,2,3,4]]},
+        {'id':18,'cls':'cyclist','boxes':[[30,1,2,3,4],[31,2,3,4,5]]}],
+        'analysis':{'speed_status':{'18':'separate rider'}}}
+    out=review_payload.payload(state,{'lines':[]},rider_id=17)
+    assert analyzed==[17]
+    assert [t['geometry_loaded'] for t in out['tracks']]==[True,False]
+    assert out['analysis']['speed_status']=={'17':'inspect crossing'}
+    assert '18' in state['analysis']['speed_status']

@@ -1,7 +1,7 @@
 """Incremental object edits: no pair analysis or full trajectory responses."""
 import uuid
 from collections import Counter
-from . import repository,count_comparison
+from . import repository,count_comparison,invalid_marks,speed_methods
 
 MAPS=('speeds','computed_speeds','trajectory_speeds','speed_status','speed_diagnostics','facilities','model_evidence')
 
@@ -15,7 +15,8 @@ def response(state,track,changes,*,recompute_speed=False,interactions_changed=Fa
             target=analysis.setdefault(name,{})
             if value is None:target.pop(tid,None)
             else:target[tid]=value
-            maps[name]={tid:value}
+            visible=speed_methods.mask_automatic(state,{name:{tid:value}}) if value is not None else {}
+            maps[name]={tid:visible.get(name,{}).get(tid)}
     totals={k:analysis[k] for k in ('counts','count_comparison') if k in analysis}
     if interactions_changed:
         analysis['counts']=dict(Counter(t['cls'] for t in state['tracks'] if not t.get('deleted') and not t.get('suppressed')))
@@ -54,6 +55,6 @@ def merged_response(state,track_ids):
         maps[name]=patch
     result.pop('track_patch')
     result['track_patches']=[dict(id=t['id'],replace=not bool(t.get('merged_into')),
-        changes={k:t[k] for k in ('deleted','merged_into','reviewed','review_method') if k in t} if t.get('merged_into') else t) for t in selected]
+        changes={k:t[k] for k in ('deleted','merged_into','reviewed','review_method') if k in t} if t.get('merged_into') else invalid_marks.filtered_track(state['id'],t)) for t in selected]
     result['merge_history_patch']=[{k:v for k,v in r.items() if k!='before'} for r in state.get('track_merge_history',[]) if r['source_id'] in ids and r['target_id'] in ids]
     return result

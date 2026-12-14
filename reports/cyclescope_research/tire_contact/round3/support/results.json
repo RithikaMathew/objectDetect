@@ -1,0 +1,657 @@
+{
+  "audit": {
+    "support_routed": {
+      "riders": 101,
+      "crossings": 202,
+      "riders_with_both_within2": 19,
+      "missing_within2": 111,
+      "missing_with_known_clearance": 111,
+      "missing_within48": 52,
+      "missing_without_position": 0,
+      "riders_with_edge_and_missing": 50,
+      "medians": {
+        "projected_clearance_px": [
+          71.88262638190793,
+          202
+        ],
+        "nearest_detected_width": [
+          115.15,
+          158
+        ],
+        "nearest_detected_height": [
+          76.6,
+          158
+        ],
+        "anchor_box_width": [
+          106.50000000000003,
+          202
+        ],
+        "anchor_box_height": [
+          79.35000000000002,
+          202
+        ]
+      }
+    },
+    "accepted": {
+      "riders": 18,
+      "crossings": 36,
+      "riders_with_both_within2": 15,
+      "missing_within2": 3,
+      "missing_with_known_clearance": 3,
+      "missing_within48": 1,
+      "missing_without_position": 0,
+      "riders_with_edge_and_missing": 1,
+      "medians": {
+        "projected_clearance_px": [
+          101.21891046852878,
+          36
+        ],
+        "nearest_detected_width": [
+          92.1,
+          36
+        ],
+        "nearest_detected_height": [
+          73.0,
+          36
+        ],
+        "anchor_box_width": [
+          86.59999999999995,
+          36
+        ],
+        "anchor_box_height": [
+          75.15000000000002,
+          36
+        ]
+      }
+    }
+  },
+  "original_observed_within2_both": {
+    "West Orange Path": 7,
+    "Rinehart Path": 26,
+    "Pleasant Hill Path": 2
+  },
+  "results": {
+    "baseline": {
+      "observed_within2_both": {
+        "Rinehart Path": 41,
+        "West Orange Path": 10,
+        "Pleasant Hill Path": 3
+      },
+      "both_supported_proposals": {
+        "Rinehart Path": 16,
+        "West Orange Path": 6,
+        "Pleasant Hill Path": 2
+      },
+      "by_site": {
+        "Rinehart Path": {
+          "riders": 86,
+          "accepted": 12,
+          "accepted_correct": 12,
+          "new_support": 3,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "West Orange Path": {
+          "riders": 27,
+          "accepted": 8,
+          "accepted_correct": 8,
+          "new_support": 0,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "Pleasant Hill Path": {
+          "riders": 11,
+          "accepted": 2,
+          "accepted_correct": 2,
+          "new_support": 1,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "policy": {
+        "counts": {
+          "accepted_correct": 22,
+          "no_proposal": 100,
+          "rejected_correct": 2
+        },
+        "n": 22,
+        "eligible": 124,
+        "precision": 1.0,
+        "coverage": 0.1774193548387097,
+        "coverage_ci": [
+          0.11535690777444599,
+          0.2541712975826618
+        ],
+        "precision_ci": [
+          1.0,
+          1.0
+        ],
+        "fold_thresholds": {
+          "0": {
+            "signal": "track_gap",
+            "threshold": 9.0,
+            "n": 13,
+            "precision": 1.0
+          },
+          "1": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 20,
+            "precision": 1.0
+          },
+          "2": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 15,
+            "precision": 1.0
+          }
+        },
+        "pooled_development_best": {
+          "signal": "track_gap",
+          "threshold": 28.0,
+          "n": 24,
+          "precision": 1.0
+        }
+      },
+      "newly_supported_crossings": 36,
+      "newly_supported_mae": {
+        "n": 19,
+        "mean": 0.9438674224469363,
+        "interval": [
+          0.55624319895204,
+          1.546196826154996
+        ]
+      },
+      "added_boxes": 1275,
+      "added_other_track_overlap": 19,
+      "box_qa": {
+        "duplicate": 722,
+        "wrong_track": 77,
+        "unassigned_near_track": 896
+      },
+      "rerouted_mae": {
+        "n": 8,
+        "mean": 1.6994954240853986,
+        "interval": [
+          0.5479932180032847,
+          3.3994926886512076
+        ]
+      }
+    },
+    "lower_confidence": {
+      "observed_within2_both": {
+        "Rinehart Path": 57,
+        "West Orange Path": 15,
+        "Pleasant Hill Path": 5
+      },
+      "both_supported_proposals": {
+        "West Orange Path": 11,
+        "Rinehart Path": 21,
+        "Pleasant Hill Path": 2
+      },
+      "by_site": {
+        "Rinehart Path": {
+          "riders": 86,
+          "accepted": 14,
+          "accepted_correct": 14,
+          "new_support": 5,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "West Orange Path": {
+          "riders": 27,
+          "accepted": 11,
+          "accepted_correct": 11,
+          "new_support": 3,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "Pleasant Hill Path": {
+          "riders": 11,
+          "accepted": 2,
+          "accepted_correct": 2,
+          "new_support": 1,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "policy": {
+        "counts": {
+          "accepted_correct": 27,
+          "no_proposal": 95,
+          "rejected_correct": 2
+        },
+        "n": 27,
+        "eligible": 124,
+        "precision": 1.0,
+        "coverage": 0.21774193548387097,
+        "coverage_ci": [
+          0.15246975806451613,
+          0.29615555555555556
+        ],
+        "precision_ci": [
+          1.0,
+          1.0
+        ],
+        "fold_thresholds": {
+          "0": {
+            "signal": "track_gap",
+            "threshold": 9.0,
+            "n": 16,
+            "precision": 1.0
+          },
+          "1": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 22,
+            "precision": 1.0
+          },
+          "2": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 20,
+            "precision": 1.0
+          }
+        },
+        "pooled_development_best": {
+          "signal": "track_gap",
+          "threshold": 28.0,
+          "n": 29,
+          "precision": 1.0
+        }
+      },
+      "newly_supported_crossings": 67,
+      "newly_supported_mae": {
+        "n": 34,
+        "mean": 0.9902118145613218,
+        "interval": [
+          0.5801916646472558,
+          1.6346810376507133
+        ]
+      },
+      "added_boxes": 2729,
+      "added_other_track_overlap": 27,
+      "box_qa": {
+        "duplicate": 6301,
+        "wrong_track": 261,
+        "unassigned_near_track": 8223
+      },
+      "rerouted_mae": {
+        "n": 18,
+        "mean": 2.093724017108482,
+        "interval": [
+          0.9047426768745706,
+          3.526845561052975
+        ]
+      }
+    },
+    "tiled": {
+      "observed_within2_both": {
+        "Rinehart Path": 38,
+        "West Orange Path": 10,
+        "Pleasant Hill Path": 2
+      },
+      "both_supported_proposals": {
+        "Rinehart Path": 10,
+        "West Orange Path": 4,
+        "Pleasant Hill Path": 1
+      },
+      "by_site": {
+        "Rinehart Path": {
+          "riders": 86,
+          "accepted": 11,
+          "accepted_correct": 11,
+          "new_support": 2,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "West Orange Path": {
+          "riders": 27,
+          "accepted": 9,
+          "accepted_correct": 9,
+          "new_support": 1,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "Pleasant Hill Path": {
+          "riders": 11,
+          "accepted": 1,
+          "accepted_correct": 1,
+          "new_support": 0,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "policy": {
+        "counts": {
+          "accepted_correct": 21,
+          "no_proposal": 101,
+          "rejected_correct": 2
+        },
+        "n": 21,
+        "eligible": 124,
+        "precision": 1.0,
+        "coverage": 0.1693548387096774,
+        "coverage_ci": [
+          0.10615601503759398,
+          0.24817307692307683
+        ],
+        "precision_ci": [
+          1.0,
+          1.0
+        ],
+        "fold_thresholds": {
+          "0": {
+            "signal": "track_gap",
+            "threshold": 9.0,
+            "n": 12,
+            "precision": 1.0
+          },
+          "1": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 19,
+            "precision": 1.0
+          },
+          "2": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 15,
+            "precision": 1.0
+          }
+        },
+        "pooled_development_best": {
+          "signal": "track_gap",
+          "threshold": 28.0,
+          "n": 23,
+          "precision": 1.0
+        }
+      },
+      "newly_supported_crossings": 19,
+      "newly_supported_mae": {
+        "n": 4,
+        "mean": 0.8574536083345947,
+        "interval": [
+          0.6803568422255921,
+          1.3887439066616025
+        ]
+      },
+      "added_boxes": 306,
+      "added_other_track_overlap": 2,
+      "box_qa": {
+        "duplicate": 298,
+        "wrong_track": 24,
+        "unassigned_near_track": 388
+      },
+      "rerouted_mae": {
+        "n": 6,
+        "mean": 0.7412664466210117,
+        "interval": [
+          0.3354887980940475,
+          1.1587676210310747
+        ]
+      }
+    },
+    "tracker": {
+      "observed_within2_both": {
+        "Rinehart Path": 41,
+        "West Orange Path": 9,
+        "Pleasant Hill Path": 3
+      },
+      "both_supported_proposals": {
+        "Rinehart Path": 16,
+        "West Orange Path": 6,
+        "Pleasant Hill Path": 2
+      },
+      "by_site": {
+        "Rinehart Path": {
+          "riders": 86,
+          "accepted": 12,
+          "accepted_correct": 12,
+          "new_support": 3,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "West Orange Path": {
+          "riders": 27,
+          "accepted": 8,
+          "accepted_correct": 8,
+          "new_support": 0,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "Pleasant Hill Path": {
+          "riders": 11,
+          "accepted": 2,
+          "accepted_correct": 2,
+          "new_support": 1,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "policy": {
+        "counts": {
+          "accepted_correct": 22,
+          "no_proposal": 100,
+          "rejected_correct": 2
+        },
+        "n": 22,
+        "eligible": 124,
+        "precision": 1.0,
+        "coverage": 0.1774193548387097,
+        "coverage_ci": [
+          0.11535690777444599,
+          0.2541712975826618
+        ],
+        "precision_ci": [
+          1.0,
+          1.0
+        ],
+        "fold_thresholds": {
+          "0": {
+            "signal": "track_gap",
+            "threshold": 9.0,
+            "n": 13,
+            "precision": 1.0
+          },
+          "1": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 20,
+            "precision": 1.0
+          },
+          "2": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 15,
+            "precision": 1.0
+          }
+        },
+        "pooled_development_best": {
+          "signal": "track_gap",
+          "threshold": 28.0,
+          "n": 24,
+          "precision": 1.0
+        }
+      },
+      "newly_supported_crossings": 35,
+      "newly_supported_mae": {
+        "n": 20,
+        "mean": 1.1010890876984376,
+        "interval": [
+          0.6909435055244363,
+          1.6452385846378008
+        ]
+      },
+      "added_boxes": 1297,
+      "added_other_track_overlap": 29,
+      "box_qa": {
+        "duplicate": 714,
+        "wrong_track": 66,
+        "unassigned_near_track": 877
+      },
+      "rerouted_mae": {
+        "n": 8,
+        "mean": 1.8875604547715739,
+        "interval": [
+          1.1121883100618106,
+          3.3994926886512076
+        ]
+      }
+    },
+    "earlier_checkpoint": {
+      "observed_within2_both": {
+        "Rinehart Path": 48,
+        "West Orange Path": 13,
+        "Pleasant Hill Path": 2
+      },
+      "both_supported_proposals": {
+        "West Orange Path": 10,
+        "Rinehart Path": 13,
+        "Pleasant Hill Path": 1
+      },
+      "by_site": {
+        "Rinehart Path": {
+          "riders": 86,
+          "accepted": 11,
+          "accepted_correct": 11,
+          "new_support": 2,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "West Orange Path": {
+          "riders": 27,
+          "accepted": 11,
+          "accepted_correct": 11,
+          "new_support": 3,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "Pleasant Hill Path": {
+          "riders": 11,
+          "accepted": 1,
+          "accepted_correct": 1,
+          "new_support": 0,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "policy": {
+        "counts": {
+          "accepted_correct": 23,
+          "no_proposal": 99,
+          "rejected_correct": 2
+        },
+        "n": 23,
+        "eligible": 124,
+        "precision": 1.0,
+        "coverage": 0.18548387096774194,
+        "coverage_ci": [
+          0.1269858335441437,
+          0.26316022861647614
+        ],
+        "precision_ci": [
+          1.0,
+          1.0
+        ],
+        "fold_thresholds": {
+          "0": {
+            "signal": "track_gap",
+            "threshold": 9.0,
+            "n": 12,
+            "precision": 1.0
+          },
+          "1": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 20,
+            "precision": 1.0
+          },
+          "2": {
+            "signal": "track_gap",
+            "threshold": 28.0,
+            "n": 18,
+            "precision": 1.0
+          }
+        },
+        "pooled_development_best": {
+          "signal": "track_gap",
+          "threshold": 28.0,
+          "n": 25,
+          "precision": 1.0
+        }
+      },
+      "newly_supported_crossings": 47,
+      "newly_supported_mae": {
+        "n": 17,
+        "mean": 0.9864168026109008,
+        "interval": [
+          0.5202634081159674,
+          1.8113419860909976
+        ]
+      },
+      "added_boxes": 1399,
+      "added_other_track_overlap": 23,
+      "box_qa": {
+        "duplicate": 447,
+        "wrong_track": 65,
+        "unassigned_near_track": 1051
+      },
+      "rerouted_mae": {
+        "n": 10,
+        "mean": 1.5699583807678437,
+        "interval": [
+          0.8078010399753112,
+          2.481609582444844
+        ]
+      }
+    }
+  },
+  "video_count": 81,
+  "media_missing": []
+}

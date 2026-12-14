@@ -1,0 +1,125 @@
+site,video,track,fold,outcome,detail
+Pleasant Hill Path,16f2efafd3,45,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Pleasant Hill Path,16f2efafd3,4562,0,missing_detection,No verified detector boxes on the rider track
+Pleasant Hill Path,54b848d73d,26,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Pleasant Hill Path,85aedb7b01,19,1,accepted,Fold-specific track-gap policy
+Pleasant Hill Path,f3c566b1c6,33,0,fitted_only,At least one proposal relied on fitted boxes
+Pleasant Hill Path,fb2a07a08f,3,2,fitted_only,At least one proposal relied on fitted boxes
+Pleasant Hill Path,fb2a07a08f,18,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Pleasant Hill Path,fb2a07a08f,20,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Pleasant Hill Path,fb2a07a08f,21,2,fitted_only,At least one proposal relied on fitted boxes
+Pleasant Hill Path,fb2a07a08f,43,2,support,No verified detected box within eight frames of a crossing proposal
+Pleasant Hill Path,fb2a07a08f,71,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,0057923696,1,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,01b7c3f03b,4,0,accepted,Fold-specific track-gap policy
+Rinehart Path,0321cfc27c,1,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,082603bec6,1,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,0b819a462b,20,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,17425844b2,1,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,1c842c0277,8,2,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,1d6c49a945,1,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,21b7f81a6b,6,1,accepted,Fold-specific track-gap policy
+Rinehart Path,21b7f81a6b,16,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,223a46d739,4,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,25872f6e54,2,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,25872f6e54,4,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,25872f6e54,5,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,25872f6e54,7,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,25872f6e54,11,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,29c0c05c4e,1,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,2cffedb30c,1,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,2fae2e6042,5,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,2fae2e6042,7,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,30d6c305c6,3,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,3e01893319,1,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,3e01893319,5,2,accepted,Fold-specific track-gap policy
+Rinehart Path,440d790852,6,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,4796df1516,1,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,4796df1516,2,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,4796df1516,3,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,4796df1516,6,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,48ab20c30b,1,2,accepted,Fold-specific track-gap policy
+Rinehart Path,48ab20c30b,3,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,48ab20c30b,4,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,48ab20c30b,5,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,48ab20c30b,6,2,accepted,Fold-specific track-gap policy
+Rinehart Path,4b07d88cec,3,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,4ff86993fe,2,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,51796bbea4,1,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,5183935748,2,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,58289c7906,1,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,593d78bcae,544,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,593d78bcae,545,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,594ec64546,18,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,64c1071e31,1,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,64c1071e31,8,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,64c1071e31,12,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,64c1071e31,16,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,64c1071e31,466,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,64c1071e31,467,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,64c1071e31,470,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,64c1071e31,471,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,68da73c295,4,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,6f5ceba6d0,1,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,70c1e4163c,1,0,edge,Estimated crossing was within 48 px of the image edge
+Rinehart Path,70c1e4163c,5,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,70c1e4163c,7,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,70fa5dc53d,1,0,accepted,Fold-specific track-gap policy
+Rinehart Path,78696495c7,757,2,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,78696495c7,758,2,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,899c257896,118,1,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,8d8a7f7ee1,3,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,93309a5d80,11,1,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,9cd1987d01,493,0,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,9cec4f7bb8,1,0,accepted,Fold-specific track-gap policy
+Rinehart Path,9dca3bbe47,2,2,accepted,Fold-specific track-gap policy
+Rinehart Path,9dca3bbe47,3,2,edge,Estimated crossing was within 48 px of the image edge
+Rinehart Path,9dca3bbe47,4,2,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,a3f40cedbc,2,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,a46a183a77,601,2,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,aa64d19a76,1,1,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,b13b4a833d,4,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,b13b4a833d,6,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,b13b4a833d,490,1,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,b3b30b356e,2,1,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,b52088ad55,2,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,bf676158f5,1,1,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,bf6b984d9d,339,1,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,c56e915d02,7,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,ca55ae466b,3,1,edge,Estimated crossing was within 48 px of the image edge
+Rinehart Path,ddeee83755,1,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,e4a6197bd6,1,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,e7bbe8c614,81,1,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,eaa6b9cbc7,4,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,eaa6b9cbc7,5,1,accepted,Fold-specific track-gap policy
+Rinehart Path,eccdb06372,1,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+Rinehart Path,eccdb06372,2,0,fitted_only,At least one proposal relied on fitted boxes
+Rinehart Path,eda207209a,526,2,missing_detection,No verified detector boxes on the rider track
+Rinehart Path,f86a103d27,3,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+West Orange Path,0366a8a1e5,3,1,support,"Detected boxes exist, but no usable pair of crossing proposals"
+West Orange Path,06417bbef1,1,2,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,06417bbef1,2,2,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,088a64a5b9,22,2,accepted,Fold-specific track-gap policy
+West Orange Path,106f56e8a1,3,0,missing_detection,No verified detector boxes on the rider track
+West Orange Path,106f56e8a1,11,0,support,"Detected boxes exist, but no usable pair of crossing proposals"
+West Orange Path,16f958a74b,1,1,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,16f958a74b,4,1,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,1adeea04e4,4,1,accepted,Fold-specific track-gap policy
+West Orange Path,212773d5f0,3,0,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,2769948800,1,0,accepted,Fold-specific track-gap policy
+West Orange Path,2769948800,2,0,accepted,Fold-specific track-gap policy
+West Orange Path,2c2200c4c0,3,0,failed_threshold,Fold-specific track-gap policy
+West Orange Path,2c2200c4c0,9,0,failed_threshold,Fold-specific track-gap policy
+West Orange Path,2fc551d7ac,249,2,missing_detection,No verified detector boxes on the rider track
+West Orange Path,36779e7785,6,0,accepted,Fold-specific track-gap policy
+West Orange Path,3e07e8f6e3,4,2,accepted,Fold-specific track-gap policy
+West Orange Path,44a9cdab1b,1,1,support,No verified detected box within eight frames of a crossing proposal
+West Orange Path,581af49912,13,2,accepted,Fold-specific track-gap policy
+West Orange Path,5f6b60084e,10,1,missing_detection,No verified detector boxes on the rider track
+West Orange Path,83fd17b4cc,1,2,support,"Detected boxes exist, but no usable pair of crossing proposals"
+West Orange Path,96067652c4,267,1,missing_detection,No verified detector boxes on the rider track
+West Orange Path,9fbf299e62,14,1,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,bfbd4f0f1e,1,0,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,bfbd4f0f1e,4,0,fitted_only,At least one proposal relied on fitted boxes
+West Orange Path,d35d82d1d2,8,0,accepted,Fold-specific track-gap policy
+West Orange Path,d9e18c5806,1,2,fitted_only,At least one proposal relied on fitted boxes

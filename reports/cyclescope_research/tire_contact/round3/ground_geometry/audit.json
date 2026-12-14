@@ -1,0 +1,506 @@
+{
+  "Pleasant Hill Path": {
+    "camera": "s08_pleasant_hill_path",
+    "development_videos": 11,
+    "gate": {
+      "distance_ft": 25.0,
+      "id": "pleasant_1795061114281",
+      "lines": [
+        [
+          [
+            562.177840909091,
+            261.01719472439436
+          ],
+          [
+            590.3232954545455,
+            342.18140753840584
+          ]
+        ],
+        [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ]
+      ],
+      "size": [
+        720,
+        480
+      ]
+    },
+    "original_learned_gate_ft": 28.166722550456242,
+    "original_learned_gate_error_pct": 12.666890201824966,
+    "scale_factor": 0.8875722035184052,
+    "fitted_gate_ft": 25.0,
+    "fitted_gate_error_pct": 0.0,
+    "diagnostic_gate_sections": [
+      {
+        "relative_overlap_depth": 0.0,
+        "image_y": 261.01719472439436,
+        "points": [
+          [
+            562.177840909091,
+            261.01719472439436
+          ],
+          [
+            145.22080148833467,
+            261.01719472439436
+          ]
+        ],
+        "raw_ft": 28.319841640266986,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 25.135904247944055,
+        "pct_vs_gate_nominal": 0.5436169917762079
+      },
+      {
+        "relative_overlap_depth": 0.25,
+        "image_y": 278.0354974112032,
+        "points": [
+          [
+            568.0793071847507,
+            278.0354974112032
+          ],
+          [
+            135.73278861625099,
+            278.0354974112032
+          ]
+        ],
+        "raw_ft": 28.24034969148315,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 25.065349403800013,
+        "pct_vs_gate_nominal": 0.2613976152000541
+      },
+      {
+        "relative_overlap_depth": 0.5,
+        "image_y": 295.05380009801206,
+        "points": [
+          [
+            573.9807734604105,
+            295.05380009801206
+          ],
+          [
+            126.24477574416733,
+            295.05380009801206
+          ]
+        ],
+        "raw_ft": 28.166722550456242,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 25.0,
+        "pct_vs_gate_nominal": 0.0
+      },
+      {
+        "relative_overlap_depth": 0.75,
+        "image_y": 312.0721027848209,
+        "points": [
+          [
+            579.8822397360703,
+            312.0721027848209
+          ],
+          [
+            116.75676287208367,
+            312.0721027848209
+          ]
+        ],
+        "raw_ft": 28.09833426195128,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 24.939300456076797,
+        "pct_vs_gate_nominal": -0.24279817569281548
+      },
+      {
+        "relative_overlap_depth": 1.0,
+        "image_y": 329.09040547162977,
+        "points": [
+          [
+            585.7837060117303,
+            329.09040547162977
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "raw_ft": 28.03464488869521,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 24.882771538715204,
+        "pct_vs_gate_nominal": -0.468913845139185
+      }
+    ],
+    "original_support_hull_y_range": [
+      14.61115837097168,
+      101.10701751708984
+    ],
+    "gate_y_range": [
+      255.12624379434513,
+      342.18140753840584
+    ],
+    "gate_endpoints_inside_hull": 0,
+    "gate_endpoints_total": 4,
+    "car_tracks": 22,
+    "car_boxes": 170,
+    "workbook_zone_lengths": {
+      "Path": {
+        "25.0": 41
+      }
+    },
+    "matrix_det": -0.03336428567103729,
+    "calibration_record": "vision3/best/test_colonial/exp_results/scale_validation/20261118T021129Z_68a1ca5f/remote_inputs/calibrations/s08_pleasant_hill_path.json",
+    "independent_path_distance": null,
+    "independent_path_distance_error_pct": null,
+    "validation": "Road-trained homography exists; path-scale validation blocked by no independent surveyed same-plane endpoints and extrapolation beyond the learned support hull."
+  },
+  "Rinehart Path": {
+    "camera": "s09_rinehart_path",
+    "development_videos": 70,
+    "gate": {
+      "distance_ft": 30.0,
+      "id": "camera_d89eed360104",
+      "lines": [
+        [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        [
+          [
+            558.9558660321997,
+            261.8266402134501
+          ],
+          [
+            598.8871490034511,
+            406.14079496476705
+          ]
+        ]
+      ],
+      "size": [
+        720,
+        480
+      ]
+    },
+    "original_learned_gate_ft": 38.174788810246156,
+    "original_learned_gate_error_pct": 27.249296034153847,
+    "scale_factor": 0.7858589643840536,
+    "fitted_gate_ft": 30.0,
+    "fitted_gate_error_pct": 0.0,
+    "diagnostic_gate_sections": [
+      {
+        "relative_overlap_depth": 0.0,
+        "image_y": 261.8266402134501,
+        "points": [
+          [
+            53.51887087022468,
+            261.8266402134501
+          ],
+          [
+            558.9558660321997,
+            261.8266402134501
+          ]
+        ],
+        "raw_ft": 38.69697209343522,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 30.410362414145624,
+        "pct_vs_gate_nominal": 1.3678747138187397
+      },
+      {
+        "relative_overlap_depth": 0.25,
+        "image_y": 285.64548128891016,
+        "points": [
+          [
+            42.220275733509844,
+            285.64548128891016
+          ],
+          [
+            565.5464661342509,
+            285.64548128891016
+          ]
+        ],
+        "raw_ft": 38.42518429916028,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 30.19677553960449,
+        "pct_vs_gate_nominal": 0.6559184653483152
+      },
+      {
+        "relative_overlap_depth": 0.5,
+        "image_y": 309.4643223643702,
+        "points": [
+          [
+            30.92168059679501,
+            309.4643223643702
+          ],
+          [
+            572.1370662363021,
+            309.4643223643702
+          ]
+        ],
+        "raw_ft": 38.174788810246156,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 30.0,
+        "pct_vs_gate_nominal": 0.0
+      },
+      {
+        "relative_overlap_depth": 0.75,
+        "image_y": 333.28316343983033,
+        "points": [
+          [
+            19.623085460080148,
+            333.28316343983033
+          ],
+          [
+            578.7276663383533,
+            333.28316343983033
+          ]
+        ],
+        "raw_ft": 37.943355590932015,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 29.81812612994572,
+        "pct_vs_gate_nominal": -0.6062462335142627
+      },
+      {
+        "relative_overlap_depth": 1.0,
+        "image_y": 357.1020045152904,
+        "points": [
+          [
+            8.324490323365318,
+            357.1020045152904
+          ],
+          [
+            585.3182664404045,
+            357.1020045152904
+          ]
+        ],
+        "raw_ft": 37.72880922752779,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 29.64952294698851,
+        "pct_vs_gate_nominal": -1.168256843371629
+      }
+    ],
+    "original_support_hull_y_range": [
+      14.370216369628906,
+      86.29092407226562
+    ],
+    "gate_y_range": [
+      247.81555722788534,
+      406.14079496476705
+    ],
+    "gate_endpoints_inside_hull": 0,
+    "gate_endpoints_total": 4,
+    "car_tracks": 21,
+    "car_boxes": 172,
+    "workbook_zone_lengths": {
+      "Path": {
+        "30.0": 25
+      }
+    },
+    "matrix_det": -0.013275305493476072,
+    "calibration_record": "vision3/best/test_colonial/exp_results/scale_validation/20261118T021129Z_68a1ca5f/remote_inputs/calibrations/s09_rinehart_path.json",
+    "independent_path_distance": null,
+    "independent_path_distance_error_pct": null,
+    "validation": "Road-trained homography exists; path-scale validation blocked by no independent surveyed same-plane endpoints and extrapolation beyond the learned support hull."
+  },
+  "West Orange Path": {
+    "camera": "s11_west_orange_path",
+    "development_videos": 41,
+    "gate": {
+      "distance_ft": 29.0,
+      "id": "camera_9da07b1b9288",
+      "lines": [
+        [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        [
+          [
+            566.6619030968271,
+            259.7249777656154
+          ],
+          [
+            632.513492558189,
+            415.9485530546624
+          ]
+        ]
+      ],
+      "size": [
+        720,
+        480
+      ]
+    },
+    "original_learned_gate_ft": 40.451089860837214,
+    "original_learned_gate_error_pct": 39.48651676150763,
+    "scale_factor": 0.7169151708833535,
+    "fitted_gate_ft": 29.0,
+    "fitted_gate_error_pct": 0.0,
+    "diagnostic_gate_sections": [
+      {
+        "relative_overlap_depth": 0.0,
+        "image_y": 259.7249777656154,
+        "points": [
+          [
+            113.6645287842948,
+            259.7249777656154
+          ],
+          [
+            566.6619030968271,
+            259.7249777656154
+          ]
+        ],
+        "raw_ft": 41.240711600640445,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 29.566091804524245,
+        "pct_vs_gate_nominal": 1.9520407052560085
+      },
+      {
+        "relative_overlap_depth": 0.25,
+        "image_y": 291.7753300950948,
+        "points": [
+          [
+            92.40849814347597,
+            291.7753300950948
+          ],
+          [
+            580.171814387667,
+            291.7753300950948
+          ]
+        ],
+        "raw_ft": 40.81396590467567,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 29.260151340977924,
+        "pct_vs_gate_nominal": 0.8970735895790449
+      },
+      {
+        "relative_overlap_depth": 0.5,
+        "image_y": 323.8256824245741,
+        "points": [
+          [
+            71.15246750265717,
+            323.8256824245741
+          ],
+          [
+            593.681725678507,
+            323.8256824245741
+          ]
+        ],
+        "raw_ft": 40.451089860837214,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 29.0,
+        "pct_vs_gate_nominal": 0.0
+      },
+      {
+        "relative_overlap_depth": 0.75,
+        "image_y": 355.8760347540535,
+        "points": [
+          [
+            49.89643686183834,
+            355.8760347540535
+          ],
+          [
+            607.191636969347,
+            355.8760347540535
+          ]
+        ],
+        "raw_ft": 40.13874303193577,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 28.776073819783246,
+        "pct_vs_gate_nominal": -0.7721592421267354
+      },
+      {
+        "relative_overlap_depth": 1.0,
+        "image_y": 387.92638708353286,
+        "points": [
+          [
+            28.640406221019504,
+            387.92638708353286
+          ],
+          [
+            620.7015482601869,
+            387.92638708353286
+          ]
+        ],
+        "raw_ft": 39.86705837021332,
+        "inside_hull": [
+          false,
+          false
+        ],
+        "scaled_ft": 28.581298964098114,
+        "pct_vs_gate_nominal": -1.4437966755237452
+      }
+    ],
+    "original_support_hull_y_range": [
+      43.805110931396484,
+      175.03878784179688
+    ],
+    "gate_y_range": [
+      252.719436272833,
+      415.9485530546624
+    ],
+    "gate_endpoints_inside_hull": 0,
+    "gate_endpoints_total": 4,
+    "car_tracks": 25,
+    "car_boxes": 356,
+    "workbook_zone_lengths": {
+      "Path": {
+        "29.0": 25
+      }
+    },
+    "matrix_det": -0.1563341764800458,
+    "calibration_record": "reports/cyclescope_research/tire_contact/round3/ground_geometry/west_orange_calibration.json",
+    "independent_path_distance": null,
+    "independent_path_distance_error_pct": null,
+    "validation": "Road-trained homography exists; path-scale validation blocked by no independent surveyed same-plane endpoints and extrapolation beyond the learned support hull."
+  }
+}

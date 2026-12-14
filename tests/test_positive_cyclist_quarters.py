@@ -94,3 +94,37 @@ def test_api_retry_cannot_restart_ineligible_quarter(monkeypatch):
     monkeypatch.setattr(main,'load',lambda jid:dict(id=jid,status='failed',tracks=[],camera_view_name='Baxter',research_purpose='positive_cyclist_quarter'))
     with pytest.raises(HTTPException,match='Not submitted') as exc:main.reprocess('fixture',BackgroundTasks())
     assert exc.value.status_code==422
+
+
+def test_remaining_detection_locations_match_workbook_quarters():
+    for site, n, total in [('University SW Speed',115,258), ('Lee Road N',115,209),
+                           ('Colonial North',65,89), ('Carroll NBL',23,31), ('Columbia Ave',118,243)]:
+        manifest=quarters.build_manifest(site)
+        assert not manifest['unavailable_intervals']
+        assert len(manifest['intervals'])==n
+        assert manifest['selected_study_bicycles']==total
+        assert all(q['study_bicycles']>0 for q in manifest['intervals'])
+    split=[r for r in manifest['intervals'] if r['source_window'].get('parts')]
+    assert len(split)==11 and 884<split[0]['available_seconds']<885
+    assert all(898<=r['available_seconds']<=900 for r in split[1:])
+
+
+def test_split_camera_clip_does_not_borrow_from_next_quarter(tmp_path):
+    import zipfile
+    job=tmp_path/'job'
+    job.mkdir()
+    bundle=tmp_path/'sources.zip'
+    with zipfile.ZipFile(bundle,'w') as archive:
+        for name in ['first.mp4','second.mp4']:
+            source=tmp_path/name
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=160x120:rate=10:duration=6',
+                            '-c:v','libx264',str(source)],check=True)
+            archive.write(source,name)
+    req=dict(source_archive=str(bundle),source_archive_member='first.mp4',
+             source_window=dict(start_s=4,end_s=10,parts=[
+                 dict(member='first.mp4',start_s=4,end_s=6),
+                 dict(member='second.mp4',start_s=0,end_s=3)]))
+    receipt=remote_worker.prepare_video(job,req)
+    assert receipt['coverage_gap_s']==1
+    assert abs(receipt['clip_duration_s']-5)<.1
+    assert remote_worker.prepare_video(job,req)==receipt

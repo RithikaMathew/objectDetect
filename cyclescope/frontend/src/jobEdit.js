@@ -16,6 +16,7 @@ export function applyJobEdit(job,result){
  const history=new Map((job.track_merge_history||[]).map(r=>[r.id,r]));
  for(const r of result.merge_history_patch||[])if(accepted.has(r.source_id)&&accepted.has(r.target_id))history.set(r.id,{...history.get(r.id),...r});
  return {...job,review_revision:older?job.review_revision:result.review_revision,edit_version:Math.max(job.edit_version||0,version),review_completion:older?job.review_completion:result.review_completion,analysis,
+  invalid_mark_review_pending:older?job.invalid_mark_review_pending:(result.invalid_mark_review_pending??job.invalid_mark_review_pending),
   ...(result.merge_history_patch?{track_merge_history:[...history.values()].sort((a,b)=>String(a.saved).localeCompare(String(b.saved)))}:{}),
   _track_edit_versions:versions,
   tracks:job.tracks.map(t=>{const p=accepted.get(t.id);return p?(p.replace?p.changes:{...t,...p.changes}):t;})};

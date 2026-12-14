@@ -1,0 +1,28 @@
+{
+  "predictions": {},
+  "runs": {
+    "0": {
+      "labels": {
+        "train": 49,
+        "val": 31
+      },
+      "weights": "pose_runs/fold_0/weights/last.pt"
+    },
+    "1": {
+      "labels": {
+        "val": 22,
+        "train": 58
+      },
+      "weights": "pose_runs/fold_1/weights/last.pt"
+    },
+    "2": {
+      "labels": {
+        "train": 53,
+        "val": 27
+      },
+      "weights": "pose_runs/fold_2/weights/last.pt"
+    }
+  },
+  "device": "cpu",
+  "epochs": 8
+}

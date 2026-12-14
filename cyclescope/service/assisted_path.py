@@ -23,6 +23,10 @@ def infer(track,times,width,height,max_gap_s=2.,extrapolate_s=.5):
     points=sorted(anchors.items());result=[];skipped=[]
     def add(f,a,b,u,kind):
         box=[float(x+(y-x)*u) for x,y in zip(a,b)]
+        if kind=='predicted_continuation':
+            dx=(box[0]+box[2]-b[0]-b[2])/2
+            dy=(box[1]+box[3]-b[1]-b[3])/2
+            box=[b[0]+dx,b[1]+dy,b[2]+dx,b[3]+dy]
         box=[max(0,min(width if i%2==0 else height,v)) for i,v in enumerate(box)]
         if box[2]-box[0]<4 or box[3]-box[1]<4:return False
         result.append(dict(frame=f,box=box,kind=kind));return True

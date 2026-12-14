@@ -1,0 +1,21 @@
+{
+  "scope": "development only; fixed video-grouped outer folds",
+  "ensemble_members": ["direction_shift", "resnet18_128", "classifier_a", "pose_b", "line_strip"],
+  "cnn_seed": 20261204,
+  "combination_rules": ["median with strip", "median without strip", "mean with strip", "mean without strip"],
+  "ensemble_minimum_votes": 2,
+  "routed_order": ["direction_shift_with_nearby_detector_support", "hybrid", "resnet18_128", "classifier_a", "line_strip", "unsupported_direction_shift_for_review"],
+  "acceptance": {
+    "max_nearby_detection_distance_frames": 2,
+    "min_edge_clearance_px": 48,
+    "max_track_gap_frames": 28,
+    "min_peer_votes": 3,
+    "max_peer_spread_frames": 4
+  },
+  "precision_tolerance_mph": 2,
+  "development_precision_target": 0.90,
+  "ranking": ["highest automatic acceptance rate among methods meeting target", "lowest common-rider MAE", "frozen, hybrid, routed, ensemble"],
+  "bootstrap_seed": 20261205,
+  "bootstrap_draws": 500,
+  "selection": "Median including strip is the preselected display ensemble regardless of the result. No ensemble weights, routing rules, or acceptance cutoffs are fit or selected from outcomes."
+}

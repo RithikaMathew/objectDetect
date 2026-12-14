@@ -1,0 +1,6 @@
+{
+  "scope": "Development refit smoke test, not cross-validation",
+  "eligible_riders": 124,
+  "accepted": 20,
+  "within_tolerance": 20
+}

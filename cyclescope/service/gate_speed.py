@@ -53,9 +53,52 @@ def config(root,state):
     return None
 
 
+def pairs(gate):
+    if not gate:
+        return []
+    primary={key:value for key,value in gate.items() if key!='additional_pairs'}
+    output=[primary]
+    for index,pair in enumerate(gate.get('additional_pairs',[]),1):
+        provenance={**primary.get('provenance',{}),'distance_note':pair.get('distance_note','')}
+        provenance.pop('workbook',None)
+        secondary={key:value for key,value in primary.items()
+                   if key not in ('distance_basis','distance_confirmation')}
+        output.append(confirmed_distance({**secondary,'id':pair['id'],'pair_id':pair['id'],
+            'line_offset':2*index,'lines':pair['lines'],'distance_feet':pair['distance_feet'],
+            'provenance':provenance,'assumption':'Speed uses the saved distance for this timing pair.'}))
+    return output
+
+
+def pair_track(track,gate):
+    if not gate.get('pair_id'):
+        return track
+    return {**track,'speed_contacts':track.get('timing_pair_contacts',{}).get(gate['pair_id'],{})}
+
+
 def line_position(point,line):
     p,q=line;u=(q[0]-p[0],q[1]-p[1]);length=u[0]**2+u[1]**2
     return ((point[0]-p[0])*u[0]+(point[1]-p[1])*u[1])/length if length else float('nan')
+
+
+def timing_line_at_point(point,gate):
+    """Resolve a click to a unique nearby solid timing segment."""
+    candidates=[]
+    for pair in pairs(gate):
+        for slot,line in enumerate(pair['lines']):
+            along=line_position(point,line)
+            if not math.isfinite(along):
+                continue
+            along=max(0,min(1,along))
+            a,b=line
+            nearest=[a[i]+along*(b[i]-a[i]) for i in (0,1)]
+            candidates.append((math.dist(point,nearest),pair,slot))
+    candidates.sort(key=lambda item:item[0])
+    if not candidates or candidates[0][0]>28:
+        return None
+    if len(candidates)>1 and candidates[1][0]-candidates[0][0]<6:
+        return None
+    _,pair,slot=candidates[0]
+    return pair,slot
 
 
 def crossing(a,b,line,extend=False):
@@ -156,7 +199,7 @@ def diagnose(track,meta,gate):
         for i,line in enumerate(gate['lines']):
             fraction=crossing(pa,pb,line,extend=True)
             if fraction is None:continue
-            frame=fa-1+fraction;point=[x+fraction*(y-x)for x,y in zip(pa,pb)]
+            frame=fa-1+fraction*(fb-fa);point=[x+fraction*(y-x)for x,y in zip(pa,pb)]
             if fb-fa!=1:
                 gaps[i].append([fa-1,fb-1]);gap_hits[i].append(dict(frame=frame,point=point,bracket=[fa-1,fb-1],time_s=frame/fps,on_marked_segment=0<=line_position(point,line)<=1,quality='coarse'));continue
             if not hits[i] or abs(frame-hits[i][-1]['frame'])>1e-6:
@@ -228,6 +271,7 @@ def estimate(track,meta,gate):
 
 
 def apply(root,state,out):
+    from . import invalid_marks
     gate=config(root,state);out['speed_diagnostics']={}
     out['gate_speed_status']='Saved timing lines unavailable for this camera view' if gate is None else gate['assumption']
     for track in state['tracks']:
@@ -237,10 +281,30 @@ def apply(root,state,out):
             out['speed_status'].setdefault(tid,'Speed measurements are available only for cyclists and vehicles.');continue
         if gate is None:
             reason='No timing lines match this camera view and image size.';action='Open Timing lines and mark both lines, or choose the matching saved camera view.';code='missing_gate'
-        elif not gate.get('distance_feet'):
+        elif not any(pair.get('distance_feet') for pair in pairs(gate)):
             reason='Both timing lines are saved, but their separation is unknown.';action='Enter the matching workbook zone distance in Timing lines; do not guess a new distance.';code='missing_distance'
         else:
-            speed,status,detail=diagnose(track,state['meta'],gate)
+            speed,status,detail=None,'',{}
+            candidates=[]
+            for index,pair in enumerate(pairs(gate)):
+                if not pair.get('distance_feet'):
+                    continue
+                filtered=invalid_marks.filtered_track(state.get('id'),pair_track(track,pair))
+                marks=filtered.get('speed_contacts',{})
+                complete=bool(marks.get('0_crossing') and marks.get('1_crossing'))
+                candidates.append((complete,index,pair,filtered))
+            # Try complete manual pairs first, preserving camera order within each group.
+            for _,index,pair,filtered in sorted(candidates,key=lambda item: not item[0]):
+                value,note,diagnostic=diagnose(filtered,state['meta'],pair)
+                if not status:
+                    status,detail=note,diagnostic
+                if value:
+                    speed,status,detail=value,note,diagnostic
+                    if index:
+                        speed['timing_pair_id']=pair['pair_id']
+                        status=f"Lines {2*index+1}–{2*index+2}: {status}"
+                        detail={**detail,'reason':status,'suggested_crossings':{}}
+                    break
             out['speed_diagnostics'][tid]=detail;out['speed_status'][tid]=status
             if speed:out['speeds'][tid]=speed
             continue

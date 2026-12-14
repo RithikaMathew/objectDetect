@@ -1,0 +1,1216 @@
+[
+  {
+    "video": "0321cfc27c",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/0321cfc27c/video.mp4",
+    "items": [
+      {
+        "mark": 8,
+        "frame": 1357,
+        "point": [
+          10.0,
+          355.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "06417bbef1",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/06417bbef1/video.mp4",
+    "items": [
+      {
+        "mark": 12,
+        "frame": 16734,
+        "point": [
+          63.0,
+          338.5
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 14,
+        "frame": 18732,
+        "point": [
+          572.0,
+          275.5
+        ],
+        "line": [
+          [
+            566.6619030968271,
+            259.7249777656154
+          ],
+          [
+            632.513492558189,
+            415.9485530546624
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "106f56e8a1",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/106f56e8a1/video.mp4",
+    "items": [
+      {
+        "mark": 35,
+        "frame": 22129,
+        "point": [
+          95.0,
+          287.8125
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "16f2efafd3",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/16f2efafd3/video.mp4",
+    "items": [
+      {
+        "mark": 37,
+        "frame": 72346,
+        "point": [
+          131.0,
+          285.0
+        ],
+        "line": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "old_box_status": "saved"
+      },
+      {
+        "mark": 38,
+        "frame": 72352,
+        "point": [
+          125.0,
+          299.2734375
+        ],
+        "line": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "old_box_status": "saved"
+      },
+      {
+        "mark": 40,
+        "frame": 103275,
+        "point": [
+          630.0,
+          465.0
+        ],
+        "line": [
+          [
+            562.177840909091,
+            261.01719472439436
+          ],
+          [
+            590.3232954545455,
+            342.18140753840584
+          ]
+        ],
+        "old_box_status": "saved"
+      }
+    ]
+  },
+  {
+    "video": "16f958a74b",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/16f958a74b/video.mp4",
+    "items": [
+      {
+        "mark": 44,
+        "frame": 5729,
+        "point": [
+          106.0,
+          273.3046875
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 45,
+        "frame": 19628,
+        "point": [
+          67.0,
+          332.5
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "1c842c0277",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/1c842c0277/video.mp4",
+    "items": [
+      {
+        "mark": 53,
+        "frame": 2663,
+        "point": [
+          19.0,
+          334.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "212773d5f0",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/212773d5f0/video.mp4",
+    "items": [
+      {
+        "mark": 57,
+        "frame": 1807,
+        "point": [
+          69.0,
+          319.0
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "25872f6e54",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/25872f6e54/video.mp4",
+    "items": [
+      {
+        "mark": 69,
+        "frame": 5318,
+        "point": [
+          16.0,
+          347.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 71,
+        "frame": 7284,
+        "point": [
+          19.0,
+          335.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "29c0c05c4e",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/29c0c05c4e/video.mp4",
+    "items": [
+      {
+        "mark": 79,
+        "frame": 7510,
+        "point": [
+          19.0,
+          341.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "2fae2e6042",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/2fae2e6042/video.mp4",
+    "items": [
+      {
+        "mark": 87,
+        "frame": 4269,
+        "point": [
+          11.0,
+          349.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "extrapolated"
+      }
+    ]
+  },
+  {
+    "video": "30d6c305c6",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/30d6c305c6/video.mp4",
+    "items": [
+      {
+        "mark": 93,
+        "frame": 26713,
+        "point": [
+          21.0,
+          332.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "3e01893319",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/3e01893319/video.mp4",
+    "items": [
+      {
+        "mark": 97,
+        "frame": 6452,
+        "point": [
+          13.0,
+          356.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "4796df1516",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/4796df1516/video.mp4",
+    "items": [
+      {
+        "mark": 107,
+        "frame": 5738,
+        "point": [
+          16.0,
+          346.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "48ab20c30b",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/48ab20c30b/video.mp4",
+    "items": [
+      {
+        "mark": 117,
+        "frame": 7685,
+        "point": [
+          22.0,
+          336.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 118,
+        "frame": 7721,
+        "point": [
+          589.0,
+          370.3046875
+        ],
+        "line": [
+          [
+            558.9558660321997,
+            261.8266402134501
+          ],
+          [
+            598.8871490034511,
+            406.14079496476705
+          ]
+        ],
+        "old_box_status": "invalid_estimate"
+      },
+      {
+        "mark": 119,
+        "frame": 11654,
+        "point": [
+          567.0,
+          287.5
+        ],
+        "line": [
+          [
+            558.9558660321997,
+            261.8266402134501
+          ],
+          [
+            598.8871490034511,
+            406.14079496476705
+          ]
+        ],
+        "old_box_status": "long_gap"
+      },
+      {
+        "mark": 121,
+        "frame": 19600,
+        "point": [
+          26.0,
+          322.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "51796bbea4",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/51796bbea4/video.mp4",
+    "items": [
+      {
+        "mark": 131,
+        "frame": 3182,
+        "point": [
+          13.0,
+          346.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "5183935748",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/5183935748/video.mp4",
+    "items": [
+      {
+        "mark": 133,
+        "frame": 19041,
+        "point": [
+          10.0,
+          358.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "64c1071e31",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/64c1071e31/video.mp4",
+    "items": [
+      {
+        "mark": 153,
+        "frame": 2548,
+        "point": [
+          16.0,
+          342.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "long_gap"
+      },
+      {
+        "mark": 154,
+        "frame": 2607,
+        "point": [
+          596.0,
+          386.8046875
+        ],
+        "line": [
+          [
+            558.9558660321997,
+            261.8266402134501
+          ],
+          [
+            598.8871490034511,
+            406.14079496476705
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 156,
+        "frame": 9191,
+        "point": [
+          70.0,
+          232.3046875
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "saved"
+      },
+      {
+        "mark": 163,
+        "frame": 10677,
+        "point": [
+          18.0,
+          345.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "long_gap"
+      },
+      {
+        "mark": 165,
+        "frame": 6711,
+        "point": [
+          36.0,
+          303.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 167,
+        "frame": 6712,
+        "point": [
+          11.0,
+          357.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "6f5ceba6d0",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/6f5ceba6d0/video.mp4",
+    "items": [
+      {
+        "mark": 172,
+        "frame": 12776,
+        "point": [
+          28.0,
+          311.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "78696495c7",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/78696495c7/video.mp4",
+    "items": [
+      {
+        "mark": 186,
+        "frame": 13779,
+        "point": [
+          15.0,
+          354.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "83fd17b4cc",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/83fd17b4cc/video.mp4",
+    "items": [
+      {
+        "mark": 191,
+        "frame": 8554,
+        "point": [
+          94.0,
+          294.3046875
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "8d8a7f7ee1",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/8d8a7f7ee1/video.mp4",
+    "items": [
+      {
+        "mark": 200,
+        "frame": 10165,
+        "point": [
+          16.0,
+          348.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "93309a5d80",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/93309a5d80/video.mp4",
+    "items": [
+      {
+        "mark": 202,
+        "frame": 16148,
+        "point": [
+          17.0,
+          338.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "9cd1987d01",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/9cd1987d01/video.mp4",
+    "items": [
+      {
+        "mark": 214,
+        "frame": 13005,
+        "point": [
+          13.0,
+          343.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "9fbf299e62",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/9fbf299e62/video.mp4",
+    "items": [
+      {
+        "mark": 224,
+        "frame": 13703,
+        "point": [
+          65.0,
+          330.8125
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "a46a183a77",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/a46a183a77/video.mp4",
+    "items": [
+      {
+        "mark": 229,
+        "frame": 15070,
+        "point": [
+          39.0,
+          306.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "extrapolated"
+      }
+    ]
+  },
+  {
+    "video": "aa64d19a76",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/aa64d19a76/video.mp4",
+    "items": [
+      {
+        "mark": 231,
+        "frame": 24906,
+        "point": [
+          28.0,
+          322.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "extrapolated"
+      }
+    ]
+  },
+  {
+    "video": "b3b30b356e",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/b3b30b356e/video.mp4",
+    "items": [
+      {
+        "mark": 243,
+        "frame": 1387,
+        "point": [
+          19.0,
+          333.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "bf676158f5",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/bf676158f5/video.mp4",
+    "items": [
+      {
+        "mark": 255,
+        "frame": 962,
+        "point": [
+          8.0,
+          362.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "bf6b984d9d",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/bf6b984d9d/video.mp4",
+    "items": [
+      {
+        "mark": 258,
+        "frame": 17368,
+        "point": [
+          17.0,
+          337.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "d9e18c5806",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/d9e18c5806/video.mp4",
+    "items": [
+      {
+        "mark": 275,
+        "frame": 4039,
+        "point": [
+          61.0,
+          335.0
+        ],
+        "line": [
+          [
+            118.31065570032078,
+            252.719436272833
+          ],
+          [
+            28.640406221019504,
+            387.92638708353286
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "eaa6b9cbc7",
+    "fold": 1,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/eaa6b9cbc7/video.mp4",
+    "items": [
+      {
+        "mark": 291,
+        "frame": 20070,
+        "point": [
+          24.0,
+          329.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "eccdb06372",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/eccdb06372/video.mp4",
+    "items": [
+      {
+        "mark": 297,
+        "frame": 9791,
+        "point": [
+          6.0,
+          367.5
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "eda207209a",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/eda207209a/video.mp4",
+    "items": [
+      {
+        "mark": 299,
+        "frame": 21808,
+        "point": [
+          22.0,
+          329.0
+        ],
+        "line": [
+          [
+            60.16510330358636,
+            247.81555722788534
+          ],
+          [
+            8.32449032336531,
+            357.1020045152904
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  },
+  {
+    "video": "f3c566b1c6",
+    "fold": 0,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/f3c566b1c6/video.mp4",
+    "items": [
+      {
+        "mark": 302,
+        "frame": 66273,
+        "point": [
+          605.0,
+          379.5
+        ],
+        "line": [
+          [
+            562.177840909091,
+            261.01719472439436
+          ],
+          [
+            590.3232954545455,
+            342.18140753840584
+          ]
+        ],
+        "old_box_status": "extrapolated"
+      }
+    ]
+  },
+  {
+    "video": "fb2a07a08f",
+    "fold": 2,
+    "remote": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261119T045430Z_cfc285a1_attempt2/fb2a07a08f/video.mp4",
+    "items": [
+      {
+        "mark": 310,
+        "frame": 5447,
+        "point": [
+          128.0,
+          294.5
+        ],
+        "line": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 312,
+        "frame": 9727,
+        "point": [
+          139.0,
+          271.5
+        ],
+        "line": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 315,
+        "frame": 13269,
+        "point": [
+          142.0,
+          268.5
+        ],
+        "line": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "old_box_status": "unsupported"
+      },
+      {
+        "mark": 317,
+        "frame": 13314,
+        "point": [
+          137.0,
+          273.5
+        ],
+        "line": [
+          [
+            148.50511363636363,
+            255.12624379434513
+          ],
+          [
+            107.26875,
+            329.09040547162977
+          ]
+        ],
+        "old_box_status": "unsupported"
+      }
+    ]
+  }
+]

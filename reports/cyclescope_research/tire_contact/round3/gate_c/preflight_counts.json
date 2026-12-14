@@ -1,0 +1,68 @@
+{
+  "development": {
+    "by_site": {
+      "Pleasant Hill Path": {
+        "reference": 11,
+        "accepted": 1,
+        "edge": 0,
+        "support": 5,
+        "fitted_only": 4,
+        "missing_detection": 1,
+        "failed_threshold": 0
+      },
+      "Rinehart Path": {
+        "reference": 86,
+        "accepted": 9,
+        "edge": 3,
+        "support": 36,
+        "fitted_only": 21,
+        "missing_detection": 17,
+        "failed_threshold": 0
+      },
+      "West Orange Path": {
+        "reference": 27,
+        "accepted": 8,
+        "edge": 0,
+        "support": 4,
+        "fitted_only": 9,
+        "missing_detection": 4,
+        "failed_threshold": 2
+      }
+    },
+    "total": {
+      "reference": 124,
+      "accepted": 18,
+      "edge": 3,
+      "support": 45,
+      "fitted_only": 34,
+      "missing_detection": 22,
+      "failed_threshold": 2
+    },
+    "policy": "Gate C out-of-fold direction shift with fold-specific thresholds, not the full-development refit",
+    "category_notes": "One first applicable reason per rider. Missing detection means no verified detected boxes on the rider track; support means boxes existed but one or both crossing proposals or their nearby detector support were unavailable."
+  },
+  "holdout_planning": {
+    "by_site": {
+      "Pleasant Hill Path": {
+        "historical_two_crossing_reference_riders": 1,
+        "development_acceptance_rate": 0.09090909090909091,
+        "expected_accepted": 0.09090909090909091
+      },
+      "Rinehart Path": {
+        "historical_two_crossing_reference_riders": 28,
+        "development_acceptance_rate": 0.10465116279069768,
+        "expected_accepted": 2.9302325581395348
+      },
+      "West Orange Path": {
+        "historical_two_crossing_reference_riders": 5,
+        "development_acceptance_rate": 0.2962962962962963,
+        "expected_accepted": 1.4814814814814814
+      }
+    },
+    "two_crossing_reference_riders": 34,
+    "expected_accepted_site_weighted": 4.502623130530107,
+    "expected_accepted_pooled": 4.935483870967742,
+    "count_source": "Existing Round 2 aggregate human sample sizes in final_results.json, workbook.sites.*.human.n; historical counts, not newly verified.",
+    "interpretation": "Planning extrapolation applying development acceptance rates; no holdout rerun or rider-level inspection."
+  }
+}

@@ -1,0 +1,145 @@
+{
+  "with_crops": {
+    "n": 192,
+    "site": {
+      "Rinehart Path": 133,
+      "West Orange Path": 45,
+      "Pleasant Hill Path": 14
+    },
+    "direction": {
+      "image_right": 111,
+      "image_left": 81
+    },
+    "category": {
+      "original": 149,
+      "merged": 21,
+      "manually_added": 19,
+      "reidentified": 3
+    },
+    "speed_n": 190,
+    "speed_mean": 12.15600189061104,
+    "speed_median": 12.020065496001608,
+    "metrics": {
+      "box": {
+        "frames": {
+          "eligible": 192,
+          "coverage": 0.734375,
+          "n": 141,
+          "bias": 4.849950143834066,
+          "mae": 4.893774706528251,
+          "medae": 4.077513756676126,
+          "rmse": 6.136157702312848,
+          "within_1": 0.028368794326241134,
+          "within_2": 0.14893617021276595,
+          "within_3": 0.2978723404255319
+        },
+        "speed": {
+          "n": 27,
+          "bias": -1.2653042992219883,
+          "mae": 1.2990606815546784,
+          "medae": 0.9531878095331177,
+          "rmse": 1.5649214499748292,
+          "within_1": 0.5555555555555556,
+          "within_2": 0.7777777777777778
+        },
+        "frame_mae_ci": [
+          4.322750443806041,
+          5.512654205166921
+        ],
+        "speed_mae_ci": [
+          0.9859829380921972,
+          1.6278683846342956
+        ]
+      },
+      "direction_shift": {
+        "frames": {
+          "eligible": 192,
+          "coverage": 0.7760416666666666,
+          "n": 149,
+          "bias": -0.3227087054464828,
+          "mae": 1.4961690735399134,
+          "medae": 0.8810213250471861,
+          "rmse": 2.12716227504162,
+          "within_1": 0.5167785234899329,
+          "within_2": 0.7046979865771812,
+          "within_3": 0.8523489932885906
+        },
+        "speed": {
+          "n": 31,
+          "bias": -0.34198363109713215,
+          "mae": 0.664612906639605,
+          "medae": 0.5897096626500122,
+          "rmse": 0.8652317595061876,
+          "within_1": 0.8064516129032258,
+          "within_2": 0.967741935483871
+        },
+        "frame_mae_ci": [
+          1.2573921038234097,
+          1.744931549646385
+        ],
+        "speed_mae_ci": [
+          0.48111244246879165,
+          0.8752308502205804
+        ]
+      }
+    }
+  },
+  "without_crops": {
+    "n": 59,
+    "site": {
+      "Rinehart Path": 39,
+      "West Orange Path": 11,
+      "Pleasant Hill Path": 9
+    },
+    "direction": {
+      "image_right": 50,
+      "image_left": 7,
+      "unknown": 2
+    },
+    "category": {
+      "merged": 7,
+      "original": 43,
+      "manually_added": 6,
+      "reidentified": 3
+    },
+    "speed_n": 58,
+    "speed_mean": 11.839858187805492,
+    "speed_median": 11.592433004644175,
+    "metrics": {
+      "box": {
+        "frames": {
+          "eligible": 59,
+          "coverage": 0.0,
+          "n": 0
+        },
+        "speed": {
+          "n": 0
+        },
+        "frame_mae_ci": null,
+        "speed_mae_ci": null
+      },
+      "direction_shift": {
+        "frames": {
+          "eligible": 59,
+          "coverage": 0.01694915254237288,
+          "n": 1,
+          "bias": 11.05761152634841,
+          "mae": 11.05761152634841,
+          "medae": 11.05761152634841,
+          "rmse": 11.05761152634841,
+          "within_1": 0.0,
+          "within_2": 0.0,
+          "within_3": 0.0
+        },
+        "speed": {
+          "n": 0
+        },
+        "frame_mae_ci": [
+          11.05761152634841,
+          11.05761152634841
+        ],
+        "speed_mae_ci": null
+      }
+    }
+  }
+}

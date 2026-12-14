@@ -1,0 +1,9 @@
+{
+  "sha256": {
+    "reports/cyclescope_research/tire_contact/track_matches.csv": "856c9428c00a4a78e8ee1431db0bcccd02cd3e0c151af70201cb25f800b10d60",
+    "reports/cyclescope_research/tire_contact/retrospective_holdout/score_frozen.py": "612d8944139bf459176abb06184ef70b12f5d9cd6d395a8c4c8f6e0c7d7e00d4",
+    "reports/cyclescope_research/tire_contact/retrospective_holdout/audit_saved.py": "844653acca579b0b09077302c0e3b76ed6950820fbc91f75506a65c6d914d8cc",
+    "reports/cyclescope_research/tire_contact/retrospective_holdout/freeze.json": "7f5485f2838562676426cb17f0c8d2b5a1ef57365d9ca11c621c646b46474a98"
+  },
+  "note": "Pre-score detector-track identity join and Excel/crossing aggregation inputs."
+}

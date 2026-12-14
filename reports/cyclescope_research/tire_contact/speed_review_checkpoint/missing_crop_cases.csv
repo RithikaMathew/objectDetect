@@ -1,0 +1,60 @@
+mark,video,track,site,methods_with_proposal,official_outcome
+8,0321cfc27c,1,Rinehart Path,,no proposal; human review
+12,06417bbef1,1,West Orange Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+14,06417bbef1,2,West Orange Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+22,0b819a462b,20,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+35,106f56e8a1,11,West Orange Path,,no proposal; human review
+40,16f2efafd3,45,Pleasant Hill Path,,no proposal; human review
+41,16f2efafd3,4562,Pleasant Hill Path,,no proposal; human review
+42,16f2efafd3,4562,Pleasant Hill Path,,no proposal; human review
+44,16f958a74b,1,West Orange Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+45,16f958a74b,4,West Orange Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+53,1c842c0277,8,Rinehart Path,,no proposal; human review
+57,212773d5f0,3,West Orange Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Redetection: lower_confidence; Redetection: earlier_checkpoint; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+65,25872f6e54,2,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+69,25872f6e54,5,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+71,25872f6e54,7,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+79,29c0c05c4e,1,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+87,2fae2e6042,5,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+93,30d6c305c6,3,Rinehart Path,"Redetection: lower_confidence; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+97,3e01893319,1,Rinehart Path,,no proposal; human review
+107,4796df1516,1,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+117,48ab20c30b,3,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+118,48ab20c30b,3,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+119,48ab20c30b,4,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Redetection: baseline; Redetection: lower_confidence; Redetection: tracker; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+121,48ab20c30b,5,Rinehart Path,,no proposal; human review
+131,51796bbea4,1,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+133,5183935748,2,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+147,594ec64546,18,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+153,64c1071e31,1,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+154,64c1071e31,1,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+156,64c1071e31,8,Rinehart Path,"Original direction shift; Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+163,64c1071e31,467,Rinehart Path,,no proposal; human review
+165,64c1071e31,470,Rinehart Path,,no proposal; human review
+167,64c1071e31,471,Rinehart Path,,no proposal; human review
+172,6f5ceba6d0,1,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+186,78696495c7,757,Rinehart Path,,no proposal; human review
+187,78696495c7,757,Rinehart Path,"Redetection: baseline; Redetection: lower_confidence; Redetection: tracker; Redetection: earlier_checkpoint; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+191,83fd17b4cc,1,West Orange Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+200,8d8a7f7ee1,3,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+202,93309a5d80,11,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+214,9cd1987d01,493,Rinehart Path,,no proposal; human review
+222,9dca3bbe47,4,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+224,9fbf299e62,14,West Orange Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+229,a46a183a77,601,Rinehart Path,,no proposal; human review
+231,aa64d19a76,1,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+243,b3b30b356e,2,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+255,bf676158f5,1,Rinehart Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+258,bf6b984d9d,339,Rinehart Path,,no proposal; human review
+259,bfbd4f0f1e,1,West Orange Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+261,bfbd4f0f1e,4,West Orange Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+275,d9e18c5806,1,West Orange Path,"Detected-box trajectory; Redetection: tiled; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+291,eaa6b9cbc7,4,Rinehart Path,,no proposal; human review
+297,eccdb06372,2,Rinehart Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+299,eda207209a,526,Rinehart Path,,no proposal; human review
+302,f3c566b1c6,33,Pleasant Hill Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+310,fb2a07a08f,3,Pleasant Hill Path,"Detected-box trajectory; Line-strip classifier (box-free pixels); Redetection: baseline; Redetection: tracker; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+312,fb2a07a08f,11,Pleasant Hill Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+315,fb2a07a08f,20,Pleasant Hill Path,,no proposal; human review
+317,fb2a07a08f,21,Pleasant Hill Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability
+321,fb2a07a08f,71,Pleasant Hill Path,"Detected-box trajectory; Recovery union (lower-confidence, trajectory, line strip)",proposal exists; review reliability

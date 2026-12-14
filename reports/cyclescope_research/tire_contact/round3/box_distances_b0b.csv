@@ -1,0 +1,62 @@
+mark,video,site,reason,direction,before,after,observed_at_click,observations,median_width,median_height
+8,0321cfc27c,Rinehart Path,box_unsupported_near_click,image_right,,64,False,4,122.0,73.2
+12,06417bbef1,West Orange Path,box_unsupported_near_click,image_right,,23,False,48,78.65,86.85
+14,06417bbef1,West Orange Path,box_unsupported_near_click,image_left,,27,False,37,69.5,69.7
+22,0b819a462b,Rinehart Path,other_no_crossing_anchor,image_right,3,2,False,60,158.9,134.5
+35,106f56e8a1,West Orange Path,box_unsupported_near_click,image_right,,121,False,110,143.2,85.1
+37,16f2efafd3,Pleasant Hill Path,other_duplicate_same_line,image_right,,30,False,37,78.5,57.1
+38,16f2efafd3,Pleasant Hill Path,other_duplicate_same_line,image_right,,24,False,37,78.5,57.1
+40,16f2efafd3,Pleasant Hill Path,other_no_crossing_anchor,image_right,11,,False,59,99.1,67.0
+41,16f2efafd3,Pleasant Hill Path,box_unsupported_near_click,unknown,,,False,0,,
+42,16f2efafd3,Pleasant Hill Path,box_unsupported_near_click,unknown,,,False,0,,
+44,16f958a74b,West Orange Path,box_unsupported_near_click,image_left,28,,False,11,85.7,80.1
+45,16f958a74b,West Orange Path,box_unsupported_near_click,image_right,,37,False,21,126.0,87.3
+53,1c842c0277,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+57,212773d5f0,West Orange Path,box_unsupported_near_click,image_right,,10,False,62,142.3,90.80000000000001
+65,25872f6e54,Rinehart Path,box_unsupported_near_click,image_left,,21,False,28,75.95,66.55
+69,25872f6e54,Rinehart Path,box_unsupported_near_click,image_right,,33,False,33,133.9,84.6
+71,25872f6e54,Rinehart Path,box_unsupported_near_click,image_right,,15,False,53,134.2,80.2
+79,29c0c05c4e,Rinehart Path,box_unsupported_near_click,image_right,,20,False,39,134.7,76.0
+87,2fae2e6042,Rinehart Path,other_no_crossing_anchor,image_right,,5,False,43,136.8,98.2
+93,30d6c305c6,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+97,3e01893319,Rinehart Path,box_unsupported_near_click,image_right,,54,False,10,47.75,101.0
+107,4796df1516,Rinehart Path,box_unsupported_near_click,image_right,,36,False,19,135.5,72.8
+117,48ab20c30b,Rinehart Path,box_unsupported_near_click,image_right,,18,False,8,102.2,84.1
+118,48ab20c30b,Rinehart Path,box_unsupported_near_click,image_right,6,,False,8,102.2,84.1
+119,48ab20c30b,Rinehart Path,track_gap,image_left,11,13,False,57,99.3,70.1
+121,48ab20c30b,Rinehart Path,box_unsupported_near_click,image_right,,106,False,30,96.8,70.75
+131,51796bbea4,Rinehart Path,box_unsupported_near_click,image_right,,29,False,26,106.55,71.75
+133,5183935748,Rinehart Path,box_unsupported_near_click,image_right,,38,False,36,148.64999999999998,79.6
+147,594ec64546,Rinehart Path,other_no_crossing_anchor,image_right,,2,True,46,143.55,125.25
+153,64c1071e31,Rinehart Path,track_gap,image_right,,3,False,9,176.0,169.1
+154,64c1071e31,Rinehart Path,box_unsupported_near_click,image_right,21,,False,9,176.0,169.1
+156,64c1071e31,Rinehart Path,other_no_crossing_anchor,image_left,8,,False,26,129.65,104.75
+163,64c1071e31,Rinehart Path,track_gap,image_right,,,False,0,,
+165,64c1071e31,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+167,64c1071e31,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+172,6f5ceba6d0,Rinehart Path,box_unsupported_near_click,image_right,,17,False,36,156.05,89.75
+186,78696495c7,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+187,78696495c7,Rinehart Path,other_no_crossing_anchor,image_right,,,False,0,,
+191,83fd17b4cc,West Orange Path,box_unsupported_near_click,image_left,13,,False,13,81.2,63.7
+200,8d8a7f7ee1,Rinehart Path,box_unsupported_near_click,image_right,,36,False,8,113.55000000000001,62.599999999999994
+202,93309a5d80,Rinehart Path,box_unsupported_near_click,image_right,,11,False,12,94.55,75.35
+214,9cd1987d01,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+222,9dca3bbe47,Rinehart Path,other_no_crossing_anchor,image_right,,2,False,49,158.0,95.0
+224,9fbf299e62,West Orange Path,box_unsupported_near_click,image_right,,9,False,18,115.6,100.6
+229,a46a183a77,Rinehart Path,other_no_crossing_anchor,image_right,,,False,0,,
+231,aa64d19a76,Rinehart Path,other_no_crossing_anchor,image_right,,43,False,8,72.1,63.1
+243,b3b30b356e,Rinehart Path,box_unsupported_near_click,image_right,,13,False,38,137.0,119.35
+255,bf676158f5,Rinehart Path,box_unsupported_near_click,image_right,,14,False,51,133.5,74.5
+258,bf6b984d9d,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+259,bfbd4f0f1e,West Orange Path,box_unsupported_near_click,image_right,,42,False,23,117.2,107.3
+261,bfbd4f0f1e,West Orange Path,box_unsupported_near_click,image_right,,49,False,9,107.2,83.7
+275,d9e18c5806,West Orange Path,box_unsupported_near_click,image_right,,9,False,26,152.15,99.35
+291,eaa6b9cbc7,Rinehart Path,box_unsupported_near_click,image_right,,74,False,11,115.4,70.5
+297,eccdb06372,Rinehart Path,box_unsupported_near_click,image_right,,14,False,83,122.7,74.0
+299,eda207209a,Rinehart Path,box_unsupported_near_click,image_right,,,False,0,,
+302,f3c566b1c6,Pleasant Hill Path,other_no_crossing_anchor,image_left,,5,False,80,122.94999999999999,75.4
+310,fb2a07a08f,Pleasant Hill Path,box_unsupported_near_click,image_right,,14,False,43,100.4,73.9
+312,fb2a07a08f,Pleasant Hill Path,box_unsupported_near_click,image_right,,30,False,13,99.7,91.7
+315,fb2a07a08f,Pleasant Hill Path,box_unsupported_near_click,image_right,,36,False,41,101.3,80.2
+317,fb2a07a08f,Pleasant Hill Path,box_unsupported_near_click,image_right,,17,False,40,102.9,78.8
+321,fb2a07a08f,Pleasant Hill Path,box_unsupported_near_click,image_right,,35,False,31,108.0,82.2

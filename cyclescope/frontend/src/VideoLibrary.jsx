@@ -12,6 +12,7 @@ const statusLabel=j=>{
 
 export default function VideoLibrary({jobs,remove,deleting,setDeleting,removing}){
   const [query,setQuery]=useState('');
+  const [openFolders,setOpenFolders]=useState({});
   const folders=useMemo(()=>{
     const groups=new Map();
     for(const job of jobs){const name=job.location;if(!name||name==='Other videos')continue;if(!groups.has(name))groups.set(name,[]);groups.get(name).push(job);}
@@ -20,7 +21,7 @@ export default function VideoLibrary({jobs,remove,deleting,setDeleting,removing}
   const unfiled=jobs.filter(j=>(!j.location||j.location==='Other videos')&&(j.name||j.id).toLowerCase().includes(query.toLowerCase()))
     .sort((a,b)=>(b.modified_at??b.uploaded_at??0)-(a.modified_at??a.uploaded_at??0));
   const renderVideo=j=><li key={j.id}>
-        <span className={`review-marker ${j.review_complete?'complete':'pending'}`} aria-label={j.review_complete?'Video reviewed':'Video review pending'}>{j.review_complete?'✓':'✕'}</span>
+        <span className={`review-marker ${j.review_complete&&!j.invalid_mark_review_pending?'complete':'pending'}`} title={j.invalid_mark_review_pending?'Invalid mark removed, re-review needed':undefined} aria-label={j.invalid_mark_review_pending?'Invalid mark removed, re-review needed':j.review_complete?'Video reviewed':'Video review pending'}>{j.review_complete&&!j.invalid_mark_review_pending?'✓':'✕'}</span>
         <a href={`#/job/${j.id}`}>{j.name||j.id}</a><span className={`chip status-${j.status}`}>{j.research_label_only?'Research labels':statusLabel(j)}{j.processing_target==='hipergator'&&!['ready','failed'].includes(j.status)?' · GPU':''}</span><small className="muted">{j.review_complete?'Reviewed':j.status==='ready'?`${j.reviewed_objects||0}/${j.total_objects||0} objects opened · review pending`:'Not ready for review'}</small>
         <CountComparison data={j.count_comparison} compact/>
         {j.status==='ready'&&<VideoStorage id={j.id}/>}
@@ -33,7 +34,7 @@ export default function VideoLibrary({jobs,remove,deleting,setDeleting,removing}
     {folders.map(([name,all])=>{
       const videos=all.filter(j=>`${name} ${j.name}`.toLowerCase().includes(query.toLowerCase()));if(!videos.length)return null;
       const done=all.filter(j=>j.review_complete).length,complete=done===all.length;
-      return <details className="video-folder" key={name}><summary><span aria-hidden="true">📁</span><strong>{name}</strong><span className={`folder-status ${complete?'complete':'pending'}`}>{complete?'✓ All reviewed':`✕ ${all.length-done} pending`}</span><span className="muted">{done}/{all.length} reviewed</span></summary><div className="btns"><a className="btn" href={`#/location-results/${encodeURIComponent(name)}`}>Analyze reviewed videos</a><a className="btn" href={`#/location-setup/lines/${encodeURIComponent(name)}`}>Draw yellow lines</a><a className="btn" href={`#/location-setup/segments/${encodeURIComponent(name)}`}>Draw road segments</a></div><ul className="jobs">{videos.map(renderVideo)}</ul></details>;
+      return <details className="video-folder" key={name} onToggle={e=>{const open=e.currentTarget.open;setOpenFolders(previous=>previous[name]===open?previous:{...previous,[name]:open});}}><summary><span aria-hidden="true">📁</span><strong>{name}</strong><span className={`folder-status ${complete?'complete':'pending'}`}>{complete?'✓ All reviewed':`✕ ${all.length-done} pending`}</span><span className="muted">{done}/{all.length} reviewed</span></summary><div className="btns"><a className="btn" href={`#/location-results/${encodeURIComponent(name)}`}>Analyze reviewed videos</a><a className="btn" href={`#/location-setup/lines/${encodeURIComponent(name)}`}>Draw yellow lines</a><a className="btn" href={`#/location-setup/segments/${encodeURIComponent(name)}`}>Draw road segments</a></div>{openFolders[name]&&<ul className="jobs">{videos.map(renderVideo)}</ul>}</details>;
     })}
   </section>;
 }

@@ -1,0 +1,11 @@
+{
+  "source": "reports/cyclescope_research/tire_contact/round3/write_b0b.py",
+  "frozen_sha256": "65bdedf51ce340b0241f13f87d7d7f5320f71b4374f34b09b29c7f9e4fb88398",
+  "compatible_sha256": "37cb3cf9a84398a3bde423f184367f58718c7ca410c42fa334614fcfb3e94e6c",
+  "substitutions": [
+    [
+      "k.replace(chr(95),\" \")",
+      "k.replace(chr(95),chr(32))"
+    ]
+  ]
+}

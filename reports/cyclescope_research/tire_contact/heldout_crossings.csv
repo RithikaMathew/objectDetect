@@ -1,0 +1,421 @@
+video,site,track,line,method,label_frame,pred_frame,error_frames,confidence,time_basis
+02fbc969bc,Rinehart Path,39,1,box,1557,,,,unavailable
+02fbc969bc,Rinehart Path,39,2,box,1526,1526.9656002241427,0.9656002241426904,0.8,pts
+02fbc969bc,Rinehart Path,40,2,box,1559,1559.1754037724836,0.17540377248360528,1.0,pts
+02fbc969bc,Rinehart Path,40,1,box,1586,1590.2767579040149,4.276757904014858,1.0,pts
+0b2859e1f4,West Orange Path,148,1,box,17179,,,,unavailable
+0b2859e1f4,West Orange Path,148,2,box,17280,17296.04666542643,16.04666542643099,1.0,pts
+0d4f91eab1,Rinehart Path,1,1,box,4843,,,,unavailable
+0d4f91eab1,Rinehart Path,1,2,box,4895,4901.409960255334,6.4099602553342265,1.0,pts
+0d4f91eab1,Rinehart Path,4,1,box,8386,,,,unavailable
+0d4f91eab1,Rinehart Path,4,2,box,8470,8476.103302963093,6.103302963092574,1.0,pts
+0d4f91eab1,Rinehart Path,469,2,box,6411,6414.2269369609485,3.2269369609484784,1.0,pts
+0d4f91eab1,Rinehart Path,469,1,box,6452,6461.984371967993,9.984371967992956,1.0,pts
+0d4f91eab1,Rinehart Path,470,2,box,6390,6392.403731661617,2.4037316616168027,1.0,pts
+0d4f91eab1,Rinehart Path,470,1,box,6434,,,,unavailable
+0e2a80d83d,West Orange Path,2,1,box,24369,,,,unavailable
+1a33dc44d5,West Orange Path,4,1,box,19710,,,,unavailable
+1a33dc44d5,West Orange Path,4,2,box,19765,19769.78882456563,4.788824565628602,1.0,pts
+50f0edf966,Rinehart Path,33,1,box,16301,,,,unavailable
+50f0edf966,Rinehart Path,33,2,box,16349,16349.617844128119,0.6178441281190317,1.0,pts
+5688d75391,Pleasant Hill Path,2,2,box,84879,84881.47751974734,2.4775197473354638,1.0,pts
+5688d75391,Pleasant Hill Path,2,1,box,84903,,,,unavailable
+5da20e2df8,Rinehart Path,1,1,box,3636,,,,unavailable
+5da20e2df8,Rinehart Path,1,2,box,3691,3697.4806047151137,6.480604715113714,1.0,pts
+6e0937e749,West Orange Path,2,1,box,17445,,,,unavailable
+7551f9cd0e,Rinehart Path,74,1,box,11707,,,,unavailable
+7551f9cd0e,Rinehart Path,74,2,box,11747,11749.150636173194,2.1506361731935613,1.0,pts
+7551f9cd0e,Rinehart Path,75,1,box,11710,,,,unavailable
+7551f9cd0e,Rinehart Path,75,2,box,11738,11740.158131449592,2.1581314495924744,0.8,pts
+8be1ad2411,West Orange Path,3,2,box,3815,3818.871555989244,3.871555989243916,1.0,pts
+8be1ad2411,West Orange Path,3,1,box,3887,3901.5176420621724,14.5176420621724,1.0,pts
+8be1ad2411,West Orange Path,5,1,box,4437,,,,unavailable
+8be1ad2411,West Orange Path,5,2,box,4493,4497.254511754074,4.254511754073974,1.0,pts
+953ccbcaf0,Rinehart Path,1,1,box,8897,,,,unavailable
+953ccbcaf0,Rinehart Path,1,2,box,8937,8939.932136126394,2.9321361263937433,1.0,pts
+953ccbcaf0,Rinehart Path,3,1,box,14552,,,,unavailable
+953ccbcaf0,Rinehart Path,3,2,box,14607,14613.258551355926,6.258551355926102,1.0,pts
+953ccbcaf0,Rinehart Path,4,1,box,19948,,,,unavailable
+953ccbcaf0,Rinehart Path,4,2,box,20033,20042.140407189832,9.140407189832331,1.0,pts
+96f50873ef,West Orange Path,1,2,box,23915,23921.192458193196,6.192458193196217,0.8,pts
+96f50873ef,West Orange Path,1,1,box,23993,24003.348736455777,10.348736455776816,0.8,pts
+abc38b9a60,Rinehart Path,1,1,box,8044,,,,unavailable
+abc38b9a60,Rinehart Path,1,2,box,8113,8119.2085263105655,6.208526310565503,1.0,pts
+abc38b9a60,Rinehart Path,6,1,box,25669,,,,unavailable
+abc38b9a60,Rinehart Path,6,2,box,25724,25728.294732315673,4.294732315673173,1.0,pts
+ba60337466,Rinehart Path,1,2,box,6741,6743.051927088513,2.0519270885133665,1.0,pts
+ba60337466,Rinehart Path,1,1,box,6780,6787.227735206641,7.227735206641228,1.0,pts
+ba60337466,Rinehart Path,3,1,box,11659,,,,unavailable
+ba60337466,Rinehart Path,3,2,box,11708,11712.821479862303,4.821479862303022,1.0,pts
+ba60337466,Rinehart Path,8,2,box,22617,,,,unavailable
+ba60337466,Rinehart Path,8,1,box,22654,,,,unavailable
+bde071e3a5,Rinehart Path,5,1,box,24803,,,,unavailable
+bde071e3a5,Rinehart Path,5,2,box,24848,24853.409042929707,5.409042929706629,1.0,pts
+ce5dca2d43,Rinehart Path,8,2,box,16785,,,,unavailable
+ce5dca2d43,Rinehart Path,8,1,box,16815,,,,unavailable
+ce5dca2d43,Rinehart Path,9,1,box,16879,16884.0767489289,5.076748928899178,1.0,pts
+ce5dca2d43,Rinehart Path,9,2,box,16849,16850.457244385267,1.4572443852666765,1.0,pts
+d97e2cb478,Rinehart Path,1,1,box,22904,22911.480873210043,7.480873210042773,0.8,pts
+d97e2cb478,Rinehart Path,1,2,box,22867,22869.04540318449,2.0454031844892597,0.8,pts
+dfff3cf94b,Rinehart Path,1,1,box,17427,,,,unavailable
+dfff3cf94b,Rinehart Path,1,2,box,17468,17470.901277806708,2.9012778067080944,1.0,pts
+dfff3cf94b,Rinehart Path,3,1,box,23786,,,,unavailable
+dfff3cf94b,Rinehart Path,3,2,box,23818,23820.542216017402,2.5422160174020973,1.0,pts
+e377a69141,Rinehart Path,5,1,box,12383,,,,unavailable
+e377a69141,Rinehart Path,5,2,box,12434,12441.204695998156,7.2046959981562395,1.0,pts
+e377a69141,Rinehart Path,9,2,box,20062,20066.717703383343,4.717703383343178,1.0,pts
+e377a69141,Rinehart Path,9,1,box,20120,20133.124394014678,13.124394014677819,1.0,pts
+f51abe9b0a,Rinehart Path,3,1,box,11626,,,,unavailable
+f51abe9b0a,Rinehart Path,3,2,box,11683,11689.95908842061,6.959088420609987,1.0,pts
+f51abe9b0a,Rinehart Path,4,1,box,24951,,,,unavailable
+f51abe9b0a,Rinehart Path,4,2,box,24990,24992.70559364442,2.705593644419423,1.0,pts
+02fbc969bc,Rinehart Path,39,1,smooth3,1557,,,,unavailable
+02fbc969bc,Rinehart Path,39,2,smooth3,1526,1526.9656002241427,0.9656002241426904,0.7999999999999545,pts
+02fbc969bc,Rinehart Path,40,2,smooth3,1559,1559.1754037724836,0.17540377248360528,0.9999999999999432,pts
+02fbc969bc,Rinehart Path,40,1,smooth3,1586,1590.2767579040149,4.276757904014858,0.9999999999999432,pts
+0b2859e1f4,West Orange Path,148,1,smooth3,17179,,,,unavailable
+0b2859e1f4,West Orange Path,148,2,smooth3,17280,17296.04666542643,16.04666542643099,0.9999999999999858,pts
+0d4f91eab1,Rinehart Path,1,1,smooth3,4843,,,,unavailable
+0d4f91eab1,Rinehart Path,1,2,smooth3,4895,4901.409960255334,6.4099602553342265,0.9999999999999858,pts
+0d4f91eab1,Rinehart Path,4,1,smooth3,8386,,,,unavailable
+0d4f91eab1,Rinehart Path,4,2,smooth3,8470,8476.103302963093,6.103302963092574,0.9999999999999716,pts
+0d4f91eab1,Rinehart Path,469,2,smooth3,6411,6414.2269369609485,3.2269369609484784,0.9999999999999432,pts
+0d4f91eab1,Rinehart Path,469,1,smooth3,6452,6461.984371967993,9.984371967992956,0.9999999999999716,pts
+0d4f91eab1,Rinehart Path,470,2,smooth3,6390,6392.403731661617,2.4037316616168027,0.9999999999999432,pts
+0d4f91eab1,Rinehart Path,470,1,smooth3,6434,,,,unavailable
+0e2a80d83d,West Orange Path,2,1,smooth3,24369,,,,unavailable
+1a33dc44d5,West Orange Path,4,1,smooth3,19710,,,,unavailable
+1a33dc44d5,West Orange Path,4,2,smooth3,19765,19769.78882456563,4.788824565628602,0.9999999999999858,pts
+50f0edf966,Rinehart Path,33,1,smooth3,16301,,,,unavailable
+50f0edf966,Rinehart Path,33,2,smooth3,16349,16349.617844128119,0.6178441281190317,0.9999999999999432,pts
+5688d75391,Pleasant Hill Path,2,2,smooth3,84879,84881.47751974734,2.4775197473354638,0.9999999999999982,pts
+5688d75391,Pleasant Hill Path,2,1,smooth3,84903,,,,unavailable
+5da20e2df8,Rinehart Path,1,1,smooth3,3636,,,,unavailable
+5da20e2df8,Rinehart Path,1,2,smooth3,3691,3697.4806047151137,6.480604715113714,0.9999999999999716,pts
+6e0937e749,West Orange Path,2,1,smooth3,17445,,,,unavailable
+7551f9cd0e,Rinehart Path,74,1,smooth3,11707,,,,unavailable
+7551f9cd0e,Rinehart Path,74,2,smooth3,11747,11749.150636173194,2.1506361731935613,0.9999999999999716,pts
+7551f9cd0e,Rinehart Path,75,1,smooth3,11710,,,,unavailable
+7551f9cd0e,Rinehart Path,75,2,smooth3,11738,11740.158131449592,2.1581314495924744,0.7999999999999773,pts
+8be1ad2411,West Orange Path,3,2,smooth3,3815,3818.871555989244,3.871555989243916,0.9999999999999432,pts
+8be1ad2411,West Orange Path,3,1,smooth3,3887,3901.5176420621724,14.5176420621724,0.9999999999999716,pts
+8be1ad2411,West Orange Path,5,1,smooth3,4437,,,,unavailable
+8be1ad2411,West Orange Path,5,2,smooth3,4493,4497.254511754074,4.254511754073974,0.9999999999999858,pts
+953ccbcaf0,Rinehart Path,1,1,smooth3,8897,,,,unavailable
+953ccbcaf0,Rinehart Path,1,2,smooth3,8937,8939.932136126394,2.9321361263937433,0.9999999999999716,pts
+953ccbcaf0,Rinehart Path,3,1,smooth3,14552,,,,unavailable
+953ccbcaf0,Rinehart Path,3,2,smooth3,14607,14613.258551355926,6.258551355926102,0.9999999999999858,pts
+953ccbcaf0,Rinehart Path,4,1,smooth3,19948,,,,unavailable
+953ccbcaf0,Rinehart Path,4,2,smooth3,20033,20042.140407189832,9.140407189832331,0.9999999999999716,pts
+96f50873ef,West Orange Path,1,2,smooth3,23915,23921.192458193196,6.192458193196217,0.7999999999999545,pts
+96f50873ef,West Orange Path,1,1,smooth3,23993,24003.348736455777,10.348736455776816,0.7999999999999887,pts
+abc38b9a60,Rinehart Path,1,1,smooth3,8044,,,,unavailable
+abc38b9a60,Rinehart Path,1,2,smooth3,8113,8119.2085263105655,6.208526310565503,0.9999999999999858,pts
+abc38b9a60,Rinehart Path,6,1,smooth3,25669,,,,unavailable
+abc38b9a60,Rinehart Path,6,2,smooth3,25724,25728.294732315673,4.294732315673173,0.9999999999999716,pts
+ba60337466,Rinehart Path,1,2,smooth3,6741,6743.051927088513,2.0519270885133665,0.9999999999998863,pts
+ba60337466,Rinehart Path,1,1,smooth3,6780,6787.227735206641,7.227735206641228,0.9999999999999991,pts
+ba60337466,Rinehart Path,3,1,smooth3,11659,,,,unavailable
+ba60337466,Rinehart Path,3,2,smooth3,11708,11712.821479862303,4.821479862303022,0.9999999999999858,pts
+ba60337466,Rinehart Path,8,2,smooth3,22617,,,,unavailable
+ba60337466,Rinehart Path,8,1,smooth3,22654,,,,unavailable
+bde071e3a5,Rinehart Path,5,1,smooth3,24803,,,,unavailable
+bde071e3a5,Rinehart Path,5,2,smooth3,24848,24853.409042929707,5.409042929706629,0.9999999999999716,pts
+ce5dca2d43,Rinehart Path,8,2,smooth3,16785,,,,unavailable
+ce5dca2d43,Rinehart Path,8,1,smooth3,16815,,,,unavailable
+ce5dca2d43,Rinehart Path,9,1,smooth3,16879,16884.0767489289,5.076748928899178,0.9999999999999982,pts
+ce5dca2d43,Rinehart Path,9,2,smooth3,16849,16850.457244385267,1.4572443852666765,0.9999999999998863,pts
+d97e2cb478,Rinehart Path,1,1,smooth3,22904,22911.480873210043,7.480873210042773,0.7999999999999986,pts
+d97e2cb478,Rinehart Path,1,2,smooth3,22867,22869.04540318449,2.0454031844892597,0.7999999999999091,pts
+dfff3cf94b,Rinehart Path,1,1,smooth3,17427,,,,unavailable
+dfff3cf94b,Rinehart Path,1,2,smooth3,17468,17470.901277806708,2.9012778067080944,0.9999999999999858,pts
+dfff3cf94b,Rinehart Path,3,1,smooth3,23786,,,,unavailable
+dfff3cf94b,Rinehart Path,3,2,smooth3,23818,23820.542216017402,2.5422160174020973,0.9999999999999858,pts
+e377a69141,Rinehart Path,5,1,smooth3,12383,,,,unavailable
+e377a69141,Rinehart Path,5,2,smooth3,12434,12441.204695998156,7.2046959981562395,0.9999999999999716,pts
+e377a69141,Rinehart Path,9,2,smooth3,20062,20066.717703383343,4.717703383343178,0.9999999999998863,pts
+e377a69141,Rinehart Path,9,1,smooth3,20120,20133.124394014678,13.124394014677819,0.9999999999999858,pts
+f51abe9b0a,Rinehart Path,3,1,smooth3,11626,,,,unavailable
+f51abe9b0a,Rinehart Path,3,2,smooth3,11683,11689.95908842061,6.959088420609987,0.9999999999999858,pts
+f51abe9b0a,Rinehart Path,4,1,smooth3,24951,,,,unavailable
+f51abe9b0a,Rinehart Path,4,2,smooth3,24990,24992.70559364442,2.705593644419423,0.9999999999999716,pts
+02fbc969bc,Rinehart Path,39,1,smooth5,1557,,,,unavailable
+02fbc969bc,Rinehart Path,39,2,smooth5,1526,1526.961952100088,0.9619521000879558,0.7182919981737463,pts
+02fbc969bc,Rinehart Path,40,2,smooth5,1559,1559.1859700782736,0.18597007827361267,0.8530576141910544,pts
+02fbc969bc,Rinehart Path,40,1,smooth5,1586,1590.1831618433719,4.183161843371863,0.8882261305489249,pts
+0b2859e1f4,West Orange Path,148,1,smooth5,17179,,,,unavailable
+0b2859e1f4,West Orange Path,148,2,smooth5,17280,17296.024272917824,16.02427291782442,0.9431365922875942,pts
+0d4f91eab1,Rinehart Path,1,1,smooth5,4843,,,,unavailable
+0d4f91eab1,Rinehart Path,1,2,smooth5,4895,4901.31068129996,6.310681299960379,0.9999999999999787,pts
+0d4f91eab1,Rinehart Path,4,1,smooth5,8386,,,,unavailable
+0d4f91eab1,Rinehart Path,4,2,smooth5,8470,8476.049374619095,6.049374619095033,0.9091291434297679,pts
+0d4f91eab1,Rinehart Path,469,2,smooth5,6411,6414.222763665814,3.2227636658144547,0.9739527467022508,pts
+0d4f91eab1,Rinehart Path,469,1,smooth5,6452,6461.976605925154,9.976605925154217,0.9379728427070905,pts
+0d4f91eab1,Rinehart Path,470,2,smooth5,6390,6392.402283231985,2.402283231985166,0.9206475667903102,pts
+0d4f91eab1,Rinehart Path,470,1,smooth5,6434,,,,unavailable
+0e2a80d83d,West Orange Path,2,1,smooth5,24369,,,,unavailable
+1a33dc44d5,West Orange Path,4,1,smooth5,19710,,,,unavailable
+1a33dc44d5,West Orange Path,4,2,smooth5,19765,19769.795717845253,4.795717845252511,0.9128164407088425,pts
+50f0edf966,Rinehart Path,33,1,smooth5,16301,,,,unavailable
+50f0edf966,Rinehart Path,33,2,smooth5,16349,16349.612115002908,0.6121150029084674,0.9354680003792674,pts
+5688d75391,Pleasant Hill Path,2,2,smooth5,84879,84881.38800542953,2.388005429529585,1.0,pts
+5688d75391,Pleasant Hill Path,2,1,smooth5,84903,,,,unavailable
+5da20e2df8,Rinehart Path,1,1,smooth5,3636,,,,unavailable
+5da20e2df8,Rinehart Path,1,2,smooth5,3691,3697.5428673817196,6.542867381719589,0.9254245188168376,pts
+6e0937e749,West Orange Path,2,1,smooth5,17445,,,,unavailable
+7551f9cd0e,Rinehart Path,74,1,smooth5,11707,,,,unavailable
+7551f9cd0e,Rinehart Path,74,2,smooth5,11747,11749.15083166306,2.1508316630606714,0.8989220610734672,pts
+7551f9cd0e,Rinehart Path,75,1,smooth5,11710,,,,unavailable
+7551f9cd0e,Rinehart Path,75,2,smooth5,11738,11740.16149340321,2.1614934032095334,0.713478150724285,pts
+8be1ad2411,West Orange Path,3,2,smooth5,3815,3819.1624079791077,4.162407979107684,0.866364187577525,pts
+8be1ad2411,West Orange Path,3,1,smooth5,3887,3901.513162797845,14.51316279784487,0.8749373245568797,pts
+8be1ad2411,West Orange Path,5,1,smooth5,4437,,,,unavailable
+8be1ad2411,West Orange Path,5,2,smooth5,4493,4497.049493082706,4.049493082706249,0.9423187321513399,pts
+953ccbcaf0,Rinehart Path,1,1,smooth5,8897,,,,unavailable
+953ccbcaf0,Rinehart Path,1,2,smooth5,8937,8939.931519586737,2.931519586736613,0.9470302763298166,pts
+953ccbcaf0,Rinehart Path,3,1,smooth5,14552,,,,unavailable
+953ccbcaf0,Rinehart Path,3,2,smooth5,14607,14613.275126963492,6.275126963491857,0.7920237527735241,pts
+953ccbcaf0,Rinehart Path,4,1,smooth5,19948,,,,unavailable
+953ccbcaf0,Rinehart Path,4,2,smooth5,20033,20041.81281610431,8.812816104309604,0.8767329911780645,pts
+96f50873ef,West Orange Path,1,2,smooth5,23915,23921.190016748187,6.19001674818719,0.7321137141287312,pts
+96f50873ef,West Orange Path,1,1,smooth5,23993,24003.312426734177,10.31242673417728,0.7500843435887271,pts
+abc38b9a60,Rinehart Path,1,1,smooth5,8044,,,,unavailable
+abc38b9a60,Rinehart Path,1,2,smooth5,8113,8119.12726848584,6.127268485840432,0.9081854991046048,pts
+abc38b9a60,Rinehart Path,6,1,smooth5,25669,,,,unavailable
+abc38b9a60,Rinehart Path,6,2,smooth5,25724,25728.291695265056,4.2916952650557505,0.9546165145772972,pts
+ba60337466,Rinehart Path,1,2,smooth5,6741,6743.042057345861,2.0420573458613944,0.9388563680446368,pts
+ba60337466,Rinehart Path,1,1,smooth5,6780,6787.298983947901,7.298983947901434,0.9215631569552291,pts
+ba60337466,Rinehart Path,3,1,smooth5,11659,,,,unavailable
+ba60337466,Rinehart Path,3,2,smooth5,11708,11712.766145259791,4.766145259791301,0.9864707522805085,pts
+ba60337466,Rinehart Path,8,2,smooth5,22617,,,,unavailable
+ba60337466,Rinehart Path,8,1,smooth5,22654,,,,unavailable
+bde071e3a5,Rinehart Path,5,1,smooth5,24803,,,,unavailable
+bde071e3a5,Rinehart Path,5,2,smooth5,24848,24853.408714439494,5.408714439494361,0.9465004418214418,pts
+ce5dca2d43,Rinehart Path,8,2,smooth5,16785,,,,unavailable
+ce5dca2d43,Rinehart Path,8,1,smooth5,16815,,,,unavailable
+ce5dca2d43,Rinehart Path,9,1,smooth5,16879,16884.03263247737,5.032632477370498,0.9454619240629992,pts
+ce5dca2d43,Rinehart Path,9,2,smooth5,16849,16850.466055185443,1.4660551854431105,0.9768103528204463,pts
+d97e2cb478,Rinehart Path,1,1,smooth5,22904,22911.500452447643,7.500452447642601,0.7653493634725171,pts
+d97e2cb478,Rinehart Path,1,2,smooth5,22867,22869.028509890704,2.0285098907042993,0.7689180701032745,pts
+dfff3cf94b,Rinehart Path,1,1,smooth5,17427,,,,unavailable
+dfff3cf94b,Rinehart Path,1,2,smooth5,17468,17470.94937519395,2.9493751939517097,0.9307960487744753,pts
+dfff3cf94b,Rinehart Path,3,1,smooth5,23786,,,,unavailable
+dfff3cf94b,Rinehart Path,3,2,smooth5,23818,23820.546118382208,2.5461183822080784,0.9666994117108476,pts
+e377a69141,Rinehart Path,5,1,smooth5,12383,,,,unavailable
+e377a69141,Rinehart Path,5,2,smooth5,12434,12440.579492007371,6.5794920073713,0.9358266310260952,pts
+e377a69141,Rinehart Path,9,2,smooth5,20062,20066.748734820303,4.748734820303071,0.9473811583905412,pts
+e377a69141,Rinehart Path,9,1,smooth5,20120,20133.050697954142,13.050697954142379,0.9381954088538659,pts
+f51abe9b0a,Rinehart Path,3,1,smooth5,11626,,,,unavailable
+f51abe9b0a,Rinehart Path,3,2,smooth5,11683,11689.970083492573,6.970083492573394,0.9387414742784663,pts
+f51abe9b0a,Rinehart Path,4,1,smooth5,24951,,,,unavailable
+f51abe9b0a,Rinehart Path,4,2,smooth5,24990,24992.703634282956,2.7036342829560454,0.9729610953171912,pts
+02fbc969bc,Rinehart Path,39,1,smooth9,1557,,,,unavailable
+02fbc969bc,Rinehart Path,39,2,smooth9,1526,1526.9618692074189,0.9618692074188857,0.6691479536643414,pts
+02fbc969bc,Rinehart Path,40,2,smooth9,1559,1559.1881646881368,0.1881646881367942,0.7633369010575078,pts
+02fbc969bc,Rinehart Path,40,1,smooth9,1586,1590.129752907016,4.129752907015927,0.8657654948679963,pts
+0b2859e1f4,West Orange Path,148,1,smooth9,17179,,,,unavailable
+0b2859e1f4,West Orange Path,148,2,smooth9,17280,17296.027334111604,16.027334111604432,0.9453834200870956,pts
+0d4f91eab1,Rinehart Path,1,1,smooth9,4843,,,,unavailable
+0d4f91eab1,Rinehart Path,1,2,smooth9,4895,4901.24966491264,6.249664912639673,0.9999999999999503,pts
+0d4f91eab1,Rinehart Path,4,1,smooth9,8386,,,,unavailable
+0d4f91eab1,Rinehart Path,4,2,smooth9,8470,8475.828853360119,5.828853360118956,0.8518511775604588,pts
+0d4f91eab1,Rinehart Path,469,2,smooth9,6411,6414.220137061105,3.2201370611046514,0.9573814035382201,pts
+0d4f91eab1,Rinehart Path,469,1,smooth9,6452,6461.964605316275,9.964605316275083,0.8705166057026327,pts
+0d4f91eab1,Rinehart Path,470,2,smooth9,6390,6392.397761765049,2.3977617650489265,0.9028798411047547,pts
+0d4f91eab1,Rinehart Path,470,1,smooth9,6434,,,,unavailable
+0e2a80d83d,West Orange Path,2,1,smooth9,24369,,,,unavailable
+1a33dc44d5,West Orange Path,4,1,smooth9,19710,19711.42607028801,1.426070288009214,0.8450785769236556,pts
+1a33dc44d5,West Orange Path,4,2,smooth9,19765,19769.76599139524,4.765991395241144,0.8832591076485514,pts
+50f0edf966,Rinehart Path,33,1,smooth9,16301,,,,unavailable
+50f0edf966,Rinehart Path,33,2,smooth9,16349,16349.611263711706,0.6112637117057602,0.9102407768211972,pts
+5688d75391,Pleasant Hill Path,2,2,smooth9,84879,84881.47751974734,2.4775197473354638,1.0,pts
+5688d75391,Pleasant Hill Path,2,1,smooth9,84903,,,,unavailable
+5da20e2df8,Rinehart Path,1,1,smooth9,3636,,,,unavailable
+5da20e2df8,Rinehart Path,1,2,smooth9,3691,3697.475588748047,6.475588748046903,0.7956472155445746,pts
+6e0937e749,West Orange Path,2,1,smooth9,17445,,,,unavailable
+7551f9cd0e,Rinehart Path,74,1,smooth9,11707,,,,unavailable
+7551f9cd0e,Rinehart Path,74,2,smooth9,11747,11749.147159675338,2.1471596753381164,0.8732404083916144,pts
+7551f9cd0e,Rinehart Path,75,1,smooth9,11710,,,,unavailable
+7551f9cd0e,Rinehart Path,75,2,smooth9,11738,11740.12646732016,2.1264673201603728,0.6618886341663945,pts
+8be1ad2411,West Orange Path,3,2,smooth9,3815,3819.0631537257614,4.063153725761367,0.8012861152386672,pts
+8be1ad2411,West Orange Path,3,1,smooth9,3887,3901.510639403536,14.51063940353606,0.8191283527746492,pts
+8be1ad2411,West Orange Path,5,1,smooth9,4437,,,,unavailable
+8be1ad2411,West Orange Path,5,2,smooth9,4493,4497.165503334535,4.16550333453506,0.9141222186716144,pts
+953ccbcaf0,Rinehart Path,1,1,smooth9,8897,,,,unavailable
+953ccbcaf0,Rinehart Path,1,2,smooth9,8937,8940.005594916533,3.005594916532573,0.925834291212055,pts
+953ccbcaf0,Rinehart Path,3,1,smooth9,14552,,,,unavailable
+953ccbcaf0,Rinehart Path,3,2,smooth9,14607,14613.290277640677,6.290277640677232,0.6392277525663576,pts
+953ccbcaf0,Rinehart Path,4,1,smooth9,19948,,,,unavailable
+953ccbcaf0,Rinehart Path,4,2,smooth9,20033,20041.433909550684,8.433909550683893,0.8115692372575878,pts
+96f50873ef,West Orange Path,1,2,smooth9,23915,23921.175071878795,6.175071878795279,0.7083771146462077,pts
+96f50873ef,West Orange Path,1,1,smooth9,23993,24003.335591584688,10.33559158468779,0.7231933396621262,pts
+abc38b9a60,Rinehart Path,1,1,smooth9,8044,,,,unavailable
+abc38b9a60,Rinehart Path,1,2,smooth9,8113,8118.780600398342,5.780600398342358,0.827616202734089,pts
+abc38b9a60,Rinehart Path,6,1,smooth9,25669,,,,unavailable
+abc38b9a60,Rinehart Path,6,2,smooth9,25724,25728.29078776486,4.290787764861307,0.936959405131154,pts
+ba60337466,Rinehart Path,1,2,smooth9,6741,6743.047179858222,2.04717985822208,0.907913787344457,pts
+ba60337466,Rinehart Path,1,1,smooth9,6780,6787.3791490966905,7.379149096690526,0.872916765290004,pts
+ba60337466,Rinehart Path,3,1,smooth9,11659,,,,unavailable
+ba60337466,Rinehart Path,3,2,smooth9,11708,11712.72804958183,4.728049581830419,0.9873142119169384,pts
+ba60337466,Rinehart Path,8,2,smooth9,22617,,,,unavailable
+ba60337466,Rinehart Path,8,1,smooth9,22654,,,,unavailable
+bde071e3a5,Rinehart Path,5,1,smooth9,24803,,,,unavailable
+bde071e3a5,Rinehart Path,5,2,smooth9,24848,24853.26594790827,5.265947908268572,0.9737476989978281,pts
+ce5dca2d43,Rinehart Path,8,2,smooth9,16785,,,,unavailable
+ce5dca2d43,Rinehart Path,8,1,smooth9,16815,,,,unavailable
+ce5dca2d43,Rinehart Path,9,1,smooth9,16879,16884.183102817453,5.183102817452891,0.9192507068310944,pts
+ce5dca2d43,Rinehart Path,9,2,smooth9,16849,16850.46831265152,1.468312651519227,0.9662990600547798,pts
+d97e2cb478,Rinehart Path,1,1,smooth9,22904,22911.65484696102,7.654846961020667,0.7635575912557212,pts
+d97e2cb478,Rinehart Path,1,2,smooth9,22867,22869.04540318449,2.0454031844892597,0.7605580211133726,pts
+dfff3cf94b,Rinehart Path,1,1,smooth9,17427,,,,unavailable
+dfff3cf94b,Rinehart Path,1,2,smooth9,17468,17470.702843296083,2.7028432960833015,0.8545349520119144,pts
+dfff3cf94b,Rinehart Path,3,1,smooth9,23786,,,,unavailable
+dfff3cf94b,Rinehart Path,3,2,smooth9,23818,23820.53067085086,2.5306708508614975,0.974228718384831,pts
+e377a69141,Rinehart Path,5,1,smooth9,12383,,,,unavailable
+e377a69141,Rinehart Path,5,2,smooth9,12434,12440.550998630397,6.550998630396862,0.9096845094217255,pts
+e377a69141,Rinehart Path,9,2,smooth9,20062,20066.76512197365,4.765121973650821,0.9061034766242856,pts
+e377a69141,Rinehart Path,9,1,smooth9,20120,20132.681222717067,12.681222717066703,0.8855484656251719,pts
+f51abe9b0a,Rinehart Path,3,1,smooth9,11626,,,,unavailable
+f51abe9b0a,Rinehart Path,3,2,smooth9,11683,11689.967838302728,6.967838302727614,0.9200280049821681,pts
+f51abe9b0a,Rinehart Path,4,1,smooth9,24951,,,,unavailable
+f51abe9b0a,Rinehart Path,4,2,smooth9,24990,24992.717632783155,2.7176327831548406,0.9738673541881554,pts
+02fbc969bc,Rinehart Path,39,1,classifier_a,1557,,,,unavailable
+02fbc969bc,Rinehart Path,39,2,classifier_a,1526,,,,unavailable
+02fbc969bc,Rinehart Path,40,2,classifier_a,1559,,,,unavailable
+02fbc969bc,Rinehart Path,40,1,classifier_a,1586,,,,unavailable
+0b2859e1f4,West Orange Path,148,1,classifier_a,17179,17191.680390046302,12.680390046301909,0.20119905616255154,pts
+0b2859e1f4,West Orange Path,148,2,classifier_a,17280,17284.42779118803,4.427791188030824,0.747538947244961,pts
+0d4f91eab1,Rinehart Path,1,1,classifier_a,4843,,,,unavailable
+0d4f91eab1,Rinehart Path,1,2,classifier_a,4895,,,,unavailable
+0d4f91eab1,Rinehart Path,4,1,classifier_a,8386,,,,unavailable
+0d4f91eab1,Rinehart Path,4,2,classifier_a,8470,,,,unavailable
+0d4f91eab1,Rinehart Path,469,2,classifier_a,6411,,,,unavailable
+0d4f91eab1,Rinehart Path,469,1,classifier_a,6452,,,,unavailable
+0d4f91eab1,Rinehart Path,470,2,classifier_a,6390,,,,unavailable
+0d4f91eab1,Rinehart Path,470,1,classifier_a,6434,,,,unavailable
+0e2a80d83d,West Orange Path,2,1,classifier_a,24369,24380.211010057126,11.21101005712626,0.705778414758762,pts
+1a33dc44d5,West Orange Path,4,1,classifier_a,19710,19712.902933152804,2.902933152803598,0.985309229708216,pts
+1a33dc44d5,West Orange Path,4,2,classifier_a,19765,19764.451604111902,-0.5483958880977298,0.9886783781482834,pts
+50f0edf966,Rinehart Path,33,1,classifier_a,16301,,,,unavailable
+50f0edf966,Rinehart Path,33,2,classifier_a,16349,,,,unavailable
+5688d75391,Pleasant Hill Path,2,2,classifier_a,84879,84882.26564988292,3.2656498829164775,0.9878760814784368,pts
+5688d75391,Pleasant Hill Path,2,1,classifier_a,84903,,,,unavailable
+5da20e2df8,Rinehart Path,1,1,classifier_a,3636,,,,unavailable
+5da20e2df8,Rinehart Path,1,2,classifier_a,3691,,,,unavailable
+6e0937e749,West Orange Path,2,1,classifier_a,17445,17446.20402204903,1.2040220490307547,0.9827634329791957,pts
+7551f9cd0e,Rinehart Path,74,1,classifier_a,11707,,,,unavailable
+7551f9cd0e,Rinehart Path,74,2,classifier_a,11747,,,,unavailable
+7551f9cd0e,Rinehart Path,75,1,classifier_a,11710,,,,unavailable
+7551f9cd0e,Rinehart Path,75,2,classifier_a,11738,,,,unavailable
+8be1ad2411,West Orange Path,3,2,classifier_a,3815,3817.1869458207734,2.186945820773417,0.9953997646617415,pts
+8be1ad2411,West Orange Path,3,1,classifier_a,3887,3889.27554361421,2.2755436142101644,0.8240925944314903,pts
+8be1ad2411,West Orange Path,5,1,classifier_a,4437,,,,unavailable
+8be1ad2411,West Orange Path,5,2,classifier_a,4493,4492.0948336996,-0.9051663004001966,0.9901222979981723,pts
+953ccbcaf0,Rinehart Path,1,1,classifier_a,8897,,,,unavailable
+953ccbcaf0,Rinehart Path,1,2,classifier_a,8937,,,,unavailable
+953ccbcaf0,Rinehart Path,3,1,classifier_a,14552,,,,unavailable
+953ccbcaf0,Rinehart Path,3,2,classifier_a,14607,,,,unavailable
+953ccbcaf0,Rinehart Path,4,1,classifier_a,19948,,,,unavailable
+953ccbcaf0,Rinehart Path,4,2,classifier_a,20033,,,,unavailable
+96f50873ef,West Orange Path,1,2,classifier_a,23915,23919.641874264362,4.641874264361832,0.7974404839522444,pts
+96f50873ef,West Orange Path,1,1,classifier_a,23993,23994.62854420399,1.6285442039916234,0.7864299066839501,pts
+abc38b9a60,Rinehart Path,1,1,classifier_a,8044,,,,unavailable
+abc38b9a60,Rinehart Path,1,2,classifier_a,8113,8116.293223595791,3.2932235957905505,0.9959896547648639,pts
+abc38b9a60,Rinehart Path,6,1,classifier_a,25669,25667.49586055622,-1.5041394437794224,0.24483493052045757,pts
+abc38b9a60,Rinehart Path,6,2,classifier_a,25724,25724.622560847103,0.6225608471031592,0.9832641424323778,pts
+ba60337466,Rinehart Path,1,2,classifier_a,6741,6741.562067825218,0.5620678252180369,0.7954728707417508,pts
+ba60337466,Rinehart Path,1,1,classifier_a,6780,6779.804200616757,-0.19579938324295654,0.9332003100450292,pts
+ba60337466,Rinehart Path,3,1,classifier_a,11659,,,,unavailable
+ba60337466,Rinehart Path,3,2,classifier_a,11708,11709.252712036852,1.2527120368522446,0.9909165454702927,pts
+ba60337466,Rinehart Path,8,2,classifier_a,22617,22615.59001511716,-1.409984882840945,0.398495066646778,pts
+ba60337466,Rinehart Path,8,1,classifier_a,22654,,,,unavailable
+bde071e3a5,Rinehart Path,5,1,classifier_a,24803,,,,unavailable
+bde071e3a5,Rinehart Path,5,2,classifier_a,24848,,,,unavailable
+ce5dca2d43,Rinehart Path,8,2,classifier_a,16785,,,,unavailable
+ce5dca2d43,Rinehart Path,8,1,classifier_a,16815,,,,unavailable
+ce5dca2d43,Rinehart Path,9,1,classifier_a,16879,,,,unavailable
+ce5dca2d43,Rinehart Path,9,2,classifier_a,16849,,,,unavailable
+d97e2cb478,Rinehart Path,1,1,classifier_a,22904,,,,unavailable
+d97e2cb478,Rinehart Path,1,2,classifier_a,22867,,,,unavailable
+dfff3cf94b,Rinehart Path,1,1,classifier_a,17427,,,,unavailable
+dfff3cf94b,Rinehart Path,1,2,classifier_a,17468,,,,unavailable
+dfff3cf94b,Rinehart Path,3,1,classifier_a,23786,,,,unavailable
+dfff3cf94b,Rinehart Path,3,2,classifier_a,23818,,,,unavailable
+e377a69141,Rinehart Path,5,1,classifier_a,12383,,,,unavailable
+e377a69141,Rinehart Path,5,2,classifier_a,12434,,,,unavailable
+e377a69141,Rinehart Path,9,2,classifier_a,20062,,,,unavailable
+e377a69141,Rinehart Path,9,1,classifier_a,20120,,,,unavailable
+f51abe9b0a,Rinehart Path,3,1,classifier_a,11626,,,,unavailable
+f51abe9b0a,Rinehart Path,3,2,classifier_a,11683,,,,unavailable
+f51abe9b0a,Rinehart Path,4,1,classifier_a,24951,,,,unavailable
+f51abe9b0a,Rinehart Path,4,2,classifier_a,24990,,,,unavailable
+02fbc969bc,Rinehart Path,39,1,pose_b,1557,,,,unavailable
+02fbc969bc,Rinehart Path,39,2,pose_b,1526,,,,unavailable
+02fbc969bc,Rinehart Path,40,2,pose_b,1559,,,,unavailable
+02fbc969bc,Rinehart Path,40,1,pose_b,1586,,,,unavailable
+0b2859e1f4,West Orange Path,148,1,pose_b,17179,,,,unavailable
+0b2859e1f4,West Orange Path,148,2,pose_b,17280,,,,unavailable
+0d4f91eab1,Rinehart Path,1,1,pose_b,4843,,,,unavailable
+0d4f91eab1,Rinehart Path,1,2,pose_b,4895,,,,unavailable
+0d4f91eab1,Rinehart Path,4,1,pose_b,8386,,,,unavailable
+0d4f91eab1,Rinehart Path,4,2,pose_b,8470,,,,unavailable
+0d4f91eab1,Rinehart Path,469,2,pose_b,6411,,,,unavailable
+0d4f91eab1,Rinehart Path,469,1,pose_b,6452,,,,unavailable
+0d4f91eab1,Rinehart Path,470,2,pose_b,6390,,,,unavailable
+0d4f91eab1,Rinehart Path,470,1,pose_b,6434,,,,unavailable
+0e2a80d83d,West Orange Path,2,1,pose_b,24369,,,,unavailable
+1a33dc44d5,West Orange Path,4,1,pose_b,19710,,,,unavailable
+1a33dc44d5,West Orange Path,4,2,pose_b,19765,,,,unavailable
+50f0edf966,Rinehart Path,33,1,pose_b,16301,,,,unavailable
+50f0edf966,Rinehart Path,33,2,pose_b,16349,,,,unavailable
+5688d75391,Pleasant Hill Path,2,2,pose_b,84879,,,,unavailable
+5688d75391,Pleasant Hill Path,2,1,pose_b,84903,,,,unavailable
+5da20e2df8,Rinehart Path,1,1,pose_b,3636,,,,unavailable
+5da20e2df8,Rinehart Path,1,2,pose_b,3691,,,,unavailable
+6e0937e749,West Orange Path,2,1,pose_b,17445,,,,unavailable
+7551f9cd0e,Rinehart Path,74,1,pose_b,11707,,,,unavailable
+7551f9cd0e,Rinehart Path,74,2,pose_b,11747,,,,unavailable
+7551f9cd0e,Rinehart Path,75,1,pose_b,11710,,,,unavailable
+7551f9cd0e,Rinehart Path,75,2,pose_b,11738,,,,unavailable
+8be1ad2411,West Orange Path,3,2,pose_b,3815,,,,unavailable
+8be1ad2411,West Orange Path,3,1,pose_b,3887,,,,unavailable
+8be1ad2411,West Orange Path,5,1,pose_b,4437,,,,unavailable
+8be1ad2411,West Orange Path,5,2,pose_b,4493,,,,unavailable
+953ccbcaf0,Rinehart Path,1,1,pose_b,8897,,,,unavailable
+953ccbcaf0,Rinehart Path,1,2,pose_b,8937,,,,unavailable
+953ccbcaf0,Rinehart Path,3,1,pose_b,14552,,,,unavailable
+953ccbcaf0,Rinehart Path,3,2,pose_b,14607,,,,unavailable
+953ccbcaf0,Rinehart Path,4,1,pose_b,19948,,,,unavailable
+953ccbcaf0,Rinehart Path,4,2,pose_b,20033,,,,unavailable
+96f50873ef,West Orange Path,1,2,pose_b,23915,,,,unavailable
+96f50873ef,West Orange Path,1,1,pose_b,23993,,,,unavailable
+abc38b9a60,Rinehart Path,1,1,pose_b,8044,,,,unavailable
+abc38b9a60,Rinehart Path,1,2,pose_b,8113,,,,unavailable
+abc38b9a60,Rinehart Path,6,1,pose_b,25669,,,,unavailable
+abc38b9a60,Rinehart Path,6,2,pose_b,25724,,,,unavailable
+ba60337466,Rinehart Path,1,2,pose_b,6741,,,,unavailable
+ba60337466,Rinehart Path,1,1,pose_b,6780,,,,unavailable
+ba60337466,Rinehart Path,3,1,pose_b,11659,,,,unavailable
+ba60337466,Rinehart Path,3,2,pose_b,11708,,,,unavailable
+ba60337466,Rinehart Path,8,2,pose_b,22617,,,,unavailable
+ba60337466,Rinehart Path,8,1,pose_b,22654,,,,unavailable
+bde071e3a5,Rinehart Path,5,1,pose_b,24803,,,,unavailable
+bde071e3a5,Rinehart Path,5,2,pose_b,24848,,,,unavailable
+ce5dca2d43,Rinehart Path,8,2,pose_b,16785,,,,unavailable
+ce5dca2d43,Rinehart Path,8,1,pose_b,16815,,,,unavailable
+ce5dca2d43,Rinehart Path,9,1,pose_b,16879,,,,unavailable
+ce5dca2d43,Rinehart Path,9,2,pose_b,16849,,,,unavailable
+d97e2cb478,Rinehart Path,1,1,pose_b,22904,,,,unavailable
+d97e2cb478,Rinehart Path,1,2,pose_b,22867,,,,unavailable
+dfff3cf94b,Rinehart Path,1,1,pose_b,17427,,,,unavailable
+dfff3cf94b,Rinehart Path,1,2,pose_b,17468,,,,unavailable
+dfff3cf94b,Rinehart Path,3,1,pose_b,23786,,,,unavailable
+dfff3cf94b,Rinehart Path,3,2,pose_b,23818,,,,unavailable
+e377a69141,Rinehart Path,5,1,pose_b,12383,,,,unavailable
+e377a69141,Rinehart Path,5,2,pose_b,12434,,,,unavailable
+e377a69141,Rinehart Path,9,2,pose_b,20062,,,,unavailable
+e377a69141,Rinehart Path,9,1,pose_b,20120,,,,unavailable
+f51abe9b0a,Rinehart Path,3,1,pose_b,11626,,,,unavailable
+f51abe9b0a,Rinehart Path,3,2,pose_b,11683,,,,unavailable
+f51abe9b0a,Rinehart Path,4,1,pose_b,24951,,,,unavailable
+f51abe9b0a,Rinehart Path,4,2,pose_b,24990,,,,unavailable

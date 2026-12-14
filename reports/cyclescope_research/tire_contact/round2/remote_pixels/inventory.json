@@ -1,0 +1,842 @@
+[
+  {
+    "video": "0057923696",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/0057923696/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 80,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "01b7c3f03b",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/01b7c3f03b/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 85,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "02fbc969bc",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/02fbc969bc/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 136,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "0321cfc27c",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/0321cfc27c/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 44,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "082603bec6",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/082603bec6/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 79,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "0b819a462b",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/0b819a462b/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "0d4f91eab1",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/0d4f91eab1/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 270,
+    "decoded_audits": 5,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "17425844b2",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/17425844b2/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 81,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "1c842c0277",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/1c842c0277/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "1d6c49a945",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/1d6c49a945/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 77,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "21b7f81a6b",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/21b7f81a6b/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 170,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "223a46d739",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/223a46d739/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 80,
+    "decoded_audits": 0,
+    "actual_frames": 26948,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "25872f6e54",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/25872f6e54/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 304,
+    "decoded_audits": 3,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "29c0c05c4e",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/29c0c05c4e/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26957,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "30d6c305c6",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/30d6c305c6/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 44,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "3e01893319",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/3e01893319/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 133,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "440d790852",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/440d790852/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 79,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "4796df1516",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/4796df1516/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 273,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "48ab20c30b",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/48ab20c30b/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 271,
+    "decoded_audits": 3,
+    "actual_frames": 26956,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "4ff86993fe",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/4ff86993fe/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 79,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "50f0edf966",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/50f0edf966/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 81,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "51796bbea4",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/51796bbea4/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 48,
+    "decoded_audits": 0,
+    "actual_frames": 26961,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "5183935748",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/5183935748/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "58289c7906",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/58289c7906/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 74,
+    "decoded_audits": 0,
+    "actual_frames": 26945,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "593d78bcae",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/593d78bcae/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 164,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "594ec64546",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/594ec64546/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "5da20e2df8",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/5da20e2df8/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 82,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "64c1071e31",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/64c1071e31/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 433,
+    "decoded_audits": 8,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "6f5ceba6d0",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/6f5ceba6d0/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "70fa5dc53d",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/70fa5dc53d/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 91,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "7551f9cd0e",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/7551f9cd0e/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 78,
+    "decoded_audits": 1,
+    "actual_frames": 26962,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "78696495c7",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/78696495c7/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 74,
+    "decoded_audits": 0,
+    "actual_frames": 26959,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "899c257896",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/899c257896/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 64,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "8d8a7f7ee1",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/8d8a7f7ee1/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 22,
+    "decoded_audits": 0,
+    "actual_frames": 26959,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "93309a5d80",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/93309a5d80/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 37,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "953ccbcaf0",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/953ccbcaf0/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 242,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "9cd1987d01",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/9cd1987d01/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "9cec4f7bb8",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/9cec4f7bb8/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 90,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "9dca3bbe47",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/9dca3bbe47/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 209,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "a3f40cedbc",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/a3f40cedbc/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 82,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "a46a183a77",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/a46a183a77/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 45,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "aa64d19a76",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/aa64d19a76/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 36,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "b13b4a833d",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/b13b4a833d/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 187,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "bde071e3a5",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/bde071e3a5/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 82,
+    "decoded_audits": 0,
+    "actual_frames": 26937,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "bf676158f5",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/bf676158f5/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "bf6b984d9d",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/bf6b984d9d/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 49,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "c56e915d02",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/c56e915d02/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 80,
+    "decoded_audits": 0,
+    "actual_frames": 26937,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "ca55ae466b",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/ca55ae466b/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 88,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "ce5dca2d43",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/ce5dca2d43/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 117,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "d97e2cb478",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/d97e2cb478/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 86,
+    "decoded_audits": 0,
+    "actual_frames": 26940,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "dfff3cf94b",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/dfff3cf94b/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 161,
+    "decoded_audits": 1,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "e377a69141",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/e377a69141/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 140,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "e7bbe8c614",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/e7bbe8c614/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 75,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "eaa6b9cbc7",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/eaa6b9cbc7/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 127,
+    "decoded_audits": 2,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "f51abe9b0a",
+    "site": "Rinehart Path",
+    "split": "test",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/f51abe9b0a/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 160,
+    "decoded_audits": 0,
+    "actual_frames": 26963,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  },
+  {
+    "video": "f86a103d27",
+    "site": "Rinehart Path",
+    "split": "development",
+    "path": "/orange/xiangyan/rithika/vision/cyclescope_jobs/20261127T065228Z_ca6ed47b/f86a103d27/video.mp4",
+    "source": "remote",
+    "readable": true,
+    "crops": 81,
+    "decoded_audits": 0,
+    "actual_frames": 26973,
+    "actual_dimensions": [
+      720,
+      480
+    ]
+  }
+]

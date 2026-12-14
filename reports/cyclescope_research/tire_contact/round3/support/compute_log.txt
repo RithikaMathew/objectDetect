@@ -1,0 +1,3 @@
+54333724_0|COMPLETED|97|billing=3,cpu=3,energy=47560,gres/gpu:b200=1,gres/gpu=1,mem=16G,node=1
+54333724_1|COMPLETED|97|billing=3,cpu=3,energy=48505,gres/gpu:b200=1,gres/gpu=1,mem=16G,node=1
+54333724_2|COMPLETED|97|billing=3,cpu=3,energy=55830,gres/gpu:b200=1,gres/gpu=1,mem=16G,node=1

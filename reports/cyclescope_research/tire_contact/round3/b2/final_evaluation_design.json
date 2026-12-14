@@ -1,0 +1,354 @@
+{
+  "status": "re-frozen after development-only support experiments; final evaluation requires separate authorization",
+  "split_sha256": "d13f875c4cdb8a485a80a1d0fbac2b1c51ba1c1efffddf9c47bb4e8ac58c5c80",
+  "seed": 20261204,
+  "bootstraps": 2000,
+  "chosen_model": "direction_shift_with_low_confidence_supplement",
+  "settings": {
+    "model": "direction_shift",
+    "box_width_fraction": 0.39999999999999986,
+    "anchor_near_line_px": 40,
+    "anchor_support_frames": 24,
+    "maximum_crossing_bracket_frames": 12,
+    "max_detected_distance_frames": 8,
+    "minimum_edge_clearance_px": 48,
+    "maximum_track_gap_frames": 28.0,
+    "target_precision": 0.9,
+    "speed_tolerance_mph": 2,
+    "minimum_development_accepts": 10,
+    "edge_reference": "Nearest detected bottom center projected onto physical line",
+    "route_fitted_support_to_manual": true,
+    "route_missing_support_to_manual": true,
+    "timing_clock": "PTS when available for both crossings, nominal FPS otherwise for both",
+    "development_rule": "Highest coverage among thresholds with at least ten development riders and >=90% within tolerance",
+    "choice_reason": "Two fewer accepts than the hybrid; no learned model or multi-model confidence stack."
+  },
+  "hashes": {
+    "reports/cyclescope_research/tire_contact/round3/gate_c/frozen_direction_shift.json": "d8ff375f6020012d88f42e3b62f9fef4e36976068757a761de54723651441a38",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/candidate_model.py": "ae352ad243c6de2e3e8cbfdc7840ebde859efe276e7b7bdeb66208961effe267",
+    "reports/cyclescope_research/tire_contact/round3/gate_c/final_evaluator.py": "fd949c46d9611f517489cb7308b5bf88ca7934faac73e9b3a51311d3bb36fc75",
+    "reports/cyclescope_research/tire_contact/round3/trajectory_b0b.py": "75c568e43a089128296e488af44634bedcdd3066473e9bc545f67cdb45bdc6e2",
+    "reports/cyclescope_research/tire_contact/round3/dev_guard.py": "51f6ff2560a5a3f956bf395996dfb748a621934a40e2c168ddac189ab7323eb7",
+    "reports/cyclescope_research/tire_contact/round2/gate_a.py": "23e05811e84888360de59e1ad1bffa65f4034c24d6c435da4e34d3f21cb1b61d",
+    "reports/cyclescope_research/tire_contact/prepare_experiment.py": "2491563f3e9ce027fecd4d7c2e8f933ac88010ec3f78abda2965fcc51afadbe7",
+    "reports/cyclescope_research/tire_contact/experiment_config.json": "1683b1ab59d0f00e1d23e82869a2483fb66b974df9590de120320bb373c4f199",
+    "reports/cyclescope_research/tire_contact/extract_ground_truth.py": "14cd3215bc3c9ba1c3a6023d8e2881cd0b29773386543be678c860425019d1b0",
+    "reports/cyclescope_research/tire_contact/evaluate_experiment.py": "c86e1f448fb45992dee755375ea9c10b131c4f317fcb842256e2f4fa60bf761f",
+    "cyclescope/service/gate_speed.py": "e7799d1fad41664e9a86cccd9c1eb01a89ccfd7c70bb1f85fbbc9bc2320aa360",
+    "vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt": "eeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff",
+    "reports/cyclescope_research/tire_contact/round3/support/frozen_supplement.py": "6bde6e0a03c4decea7ce2d3a2dc7f2fdafdc620d2da21f078a9b416001c706ef",
+    "reports/cyclescope_research/tire_contact/round3/support/worker.py": "eee4c3d522d8e178d96a198d429f47e1189061e24b7e3ff4911ed899a1f10f43",
+    "reports/cyclescope_research/tire_contact/round3/support/score.py": "a9f9ff57664eb81c03fc953ba82254cce12fdfe9bf5460f13cf4187ab11f81d1",
+    "reports/cyclescope_research/tire_contact/round2/extract_pixels.py": "ab7ecf634bad76b4c7586c9e1a1ba360f1e2ce2615ad5ca351ac4353980501d6",
+    "reports/cyclescope_research/tire_contact/round3/write_b0b.py": "65bdedf51ce340b0241f13f87d7d7f5320f71b4374f34b09b29c7f9e4fb88398",
+    "reports/cyclescope_research/tire_contact/round3/b1_triage.py": "417a7bd77d9b65c819851a2a7675d25e534a69601b49911304017c65f28e61a4",
+    "reports/cyclescope_research/tire_contact/round3/support/FROZEN_CANDIDATE.md": "70d0b6b684405678d0d5695410948183e44ca3e5cdbe822190628bd3032e794a",
+    "reports/cyclescope_research/tire_contact/round3/support/policy_replay.py": "9f573d567eca4442ef2fbd08e2256cd6bf1fa9d83153b69a102172db8bad653f",
+    "reports/cyclescope_research/tire_contact/round3/support/policy_replay.json": "6a52111b9dd7ef6898284127a3bfac449d791dd0331baa20668d9a8fc1fbd87e"
+  },
+  "development_inputs": {
+    "reports/cyclescope_research/tire_contact/round3/gate_c/candidate_results.json": "aca96565ddd054946638dc11735b72d2a2b74734192c05232ff6c850d77978f9",
+    "reports/cyclescope_research/tire_contact/round2/development_baselines.json": "6b4e17a2abeff6b50e536379db090345b2b72a910a19909832971c02daef32f5",
+    "reports/cyclescope_research/tire_contact/round3/physical_marks.json": "23c093defe60e486d233eb96145868327745776453cd3c5c492ff9965833c0c6",
+    "reports/cyclescope_research/tire_contact/round3/support/results.json": "f76a1960704b80e6161978a604002c9ccec5ba4edd09c458d08562f9506d6544"
+  },
+  "final_tables": [
+    "Eligible crossings and rider pairs, with proposal and accept counts, edge and support review reasons",
+    "Crossing error mean absolute, median absolute, bias, and within 1, 2, and 3 frames with video intervals",
+    "Rider speed acceptance correct and wrong, coverage over all reference riders, precision within \u00b12 mph and video interval",
+    "Speed mean, median, and 85th percentile for accepted paired manual and automatic estimates, with speed MAE and bias",
+    "Candidate versus fully manual cohort and paired automatic speed distributions with video intervals",
+    "Site, physical line, and detected-box/edge breakdown as descriptive subgroup counts"
+  ],
+  "preflight_counts": {
+    "development": {
+      "by_site": {
+        "Pleasant Hill Path": {
+          "reference": 11,
+          "accepted": 1,
+          "edge": 0,
+          "support": 5,
+          "fitted_only": 4,
+          "missing_detection": 1,
+          "failed_threshold": 0
+        },
+        "Rinehart Path": {
+          "reference": 86,
+          "accepted": 9,
+          "edge": 3,
+          "support": 36,
+          "fitted_only": 21,
+          "missing_detection": 17,
+          "failed_threshold": 0
+        },
+        "West Orange Path": {
+          "reference": 27,
+          "accepted": 8,
+          "edge": 0,
+          "support": 4,
+          "fitted_only": 9,
+          "missing_detection": 4,
+          "failed_threshold": 2
+        }
+      },
+      "total": {
+        "reference": 124,
+        "accepted": 18,
+        "edge": 3,
+        "support": 45,
+        "fitted_only": 34,
+        "missing_detection": 22,
+        "failed_threshold": 2
+      },
+      "policy": "Gate C out-of-fold direction shift with fold-specific thresholds, not the full-development refit",
+      "category_notes": "One first applicable reason per rider. Missing detection means no verified detected boxes on the rider track; support means boxes existed but one or both crossing proposals or their nearby detector support were unavailable."
+    },
+    "holdout_planning": {
+      "by_site": {
+        "Pleasant Hill Path": {
+          "historical_two_crossing_reference_riders": 1,
+          "development_acceptance_rate": 0.09090909090909091,
+          "expected_accepted": 0.09090909090909091
+        },
+        "Rinehart Path": {
+          "historical_two_crossing_reference_riders": 28,
+          "development_acceptance_rate": 0.10465116279069768,
+          "expected_accepted": 2.9302325581395348
+        },
+        "West Orange Path": {
+          "historical_two_crossing_reference_riders": 5,
+          "development_acceptance_rate": 0.2962962962962963,
+          "expected_accepted": 1.4814814814814814
+        }
+      },
+      "two_crossing_reference_riders": 34,
+      "expected_accepted_site_weighted": 4.502623130530107,
+      "expected_accepted_pooled": 4.935483870967742,
+      "count_source": "Existing Round 2 aggregate human sample sizes in final_results.json, workbook.sites.*.human.n; historical counts, not newly verified.",
+      "interpretation": "Planning extrapolation applying development acceptance rates; no holdout rerun or rider-level inspection."
+    },
+    "scope": "Historical Gate C counts for the original candidate, before redetection."
+  },
+  "preflight_counts_sha256": "4f27fda1697e423458e8e2f1455640d6dd40c679d979eb9271dcdbc9988dee44",
+  "support_upgrade": {
+    "variant": "lower_confidence",
+    "checkpoint": "vision3/runs/detect/finetune_runs/rtdetr_v3/weights/best.pt",
+    "detector_confidence": 0.05,
+    "detector_imgsz": 640,
+    "window_radius_frames": 18,
+    "maximum_track_gap_frames": 28,
+    "edge_clearance_px": 48,
+    "retain_original_when_eligible": true,
+    "added_detection_confirmation_frames": 2,
+    "candidate_iou": 0.22,
+    "gate_crossing_width_fraction": 0.4,
+    "full_development_calibration": {
+      "signal": "track_gap",
+      "threshold": 28.0,
+      "n": 29,
+      "precision": 1.0
+    },
+    "development_evaluation": {
+      "reference": 124,
+      "accepted": 27,
+      "precision": 1.0,
+      "by_site": {
+        "Rinehart Path": {
+          "riders": 86,
+          "accepted": 14,
+          "accepted_correct": 14,
+          "new_support": 5,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "West Orange Path": {
+          "riders": 27,
+          "accepted": 11,
+          "accepted_correct": 11,
+          "new_support": 3,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        },
+        "Pleasant Hill Path": {
+          "riders": 11,
+          "accepted": 2,
+          "accepted_correct": 2,
+          "new_support": 1,
+          "precision": 1.0,
+          "precision_ci": [
+            1.0,
+            1.0
+          ]
+        }
+      },
+      "observed_box_support_at_both": 77,
+      "original_observed_box_support_at_both": 35
+    },
+    "scope": "Supplement original supported proposals only when both independent redetections support the pair and pass the existing edge gate."
+  },
+  "updated_aggregate_planning": {
+    "by_site": {
+      "Pleasant Hill Path": {
+        "reference": 1,
+        "development_rate": 0.18181818181818182,
+        "expected_accepted": 0.18181818181818182
+      },
+      "Rinehart Path": {
+        "reference": 28,
+        "development_rate": 0.16279069767441862,
+        "expected_accepted": 4.558139534883721
+      },
+      "West Orange Path": {
+        "reference": 5,
+        "development_rate": 0.4074074074074074,
+        "expected_accepted": 2.0370370370370368
+      }
+    },
+    "two_crossing_reference_riders": 34,
+    "expected_accepts_site_weighted": 6.77699475373894,
+    "expected_accepts_pooled": 7.403225806451613,
+    "source": "Existing aggregate Round 2 per-site reference counts and fixed development replay site rates only."
+  },
+  "fixed_policy_replay": {
+    "funnel": {
+      "Pleasant Hill Path": {
+        "reference": 11,
+        "verified_both": 10,
+        "strict_estimated_within2": 2,
+        "strict_edge": 2,
+        "strict_track_gap": 2,
+        "strict_accepted": 2,
+        "policy_estimated_support": 2,
+        "policy_edge": 2,
+        "policy_track_gap": 2,
+        "accepted": 2,
+        "accepted_preserved_outside2": 0
+      },
+      "Rinehart Path": {
+        "reference": 86,
+        "verified_both": 82,
+        "strict_estimated_within2": 20,
+        "strict_edge": 12,
+        "strict_track_gap": 12,
+        "strict_accepted": 12,
+        "policy_estimated_support": 23,
+        "policy_edge": 14,
+        "policy_track_gap": 14,
+        "accepted": 14,
+        "accepted_preserved_outside2": 2
+      },
+      "West Orange Path": {
+        "reference": 27,
+        "verified_both": 26,
+        "strict_estimated_within2": 8,
+        "strict_edge": 8,
+        "strict_track_gap": 7,
+        "strict_accepted": 7,
+        "policy_estimated_support": 13,
+        "policy_edge": 13,
+        "policy_track_gap": 11,
+        "accepted": 11,
+        "accepted_preserved_outside2": 4
+      }
+    },
+    "totals": {
+      "reference": 124,
+      "verified_both": 118,
+      "strict_estimated_within2": 30,
+      "strict_edge": 22,
+      "strict_track_gap": 21,
+      "strict_accepted": 21,
+      "policy_estimated_support": 38,
+      "policy_edge": 29,
+      "policy_track_gap": 27,
+      "accepted": 27,
+      "accepted_preserved_outside2": 6
+    },
+    "thresholds": {
+      "0": 9.0,
+      "1": 28.0,
+      "2": 28.0
+    },
+    "timing": {
+      "accepted": {
+        "n": 54,
+        "mean": 1.704288040608817,
+        "interval": [
+          1.1491719907713447,
+          2.3252560169321685
+        ]
+      },
+      "accepted_estimated_within2": {
+        "n": 48,
+        "mean": 1.704086725151652,
+        "interval": [
+          1.0910904153102332,
+          2.3893713567300257
+        ]
+      },
+      "accepted_reference_within2": {
+        "n": 49,
+        "mean": 1.5304740233574003,
+        "interval": [
+          1.0108421534082603,
+          2.0501826898449313
+        ]
+      },
+      "accepted_original": {
+        "n": 36,
+        "mean": 1.5095700523589843,
+        "interval": [
+          0.938674370120126,
+          2.1234003665107104
+        ]
+      },
+      "accepted_redetection": {
+        "n": 18,
+        "mean": 2.093724017108482,
+        "interval": [
+          0.9047426768745706,
+          3.526845561052975
+        ]
+      },
+      "newly_supported_reference_frame": {
+        "n": 34,
+        "mean": 0.9902118145613218,
+        "interval": [
+          0.5801916646472558,
+          1.6346810376507133
+        ]
+      },
+      "newly_supported_estimated_frame": {
+        "n": 47,
+        "mean": 1.9918602892567068,
+        "interval": [
+          1.2034987511700568,
+          2.8549910208604024
+        ]
+      },
+      "newly_supported_common": {
+        "n": 34,
+        "mean": 0.9902118145613218,
+        "interval": [
+          0.5833429507015291,
+          1.5683698868105742
+        ]
+      },
+      "newly_supported_estimate_only": {
+        "n": 13,
+        "mean": 4.611556299998483,
+        "interval": [
+          2.7959722210891282,
+          6.0754863127465955
+        ]
+      }
+    },
+    "notes": "Verified support means matched original or confirmed supplemental detections in the line-local window. The original candidate retains its eight-frame detection rule; the redetection supplement requires support within two frames of its own estimate."
+  }
+}
