@@ -35,7 +35,7 @@ def extract_parts(directory, request, video, selected):
         if seconds > 900.1:
             raise ValueError('Split selection exceeds one quarter')
         args.extend(['-filter_complex','[0:v]setpts=PTS-STARTPTS[a];[1:v]setpts=PTS-STARTPTS[b];[a][b]concat=n=2:v=1:a=0[v]',
-                     '-map','[v]','-an','-vsync','0','-c:v','libx264','-crf','18','-pix_fmt','yuv420p',
+                     '-map','[v]','-an',*(['-vsync','0'] if request.get('legacy_ffmpeg') else ['-fps_mode','passthrough']),'-c:v','libx264','-crf','18','-pix_fmt','yuv420p',
                      '-movflags','+faststart',str(selected)])
         subprocess.run(args,check=True,capture_output=True)
         return seconds, media.sha256(second)
