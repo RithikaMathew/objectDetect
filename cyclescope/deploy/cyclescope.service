@@ -1,0 +1,16 @@
+[Unit]
+Description=CycleScope review server
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/objectDetect
+EnvironmentFile=%h/.config/cyclescope/reviewer.env
+ExecStart=/bin/bash %h/objectDetect/cyclescope/deploy/start-public.sh
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=default.target

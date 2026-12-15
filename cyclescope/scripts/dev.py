@@ -7,6 +7,7 @@ import socket
 import subprocess
 import sys
 import time
+import webbrowser
 from urllib.request import urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
@@ -30,6 +31,22 @@ def existing_frontend():
     except Exception:return False
 
 
+def open_when_ready():
+    url = 'http://localhost:5173'
+    for _ in range(60):
+        if existing_api() and existing_frontend():
+            try:
+                if os.getenv('WSL_DISTRO_NAME'):
+                    subprocess.Popen(['explorer.exe', url])
+                else:
+                    webbrowser.open(url)
+            except (OSError, webbrowser.Error):
+                print(f'Open {url} in your browser.', flush=True)
+            return
+        time.sleep(1)
+    print(f'Still starting. Open {url} when ready.', flush=True)
+
+
 def main():
     owned=[]
     try:
@@ -44,6 +61,8 @@ def main():
                 owned.append(subprocess.Popen(command,cwd=cwd,start_new_session=True))
                 print(f'Starting CycleScope {label} on {port}.',flush=True)
         print('Open http://localhost:5173 . Press Ctrl+C to stop servers started by this launcher.',flush=True)
+        if os.getenv('CYCLESCOPE_OPEN_BROWSER') == '1':
+            open_when_ready()
         if not owned:return
         while all(p.poll() is None for p in owned):time.sleep(.5)
     except KeyboardInterrupt:pass
