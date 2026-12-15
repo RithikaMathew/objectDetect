@@ -19,7 +19,7 @@ REQUIRED = ('infer.py','linear_models.npz','live-resnet18-128.pt')
 LEGACY_WORKER_SHA='69aa880f6f9e2b2cb3344be086e2b2d007067b6a38c3aa345db185b4c3b406e2'
 # Cache epoch of the current numerical worker. Encoding NumPy scalars as native
 # JSON leaves existing successful method results valid. Bump when task semantics change.
-WORKER_CACHE_EPOCH = 'e62c0625a8b99ebbcda1a85492fb0a4a35aa49fc9059785ba6e4dc35f383a10a'
+WORKER_CACHE_EPOCH = 'corrected-path-v2'
 FROZEN_DESIGN = speed_methods.RESEARCH/'round3/b2/final_evaluation_design.json'
 _pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='speed-methods')
 _lock=threading.Lock()
@@ -102,6 +102,8 @@ def clock_identity(folder):
 def key_and_path(folder,state,track,gate,artifacts,*,legacy=False):
     gate=gate_speed.pairs(gate)[0]
     identity={key:track.get(key) for key in ('id','source','boxes','keys','observations')}
+    if not legacy:
+        identity['manual_display_frames']=track.get('manual_display_frames', [])
     peers=_serialized_peers(folder,state)
     meta=state['meta']
     file=folder/'video.mp4'
@@ -118,6 +120,8 @@ def key_and_path(folder,state,track,gate,artifacts,*,legacy=False):
 
 def cached_direction(folder,state,track,gate,artifacts):
     """Recover only unchanged, explicitly stored results from the previous worker."""
+    if live_speed.corrected(track):
+        return {}
     old={key:value for key,value in artifacts.items()
          if key not in (str(speed_registry.PATH.relative_to(speed_methods.ROOT)),
                         str(Path(live_speed.__file__).relative_to(speed_methods.ROOT)))}
@@ -267,11 +271,11 @@ def _run(key,path,folder,state,track,gate,artifacts):
         path.parent.mkdir(exist_ok=True)
         meta={k:state['meta'][k] for k in ('fps','frames','width','height')}
         def model_track(t):
-            return {k:v for k,v in t.items() if k in ('id','source','boxes','keys','observations')}
+            return {k:v for k,v in t.items() if k in ('id','source','boxes','keys','observations','manual_display_frames')}
         peers=[model_track(t) for t in state['tracks'] if not t.get('deleted') and not t.get('suppressed')]
         from . import atomic_speed
         archived={}
-        if speed_methods.partition(state['id'])=='development' and not gate.get('pair_id'):
+        if speed_methods.partition(state['id'])=='development' and not live_speed.corrected(track) and not gate.get('pair_id'):
             key_id=str(track['id'])
             archived=dict(atomic_speed.recorded().get((state['id'],key_id),{}))
             checkpoint=speed_methods.read(speed_methods.RESEARCH/'speed_review_checkpoint/development_website_predictions.json')
@@ -319,6 +323,8 @@ def _run(key,path,folder,state,track,gate,artifacts):
             box_sources=[]
             if track.get('keys'):
                 box_sources.append('manual correction boxes present')
+            if method=='track_based' and live_speed.corrected(track):
+                box_sources.append('human-assisted path including available inferred boxes')
             if recovered_boxes.get(str(track['id'])):
                 box_sources.append('shared supplemental detections present')
             details[method]=dict(mph=mph,elapsed_s=elapsed,clock=clock,

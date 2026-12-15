@@ -74,7 +74,7 @@ def comparison(state,track,gate,folder=None,live=None):
     if split=='test' and not gate.get('pair_id'):
         frozen=legacy.read(R3/'gate_c/final_independent_predictions.json').get(vid,{}).get(tid,{})
         saved={'direction_shift':frozen}
-    elif split=='development' and not protocol and not gate.get('pair_id'):
+    elif split=='development' and not live_speed.corrected(track) and not protocol and not gate.get('pair_id'):
         rider=legacy.read(legacy.RESEARCH/'speed_review_checkpoint/development_website_predictions.json').get('videos',{}).get(vid,{}).get(tid,{})
         direction_approved=rider.get('accepted',False)
         saved={**recorded().get((vid,tid),{}),'direction_shift':rider.get('frozen',{}),
@@ -82,6 +82,22 @@ def comparison(state,track,gate,folder=None,live=None):
     local={}
     if not protocol and split!='test' and len(lines)==2 and any(len(methods.get(k,{}))<2 for k in ('track_based','original_box')):
         local=geometry(track,meta,gate,legacy.playback_pts(meta,folder),order)
+    # The visual layer can change independently of the cached model outputs.
+    # Rebuild this inexpensive geometry from the current path on each request.
+    displayed = {}
+    if not protocol and split!='test' and len(lines)==2:
+        displayed = live_speed.display_path(state, track)
+        if displayed:
+            recovered = (live or {}).get('recovered_boxes') or {}
+            hits,notes,reason = live_speed.estimate(
+                dict(track, _display_speed=displayed), meta, gate,
+                legacy.playback_pts(meta,folder), allow_gap=True, corrections=True,
+                recovered_boxes=recovered)
+            current_hits = {str(order.index(slot)+1): {**hit,'review_reason':notes.get(slot)}
+                            for slot,hit in hits.items()}
+            local['track_based'] = (current_hits,notes,reason)
+            methods = {**methods,'track_based':current_hits}
+            saved.pop('track_based',None)
     unavailable=[]
     automatic_frames={p['line']:p['frame'] for p in manual}
     for key in ATOMIC:
@@ -125,6 +141,8 @@ def comparison(state,track,gate,folder=None,live=None):
                 reason='The pose model did not return a usable tire-contact crossing on every line.'
             elif key=='direction_shift' and key in methods:
                 reason='No usable direction-shift crossing on every line after track and detector support checks.'
+            elif key=='ridge' and (track.get('keys') or track.get('source')=='manual'):
+                reason='The live Ridge model excludes manual corrections.'
             elif key=='ridge' and key in methods:
                 reason='No compatible direction-shift prior and rider crop on every line.'
                 if any(h.get('source')=='low_confidence_redetection' for h in methods.get('direction_shift',{}).values()):
@@ -141,14 +159,18 @@ def comparison(state,track,gate,folder=None,live=None):
             if key=='original_box' and slot in line_notes:
                 line_notes[slot]=line_notes[slot].replace('Use Inferred trajectory.','Use Track-Based Speed.')
             line_notes.setdefault(slot,reason or 'No crossing returned on this line.')
-        corrected=bool(track.get('keys') or track.get('source')=='manual')
+        corrected=live_speed.corrected(track)
         source='Original detector boxes' if key=='original_box' or not corrected else 'Track includes manual correction boxes'
+        if corrected and key=='track_based':
+            source='Human-assisted trajectory (includes available inferred boxes)'
         if archived:
             source='Historical input track'
         same_clock=estimate_clock=='playback PTS'
         _,reference_speed,_=legacy.pair_clock(manual,meta,distance,not same_clock)
         reused=any(hit.get('reused_legacy_direction') for hit in hits.values())
         live_box_source=(live.get('details',{}).get(key,{}) if live else {}).get('box_source')
+        if displayed and key=='track_based':
+            live_box_source='Current trajectory with inferred positions. Check estimated crossings.'
         result=dict(id=key,**REGISTRY[key],crossings=points,mph=estimate,elapsed_s=elapsed,clock=estimate_clock,
             accepted=key=='direction_shift' and estimate is not None and (direction_approved if archived and direction_approved is not None else not warnings),
             reason=reason,line_notes=line_notes,
@@ -157,7 +179,7 @@ def comparison(state,track,gate,folder=None,live=None):
             difference_mph=estimate-reference_speed if estimate is not None and reference_speed is not None else None)
         results.append(result)
     review_box_crossings=[]
-    if split=='development' and not protocol and len(lines)==2 and not gate.get('pair_id'):
+    if split=='development' and not live_speed.corrected(track) and not protocol and len(lines)==2 and not gate.get('pair_id'):
         experiment=legacy.read(legacy.RESEARCH/'live_deployment/atomic_failure_audit.json')
         recorded_boxes=experiment.get('review_box_candidates',{}).get(vid,{}).get(tid,{})
         original=next(result for result in results if result['id']=='original_box')

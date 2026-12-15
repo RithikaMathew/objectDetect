@@ -1,0 +1,1123 @@
+site,fold,video,track,method,unit,line,reference,before,after,label,error_before,error_after
+Rinehart Path,1,0057923696,1,dimensions,frames,1,3762.0,,,no terminal clipping,,
+Rinehart Path,1,0057923696,1,dimensions,frames,2,3829.0,3829.281466882751,3829.281466882751,inherited,0.28146688275091947,0.28146688275091947
+Rinehart Path,1,0057923696,1,dimensions,mph,,9.149600729723401,,,no terminal clipping+inherited,,
+Rinehart Path,1,0057923696,1,extrapolation,frames,1,3762.0,,,no terminal clipping,,
+Rinehart Path,1,0057923696,1,extrapolation,frames,2,3829.0,3829.281466882751,3829.281466882751,inherited,0.28146688275091947,0.28146688275091947
+Rinehart Path,1,0057923696,1,extrapolation,mph,,9.149600729723401,,,no terminal clipping+inherited,,
+Rinehart Path,1,0057923696,1,combined,frames,1,3762.0,,,no terminal clipping,,
+Rinehart Path,1,0057923696,1,combined,frames,2,3829.0,3829.281466882751,3829.281466882751,inherited,0.28146688275091947,0.28146688275091947
+Rinehart Path,1,0057923696,1,combined,mph,,9.149600729723401,,,no terminal clipping+inherited,,
+Rinehart Path,0,01b7c3f03b,4,dimensions,frames,2,26106.0,26105.8357418578,26105.8357418578,inherited,0.16425814219837775,0.16425814219837775
+Rinehart Path,0,01b7c3f03b,4,dimensions,frames,1,26133.0,26130.49702668364,26130.49702668364,inherited,2.5029733163610217,2.5029733163610217
+Rinehart Path,0,01b7c3f03b,4,dimensions,mph,,22.70456815911415,24.857714446319047,24.857714446319047,inherited+inherited,2.1531462872048976,2.1531462872048976
+Rinehart Path,0,01b7c3f03b,4,extrapolation,frames,2,26106.0,26105.8357418578,26105.8357418578,inherited,0.16425814219837775,0.16425814219837775
+Rinehart Path,0,01b7c3f03b,4,extrapolation,frames,1,26133.0,26130.49702668364,26130.49702668364,inherited,2.5029733163610217,2.5029733163610217
+Rinehart Path,0,01b7c3f03b,4,extrapolation,mph,,22.70456815911415,24.857714446319047,24.857714446319047,inherited+inherited,2.1531462872048976,2.1531462872048976
+Rinehart Path,0,01b7c3f03b,4,combined,frames,2,26106.0,26105.8357418578,26105.8357418578,inherited,0.16425814219837775,0.16425814219837775
+Rinehart Path,0,01b7c3f03b,4,combined,frames,1,26133.0,26130.49702668364,26130.49702668364,inherited,2.5029733163610217,2.5029733163610217
+Rinehart Path,0,01b7c3f03b,4,combined,mph,,22.70456815911415,24.857714446319047,24.857714446319047,inherited+inherited,2.1531462872048976,2.1531462872048976
+Rinehart Path,1,0321cfc27c,1,dimensions,frames,1,1357.0,,,too few reliable boxes,,
+Rinehart Path,1,0321cfc27c,1,dimensions,frames,2,1413.0,1412.6346522644703,1412.6346522644703,inherited,0.36534773552966726,0.36534773552966726
+Rinehart Path,1,0321cfc27c,1,dimensions,mph,,10.946847315271103,,,too few reliable boxes+inherited,,
+Rinehart Path,1,0321cfc27c,1,extrapolation,frames,1,1357.0,,,too few reliable boxes,,
+Rinehart Path,1,0321cfc27c,1,extrapolation,frames,2,1413.0,1412.6346522644703,1412.6346522644703,inherited,0.36534773552966726,0.36534773552966726
+Rinehart Path,1,0321cfc27c,1,extrapolation,mph,,10.946847315271103,,,too few reliable boxes+inherited,,
+Rinehart Path,1,0321cfc27c,1,combined,frames,1,1357.0,,,too few reliable boxes,,
+Rinehart Path,1,0321cfc27c,1,combined,frames,2,1413.0,1412.6346522644703,1412.6346522644703,inherited,0.36534773552966726,0.36534773552966726
+Rinehart Path,1,0321cfc27c,1,combined,mph,,10.946847315271103,,,too few reliable boxes+inherited,,
+West Orange Path,1,0366a8a1e5,3,dimensions,frames,1,12390.0,,,unstable dimensions,,
+West Orange Path,1,0366a8a1e5,3,dimensions,frames,2,12455.0,12452.964418464211,12452.964418464211,inherited,2.0355815357888787,2.0355815357888787
+West Orange Path,1,0366a8a1e5,3,dimensions,mph,,9.116758769682688,,,unstable dimensions+inherited,,
+West Orange Path,1,0366a8a1e5,3,extrapolation,frames,1,12390.0,,,unstable dimensions,,
+West Orange Path,1,0366a8a1e5,3,extrapolation,frames,2,12455.0,12452.964418464211,12452.964418464211,inherited,2.0355815357888787,2.0355815357888787
+West Orange Path,1,0366a8a1e5,3,extrapolation,mph,,9.116758769682688,,,unstable dimensions+inherited,,
+West Orange Path,1,0366a8a1e5,3,combined,frames,1,12390.0,,,unstable dimensions,,
+West Orange Path,1,0366a8a1e5,3,combined,frames,2,12455.0,12452.964418464211,12452.964418464211,inherited,2.0355815357888787,2.0355815357888787
+West Orange Path,1,0366a8a1e5,3,combined,mph,,9.116758769682688,,,unstable dimensions+inherited,,
+West Orange Path,2,06417bbef1,1,dimensions,frames,1,16734.0,,,no terminal clipping,,
+West Orange Path,2,06417bbef1,1,dimensions,frames,2,16804.0,16803.94910902038,16803.94910902038,inherited,0.050890979618998244,0.050890979618998244
+West Orange Path,2,06417bbef1,1,dimensions,mph,,8.46555920545471,,,no terminal clipping+inherited,,
+West Orange Path,2,06417bbef1,1,extrapolation,frames,1,16734.0,,,no terminal clipping,,
+West Orange Path,2,06417bbef1,1,extrapolation,frames,2,16804.0,16803.94910902038,16803.94910902038,inherited,0.050890979618998244,0.050890979618998244
+West Orange Path,2,06417bbef1,1,extrapolation,mph,,8.46555920545471,,,no terminal clipping+inherited,,
+West Orange Path,2,06417bbef1,1,combined,frames,1,16734.0,,,no terminal clipping,,
+West Orange Path,2,06417bbef1,1,combined,frames,2,16804.0,16803.94910902038,16803.94910902038,inherited,0.050890979618998244,0.050890979618998244
+West Orange Path,2,06417bbef1,1,combined,mph,,8.46555920545471,,,no terminal clipping+inherited,,
+West Orange Path,2,06417bbef1,2,dimensions,frames,2,18732.0,,,no terminal clipping,,
+West Orange Path,2,06417bbef1,2,dimensions,frames,1,18787.0,18786.55300137412,18786.55300137412,inherited,0.4469986258809513,0.4469986258809513
+West Orange Path,2,06417bbef1,2,dimensions,mph,,10.774347660309797,,,inherited+no terminal clipping,,
+West Orange Path,2,06417bbef1,2,extrapolation,frames,2,18732.0,,,no terminal clipping,,
+West Orange Path,2,06417bbef1,2,extrapolation,frames,1,18787.0,18786.55300137412,18786.55300137412,inherited,0.4469986258809513,0.4469986258809513
+West Orange Path,2,06417bbef1,2,extrapolation,mph,,10.774347660309797,,,inherited+no terminal clipping,,
+West Orange Path,2,06417bbef1,2,combined,frames,2,18732.0,,,no terminal clipping,,
+West Orange Path,2,06417bbef1,2,combined,frames,1,18787.0,18786.55300137412,18786.55300137412,inherited,0.4469986258809513,0.4469986258809513
+West Orange Path,2,06417bbef1,2,combined,mph,,10.774347660309797,,,inherited+no terminal clipping,,
+Rinehart Path,2,082603bec6,1,dimensions,frames,1,3528.0,,,no terminal clipping,,
+Rinehart Path,2,082603bec6,1,dimensions,frames,2,3589.0,3588.391664292507,3588.391664292507,inherited,0.6083357074930973,0.6083357074930973
+Rinehart Path,2,082603bec6,1,dimensions,mph,,10.049561309850025,,,no terminal clipping+inherited,,
+Rinehart Path,2,082603bec6,1,extrapolation,frames,1,3528.0,,,no terminal clipping,,
+Rinehart Path,2,082603bec6,1,extrapolation,frames,2,3589.0,3588.391664292507,3588.391664292507,inherited,0.6083357074930973,0.6083357074930973
+Rinehart Path,2,082603bec6,1,extrapolation,mph,,10.049561309850025,,,no terminal clipping+inherited,,
+Rinehart Path,2,082603bec6,1,combined,frames,1,3528.0,,,no terminal clipping,,
+Rinehart Path,2,082603bec6,1,combined,frames,2,3589.0,3588.391664292507,3588.391664292507,inherited,0.6083357074930973,0.6083357074930973
+Rinehart Path,2,082603bec6,1,combined,mph,,10.049561309850025,,,no terminal clipping+inherited,,
+West Orange Path,2,088a64a5b9,22,dimensions,frames,2,8997.0,8997.33764926827,8997.33764926827,inherited,0.33764926826916053,0.33764926826916053
+West Orange Path,2,088a64a5b9,22,dimensions,frames,1,9060.0,9059.846189871127,9059.846189871127,inherited,0.1538101288733742,0.1538101288733742
+West Orange Path,2,088a64a5b9,22,dimensions,mph,,9.406178237347037,9.480132951147786,9.480132951147786,inherited+inherited,0.0739547138007488,0.0739547138007488
+West Orange Path,2,088a64a5b9,22,extrapolation,frames,2,8997.0,8997.33764926827,8997.33764926827,inherited,0.33764926826916053,0.33764926826916053
+West Orange Path,2,088a64a5b9,22,extrapolation,frames,1,9060.0,9059.846189871127,9059.846189871127,inherited,0.1538101288733742,0.1538101288733742
+West Orange Path,2,088a64a5b9,22,extrapolation,mph,,9.406178237347037,9.480132951147786,9.480132951147786,inherited+inherited,0.0739547138007488,0.0739547138007488
+West Orange Path,2,088a64a5b9,22,combined,frames,2,8997.0,8997.33764926827,8997.33764926827,inherited,0.33764926826916053,0.33764926826916053
+West Orange Path,2,088a64a5b9,22,combined,frames,1,9060.0,9059.846189871127,9059.846189871127,inherited,0.1538101288733742,0.1538101288733742
+West Orange Path,2,088a64a5b9,22,combined,mph,,9.406178237347037,9.480132951147786,9.480132951147786,inherited+inherited,0.0739547138007488,0.0739547138007488
+Rinehart Path,0,0b819a462b,20,dimensions,frames,1,23928.0,,,no terminal clipping,,
+Rinehart Path,0,0b819a462b,20,dimensions,frames,2,23970.0,23970.174830539276,23970.174830539276,inherited,0.17483053927571746,0.17483053927571746
+Rinehart Path,0,0b819a462b,20,dimensions,mph,,14.595793816573382,,,no terminal clipping+inherited,,
+Rinehart Path,0,0b819a462b,20,extrapolation,frames,1,23928.0,,,no terminal clipping,,
+Rinehart Path,0,0b819a462b,20,extrapolation,frames,2,23970.0,23970.174830539276,23970.174830539276,inherited,0.17483053927571746,0.17483053927571746
+Rinehart Path,0,0b819a462b,20,extrapolation,mph,,14.595793816573382,,,no terminal clipping+inherited,,
+Rinehart Path,0,0b819a462b,20,combined,frames,1,23928.0,,,no terminal clipping,,
+Rinehart Path,0,0b819a462b,20,combined,frames,2,23970.0,23970.174830539276,23970.174830539276,inherited,0.17483053927571746,0.17483053927571746
+Rinehart Path,0,0b819a462b,20,combined,mph,,14.595793816573382,,,no terminal clipping+inherited,,
+West Orange Path,0,106f56e8a1,3,dimensions,frames,1,9623.0,9620.926833292699,9620.926833292699,inherited,2.073166707301425,2.073166707301425
+West Orange Path,0,106f56e8a1,3,dimensions,frames,2,9677.0,9677.253405724832,9677.253405724832,inherited,0.2534057248321915,0.2534057248321915
+West Orange Path,0,106f56e8a1,3,dimensions,mph,,10.973874610238159,10.520599321833355,10.520599321833355,inherited+inherited,0.4532752884048037,0.4532752884048037
+West Orange Path,0,106f56e8a1,3,extrapolation,frames,1,9623.0,9620.926833292699,9620.926833292699,inherited,2.073166707301425,2.073166707301425
+West Orange Path,0,106f56e8a1,3,extrapolation,frames,2,9677.0,9677.253405724832,9677.253405724832,inherited,0.2534057248321915,0.2534057248321915
+West Orange Path,0,106f56e8a1,3,extrapolation,mph,,10.973874610238159,10.520599321833355,10.520599321833355,inherited+inherited,0.4532752884048037,0.4532752884048037
+West Orange Path,0,106f56e8a1,3,combined,frames,1,9623.0,9620.926833292699,9620.926833292699,inherited,2.073166707301425,2.073166707301425
+West Orange Path,0,106f56e8a1,3,combined,frames,2,9677.0,9677.253405724832,9677.253405724832,inherited,0.2534057248321915,0.2534057248321915
+West Orange Path,0,106f56e8a1,3,combined,mph,,10.973874610238159,10.520599321833355,10.520599321833355,inherited+inherited,0.4532752884048037,0.4532752884048037
+West Orange Path,0,106f56e8a1,11,dimensions,frames,1,22129.0,,,sparse history,,
+West Orange Path,0,106f56e8a1,11,dimensions,frames,2,22281.0,22284.258714549494,22284.258714549494,inherited,3.2587145494944707,3.2587145494944707
+West Orange Path,0,106f56e8a1,11,dimensions,mph,,3.8986136046056235,,,sparse history+inherited,,
+West Orange Path,0,106f56e8a1,11,extrapolation,frames,1,22129.0,,,sparse history,,
+West Orange Path,0,106f56e8a1,11,extrapolation,frames,2,22281.0,22284.258714549494,22284.258714549494,inherited,3.2587145494944707,3.2587145494944707
+West Orange Path,0,106f56e8a1,11,extrapolation,mph,,3.8986136046056235,,,sparse history+inherited,,
+West Orange Path,0,106f56e8a1,11,combined,frames,1,22129.0,,,sparse history,,
+West Orange Path,0,106f56e8a1,11,combined,frames,2,22281.0,22284.258714549494,22284.258714549494,inherited,3.2587145494944707,3.2587145494944707
+West Orange Path,0,106f56e8a1,11,combined,mph,,3.8986136046056235,,,sparse history+inherited,,
+Pleasant Hill Path,0,16f2efafd3,45,dimensions,frames,1,103191.0,103183.31575006276,103183.31575006276,inherited,7.684249937243294,7.684249937243294
+Pleasant Hill Path,0,16f2efafd3,45,dimensions,frames,2,103275.0,,,no terminal clipping,,
+Pleasant Hill Path,0,16f2efafd3,45,dimensions,mph,,6.081556888942717,,,inherited+no terminal clipping,,
+Pleasant Hill Path,0,16f2efafd3,45,extrapolation,frames,1,103191.0,103183.31575006276,103183.31575006276,inherited,7.684249937243294,7.684249937243294
+Pleasant Hill Path,0,16f2efafd3,45,extrapolation,frames,2,103275.0,,,no terminal clipping,,
+Pleasant Hill Path,0,16f2efafd3,45,extrapolation,mph,,6.081556888942717,,,inherited+no terminal clipping,,
+Pleasant Hill Path,0,16f2efafd3,45,combined,frames,1,103191.0,103183.31575006276,103183.31575006276,inherited,7.684249937243294,7.684249937243294
+Pleasant Hill Path,0,16f2efafd3,45,combined,frames,2,103275.0,,,no terminal clipping,,
+Pleasant Hill Path,0,16f2efafd3,45,combined,mph,,6.081556888942717,,,inherited+no terminal clipping,,
+Pleasant Hill Path,0,16f2efafd3,4562,dimensions,frames,2,72371.0,,,too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,dimensions,frames,1,72320.0,,,too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,dimensions,mph,,10.016721246667338,,,too few reliable boxes+too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,extrapolation,frames,2,72371.0,,,too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,extrapolation,frames,1,72320.0,,,too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,extrapolation,mph,,10.016721246667338,,,too few reliable boxes+too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,combined,frames,2,72371.0,,,too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,combined,frames,1,72320.0,,,too few reliable boxes,,
+Pleasant Hill Path,0,16f2efafd3,4562,combined,mph,,10.016721246667338,,,too few reliable boxes+too few reliable boxes,,
+West Orange Path,1,16f958a74b,1,dimensions,frames,2,5688.0,5688.589218197999,5688.589218197999,inherited,0.5892181979988891,0.5892181979988891
+West Orange Path,1,16f958a74b,1,dimensions,frames,1,5729.0,,,no terminal clipping,,
+West Orange Path,1,16f958a74b,1,dimensions,mph,,14.453399349816355,,,no terminal clipping+inherited,,
+West Orange Path,1,16f958a74b,1,extrapolation,frames,2,5688.0,5688.589218197999,5688.589218197999,inherited,0.5892181979988891,0.5892181979988891
+West Orange Path,1,16f958a74b,1,extrapolation,frames,1,5729.0,,,no terminal clipping,,
+West Orange Path,1,16f958a74b,1,extrapolation,mph,,14.453399349816355,,,no terminal clipping+inherited,,
+West Orange Path,1,16f958a74b,1,combined,frames,2,5688.0,5688.589218197999,5688.589218197999,inherited,0.5892181979988891,0.5892181979988891
+West Orange Path,1,16f958a74b,1,combined,frames,1,5729.0,,,no terminal clipping,,
+West Orange Path,1,16f958a74b,1,combined,mph,,14.453399349816355,,,no terminal clipping+inherited,,
+West Orange Path,1,16f958a74b,4,dimensions,frames,1,19628.0,,,unstable dimensions,,
+West Orange Path,1,16f958a74b,4,dimensions,frames,2,19672.0,19667.44489699698,19667.44489699698,inherited,4.555103003018303,4.555103003018303
+West Orange Path,1,16f958a74b,4,dimensions,mph,,13.46793090598526,,,unstable dimensions+inherited,,
+West Orange Path,1,16f958a74b,4,extrapolation,frames,1,19628.0,,,unstable dimensions,,
+West Orange Path,1,16f958a74b,4,extrapolation,frames,2,19672.0,19667.44489699698,19667.44489699698,inherited,4.555103003018303,4.555103003018303
+West Orange Path,1,16f958a74b,4,extrapolation,mph,,13.46793090598526,,,unstable dimensions+inherited,,
+West Orange Path,1,16f958a74b,4,combined,frames,1,19628.0,,,unstable dimensions,,
+West Orange Path,1,16f958a74b,4,combined,frames,2,19672.0,19667.44489699698,19667.44489699698,inherited,4.555103003018303,4.555103003018303
+West Orange Path,1,16f958a74b,4,combined,mph,,13.46793090598526,,,unstable dimensions+inherited,,
+Rinehart Path,2,17425844b2,1,dimensions,frames,1,3099.0,,,no terminal clipping,,
+Rinehart Path,2,17425844b2,1,dimensions,frames,2,3136.0,3136.4160229827676,3136.4160229827676,inherited,0.4160229827675721,0.4160229827675721
+Rinehart Path,2,17425844b2,1,dimensions,mph,,16.568193912963395,,,no terminal clipping+inherited,,
+Rinehart Path,2,17425844b2,1,extrapolation,frames,1,3099.0,,,no terminal clipping,,
+Rinehart Path,2,17425844b2,1,extrapolation,frames,2,3136.0,3136.4160229827676,3136.4160229827676,inherited,0.4160229827675721,0.4160229827675721
+Rinehart Path,2,17425844b2,1,extrapolation,mph,,16.568193912963395,,,no terminal clipping+inherited,,
+Rinehart Path,2,17425844b2,1,combined,frames,1,3099.0,,,no terminal clipping,,
+Rinehart Path,2,17425844b2,1,combined,frames,2,3136.0,3136.4160229827676,3136.4160229827676,inherited,0.4160229827675721,0.4160229827675721
+Rinehart Path,2,17425844b2,1,combined,mph,,16.568193912963395,,,no terminal clipping+inherited,,
+West Orange Path,1,1adeea04e4,4,dimensions,frames,2,5520.0,5518.359327891948,5518.359327891948,inherited,1.6406721080520583,1.6406721080520583
+West Orange Path,1,1adeea04e4,4,dimensions,frames,1,5590.0,5591.390889867691,5591.390889867691,inherited,1.3908898676909303,1.3908898676909303
+West Orange Path,1,1adeea04e4,4,dimensions,mph,,8.465559205454916,8.114153457793243,8.114153457793243,inherited+inherited,0.35140574766167276,0.35140574766167276
+West Orange Path,1,1adeea04e4,4,extrapolation,frames,2,5520.0,5518.359327891948,5518.359327891948,inherited,1.6406721080520583,1.6406721080520583
+West Orange Path,1,1adeea04e4,4,extrapolation,frames,1,5590.0,5591.390889867691,5591.390889867691,inherited,1.3908898676909303,1.3908898676909303
+West Orange Path,1,1adeea04e4,4,extrapolation,mph,,8.465559205454916,8.114153457793243,8.114153457793243,inherited+inherited,0.35140574766167276,0.35140574766167276
+West Orange Path,1,1adeea04e4,4,combined,frames,2,5520.0,5518.359327891948,5518.359327891948,inherited,1.6406721080520583,1.6406721080520583
+West Orange Path,1,1adeea04e4,4,combined,frames,1,5590.0,5591.390889867691,5591.390889867691,inherited,1.3908898676909303,1.3908898676909303
+West Orange Path,1,1adeea04e4,4,combined,mph,,8.465559205454916,8.114153457793243,8.114153457793243,inherited+inherited,0.35140574766167276,0.35140574766167276
+Rinehart Path,2,1c842c0277,8,dimensions,frames,1,2663.0,,,too few reliable boxes,,
+Rinehart Path,2,1c842c0277,8,dimensions,frames,2,2734.0,2731.2082010835347,2731.2082010835347,inherited,2.791798916465268,2.791798916465268
+Rinehart Path,2,1c842c0277,8,dimensions,mph,,8.634129123746414,,,too few reliable boxes+inherited,,
+Rinehart Path,2,1c842c0277,8,extrapolation,frames,1,2663.0,,,too few reliable boxes,,
+Rinehart Path,2,1c842c0277,8,extrapolation,frames,2,2734.0,2731.2082010835347,2731.2082010835347,inherited,2.791798916465268,2.791798916465268
+Rinehart Path,2,1c842c0277,8,extrapolation,mph,,8.634129123746414,,,too few reliable boxes+inherited,,
+Rinehart Path,2,1c842c0277,8,combined,frames,1,2663.0,,,too few reliable boxes,,
+Rinehart Path,2,1c842c0277,8,combined,frames,2,2734.0,2731.2082010835347,2731.2082010835347,inherited,2.791798916465268,2.791798916465268
+Rinehart Path,2,1c842c0277,8,combined,mph,,8.634129123746414,,,too few reliable boxes+inherited,,
+Rinehart Path,1,1d6c49a945,1,dimensions,frames,1,25955.0,,,sparse history,,
+Rinehart Path,1,1d6c49a945,1,dimensions,frames,2,26046.0,26046.001785857814,26046.001785857814,inherited,0.0017858578139566816,0.0017858578139566816
+Rinehart Path,1,1d6c49a945,1,dimensions,mph,,6.73651948349629,,,sparse history+inherited,,
+Rinehart Path,1,1d6c49a945,1,extrapolation,frames,1,25955.0,,,sparse history,,
+Rinehart Path,1,1d6c49a945,1,extrapolation,frames,2,26046.0,26046.001785857814,26046.001785857814,inherited,0.0017858578139566816,0.0017858578139566816
+Rinehart Path,1,1d6c49a945,1,extrapolation,mph,,6.73651948349629,,,sparse history+inherited,,
+Rinehart Path,1,1d6c49a945,1,combined,frames,1,25955.0,,,sparse history,,
+Rinehart Path,1,1d6c49a945,1,combined,frames,2,26046.0,26046.001785857814,26046.001785857814,inherited,0.0017858578139566816,0.0017858578139566816
+Rinehart Path,1,1d6c49a945,1,combined,mph,,6.73651948349629,,,sparse history+inherited,,
+West Orange Path,0,212773d5f0,3,dimensions,frames,1,1807.0,,,unstable dimensions,,
+West Orange Path,0,212773d5f0,3,dimensions,frames,2,1859.0,1858.755444582982,1858.755444582982,inherited,0.24455541701809125,0.24455541701809125
+West Orange Path,0,212773d5f0,3,dimensions,mph,,11.395951089311483,,,unstable dimensions+inherited,,
+West Orange Path,0,212773d5f0,3,extrapolation,frames,1,1807.0,,,unstable dimensions,,
+West Orange Path,0,212773d5f0,3,extrapolation,frames,2,1859.0,1858.755444582982,1858.755444582982,inherited,0.24455541701809125,0.24455541701809125
+West Orange Path,0,212773d5f0,3,extrapolation,mph,,11.395951089311483,,,unstable dimensions+inherited,,
+West Orange Path,0,212773d5f0,3,combined,frames,1,1807.0,,,unstable dimensions,,
+West Orange Path,0,212773d5f0,3,combined,frames,2,1859.0,1858.755444582982,1858.755444582982,inherited,0.24455541701809125,0.24455541701809125
+West Orange Path,0,212773d5f0,3,combined,mph,,11.395951089311483,,,unstable dimensions+inherited,,
+Rinehart Path,1,21b7f81a6b,6,dimensions,frames,2,8758.0,8757.361583499438,8757.361583499438,inherited,0.6384165005620162,0.6384165005620162
+Rinehart Path,1,21b7f81a6b,6,dimensions,frames,1,8795.0,8795.090792294348,8795.090792294348,inherited,0.09079229434792069,0.09079229434792069
+Rinehart Path,1,21b7f81a6b,6,dimensions,mph,,16.568207333220716,16.247983091827706,16.247983091827706,inherited+inherited,0.3202242413930101,0.3202242413930101
+Rinehart Path,1,21b7f81a6b,6,extrapolation,frames,2,8758.0,8757.361583499438,8757.361583499438,inherited,0.6384165005620162,0.6384165005620162
+Rinehart Path,1,21b7f81a6b,6,extrapolation,frames,1,8795.0,8795.090792294348,8795.090792294348,inherited,0.09079229434792069,0.09079229434792069
+Rinehart Path,1,21b7f81a6b,6,extrapolation,mph,,16.568207333220716,16.247983091827706,16.247983091827706,inherited+inherited,0.3202242413930101,0.3202242413930101
+Rinehart Path,1,21b7f81a6b,6,combined,frames,2,8758.0,8757.361583499438,8757.361583499438,inherited,0.6384165005620162,0.6384165005620162
+Rinehart Path,1,21b7f81a6b,6,combined,frames,1,8795.0,8795.090792294348,8795.090792294348,inherited,0.09079229434792069,0.09079229434792069
+Rinehart Path,1,21b7f81a6b,6,combined,mph,,16.568207333220716,16.247983091827706,16.247983091827706,inherited+inherited,0.3202242413930101,0.3202242413930101
+Rinehart Path,1,21b7f81a6b,16,dimensions,frames,1,22920.0,,,no terminal clipping,,
+Rinehart Path,1,21b7f81a6b,16,dimensions,frames,2,22975.0,22974.113361015035,22974.113361015035,inherited,0.8866389849645202,0.8866389849645202
+Rinehart Path,1,21b7f81a6b,16,dimensions,mph,,11.145876889975652,,,no terminal clipping+inherited,,
+Rinehart Path,1,21b7f81a6b,16,extrapolation,frames,1,22920.0,,,no terminal clipping,,
+Rinehart Path,1,21b7f81a6b,16,extrapolation,frames,2,22975.0,22974.113361015035,22974.113361015035,inherited,0.8866389849645202,0.8866389849645202
+Rinehart Path,1,21b7f81a6b,16,extrapolation,mph,,11.145876889975652,,,no terminal clipping+inherited,,
+Rinehart Path,1,21b7f81a6b,16,combined,frames,1,22920.0,,,no terminal clipping,,
+Rinehart Path,1,21b7f81a6b,16,combined,frames,2,22975.0,22974.113361015035,22974.113361015035,inherited,0.8866389849645202,0.8866389849645202
+Rinehart Path,1,21b7f81a6b,16,combined,mph,,11.145876889975652,,,no terminal clipping+inherited,,
+Rinehart Path,1,223a46d739,4,dimensions,frames,1,19566.0,,,no terminal clipping,,
+Rinehart Path,1,223a46d739,4,dimensions,frames,2,19613.0,19612.820793795923,19612.820793795923,inherited,0.17920620407676324,0.17920620407676324
+Rinehart Path,1,223a46d739,4,dimensions,mph,,13.043052565878876,,,no terminal clipping+inherited,,
+Rinehart Path,1,223a46d739,4,extrapolation,frames,1,19566.0,,,no terminal clipping,,
+Rinehart Path,1,223a46d739,4,extrapolation,frames,2,19613.0,19612.820793795923,19612.820793795923,inherited,0.17920620407676324,0.17920620407676324
+Rinehart Path,1,223a46d739,4,extrapolation,mph,,13.043052565878876,,,no terminal clipping+inherited,,
+Rinehart Path,1,223a46d739,4,combined,frames,1,19566.0,,,no terminal clipping,,
+Rinehart Path,1,223a46d739,4,combined,frames,2,19613.0,19612.820793795923,19612.820793795923,inherited,0.17920620407676324,0.17920620407676324
+Rinehart Path,1,223a46d739,4,combined,mph,,13.043052565878876,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,2,dimensions,frames,2,3331.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,2,dimensions,frames,1,3372.0,3372.1137862288206,3372.1137862288206,inherited,0.11378622882057243,0.11378622882057243
+Rinehart Path,0,25872f6e54,2,dimensions,mph,,14.951792430844504,,,inherited+no terminal clipping,,
+Rinehart Path,0,25872f6e54,2,extrapolation,frames,2,3331.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,2,extrapolation,frames,1,3372.0,3372.1137862288206,3372.1137862288206,inherited,0.11378622882057243,0.11378622882057243
+Rinehart Path,0,25872f6e54,2,extrapolation,mph,,14.951792430844504,,,inherited+no terminal clipping,,
+Rinehart Path,0,25872f6e54,2,combined,frames,2,3331.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,2,combined,frames,1,3372.0,3372.1137862288206,3372.1137862288206,inherited,0.11378622882057243,0.11378622882057243
+Rinehart Path,0,25872f6e54,2,combined,mph,,14.951792430844504,,,inherited+no terminal clipping,,
+Rinehart Path,0,25872f6e54,4,dimensions,frames,1,5317.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,4,dimensions,frames,2,5394.0,5391.851377347135,5391.851377347135,inherited,2.148622652865015,2.148622652865015
+Rinehart Path,0,25872f6e54,4,dimensions,mph,,7.961343114674788,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,4,extrapolation,frames,1,5317.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,4,extrapolation,frames,2,5394.0,5391.851377347135,5391.851377347135,inherited,2.148622652865015,2.148622652865015
+Rinehart Path,0,25872f6e54,4,extrapolation,mph,,7.961343114674788,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,4,combined,frames,1,5317.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,4,combined,frames,2,5394.0,5391.851377347135,5391.851377347135,inherited,2.148622652865015,2.148622652865015
+Rinehart Path,0,25872f6e54,4,combined,mph,,7.961343114674788,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,5,dimensions,frames,1,5318.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,5,dimensions,frames,2,5399.0,5396.8020396399925,5396.8020396399925,inherited,2.197960360007528,2.197960360007528
+Rinehart Path,0,25872f6e54,5,dimensions,mph,,7.568189386371144,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,5,extrapolation,frames,1,5318.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,5,extrapolation,frames,2,5399.0,5396.8020396399925,5396.8020396399925,inherited,2.197960360007528,2.197960360007528
+Rinehart Path,0,25872f6e54,5,extrapolation,mph,,7.568189386371144,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,5,combined,frames,1,5318.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,5,combined,frames,2,5399.0,5396.8020396399925,5396.8020396399925,inherited,2.197960360007528,2.197960360007528
+Rinehart Path,0,25872f6e54,5,combined,mph,,7.568189386371144,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,7,dimensions,frames,1,7284.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,7,dimensions,frames,2,7352.0,7352.489355410413,7352.489355410413,inherited,0.48935541041282704,0.48935541041282704
+Rinehart Path,0,25872f6e54,7,dimensions,mph,,9.015050446419272,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,7,extrapolation,frames,1,7284.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,7,extrapolation,frames,2,7352.0,7352.489355410413,7352.489355410413,inherited,0.48935541041282704,0.48935541041282704
+Rinehart Path,0,25872f6e54,7,extrapolation,mph,,9.015050446419272,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,7,combined,frames,1,7284.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,7,combined,frames,2,7352.0,7352.489355410413,7352.489355410413,inherited,0.48935541041282704,0.48935541041282704
+Rinehart Path,0,25872f6e54,7,combined,mph,,9.015050446419272,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,11,dimensions,frames,1,21922.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,11,dimensions,frames,2,21963.0,21963.091807585402,21963.091807585402,inherited,0.09180758540242095,0.09180758540242095
+Rinehart Path,0,25872f6e54,11,dimensions,mph,,14.951792430844815,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,11,extrapolation,frames,1,21922.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,11,extrapolation,frames,2,21963.0,21963.091807585402,21963.091807585402,inherited,0.09180758540242095,0.09180758540242095
+Rinehart Path,0,25872f6e54,11,extrapolation,mph,,14.951792430844815,,,no terminal clipping+inherited,,
+Rinehart Path,0,25872f6e54,11,combined,frames,1,21922.0,,,no terminal clipping,,
+Rinehart Path,0,25872f6e54,11,combined,frames,2,21963.0,21963.091807585402,21963.091807585402,inherited,0.09180758540242095,0.09180758540242095
+Rinehart Path,0,25872f6e54,11,combined,mph,,14.951792430844815,,,no terminal clipping+inherited,,
+West Orange Path,0,2769948800,1,dimensions,frames,2,3439.0,3436.532651594931,3436.532651594931,inherited,2.4673484050690604,2.4673484050690604
+West Orange Path,0,2769948800,1,dimensions,frames,1,3512.0,3517.7316848326245,3517.7316848326245,inherited,5.7316848326245236,5.7316848326245236
+West Orange Path,0,2769948800,1,dimensions,mph,,8.117662892382628,7.297984155057463,7.297984155057463,inherited+inherited,0.8196787373251642,0.8196787373251642
+West Orange Path,0,2769948800,1,extrapolation,frames,2,3439.0,3436.532651594931,3436.532651594931,inherited,2.4673484050690604,2.4673484050690604
+West Orange Path,0,2769948800,1,extrapolation,frames,1,3512.0,3517.7316848326245,3517.7316848326245,inherited,5.7316848326245236,5.7316848326245236
+West Orange Path,0,2769948800,1,extrapolation,mph,,8.117662892382628,7.297984155057463,7.297984155057463,inherited+inherited,0.8196787373251642,0.8196787373251642
+West Orange Path,0,2769948800,1,combined,frames,2,3439.0,3436.532651594931,3436.532651594931,inherited,2.4673484050690604,2.4673484050690604
+West Orange Path,0,2769948800,1,combined,frames,1,3512.0,3517.7316848326245,3517.7316848326245,inherited,5.7316848326245236,5.7316848326245236
+West Orange Path,0,2769948800,1,combined,mph,,8.117662892382628,7.297984155057463,7.297984155057463,inherited+inherited,0.8196787373251642,0.8196787373251642
+West Orange Path,0,2769948800,2,dimensions,frames,1,3735.0,3739.0001137563186,3739.0001137563186,inherited,4.000113756318569,4.000113756318569
+West Orange Path,0,2769948800,2,dimensions,frames,2,3662.0,3660.2155819361587,3660.2155819361587,inherited,1.7844180638412581,1.7844180638412581
+West Orange Path,0,2769948800,2,dimensions,mph,,8.11765955968994,7.521643606139153,7.521643606139153,inherited+inherited,0.5960159535507872,0.5960159535507872
+West Orange Path,0,2769948800,2,extrapolation,frames,1,3735.0,3739.0001137563186,3739.0001137563186,inherited,4.000113756318569,4.000113756318569
+West Orange Path,0,2769948800,2,extrapolation,frames,2,3662.0,3660.2155819361587,3660.2155819361587,inherited,1.7844180638412581,1.7844180638412581
+West Orange Path,0,2769948800,2,extrapolation,mph,,8.11765955968994,7.521643606139153,7.521643606139153,inherited+inherited,0.5960159535507872,0.5960159535507872
+West Orange Path,0,2769948800,2,combined,frames,1,3735.0,3739.0001137563186,3739.0001137563186,inherited,4.000113756318569,4.000113756318569
+West Orange Path,0,2769948800,2,combined,frames,2,3662.0,3660.2155819361587,3660.2155819361587,inherited,1.7844180638412581,1.7844180638412581
+West Orange Path,0,2769948800,2,combined,mph,,8.11765955968994,7.521643606139153,7.521643606139153,inherited+inherited,0.5960159535507872,0.5960159535507872
+Rinehart Path,0,29c0c05c4e,1,dimensions,frames,1,7510.0,,,no terminal clipping,,
+Rinehart Path,0,29c0c05c4e,1,dimensions,frames,2,7561.0,7561.0380929457615,7561.0380929457615,inherited,0.03809294576149114,0.03809294576149114
+Rinehart Path,0,29c0c05c4e,1,dimensions,mph,,12.020065496001207,,,no terminal clipping+inherited,,
+Rinehart Path,0,29c0c05c4e,1,extrapolation,frames,1,7510.0,,,no terminal clipping,,
+Rinehart Path,0,29c0c05c4e,1,extrapolation,frames,2,7561.0,7561.0380929457615,7561.0380929457615,inherited,0.03809294576149114,0.03809294576149114
+Rinehart Path,0,29c0c05c4e,1,extrapolation,mph,,12.020065496001207,,,no terminal clipping+inherited,,
+Rinehart Path,0,29c0c05c4e,1,combined,frames,1,7510.0,,,no terminal clipping,,
+Rinehart Path,0,29c0c05c4e,1,combined,frames,2,7561.0,7561.0380929457615,7561.0380929457615,inherited,0.03809294576149114,0.03809294576149114
+Rinehart Path,0,29c0c05c4e,1,combined,mph,,12.020065496001207,,,no terminal clipping+inherited,,
+West Orange Path,0,2c2200c4c0,3,dimensions,frames,2,647.0,645.7149017536866,645.7149017536866,inherited,1.285098246313396,1.285098246313396
+West Orange Path,0,2c2200c4c0,3,dimensions,frames,1,724.0,724.9119256187286,724.9119256187286,inherited,0.91192561872856,0.91192561872856
+West Orange Path,0,2c2200c4c0,3,dimensions,mph,,7.69596201542065,7.48246985877136,7.48246985877136,inherited+inherited,0.21349215664929044,0.21349215664929044
+West Orange Path,0,2c2200c4c0,3,extrapolation,frames,2,647.0,645.7149017536866,645.7149017536866,inherited,1.285098246313396,1.285098246313396
+West Orange Path,0,2c2200c4c0,3,extrapolation,frames,1,724.0,724.9119256187286,724.9119256187286,inherited,0.91192561872856,0.91192561872856
+West Orange Path,0,2c2200c4c0,3,extrapolation,mph,,7.69596201542065,7.48246985877136,7.48246985877136,inherited+inherited,0.21349215664929044,0.21349215664929044
+West Orange Path,0,2c2200c4c0,3,combined,frames,2,647.0,645.7149017536866,645.7149017536866,inherited,1.285098246313396,1.285098246313396
+West Orange Path,0,2c2200c4c0,3,combined,frames,1,724.0,724.9119256187286,724.9119256187286,inherited,0.91192561872856,0.91192561872856
+West Orange Path,0,2c2200c4c0,3,combined,mph,,7.69596201542065,7.48246985877136,7.48246985877136,inherited+inherited,0.21349215664929044,0.21349215664929044
+West Orange Path,0,2c2200c4c0,9,dimensions,frames,2,5943.0,5943.461529125053,5943.461529125053,inherited,0.4615291250529481,0.4615291250529481
+West Orange Path,0,2c2200c4c0,9,dimensions,frames,1,5999.0,6000.399555814491,6000.399555814491,inherited,1.3995558144906681,1.3995558144906681
+West Orange Path,0,2c2200c4c0,9,dimensions,mph,,10.581952404762148,10.40761806917873,10.40761806917873,inherited+inherited,0.17433433558341882,0.17433433558341882
+West Orange Path,0,2c2200c4c0,9,extrapolation,frames,2,5943.0,5943.461529125053,5943.461529125053,inherited,0.4615291250529481,0.4615291250529481
+West Orange Path,0,2c2200c4c0,9,extrapolation,frames,1,5999.0,6000.399555814491,6000.399555814491,inherited,1.3995558144906681,1.3995558144906681
+West Orange Path,0,2c2200c4c0,9,extrapolation,mph,,10.581952404762148,10.40761806917873,10.40761806917873,inherited+inherited,0.17433433558341882,0.17433433558341882
+West Orange Path,0,2c2200c4c0,9,combined,frames,2,5943.0,5943.461529125053,5943.461529125053,inherited,0.4615291250529481,0.4615291250529481
+West Orange Path,0,2c2200c4c0,9,combined,frames,1,5999.0,6000.399555814491,6000.399555814491,inherited,1.3995558144906681,1.3995558144906681
+West Orange Path,0,2c2200c4c0,9,combined,mph,,10.581952404762148,10.40761806917873,10.40761806917873,inherited+inherited,0.17433433558341882,0.17433433558341882
+Rinehart Path,0,2cffedb30c,1,dimensions,frames,1,1113.0,,,no terminal clipping,,
+Rinehart Path,0,2cffedb30c,1,dimensions,frames,2,1176.0,1174.906028354872,1174.906028354872,inherited,1.093971645128022,1.093971645128022
+Rinehart Path,0,2cffedb30c,1,dimensions,mph,,9.730529211048692,,,no terminal clipping+inherited,,
+Rinehart Path,0,2cffedb30c,1,extrapolation,frames,1,1113.0,,,no terminal clipping,,
+Rinehart Path,0,2cffedb30c,1,extrapolation,frames,2,1176.0,1174.906028354872,1174.906028354872,inherited,1.093971645128022,1.093971645128022
+Rinehart Path,0,2cffedb30c,1,extrapolation,mph,,9.730529211048692,,,no terminal clipping+inherited,,
+Rinehart Path,0,2cffedb30c,1,combined,frames,1,1113.0,,,no terminal clipping,,
+Rinehart Path,0,2cffedb30c,1,combined,frames,2,1176.0,1174.906028354872,1174.906028354872,inherited,1.093971645128022,1.093971645128022
+Rinehart Path,0,2cffedb30c,1,combined,mph,,9.730529211048692,,,no terminal clipping+inherited,,
+Rinehart Path,2,2fae2e6042,5,dimensions,frames,1,4269.0,,,no terminal clipping,,
+Rinehart Path,2,2fae2e6042,5,dimensions,frames,2,4317.0,4318.623702795071,4318.623702795071,inherited,1.6237027950710399,1.6237027950710399
+Rinehart Path,2,2fae2e6042,5,dimensions,mph,,12.771319589501257,,,no terminal clipping+inherited,,
+Rinehart Path,2,2fae2e6042,5,extrapolation,frames,1,4269.0,,,no terminal clipping,,
+Rinehart Path,2,2fae2e6042,5,extrapolation,frames,2,4317.0,4318.623702795071,4318.623702795071,inherited,1.6237027950710399,1.6237027950710399
+Rinehart Path,2,2fae2e6042,5,extrapolation,mph,,12.771319589501257,,,no terminal clipping+inherited,,
+Rinehart Path,2,2fae2e6042,5,combined,frames,1,4269.0,,,no terminal clipping,,
+Rinehart Path,2,2fae2e6042,5,combined,frames,2,4317.0,4318.623702795071,4318.623702795071,inherited,1.6237027950710399,1.6237027950710399
+Rinehart Path,2,2fae2e6042,5,combined,mph,,12.771319589501257,,,no terminal clipping+inherited,,
+Rinehart Path,2,2fae2e6042,7,dimensions,frames,1,11843.0,,,no terminal clipping,,
+Rinehart Path,2,2fae2e6042,7,dimensions,frames,2,11892.0,11893.437806790564,11893.437806790564,inherited,1.4378067905636271,1.4378067905636271
+Rinehart Path,2,2fae2e6042,7,dimensions,mph,,12.510677863556413,,,no terminal clipping+inherited,,
+Rinehart Path,2,2fae2e6042,7,extrapolation,frames,1,11843.0,,,no terminal clipping,,
+Rinehart Path,2,2fae2e6042,7,extrapolation,frames,2,11892.0,11893.437806790564,11893.437806790564,inherited,1.4378067905636271,1.4378067905636271
+Rinehart Path,2,2fae2e6042,7,extrapolation,mph,,12.510677863556413,,,no terminal clipping+inherited,,
+Rinehart Path,2,2fae2e6042,7,combined,frames,1,11843.0,,,no terminal clipping,,
+Rinehart Path,2,2fae2e6042,7,combined,frames,2,11892.0,11893.437806790564,11893.437806790564,inherited,1.4378067905636271,1.4378067905636271
+Rinehart Path,2,2fae2e6042,7,combined,mph,,12.510677863556413,,,no terminal clipping+inherited,,
+West Orange Path,2,2fc551d7ac,249,dimensions,frames,2,21585.0,21582.15573960191,21582.15573960191,inherited,2.844260398091137,2.844260398091137
+West Orange Path,2,2fc551d7ac,249,dimensions,frames,1,21638.0,21637.262614594387,21637.262614594387,inherited,0.7373854056131677,0.7373854056131677
+West Orange Path,2,2fc551d7ac,249,dimensions,mph,,11.180930955669641,10.75345308114746,10.75345308114746,inherited+inherited,0.42747787452218056,0.42747787452218056
+West Orange Path,2,2fc551d7ac,249,extrapolation,frames,2,21585.0,21582.15573960191,21582.15573960191,inherited,2.844260398091137,2.844260398091137
+West Orange Path,2,2fc551d7ac,249,extrapolation,frames,1,21638.0,21637.262614594387,21637.262614594387,inherited,0.7373854056131677,0.7373854056131677
+West Orange Path,2,2fc551d7ac,249,extrapolation,mph,,11.180930955669641,10.75345308114746,10.75345308114746,inherited+inherited,0.42747787452218056,0.42747787452218056
+West Orange Path,2,2fc551d7ac,249,combined,frames,2,21585.0,21582.15573960191,21582.15573960191,inherited,2.844260398091137,2.844260398091137
+West Orange Path,2,2fc551d7ac,249,combined,frames,1,21638.0,21637.262614594387,21637.262614594387,inherited,0.7373854056131677,0.7373854056131677
+West Orange Path,2,2fc551d7ac,249,combined,mph,,11.180930955669641,10.75345308114746,10.75345308114746,inherited+inherited,0.42747787452218056,0.42747787452218056
+Rinehart Path,0,30d6c305c6,3,dimensions,frames,1,26713.0,,,too few reliable boxes,,
+Rinehart Path,0,30d6c305c6,3,dimensions,frames,2,26761.0,26757.803075998854,26757.803075998854,inherited,3.196924001145817,3.196924001145817
+Rinehart Path,0,30d6c305c6,3,dimensions,mph,,12.771319589500802,,,too few reliable boxes+inherited,,
+Rinehart Path,0,30d6c305c6,3,extrapolation,frames,1,26713.0,,,too few reliable boxes,,
+Rinehart Path,0,30d6c305c6,3,extrapolation,frames,2,26761.0,26757.803075998854,26757.803075998854,inherited,3.196924001145817,3.196924001145817
+Rinehart Path,0,30d6c305c6,3,extrapolation,mph,,12.771319589500802,,,too few reliable boxes+inherited,,
+Rinehart Path,0,30d6c305c6,3,combined,frames,1,26713.0,,,too few reliable boxes,,
+Rinehart Path,0,30d6c305c6,3,combined,frames,2,26761.0,26757.803075998854,26757.803075998854,inherited,3.196924001145817,3.196924001145817
+Rinehart Path,0,30d6c305c6,3,combined,mph,,12.771319589500802,,,too few reliable boxes+inherited,,
+West Orange Path,0,36779e7785,6,dimensions,frames,1,12951.0,12946.365393921396,12946.365393921396,inherited,4.6346060786036105,4.6346060786036105
+West Orange Path,0,36779e7785,6,dimensions,frames,2,13065.0,13062.498780784219,13062.498780784219,inherited,2.5012192157810205,2.5012192157810205
+West Orange Path,0,36779e7785,6,dimensions,mph,,5.198151131165531,5.102660253510307,5.102660253510307,inherited+inherited,0.0954908776552239,0.0954908776552239
+West Orange Path,0,36779e7785,6,extrapolation,frames,1,12951.0,12946.365393921396,12946.365393921396,inherited,4.6346060786036105,4.6346060786036105
+West Orange Path,0,36779e7785,6,extrapolation,frames,2,13065.0,13062.498780784219,13062.498780784219,inherited,2.5012192157810205,2.5012192157810205
+West Orange Path,0,36779e7785,6,extrapolation,mph,,5.198151131165531,5.102660253510307,5.102660253510307,inherited+inherited,0.0954908776552239,0.0954908776552239
+West Orange Path,0,36779e7785,6,combined,frames,1,12951.0,12946.365393921396,12946.365393921396,inherited,4.6346060786036105,4.6346060786036105
+West Orange Path,0,36779e7785,6,combined,frames,2,13065.0,13062.498780784219,13062.498780784219,inherited,2.5012192157810205,2.5012192157810205
+West Orange Path,0,36779e7785,6,combined,mph,,5.198151131165531,5.102660253510307,5.102660253510307,inherited+inherited,0.0954908776552239,0.0954908776552239
+Rinehart Path,2,3e01893319,1,dimensions,frames,1,6452.0,,,no terminal clipping,,
+Rinehart Path,2,3e01893319,1,dimensions,frames,2,6499.0,6494.855942881992,6494.855942881992,inherited,4.144057118008277,4.144057118008277
+Rinehart Path,2,3e01893319,1,dimensions,mph,,13.043044248846531,,,no terminal clipping+inherited,,
+Rinehart Path,2,3e01893319,1,extrapolation,frames,1,6452.0,,,no terminal clipping,,
+Rinehart Path,2,3e01893319,1,extrapolation,frames,2,6499.0,6494.855942881992,6494.855942881992,inherited,4.144057118008277,4.144057118008277
+Rinehart Path,2,3e01893319,1,extrapolation,mph,,13.043044248846531,,,no terminal clipping+inherited,,
+Rinehart Path,2,3e01893319,1,combined,frames,1,6452.0,,,no terminal clipping,,
+Rinehart Path,2,3e01893319,1,combined,frames,2,6499.0,6494.855942881992,6494.855942881992,inherited,4.144057118008277,4.144057118008277
+Rinehart Path,2,3e01893319,1,combined,mph,,13.043044248846531,,,no terminal clipping+inherited,,
+Rinehart Path,2,3e01893319,5,dimensions,frames,2,23616.0,23614.223449955614,23614.223449955614,inherited,1.7765500443856581,1.7765500443856581
+Rinehart Path,2,3e01893319,5,dimensions,frames,1,23667.0,23666.781941209727,23666.781941209727,inherited,0.2180587902730622,0.2180587902730622
+Rinehart Path,2,3e01893319,5,dimensions,mph,,12.020065496001608,11.663642078071703,11.663642078071703,inherited+inherited,0.3564234179299053,0.3564234179299053
+Rinehart Path,2,3e01893319,5,extrapolation,frames,2,23616.0,23614.223449955614,23614.223449955614,inherited,1.7765500443856581,1.7765500443856581
+Rinehart Path,2,3e01893319,5,extrapolation,frames,1,23667.0,23666.781941209727,23666.781941209727,inherited,0.2180587902730622,0.2180587902730622
+Rinehart Path,2,3e01893319,5,extrapolation,mph,,12.020065496001608,11.663642078071703,11.663642078071703,inherited+inherited,0.3564234179299053,0.3564234179299053
+Rinehart Path,2,3e01893319,5,combined,frames,2,23616.0,23614.223449955614,23614.223449955614,inherited,1.7765500443856581,1.7765500443856581
+Rinehart Path,2,3e01893319,5,combined,frames,1,23667.0,23666.781941209727,23666.781941209727,inherited,0.2180587902730622,0.2180587902730622
+Rinehart Path,2,3e01893319,5,combined,mph,,12.020065496001608,11.663642078071703,11.663642078071703,inherited+inherited,0.3564234179299053,0.3564234179299053
+West Orange Path,2,3e07e8f6e3,4,dimensions,frames,1,13199.0,13198.177862559827,13198.177862559827,inherited,0.8221374401728099,0.8221374401728099
+West Orange Path,2,3e07e8f6e3,4,dimensions,frames,2,13157.0,13154.55615133504,13154.55615133504,inherited,2.44384866495966,2.44384866495966
+West Orange Path,2,3e07e8f6e3,4,dimensions,mph,,14.109267356020364,13.584727986213778,13.584727986213778,inherited+inherited,0.5245393698065861,0.5245393698065861
+West Orange Path,2,3e07e8f6e3,4,extrapolation,frames,1,13199.0,13198.177862559827,13198.177862559827,inherited,0.8221374401728099,0.8221374401728099
+West Orange Path,2,3e07e8f6e3,4,extrapolation,frames,2,13157.0,13154.55615133504,13154.55615133504,inherited,2.44384866495966,2.44384866495966
+West Orange Path,2,3e07e8f6e3,4,extrapolation,mph,,14.109267356020364,13.584727986213778,13.584727986213778,inherited+inherited,0.5245393698065861,0.5245393698065861
+West Orange Path,2,3e07e8f6e3,4,combined,frames,1,13199.0,13198.177862559827,13198.177862559827,inherited,0.8221374401728099,0.8221374401728099
+West Orange Path,2,3e07e8f6e3,4,combined,frames,2,13157.0,13154.55615133504,13154.55615133504,inherited,2.44384866495966,2.44384866495966
+West Orange Path,2,3e07e8f6e3,4,combined,mph,,14.109267356020364,13.584727986213778,13.584727986213778,inherited+inherited,0.5245393698065861,0.5245393698065861
+Rinehart Path,2,440d790852,6,dimensions,frames,1,25320.0,,,no terminal clipping,,
+Rinehart Path,2,440d790852,6,dimensions,frames,2,25363.0,25363.590565063023,25363.590565063023,inherited,0.5905650630229502,0.5905650630229502
+Rinehart Path,2,440d790852,6,dimensions,mph,,14.25635343895277,,,no terminal clipping+inherited,,
+Rinehart Path,2,440d790852,6,extrapolation,frames,1,25320.0,,,no terminal clipping,,
+Rinehart Path,2,440d790852,6,extrapolation,frames,2,25363.0,25363.590565063023,25363.590565063023,inherited,0.5905650630229502,0.5905650630229502
+Rinehart Path,2,440d790852,6,extrapolation,mph,,14.25635343895277,,,no terminal clipping+inherited,,
+Rinehart Path,2,440d790852,6,combined,frames,1,25320.0,,,no terminal clipping,,
+Rinehart Path,2,440d790852,6,combined,frames,2,25363.0,25363.590565063023,25363.590565063023,inherited,0.5905650630229502,0.5905650630229502
+Rinehart Path,2,440d790852,6,combined,mph,,14.25635343895277,,,no terminal clipping+inherited,,
+West Orange Path,1,44a9cdab1b,1,dimensions,frames,2,1595.0,1594.0001331969754,1594.0001331969754,inherited,0.9998668030245881,0.9998668030245881
+West Orange Path,1,44a9cdab1b,1,dimensions,frames,1,1629.0,1629.3514807158515,1629.3514807158515,inherited,0.3514807158514941,0.3514807158514941
+West Orange Path,1,44a9cdab1b,1,dimensions,mph,,17.429089848120093,16.76285004959282,16.76285004959282,inherited+inherited,0.6662397985272719,0.6662397985272719
+West Orange Path,1,44a9cdab1b,1,extrapolation,frames,2,1595.0,1594.0001331969754,1594.0001331969754,inherited,0.9998668030245881,0.9998668030245881
+West Orange Path,1,44a9cdab1b,1,extrapolation,frames,1,1629.0,1629.3514807158515,1629.3514807158515,inherited,0.3514807158514941,0.3514807158514941
+West Orange Path,1,44a9cdab1b,1,extrapolation,mph,,17.429089848120093,16.76285004959282,16.76285004959282,inherited+inherited,0.6662397985272719,0.6662397985272719
+West Orange Path,1,44a9cdab1b,1,combined,frames,2,1595.0,1594.0001331969754,1594.0001331969754,inherited,0.9998668030245881,0.9998668030245881
+West Orange Path,1,44a9cdab1b,1,combined,frames,1,1629.0,1629.3514807158515,1629.3514807158515,inherited,0.3514807158514941,0.3514807158514941
+West Orange Path,1,44a9cdab1b,1,combined,mph,,17.429089848120093,16.76285004959282,16.76285004959282,inherited+inherited,0.6662397985272719,0.6662397985272719
+Rinehart Path,2,4796df1516,1,dimensions,frames,1,5738.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,1,dimensions,frames,2,5805.0,5803.684261234734,5803.684261234734,inherited,1.3157387652663601,1.3157387652663601
+Rinehart Path,2,4796df1516,1,dimensions,mph,,9.149600729723343,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,1,extrapolation,frames,1,5738.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,1,extrapolation,frames,2,5805.0,5803.684261234734,5803.684261234734,inherited,1.3157387652663601,1.3157387652663601
+Rinehart Path,2,4796df1516,1,extrapolation,mph,,9.149600729723343,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,1,combined,frames,1,5738.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,1,combined,frames,2,5805.0,5803.684261234734,5803.684261234734,inherited,1.3157387652663601,1.3157387652663601
+Rinehart Path,2,4796df1516,1,combined,mph,,9.149600729723343,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,2,dimensions,frames,1,6333.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,2,dimensions,frames,2,6395.0,6396.7777590729975,6396.7777590729975,inherited,1.777759072997469,1.777759072997469
+Rinehart Path,2,4796df1516,2,dimensions,mph,,9.887474823742673,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,2,extrapolation,frames,1,6333.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,2,extrapolation,frames,2,6395.0,6396.7777590729975,6396.7777590729975,inherited,1.777759072997469,1.777759072997469
+Rinehart Path,2,4796df1516,2,extrapolation,mph,,9.887474823742673,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,2,combined,frames,1,6333.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,2,combined,frames,2,6395.0,6396.7777590729975,6396.7777590729975,inherited,1.777759072997469,1.777759072997469
+Rinehart Path,2,4796df1516,2,combined,mph,,9.887474823742673,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,3,dimensions,frames,1,16775.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,3,dimensions,frames,2,16856.0,16855.22630495372,16855.22630495372,inherited,0.7736950462785899,0.7736950462785899
+Rinehart Path,2,4796df1516,3,dimensions,mph,,7.568189386371065,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,3,extrapolation,frames,1,16775.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,3,extrapolation,frames,2,16856.0,16855.22630495372,16855.22630495372,inherited,0.7736950462785899,0.7736950462785899
+Rinehart Path,2,4796df1516,3,extrapolation,mph,,7.568189386371065,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,3,combined,frames,1,16775.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,3,combined,frames,2,16856.0,16855.22630495372,16855.22630495372,inherited,0.7736950462785899,0.7736950462785899
+Rinehart Path,2,4796df1516,3,combined,mph,,7.568189386371065,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,6,dimensions,frames,1,20406.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,6,dimensions,frames,2,20464.0,20463.91356401762,20463.91356401762,inherited,0.08643598237904371,0.08643598237904371
+Rinehart Path,2,4796df1516,6,dimensions,mph,,10.569366115654711,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,6,extrapolation,frames,1,20406.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,6,extrapolation,frames,2,20464.0,20463.91356401762,20463.91356401762,inherited,0.08643598237904371,0.08643598237904371
+Rinehart Path,2,4796df1516,6,extrapolation,mph,,10.569366115654711,,,no terminal clipping+inherited,,
+Rinehart Path,2,4796df1516,6,combined,frames,1,20406.0,,,no terminal clipping,,
+Rinehart Path,2,4796df1516,6,combined,frames,2,20464.0,20463.91356401762,20463.91356401762,inherited,0.08643598237904371,0.08643598237904371
+Rinehart Path,2,4796df1516,6,combined,mph,,10.569366115654711,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,1,dimensions,frames,2,3612.0,3612.2488989604503,3612.2488989604503,inherited,0.2488989604503331,0.2488989604503331
+Rinehart Path,2,48ab20c30b,1,dimensions,frames,1,3647.0,3648.468356791336,3648.468356791336,inherited,1.4683567913361912,1.4683567913361912
+Rinehart Path,2,48ab20c30b,1,dimensions,mph,,17.51495757916194,16.92524791651193,16.92524791651193,inherited+inherited,0.5897096626500122,0.5897096626500122
+Rinehart Path,2,48ab20c30b,1,extrapolation,frames,2,3612.0,3612.2488989604503,3612.2488989604503,inherited,0.2488989604503331,0.2488989604503331
+Rinehart Path,2,48ab20c30b,1,extrapolation,frames,1,3647.0,3648.468356791336,3648.468356791336,inherited,1.4683567913361912,1.4683567913361912
+Rinehart Path,2,48ab20c30b,1,extrapolation,mph,,17.51495757916194,16.92524791651193,16.92524791651193,inherited+inherited,0.5897096626500122,0.5897096626500122
+Rinehart Path,2,48ab20c30b,1,combined,frames,2,3612.0,3612.2488989604503,3612.2488989604503,inherited,0.2488989604503331,0.2488989604503331
+Rinehart Path,2,48ab20c30b,1,combined,frames,1,3647.0,3648.468356791336,3648.468356791336,inherited,1.4683567913361912,1.4683567913361912
+Rinehart Path,2,48ab20c30b,1,combined,mph,,17.51495757916194,16.92524791651193,16.92524791651193,inherited+inherited,0.5897096626500122,0.5897096626500122
+Rinehart Path,2,48ab20c30b,3,dimensions,frames,1,7685.0,,,no terminal clipping,,
+Rinehart Path,2,48ab20c30b,3,dimensions,frames,2,7721.0,7718.65980894931,7718.65980894931,inherited,2.3401910506900094,2.3401910506900094
+Rinehart Path,2,48ab20c30b,3,dimensions,mph,,17.028426119335613,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,3,extrapolation,frames,1,7685.0,,,no terminal clipping,,
+Rinehart Path,2,48ab20c30b,3,extrapolation,frames,2,7721.0,7718.65980894931,7718.65980894931,inherited,2.3401910506900094,2.3401910506900094
+Rinehart Path,2,48ab20c30b,3,extrapolation,mph,,17.028426119335613,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,3,combined,frames,1,7685.0,,,no terminal clipping,,
+Rinehart Path,2,48ab20c30b,3,combined,frames,2,7721.0,7718.65980894931,7718.65980894931,inherited,2.3401910506900094,2.3401910506900094
+Rinehart Path,2,48ab20c30b,3,combined,mph,,17.028426119335613,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,4,dimensions,frames,2,11654.0,11649.915061227912,11649.915061227912,inherited,4.084938772088208,4.084938772088208
+Rinehart Path,2,48ab20c30b,4,dimensions,frames,1,11729.0,11732.795933167654,11732.795933167654,inherited,3.795933167653857,3.795933167653857
+Rinehart Path,2,48ab20c30b,4,dimensions,mph,,8.173644537280909,7.396440320206895,7.396440320206895,inherited+inherited,0.7772042170740141,0.7772042170740141
+Rinehart Path,2,48ab20c30b,4,extrapolation,frames,2,11654.0,11649.915061227912,11649.915061227912,inherited,4.084938772088208,4.084938772088208
+Rinehart Path,2,48ab20c30b,4,extrapolation,frames,1,11729.0,11732.795933167654,11732.795933167654,inherited,3.795933167653857,3.795933167653857
+Rinehart Path,2,48ab20c30b,4,extrapolation,mph,,8.173644537280909,7.396440320206895,7.396440320206895,inherited+inherited,0.7772042170740141,0.7772042170740141
+Rinehart Path,2,48ab20c30b,4,combined,frames,2,11654.0,11649.915061227912,11649.915061227912,inherited,4.084938772088208,4.084938772088208
+Rinehart Path,2,48ab20c30b,4,combined,frames,1,11729.0,11732.795933167654,11732.795933167654,inherited,3.795933167653857,3.795933167653857
+Rinehart Path,2,48ab20c30b,4,combined,mph,,8.173644537280909,7.396440320206895,7.396440320206895,inherited+inherited,0.7772042170740141,0.7772042170740141
+Rinehart Path,2,48ab20c30b,5,dimensions,frames,1,19600.0,,,no terminal clipping,,
+Rinehart Path,2,48ab20c30b,5,dimensions,frames,2,19713.0,19711.68207834002,19711.68207834002,inherited,1.3179216599783103,1.3179216599783103
+Rinehart Path,2,48ab20c30b,5,dimensions,mph,,5.4249857919621745,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,5,extrapolation,frames,1,19600.0,,,no terminal clipping,,
+Rinehart Path,2,48ab20c30b,5,extrapolation,frames,2,19713.0,19711.68207834002,19711.68207834002,inherited,1.3179216599783103,1.3179216599783103
+Rinehart Path,2,48ab20c30b,5,extrapolation,mph,,5.4249857919621745,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,5,combined,frames,1,19600.0,,,no terminal clipping,,
+Rinehart Path,2,48ab20c30b,5,combined,frames,2,19713.0,19711.68207834002,19711.68207834002,inherited,1.3179216599783103,1.3179216599783103
+Rinehart Path,2,48ab20c30b,5,combined,mph,,5.4249857919621745,,,no terminal clipping+inherited,,
+Rinehart Path,2,48ab20c30b,6,dimensions,frames,2,25359.0,25361.14300775668,25361.14300775668,inherited,2.143007756680163,2.143007756680163
+Rinehart Path,2,48ab20c30b,6,dimensions,frames,1,25396.0,25395.89819055226,25395.89819055226,inherited,0.10180944774037926,0.10180944774037926
+Rinehart Path,2,48ab20c30b,6,dimensions,mph,,16.56819391296378,17.63831986228335,17.63831986228335,inherited+inherited,1.0701259493195714,1.0701259493195714
+Rinehart Path,2,48ab20c30b,6,extrapolation,frames,2,25359.0,25361.14300775668,25361.14300775668,inherited,2.143007756680163,2.143007756680163
+Rinehart Path,2,48ab20c30b,6,extrapolation,frames,1,25396.0,25395.89819055226,25395.89819055226,inherited,0.10180944774037926,0.10180944774037926
+Rinehart Path,2,48ab20c30b,6,extrapolation,mph,,16.56819391296378,17.63831986228335,17.63831986228335,inherited+inherited,1.0701259493195714,1.0701259493195714
+Rinehart Path,2,48ab20c30b,6,combined,frames,2,25359.0,25361.14300775668,25361.14300775668,inherited,2.143007756680163,2.143007756680163
+Rinehart Path,2,48ab20c30b,6,combined,frames,1,25396.0,25395.89819055226,25395.89819055226,inherited,0.10180944774037926,0.10180944774037926
+Rinehart Path,2,48ab20c30b,6,combined,mph,,16.56819391296378,17.63831986228335,17.63831986228335,inherited+inherited,1.0701259493195714,1.0701259493195714
+Rinehart Path,2,4b07d88cec,3,dimensions,frames,1,24967.0,,,no terminal clipping,,
+Rinehart Path,2,4b07d88cec,3,dimensions,frames,2,25022.0,25021.297068864747,25021.297068864747,inherited,0.7029311352525838,0.7029311352525838
+Rinehart Path,2,4b07d88cec,3,dimensions,mph,,11.145882963473559,,,no terminal clipping+inherited,,
+Rinehart Path,2,4b07d88cec,3,extrapolation,frames,1,24967.0,,,no terminal clipping,,
+Rinehart Path,2,4b07d88cec,3,extrapolation,frames,2,25022.0,25021.297068864747,25021.297068864747,inherited,0.7029311352525838,0.7029311352525838
+Rinehart Path,2,4b07d88cec,3,extrapolation,mph,,11.145882963473559,,,no terminal clipping+inherited,,
+Rinehart Path,2,4b07d88cec,3,combined,frames,1,24967.0,,,no terminal clipping,,
+Rinehart Path,2,4b07d88cec,3,combined,frames,2,25022.0,25021.297068864747,25021.297068864747,inherited,0.7029311352525838,0.7029311352525838
+Rinehart Path,2,4b07d88cec,3,combined,mph,,11.145882963473559,,,no terminal clipping+inherited,,
+Rinehart Path,2,4ff86993fe,2,dimensions,frames,1,18158.0,,,no terminal clipping,,
+Rinehart Path,2,4ff86993fe,2,dimensions,frames,2,18203.0,18203.693499407174,18203.693499407174,inherited,0.6934994071743859,0.6934994071743859
+Rinehart Path,2,4ff86993fe,2,dimensions,mph,,13.62274089546849,,,no terminal clipping+inherited,,
+Rinehart Path,2,4ff86993fe,2,extrapolation,frames,1,18158.0,,,no terminal clipping,,
+Rinehart Path,2,4ff86993fe,2,extrapolation,frames,2,18203.0,18203.693499407174,18203.693499407174,inherited,0.6934994071743859,0.6934994071743859
+Rinehart Path,2,4ff86993fe,2,extrapolation,mph,,13.62274089546849,,,no terminal clipping+inherited,,
+Rinehart Path,2,4ff86993fe,2,combined,frames,1,18158.0,,,no terminal clipping,,
+Rinehart Path,2,4ff86993fe,2,combined,frames,2,18203.0,18203.693499407174,18203.693499407174,inherited,0.6934994071743859,0.6934994071743859
+Rinehart Path,2,4ff86993fe,2,combined,mph,,13.62274089546849,,,no terminal clipping+inherited,,
+Rinehart Path,2,51796bbea4,1,dimensions,frames,1,3182.0,,,no terminal clipping,,
+Rinehart Path,2,51796bbea4,1,dimensions,frames,2,3240.0,3239.3611940856144,3239.3611940856144,inherited,0.6388059143855571,0.6388059143855571
+Rinehart Path,2,51796bbea4,1,dimensions,mph,,10.569366115655022,,,no terminal clipping+inherited,,
+Rinehart Path,2,51796bbea4,1,extrapolation,frames,1,3182.0,,,no terminal clipping,,
+Rinehart Path,2,51796bbea4,1,extrapolation,frames,2,3240.0,3239.3611940856144,3239.3611940856144,inherited,0.6388059143855571,0.6388059143855571
+Rinehart Path,2,51796bbea4,1,extrapolation,mph,,10.569366115655022,,,no terminal clipping+inherited,,
+Rinehart Path,2,51796bbea4,1,combined,frames,1,3182.0,,,no terminal clipping,,
+Rinehart Path,2,51796bbea4,1,combined,frames,2,3240.0,3239.3611940856144,3239.3611940856144,inherited,0.6388059143855571,0.6388059143855571
+Rinehart Path,2,51796bbea4,1,combined,mph,,10.569366115655022,,,no terminal clipping+inherited,,
+Rinehart Path,2,5183935748,2,dimensions,frames,1,19041.0,,,no terminal clipping,,
+Rinehart Path,2,5183935748,2,dimensions,frames,2,19108.0,19107.943337235884,19107.943337235884,inherited,0.05666276411648141,0.05666276411648141
+Rinehart Path,2,5183935748,2,dimensions,mph,,9.149600729723575,,,no terminal clipping+inherited,,
+Rinehart Path,2,5183935748,2,extrapolation,frames,1,19041.0,,,no terminal clipping,,
+Rinehart Path,2,5183935748,2,extrapolation,frames,2,19108.0,19107.943337235884,19107.943337235884,inherited,0.05666276411648141,0.05666276411648141
+Rinehart Path,2,5183935748,2,extrapolation,mph,,9.149600729723575,,,no terminal clipping+inherited,,
+Rinehart Path,2,5183935748,2,combined,frames,1,19041.0,,,no terminal clipping,,
+Rinehart Path,2,5183935748,2,combined,frames,2,19108.0,19107.943337235884,19107.943337235884,inherited,0.05666276411648141,0.05666276411648141
+Rinehart Path,2,5183935748,2,combined,mph,,9.149600729723575,,,no terminal clipping+inherited,,
+Pleasant Hill Path,1,54b848d73d,26,dimensions,frames,2,58930.0,58933.682507400474,58933.682507400474,inherited,3.682507400473696,3.682507400473696
+Pleasant Hill Path,1,54b848d73d,26,dimensions,frames,1,59006.0,,,sparse history,,
+Pleasant Hill Path,1,54b848d73d,26,dimensions,mph,,6.721717111570486,,,sparse history+inherited,,
+Pleasant Hill Path,1,54b848d73d,26,extrapolation,frames,2,58930.0,58933.682507400474,58933.682507400474,inherited,3.682507400473696,3.682507400473696
+Pleasant Hill Path,1,54b848d73d,26,extrapolation,frames,1,59006.0,,,sparse history,,
+Pleasant Hill Path,1,54b848d73d,26,extrapolation,mph,,6.721717111570486,,,sparse history+inherited,,
+Pleasant Hill Path,1,54b848d73d,26,combined,frames,2,58930.0,58933.682507400474,58933.682507400474,inherited,3.682507400473696,3.682507400473696
+Pleasant Hill Path,1,54b848d73d,26,combined,frames,1,59006.0,,,sparse history,,
+Pleasant Hill Path,1,54b848d73d,26,combined,mph,,6.721717111570486,,,sparse history+inherited,,
+West Orange Path,2,581af49912,13,dimensions,frames,2,16175.0,16173.062540696079,16173.062540696079,inherited,1.9374593039210595,1.9374593039210595
+West Orange Path,2,581af49912,13,dimensions,frames,1,16232.0,16233.140756359033,16233.140756359033,inherited,1.140756359032821,1.140756359032821
+West Orange Path,2,581af49912,13,dimensions,mph,,10.396302262330595,9.863628849600898,9.863628849600898,inherited+inherited,0.5326734127296966,0.5326734127296966
+West Orange Path,2,581af49912,13,extrapolation,frames,2,16175.0,16173.062540696079,16173.062540696079,inherited,1.9374593039210595,1.9374593039210595
+West Orange Path,2,581af49912,13,extrapolation,frames,1,16232.0,16233.140756359033,16233.140756359033,inherited,1.140756359032821,1.140756359032821
+West Orange Path,2,581af49912,13,extrapolation,mph,,10.396302262330595,9.863628849600898,9.863628849600898,inherited+inherited,0.5326734127296966,0.5326734127296966
+West Orange Path,2,581af49912,13,combined,frames,2,16175.0,16173.062540696079,16173.062540696079,inherited,1.9374593039210595,1.9374593039210595
+West Orange Path,2,581af49912,13,combined,frames,1,16232.0,16233.140756359033,16233.140756359033,inherited,1.140756359032821,1.140756359032821
+West Orange Path,2,581af49912,13,combined,mph,,10.396302262330595,9.863628849600898,9.863628849600898,inherited+inherited,0.5326734127296966,0.5326734127296966
+Rinehart Path,1,58289c7906,1,dimensions,frames,1,5129.0,,,no terminal clipping,,
+Rinehart Path,1,58289c7906,1,dimensions,frames,2,5176.0,5175.375986471624,5175.375986471624,inherited,0.6240135283760537,0.6240135283760537
+Rinehart Path,1,58289c7906,1,dimensions,mph,,13.043044248846293,,,no terminal clipping+inherited,,
+Rinehart Path,1,58289c7906,1,extrapolation,frames,1,5129.0,,,no terminal clipping,,
+Rinehart Path,1,58289c7906,1,extrapolation,frames,2,5176.0,5175.375986471624,5175.375986471624,inherited,0.6240135283760537,0.6240135283760537
+Rinehart Path,1,58289c7906,1,extrapolation,mph,,13.043044248846293,,,no terminal clipping+inherited,,
+Rinehart Path,1,58289c7906,1,combined,frames,1,5129.0,,,no terminal clipping,,
+Rinehart Path,1,58289c7906,1,combined,frames,2,5176.0,5175.375986471624,5175.375986471624,inherited,0.6240135283760537,0.6240135283760537
+Rinehart Path,1,58289c7906,1,combined,mph,,13.043044248846293,,,no terminal clipping+inherited,,
+Rinehart Path,0,593d78bcae,544,dimensions,frames,2,8998.0,,,too few reliable boxes,,
+Rinehart Path,0,593d78bcae,544,dimensions,frames,1,9039.0,9034.57419271304,9034.57419271304,inherited,4.425807286959753,4.425807286959753
+Rinehart Path,0,593d78bcae,544,dimensions,mph,,14.951792430844815,,,inherited+too few reliable boxes,,
+Rinehart Path,0,593d78bcae,544,extrapolation,frames,2,8998.0,,,too few reliable boxes,,
+Rinehart Path,0,593d78bcae,544,extrapolation,frames,1,9039.0,9034.57419271304,9034.57419271304,inherited,4.425807286959753,4.425807286959753
+Rinehart Path,0,593d78bcae,544,extrapolation,mph,,14.951792430844815,,,inherited+too few reliable boxes,,
+Rinehart Path,0,593d78bcae,544,combined,frames,2,8998.0,,,too few reliable boxes,,
+Rinehart Path,0,593d78bcae,544,combined,frames,1,9039.0,9034.57419271304,9034.57419271304,inherited,4.425807286959753,4.425807286959753
+Rinehart Path,0,593d78bcae,544,combined,mph,,14.951792430844815,,,inherited+too few reliable boxes,,
+Rinehart Path,0,593d78bcae,545,dimensions,frames,2,8999.0,8998.454426921922,8998.454426921922,inherited,0.545573078077723,0.545573078077723
+Rinehart Path,0,593d78bcae,545,dimensions,frames,1,9040.0,9033.624946145983,9033.624946145983,inherited,6.3750538540170965,6.3750538540170965
+Rinehart Path,0,593d78bcae,545,dimensions,mph,,14.95178150144365,17.430031198634204,17.430031198634204,inherited+inherited,2.478249697190554,2.478249697190554
+Rinehart Path,0,593d78bcae,545,extrapolation,frames,2,8999.0,8998.454426921922,8998.454426921922,inherited,0.545573078077723,0.545573078077723
+Rinehart Path,0,593d78bcae,545,extrapolation,frames,1,9040.0,9033.624946145983,9033.624946145983,inherited,6.3750538540170965,6.3750538540170965
+Rinehart Path,0,593d78bcae,545,extrapolation,mph,,14.95178150144365,17.430031198634204,17.430031198634204,inherited+inherited,2.478249697190554,2.478249697190554
+Rinehart Path,0,593d78bcae,545,combined,frames,2,8999.0,8998.454426921922,8998.454426921922,inherited,0.545573078077723,0.545573078077723
+Rinehart Path,0,593d78bcae,545,combined,frames,1,9040.0,9033.624946145983,9033.624946145983,inherited,6.3750538540170965,6.3750538540170965
+Rinehart Path,0,593d78bcae,545,combined,mph,,14.95178150144365,17.430031198634204,17.430031198634204,inherited+inherited,2.478249697190554,2.478249697190554
+Rinehart Path,0,594ec64546,18,dimensions,frames,1,24384.0,,,unstable dimensions,,
+Rinehart Path,0,594ec64546,18,dimensions,frames,2,24433.0,24432.841151023997,24432.841151023997,inherited,0.15884897600335535,0.15884897600335535
+Rinehart Path,0,594ec64546,18,dimensions,mph,,12.510677863556847,,,unstable dimensions+inherited,,
+Rinehart Path,0,594ec64546,18,extrapolation,frames,1,24384.0,,,unstable dimensions,,
+Rinehart Path,0,594ec64546,18,extrapolation,frames,2,24433.0,24432.841151023997,24432.841151023997,inherited,0.15884897600335535,0.15884897600335535
+Rinehart Path,0,594ec64546,18,extrapolation,mph,,12.510677863556847,,,unstable dimensions+inherited,,
+Rinehart Path,0,594ec64546,18,combined,frames,1,24384.0,,,unstable dimensions,,
+Rinehart Path,0,594ec64546,18,combined,frames,2,24433.0,24432.841151023997,24432.841151023997,inherited,0.15884897600335535,0.15884897600335535
+Rinehart Path,0,594ec64546,18,combined,mph,,12.510677863556847,,,unstable dimensions+inherited,,
+West Orange Path,1,5f6b60084e,10,dimensions,frames,2,2700.0,,,too few reliable boxes,,
+West Orange Path,1,5f6b60084e,10,dimensions,frames,1,2753.0,2750.5814548545054,2750.5814548545054,inherited,2.4185451454945905,2.4185451454945905
+West Orange Path,1,5f6b60084e,10,dimensions,mph,,11.180930955669371,,,inherited+too few reliable boxes,,
+West Orange Path,1,5f6b60084e,10,extrapolation,frames,2,2700.0,,,too few reliable boxes,,
+West Orange Path,1,5f6b60084e,10,extrapolation,frames,1,2753.0,2750.5814548545054,2750.5814548545054,inherited,2.4185451454945905,2.4185451454945905
+West Orange Path,1,5f6b60084e,10,extrapolation,mph,,11.180930955669371,,,inherited+too few reliable boxes,,
+West Orange Path,1,5f6b60084e,10,combined,frames,2,2700.0,,,too few reliable boxes,,
+West Orange Path,1,5f6b60084e,10,combined,frames,1,2753.0,2750.5814548545054,2750.5814548545054,inherited,2.4185451454945905,2.4185451454945905
+West Orange Path,1,5f6b60084e,10,combined,mph,,11.180930955669371,,,inherited+too few reliable boxes,,
+Rinehart Path,0,64c1071e31,1,dimensions,frames,1,2548.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,dimensions,frames,2,2607.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,dimensions,mph,,10.390227866009225,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,extrapolation,frames,1,2548.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,extrapolation,frames,2,2607.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,extrapolation,mph,,10.390227866009225,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,combined,frames,1,2548.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,combined,frames,2,2607.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,1,combined,mph,,10.390227866009225,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,0,64c1071e31,8,dimensions,frames,2,9152.0,9148.684715136227,9148.684715136227,inherited,3.315284863772831,3.315284863772831
+Rinehart Path,0,64c1071e31,8,dimensions,frames,1,9191.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,8,dimensions,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,0,64c1071e31,8,extrapolation,frames,2,9152.0,9148.684715136227,9148.684715136227,inherited,3.315284863772831,3.315284863772831
+Rinehart Path,0,64c1071e31,8,extrapolation,frames,1,9191.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,8,extrapolation,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,0,64c1071e31,8,combined,frames,2,9152.0,9148.684715136227,9148.684715136227,inherited,3.315284863772831,3.315284863772831
+Rinehart Path,0,64c1071e31,8,combined,frames,1,9191.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,8,combined,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,0,64c1071e31,12,dimensions,frames,2,14453.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,12,dimensions,frames,1,14502.0,14502.829929828504,14502.829929828504,inherited,0.8299298285037366,0.8299298285037366
+Rinehart Path,0,64c1071e31,12,dimensions,mph,,12.510677863556413,,,inherited+no terminal clipping,,
+Rinehart Path,0,64c1071e31,12,extrapolation,frames,2,14453.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,12,extrapolation,frames,1,14502.0,14502.829929828504,14502.829929828504,inherited,0.8299298285037366,0.8299298285037366
+Rinehart Path,0,64c1071e31,12,extrapolation,mph,,12.510677863556413,,,inherited+no terminal clipping,,
+Rinehart Path,0,64c1071e31,12,combined,frames,2,14453.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,12,combined,frames,1,14502.0,14502.829929828504,14502.829929828504,inherited,0.8299298285037366,0.8299298285037366
+Rinehart Path,0,64c1071e31,12,combined,mph,,12.510677863556413,,,inherited+no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,dimensions,frames,2,24504.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,dimensions,frames,1,24546.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,dimensions,mph,,14.595793816573382,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,extrapolation,frames,2,24504.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,extrapolation,frames,1,24546.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,extrapolation,mph,,14.595793816573382,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,combined,frames,2,24504.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,combined,frames,1,24546.0,,,no terminal clipping,,
+Rinehart Path,0,64c1071e31,16,combined,mph,,14.595793816573382,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,0,64c1071e31,466,dimensions,frames,2,9151.0,9149.347792441666,9149.347792441666,inherited,1.6522075583343394,1.6522075583343394
+Rinehart Path,0,64c1071e31,466,dimensions,frames,1,9193.0,9192.69006909621,9192.69006909621,inherited,0.30993090378979105,0.30993090378979105
+Rinehart Path,0,64c1071e31,466,dimensions,mph,,14.595793816573382,14.143769039251925,14.143769039251925,inherited+inherited,0.45202477732145674,0.45202477732145674
+Rinehart Path,0,64c1071e31,466,extrapolation,frames,2,9151.0,9149.347792441666,9149.347792441666,inherited,1.6522075583343394,1.6522075583343394
+Rinehart Path,0,64c1071e31,466,extrapolation,frames,1,9193.0,9192.69006909621,9192.69006909621,inherited,0.30993090378979105,0.30993090378979105
+Rinehart Path,0,64c1071e31,466,extrapolation,mph,,14.595793816573382,14.143769039251925,14.143769039251925,inherited+inherited,0.45202477732145674,0.45202477732145674
+Rinehart Path,0,64c1071e31,466,combined,frames,2,9151.0,9149.347792441666,9149.347792441666,inherited,1.6522075583343394,1.6522075583343394
+Rinehart Path,0,64c1071e31,466,combined,frames,1,9193.0,9192.69006909621,9192.69006909621,inherited,0.30993090378979105,0.30993090378979105
+Rinehart Path,0,64c1071e31,466,combined,mph,,14.595793816573382,14.143769039251925,14.143769039251925,inherited+inherited,0.45202477732145674,0.45202477732145674
+Rinehart Path,0,64c1071e31,467,dimensions,frames,1,10677.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,467,dimensions,frames,2,10732.0,10731.49427086953,10731.49427086953,inherited,0.5057291304692626,0.5057291304692626
+Rinehart Path,0,64c1071e31,467,dimensions,mph,,11.145876889975307,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,467,extrapolation,frames,1,10677.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,467,extrapolation,frames,2,10732.0,10731.49427086953,10731.49427086953,inherited,0.5057291304692626,0.5057291304692626
+Rinehart Path,0,64c1071e31,467,extrapolation,mph,,11.145876889975307,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,467,combined,frames,1,10677.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,467,combined,frames,2,10732.0,10731.49427086953,10731.49427086953,inherited,0.5057291304692626,0.5057291304692626
+Rinehart Path,0,64c1071e31,467,combined,mph,,11.145876889975307,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,470,dimensions,frames,1,6711.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,470,dimensions,frames,2,6758.0,6755.628040840684,6755.628040840684,inherited,2.3719591593162477,2.3719591593162477
+Rinehart Path,0,64c1071e31,470,dimensions,mph,,13.043052565878641,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,470,extrapolation,frames,1,6711.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,470,extrapolation,frames,2,6758.0,6755.628040840684,6755.628040840684,inherited,2.3719591593162477,2.3719591593162477
+Rinehart Path,0,64c1071e31,470,extrapolation,mph,,13.043052565878641,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,470,combined,frames,1,6711.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,470,combined,frames,2,6758.0,6755.628040840684,6755.628040840684,inherited,2.3719591593162477,2.3719591593162477
+Rinehart Path,0,64c1071e31,470,combined,mph,,13.043052565878641,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,471,dimensions,frames,1,6712.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,471,dimensions,frames,2,6758.0,6757.857895418513,6757.857895418513,inherited,0.14210458148681937,0.14210458148681937
+Rinehart Path,0,64c1071e31,471,dimensions,mph,,13.326600142647981,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,471,extrapolation,frames,1,6712.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,471,extrapolation,frames,2,6758.0,6757.857895418513,6757.857895418513,inherited,0.14210458148681937,0.14210458148681937
+Rinehart Path,0,64c1071e31,471,extrapolation,mph,,13.326600142647981,,,too few reliable boxes+inherited,,
+Rinehart Path,0,64c1071e31,471,combined,frames,1,6712.0,,,too few reliable boxes,,
+Rinehart Path,0,64c1071e31,471,combined,frames,2,6758.0,6757.857895418513,6757.857895418513,inherited,0.14210458148681937,0.14210458148681937
+Rinehart Path,0,64c1071e31,471,combined,mph,,13.326600142647981,,,too few reliable boxes+inherited,,
+Rinehart Path,0,68da73c295,4,dimensions,frames,1,14875.0,,,unstable dimensions,,
+Rinehart Path,0,68da73c295,4,dimensions,frames,2,14924.0,14923.125476409488,14923.125476409488,inherited,0.8745235905116715,0.8745235905116715
+Rinehart Path,0,68da73c295,4,dimensions,mph,,12.510685515506259,,,unstable dimensions+inherited,,
+Rinehart Path,0,68da73c295,4,extrapolation,frames,1,14875.0,,,unstable dimensions,,
+Rinehart Path,0,68da73c295,4,extrapolation,frames,2,14924.0,14923.125476409488,14923.125476409488,inherited,0.8745235905116715,0.8745235905116715
+Rinehart Path,0,68da73c295,4,extrapolation,mph,,12.510685515506259,,,unstable dimensions+inherited,,
+Rinehart Path,0,68da73c295,4,combined,frames,1,14875.0,,,unstable dimensions,,
+Rinehart Path,0,68da73c295,4,combined,frames,2,14924.0,14923.125476409488,14923.125476409488,inherited,0.8745235905116715,0.8745235905116715
+Rinehart Path,0,68da73c295,4,combined,mph,,12.510685515506259,,,unstable dimensions+inherited,,
+Rinehart Path,0,6f5ceba6d0,1,dimensions,frames,1,12776.0,,,no terminal clipping,,
+Rinehart Path,0,6f5ceba6d0,1,dimensions,frames,2,12821.0,12820.795433433652,12820.795433433652,inherited,0.20456656634814863,0.20456656634814863
+Rinehart Path,0,6f5ceba6d0,1,dimensions,mph,,13.622740895467974,,,no terminal clipping+inherited,,
+Rinehart Path,0,6f5ceba6d0,1,extrapolation,frames,1,12776.0,,,no terminal clipping,,
+Rinehart Path,0,6f5ceba6d0,1,extrapolation,frames,2,12821.0,12820.795433433652,12820.795433433652,inherited,0.20456656634814863,0.20456656634814863
+Rinehart Path,0,6f5ceba6d0,1,extrapolation,mph,,13.622740895467974,,,no terminal clipping+inherited,,
+Rinehart Path,0,6f5ceba6d0,1,combined,frames,1,12776.0,,,no terminal clipping,,
+Rinehart Path,0,6f5ceba6d0,1,combined,frames,2,12821.0,12820.795433433652,12820.795433433652,inherited,0.20456656634814863,0.20456656634814863
+Rinehart Path,0,6f5ceba6d0,1,combined,mph,,13.622740895467974,,,no terminal clipping+inherited,,
+Rinehart Path,0,70c1e4163c,1,dimensions,frames,2,13405.0,13404.481141086959,13404.481141086959,inherited,0.5188589130411856,0.5188589130411856
+Rinehart Path,0,70c1e4163c,1,dimensions,frames,1,13449.0,13453.598888820106,13453.598888820106,inherited,4.598888820106367,4.598888820106367
+Rinehart Path,0,70c1e4163c,1,dimensions,mph,,13.932351806373077,12.480690854875323,12.480690854875323,inherited+inherited,1.4516609514977539,1.4516609514977539
+Rinehart Path,0,70c1e4163c,1,extrapolation,frames,2,13405.0,13404.481141086959,13404.481141086959,inherited,0.5188589130411856,0.5188589130411856
+Rinehart Path,0,70c1e4163c,1,extrapolation,frames,1,13449.0,13453.598888820106,13453.598888820106,inherited,4.598888820106367,4.598888820106367
+Rinehart Path,0,70c1e4163c,1,extrapolation,mph,,13.932351806373077,12.480690854875323,12.480690854875323,inherited+inherited,1.4516609514977539,1.4516609514977539
+Rinehart Path,0,70c1e4163c,1,combined,frames,2,13405.0,13404.481141086959,13404.481141086959,inherited,0.5188589130411856,0.5188589130411856
+Rinehart Path,0,70c1e4163c,1,combined,frames,1,13449.0,13453.598888820106,13453.598888820106,inherited,4.598888820106367,4.598888820106367
+Rinehart Path,0,70c1e4163c,1,combined,mph,,13.932351806373077,12.480690854875323,12.480690854875323,inherited+inherited,1.4516609514977539,1.4516609514977539
+Rinehart Path,0,70c1e4163c,5,dimensions,frames,1,23038.0,,,no terminal clipping,,
+Rinehart Path,0,70c1e4163c,5,dimensions,frames,2,23088.0,23087.70745466413,23087.70745466413,inherited,0.29254533586936304,0.29254533586936304
+Rinehart Path,0,70c1e4163c,5,dimensions,mph,,12.260469255565841,,,no terminal clipping+inherited,,
+Rinehart Path,0,70c1e4163c,5,extrapolation,frames,1,23038.0,,,no terminal clipping,,
+Rinehart Path,0,70c1e4163c,5,extrapolation,frames,2,23088.0,23087.70745466413,23087.70745466413,inherited,0.29254533586936304,0.29254533586936304
+Rinehart Path,0,70c1e4163c,5,extrapolation,mph,,12.260469255565841,,,no terminal clipping+inherited,,
+Rinehart Path,0,70c1e4163c,5,combined,frames,1,23038.0,,,no terminal clipping,,
+Rinehart Path,0,70c1e4163c,5,combined,frames,2,23088.0,23087.70745466413,23087.70745466413,inherited,0.29254533586936304,0.29254533586936304
+Rinehart Path,0,70c1e4163c,5,combined,mph,,12.260469255565841,,,no terminal clipping+inherited,,
+Rinehart Path,0,70c1e4163c,7,dimensions,frames,1,25492.0,,,no terminal clipping,,
+Rinehart Path,0,70c1e4163c,7,dimensions,frames,2,25532.0,25531.48371616757,25531.48371616757,inherited,0.5162838324285985,0.5162838324285985
+Rinehart Path,0,70c1e4163c,7,dimensions,mph,,15.325591162542473,,,no terminal clipping+inherited,,
+Rinehart Path,0,70c1e4163c,7,extrapolation,frames,1,25492.0,,,no terminal clipping,,
+Rinehart Path,0,70c1e4163c,7,extrapolation,frames,2,25532.0,25531.48371616757,25531.48371616757,inherited,0.5162838324285985,0.5162838324285985
+Rinehart Path,0,70c1e4163c,7,extrapolation,mph,,15.325591162542473,,,no terminal clipping+inherited,,
+Rinehart Path,0,70c1e4163c,7,combined,frames,1,25492.0,,,no terminal clipping,,
+Rinehart Path,0,70c1e4163c,7,combined,frames,2,25532.0,25531.48371616757,25531.48371616757,inherited,0.5162838324285985,0.5162838324285985
+Rinehart Path,0,70c1e4163c,7,combined,mph,,15.325591162542473,,,no terminal clipping+inherited,,
+Rinehart Path,0,70fa5dc53d,1,dimensions,frames,2,549.0,548.9812410985941,548.9812410985941,inherited,0.018758901405931283,0.018758901405931283
+Rinehart Path,0,70fa5dc53d,1,dimensions,frames,1,606.0,604.5846197014058,604.5846197014058,inherited,1.4153802985941866,1.4153802985941866
+Rinehart Path,0,70fa5dc53d,1,dimensions,mph,,10.754795443790671,11.02493000018644,11.02493000018644,inherited+inherited,0.2701345563957691,0.2701345563957691
+Rinehart Path,0,70fa5dc53d,1,extrapolation,frames,2,549.0,548.9812410985941,548.9812410985941,inherited,0.018758901405931283,0.018758901405931283
+Rinehart Path,0,70fa5dc53d,1,extrapolation,frames,1,606.0,604.5846197014058,604.5846197014058,inherited,1.4153802985941866,1.4153802985941866
+Rinehart Path,0,70fa5dc53d,1,extrapolation,mph,,10.754795443790671,11.02493000018644,11.02493000018644,inherited+inherited,0.2701345563957691,0.2701345563957691
+Rinehart Path,0,70fa5dc53d,1,combined,frames,2,549.0,548.9812410985941,548.9812410985941,inherited,0.018758901405931283,0.018758901405931283
+Rinehart Path,0,70fa5dc53d,1,combined,frames,1,606.0,604.5846197014058,604.5846197014058,inherited,1.4153802985941866,1.4153802985941866
+Rinehart Path,0,70fa5dc53d,1,combined,mph,,10.754795443790671,11.02493000018644,11.02493000018644,inherited+inherited,0.2701345563957691,0.2701345563957691
+Rinehart Path,2,78696495c7,757,dimensions,frames,1,13779.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,dimensions,frames,2,13818.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,dimensions,mph,,15.71854718707834,,,too few reliable boxes+too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,extrapolation,frames,1,13779.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,extrapolation,frames,2,13818.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,extrapolation,mph,,15.71854718707834,,,too few reliable boxes+too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,combined,frames,1,13779.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,combined,frames,2,13818.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,757,combined,mph,,15.71854718707834,,,too few reliable boxes+too few reliable boxes,,
+Rinehart Path,2,78696495c7,758,dimensions,frames,1,13784.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,758,dimensions,frames,2,13821.0,13817.226739655922,13817.226739655922,inherited,3.773260344078153,3.773260344078153
+Rinehart Path,2,78696495c7,758,dimensions,mph,,16.568193912963014,,,too few reliable boxes+inherited,,
+Rinehart Path,2,78696495c7,758,extrapolation,frames,1,13784.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,758,extrapolation,frames,2,13821.0,13817.226739655922,13817.226739655922,inherited,3.773260344078153,3.773260344078153
+Rinehart Path,2,78696495c7,758,extrapolation,mph,,16.568193912963014,,,too few reliable boxes+inherited,,
+Rinehart Path,2,78696495c7,758,combined,frames,1,13784.0,,,too few reliable boxes,,
+Rinehart Path,2,78696495c7,758,combined,frames,2,13821.0,13817.226739655922,13817.226739655922,inherited,3.773260344078153,3.773260344078153
+Rinehart Path,2,78696495c7,758,combined,mph,,16.568193912963014,,,too few reliable boxes+inherited,,
+West Orange Path,2,83fd17b4cc,1,dimensions,frames,2,8499.0,,,no terminal clipping,,
+West Orange Path,2,83fd17b4cc,1,dimensions,frames,1,8554.0,8549.569836805042,8549.569836805042,inherited,4.430163194958368,4.430163194958368
+West Orange Path,2,83fd17b4cc,1,dimensions,mph,,10.774347660309463,,,inherited+no terminal clipping,,
+West Orange Path,2,83fd17b4cc,1,extrapolation,frames,2,8499.0,,,no terminal clipping,,
+West Orange Path,2,83fd17b4cc,1,extrapolation,frames,1,8554.0,8549.569836805042,8549.569836805042,inherited,4.430163194958368,4.430163194958368
+West Orange Path,2,83fd17b4cc,1,extrapolation,mph,,10.774347660309463,,,inherited+no terminal clipping,,
+West Orange Path,2,83fd17b4cc,1,combined,frames,2,8499.0,,,no terminal clipping,,
+West Orange Path,2,83fd17b4cc,1,combined,frames,1,8554.0,8549.569836805042,8549.569836805042,inherited,4.430163194958368,4.430163194958368
+West Orange Path,2,83fd17b4cc,1,combined,mph,,10.774347660309463,,,inherited+no terminal clipping,,
+Pleasant Hill Path,1,85aedb7b01,19,dimensions,frames,2,88568.0,88568.4130271616,88568.4130271616,inherited,0.4130271616013488,0.4130271616013488
+Pleasant Hill Path,1,85aedb7b01,19,dimensions,frames,1,88622.0,88622.68491195166,88622.68491195166,inherited,0.684911951655522,0.684911951655522
+Pleasant Hill Path,1,85aedb7b01,19,dimensions,mph,,9.460178978512166,9.412784176531959,9.412784176531959,inherited+inherited,0.04739480198020729,0.04739480198020729
+Pleasant Hill Path,1,85aedb7b01,19,extrapolation,frames,2,88568.0,88568.4130271616,88568.4130271616,inherited,0.4130271616013488,0.4130271616013488
+Pleasant Hill Path,1,85aedb7b01,19,extrapolation,frames,1,88622.0,88622.68491195166,88622.68491195166,inherited,0.684911951655522,0.684911951655522
+Pleasant Hill Path,1,85aedb7b01,19,extrapolation,mph,,9.460178978512166,9.412784176531959,9.412784176531959,inherited+inherited,0.04739480198020729,0.04739480198020729
+Pleasant Hill Path,1,85aedb7b01,19,combined,frames,2,88568.0,88568.4130271616,88568.4130271616,inherited,0.4130271616013488,0.4130271616013488
+Pleasant Hill Path,1,85aedb7b01,19,combined,frames,1,88622.0,88622.68491195166,88622.68491195166,inherited,0.684911951655522,0.684911951655522
+Pleasant Hill Path,1,85aedb7b01,19,combined,mph,,9.460178978512166,9.412784176531959,9.412784176531959,inherited+inherited,0.04739480198020729,0.04739480198020729
+Rinehart Path,1,899c257896,118,dimensions,frames,2,23124.0,23123.29816830532,23123.29816830532,inherited,0.7018316946814593,0.7018316946814593
+Rinehart Path,1,899c257896,118,dimensions,frames,1,23153.0,,,too few reliable boxes,,
+Rinehart Path,1,899c257896,118,dimensions,mph,,21.138743154216026,,,too few reliable boxes+inherited,,
+Rinehart Path,1,899c257896,118,extrapolation,frames,2,23124.0,23123.29816830532,23123.29816830532,inherited,0.7018316946814593,0.7018316946814593
+Rinehart Path,1,899c257896,118,extrapolation,frames,1,23153.0,,,too few reliable boxes,,
+Rinehart Path,1,899c257896,118,extrapolation,mph,,21.138743154216026,,,too few reliable boxes+inherited,,
+Rinehart Path,1,899c257896,118,combined,frames,2,23124.0,23123.29816830532,23123.29816830532,inherited,0.7018316946814593,0.7018316946814593
+Rinehart Path,1,899c257896,118,combined,frames,1,23153.0,,,too few reliable boxes,,
+Rinehart Path,1,899c257896,118,combined,mph,,21.138743154216026,,,too few reliable boxes+inherited,,
+Rinehart Path,0,8d8a7f7ee1,3,dimensions,frames,1,10165.0,,,unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,dimensions,frames,2,10200.0,,,unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,dimensions,mph,,17.514957579162367,,,unstable dimensions+unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,extrapolation,frames,1,10165.0,,,unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,extrapolation,frames,2,10200.0,,,unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,extrapolation,mph,,17.514957579162367,,,unstable dimensions+unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,combined,frames,1,10165.0,,,unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,combined,frames,2,10200.0,,,unstable dimensions,,
+Rinehart Path,0,8d8a7f7ee1,3,combined,mph,,17.514957579162367,,,unstable dimensions+unstable dimensions,,
+Rinehart Path,1,93309a5d80,11,dimensions,frames,1,16148.0,,,no terminal clipping,,
+Rinehart Path,1,93309a5d80,11,dimensions,frames,2,16187.0,16187.60683695793,16187.60683695793,inherited,0.6068369579297723,0.6068369579297723
+Rinehart Path,1,93309a5d80,11,dimensions,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,1,93309a5d80,11,extrapolation,frames,1,16148.0,,,no terminal clipping,,
+Rinehart Path,1,93309a5d80,11,extrapolation,frames,2,16187.0,16187.60683695793,16187.60683695793,inherited,0.6068369579297723,0.6068369579297723
+Rinehart Path,1,93309a5d80,11,extrapolation,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,1,93309a5d80,11,combined,frames,1,16148.0,,,no terminal clipping,,
+Rinehart Path,1,93309a5d80,11,combined,frames,2,16187.0,16187.60683695793,16187.60683695793,inherited,0.6068369579297723,0.6068369579297723
+Rinehart Path,1,93309a5d80,11,combined,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+West Orange Path,1,96067652c4,267,dimensions,frames,2,11137.0,,,too few reliable boxes,,
+West Orange Path,1,96067652c4,267,dimensions,frames,1,11217.0,11212.788202346526,11212.788202346526,inherited,4.211797653473695,4.211797653473695
+West Orange Path,1,96067652c4,267,dimensions,mph,,7.407366286906464,,,inherited+too few reliable boxes,,
+West Orange Path,1,96067652c4,267,extrapolation,frames,2,11137.0,,,too few reliable boxes,,
+West Orange Path,1,96067652c4,267,extrapolation,frames,1,11217.0,11212.788202346526,11212.788202346526,inherited,4.211797653473695,4.211797653473695
+West Orange Path,1,96067652c4,267,extrapolation,mph,,7.407366286906464,,,inherited+too few reliable boxes,,
+West Orange Path,1,96067652c4,267,combined,frames,2,11137.0,,,too few reliable boxes,,
+West Orange Path,1,96067652c4,267,combined,frames,1,11217.0,11212.788202346526,11212.788202346526,inherited,4.211797653473695,4.211797653473695
+West Orange Path,1,96067652c4,267,combined,mph,,7.407366286906464,,,inherited+too few reliable boxes,,
+Rinehart Path,0,9cd1987d01,493,dimensions,frames,1,13005.0,,,too few reliable boxes,,
+Rinehart Path,0,9cd1987d01,493,dimensions,frames,2,13047.0,13047.76624756596,13047.76624756596,inherited,0.7662475659599295,0.7662475659599295
+Rinehart Path,0,9cd1987d01,493,dimensions,mph,,14.59579381657279,,,too few reliable boxes+inherited,,
+Rinehart Path,0,9cd1987d01,493,extrapolation,frames,1,13005.0,,,too few reliable boxes,,
+Rinehart Path,0,9cd1987d01,493,extrapolation,frames,2,13047.0,13047.76624756596,13047.76624756596,inherited,0.7662475659599295,0.7662475659599295
+Rinehart Path,0,9cd1987d01,493,extrapolation,mph,,14.59579381657279,,,too few reliable boxes+inherited,,
+Rinehart Path,0,9cd1987d01,493,combined,frames,1,13005.0,,,too few reliable boxes,,
+Rinehart Path,0,9cd1987d01,493,combined,frames,2,13047.0,13047.76624756596,13047.76624756596,inherited,0.7662475659599295,0.7662475659599295
+Rinehart Path,0,9cd1987d01,493,combined,mph,,14.59579381657279,,,too few reliable boxes+inherited,,
+Rinehart Path,0,9cec4f7bb8,1,dimensions,frames,2,866.0,865.9552217298907,865.9552217298907,inherited,0.044778270109304685,0.044778270109304685
+Rinehart Path,0,9cec4f7bb8,1,dimensions,frames,1,904.0,904.3827695513352,904.3827695513352,inherited,0.38276955133517276,0.38276955133517276
+Rinehart Path,0,9cec4f7bb8,1,dimensions,mph,,16.132184683544608,15.95270040867056,15.95270040867056,inherited+inherited,0.1794842748740475,0.1794842748740475
+Rinehart Path,0,9cec4f7bb8,1,extrapolation,frames,2,866.0,865.9552217298907,865.9552217298907,inherited,0.044778270109304685,0.044778270109304685
+Rinehart Path,0,9cec4f7bb8,1,extrapolation,frames,1,904.0,904.3827695513352,904.3827695513352,inherited,0.38276955133517276,0.38276955133517276
+Rinehart Path,0,9cec4f7bb8,1,extrapolation,mph,,16.132184683544608,15.95270040867056,15.95270040867056,inherited+inherited,0.1794842748740475,0.1794842748740475
+Rinehart Path,0,9cec4f7bb8,1,combined,frames,2,866.0,865.9552217298907,865.9552217298907,inherited,0.044778270109304685,0.044778270109304685
+Rinehart Path,0,9cec4f7bb8,1,combined,frames,1,904.0,904.3827695513352,904.3827695513352,inherited,0.38276955133517276,0.38276955133517276
+Rinehart Path,0,9cec4f7bb8,1,combined,mph,,16.132184683544608,15.95270040867056,15.95270040867056,inherited+inherited,0.1794842748740475,0.1794842748740475
+Rinehart Path,2,9dca3bbe47,2,dimensions,frames,2,16727.0,16725.61308450919,16725.61308450919,inherited,1.3869154908097698,1.3869154908097698
+Rinehart Path,2,9dca3bbe47,2,dimensions,frames,1,16771.0,16770.941339431276,16770.941339431276,inherited,0.058660568724008044,0.058660568724008044
+Rinehart Path,2,9dca3bbe47,2,dimensions,mph,,13.932342316536475,13.524087724105831,13.524087724105831,inherited+inherited,0.40825459243064444,0.40825459243064444
+Rinehart Path,2,9dca3bbe47,2,extrapolation,frames,2,16727.0,16725.61308450919,16725.61308450919,inherited,1.3869154908097698,1.3869154908097698
+Rinehart Path,2,9dca3bbe47,2,extrapolation,frames,1,16771.0,16770.941339431276,16770.941339431276,inherited,0.058660568724008044,0.058660568724008044
+Rinehart Path,2,9dca3bbe47,2,extrapolation,mph,,13.932342316536475,13.524087724105831,13.524087724105831,inherited+inherited,0.40825459243064444,0.40825459243064444
+Rinehart Path,2,9dca3bbe47,2,combined,frames,2,16727.0,16725.61308450919,16725.61308450919,inherited,1.3869154908097698,1.3869154908097698
+Rinehart Path,2,9dca3bbe47,2,combined,frames,1,16771.0,16770.941339431276,16770.941339431276,inherited,0.058660568724008044,0.058660568724008044
+Rinehart Path,2,9dca3bbe47,2,combined,mph,,13.932342316536475,13.524087724105831,13.524087724105831,inherited+inherited,0.40825459243064444,0.40825459243064444
+Rinehart Path,2,9dca3bbe47,3,dimensions,frames,2,16735.0,16734.96734484131,16734.96734484131,inherited,0.03265515869134106,0.03265515869134106
+Rinehart Path,2,9dca3bbe47,3,dimensions,frames,1,16779.0,16779.295289391903,16779.295289391903,inherited,0.29528939190277015,0.29528939190277015
+Rinehart Path,2,9dca3bbe47,3,dimensions,mph,,13.932351806373077,13.829277205577487,13.829277205577487,inherited+inherited,0.1030746007955905,0.1030746007955905
+Rinehart Path,2,9dca3bbe47,3,extrapolation,frames,2,16735.0,16734.96734484131,16734.96734484131,inherited,0.03265515869134106,0.03265515869134106
+Rinehart Path,2,9dca3bbe47,3,extrapolation,frames,1,16779.0,16779.295289391903,16779.295289391903,inherited,0.29528939190277015,0.29528939190277015
+Rinehart Path,2,9dca3bbe47,3,extrapolation,mph,,13.932351806373077,13.829277205577487,13.829277205577487,inherited+inherited,0.1030746007955905,0.1030746007955905
+Rinehart Path,2,9dca3bbe47,3,combined,frames,2,16735.0,16734.96734484131,16734.96734484131,inherited,0.03265515869134106,0.03265515869134106
+Rinehart Path,2,9dca3bbe47,3,combined,frames,1,16779.0,16779.295289391903,16779.295289391903,inherited,0.29528939190277015,0.29528939190277015
+Rinehart Path,2,9dca3bbe47,3,combined,mph,,13.932351806373077,13.829277205577487,13.829277205577487,inherited+inherited,0.1030746007955905,0.1030746007955905
+Rinehart Path,2,9dca3bbe47,4,dimensions,frames,1,17739.0,,,no terminal clipping,,
+Rinehart Path,2,9dca3bbe47,4,dimensions,frames,2,17778.0,17779.351627558186,17779.351627558186,inherited,1.35162755818601,1.35162755818601
+Rinehart Path,2,9dca3bbe47,4,dimensions,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,2,9dca3bbe47,4,extrapolation,frames,1,17739.0,,,no terminal clipping,,
+Rinehart Path,2,9dca3bbe47,4,extrapolation,frames,2,17778.0,17779.351627558186,17779.351627558186,inherited,1.35162755818601,1.35162755818601
+Rinehart Path,2,9dca3bbe47,4,extrapolation,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+Rinehart Path,2,9dca3bbe47,4,combined,frames,1,17739.0,,,no terminal clipping,,
+Rinehart Path,2,9dca3bbe47,4,combined,frames,2,17778.0,17779.351627558186,17779.351627558186,inherited,1.35162755818601,1.35162755818601
+Rinehart Path,2,9dca3bbe47,4,combined,mph,,15.718547187079027,,,no terminal clipping+inherited,,
+West Orange Path,1,9fbf299e62,14,dimensions,frames,1,13703.0,,,no terminal clipping,,
+West Orange Path,1,9fbf299e62,14,dimensions,frames,2,13731.0,13731.291149334642,13731.291149334642,inherited,0.2911493346418865,0.2911493346418865
+West Orange Path,1,9fbf299e62,14,dimensions,mph,,21.16389348304902,,,no terminal clipping+inherited,,
+West Orange Path,1,9fbf299e62,14,extrapolation,frames,1,13703.0,,,no terminal clipping,,
+West Orange Path,1,9fbf299e62,14,extrapolation,frames,2,13731.0,13731.291149334642,13731.291149334642,inherited,0.2911493346418865,0.2911493346418865
+West Orange Path,1,9fbf299e62,14,extrapolation,mph,,21.16389348304902,,,no terminal clipping+inherited,,
+West Orange Path,1,9fbf299e62,14,combined,frames,1,13703.0,,,no terminal clipping,,
+West Orange Path,1,9fbf299e62,14,combined,frames,2,13731.0,13731.291149334642,13731.291149334642,inherited,0.2911493346418865,0.2911493346418865
+West Orange Path,1,9fbf299e62,14,combined,mph,,21.16389348304902,,,no terminal clipping+inherited,,
+Rinehart Path,0,a3f40cedbc,2,dimensions,frames,1,21072.0,,,unstable dimensions,,
+Rinehart Path,0,a3f40cedbc,2,dimensions,frames,2,21135.0,21134.55424106229,21134.55424106229,inherited,0.44575893770888797,0.44575893770888797
+Rinehart Path,0,a3f40cedbc,2,dimensions,mph,,9.730529211048395,,,unstable dimensions+inherited,,
+Rinehart Path,0,a3f40cedbc,2,extrapolation,frames,1,21072.0,,,unstable dimensions,,
+Rinehart Path,0,a3f40cedbc,2,extrapolation,frames,2,21135.0,21134.55424106229,21134.55424106229,inherited,0.44575893770888797,0.44575893770888797
+Rinehart Path,0,a3f40cedbc,2,extrapolation,mph,,9.730529211048395,,,unstable dimensions+inherited,,
+Rinehart Path,0,a3f40cedbc,2,combined,frames,1,21072.0,,,unstable dimensions,,
+Rinehart Path,0,a3f40cedbc,2,combined,frames,2,21135.0,21134.55424106229,21134.55424106229,inherited,0.44575893770888797,0.44575893770888797
+Rinehart Path,0,a3f40cedbc,2,combined,mph,,9.730529211048395,,,unstable dimensions+inherited,,
+Rinehart Path,2,a46a183a77,601,dimensions,frames,1,15070.0,,,too few reliable boxes,,
+Rinehart Path,2,a46a183a77,601,dimensions,frames,2,15119.0,15116.846730001233,15116.846730001233,inherited,2.1532699987674278,2.1532699987674278
+Rinehart Path,2,a46a183a77,601,dimensions,mph,,12.510685515506259,,,too few reliable boxes+inherited,,
+Rinehart Path,2,a46a183a77,601,extrapolation,frames,1,15070.0,,,too few reliable boxes,,
+Rinehart Path,2,a46a183a77,601,extrapolation,frames,2,15119.0,15116.846730001233,15116.846730001233,inherited,2.1532699987674278,2.1532699987674278
+Rinehart Path,2,a46a183a77,601,extrapolation,mph,,12.510685515506259,,,too few reliable boxes+inherited,,
+Rinehart Path,2,a46a183a77,601,combined,frames,1,15070.0,,,too few reliable boxes,,
+Rinehart Path,2,a46a183a77,601,combined,frames,2,15119.0,15116.846730001233,15116.846730001233,inherited,2.1532699987674278,2.1532699987674278
+Rinehart Path,2,a46a183a77,601,combined,mph,,12.510685515506259,,,too few reliable boxes+inherited,,
+Rinehart Path,1,aa64d19a76,1,dimensions,frames,1,24906.0,,,no terminal clipping,,
+Rinehart Path,1,aa64d19a76,1,dimensions,frames,2,24946.0,24946.739812635264,24946.739812635264,inherited,0.7398126352636609,0.7398126352636609
+Rinehart Path,1,aa64d19a76,1,dimensions,mph,,15.325579679834709,,,no terminal clipping+inherited,,
+Rinehart Path,1,aa64d19a76,1,extrapolation,frames,1,24906.0,,,no terminal clipping,,
+Rinehart Path,1,aa64d19a76,1,extrapolation,frames,2,24946.0,24946.739812635264,24946.739812635264,inherited,0.7398126352636609,0.7398126352636609
+Rinehart Path,1,aa64d19a76,1,extrapolation,mph,,15.325579679834709,,,no terminal clipping+inherited,,
+Rinehart Path,1,aa64d19a76,1,combined,frames,1,24906.0,,,no terminal clipping,,
+Rinehart Path,1,aa64d19a76,1,combined,frames,2,24946.0,24946.739812635264,24946.739812635264,inherited,0.7398126352636609,0.7398126352636609
+Rinehart Path,1,aa64d19a76,1,combined,mph,,15.325579679834709,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,4,dimensions,frames,1,10025.0,,,no terminal clipping,,
+Rinehart Path,1,b13b4a833d,4,dimensions,frames,2,10067.0,10066.493681930322,10066.493681930322,inherited,0.5063180696779455,0.5063180696779455
+Rinehart Path,1,b13b4a833d,4,dimensions,mph,,14.59579381657279,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,4,extrapolation,frames,1,10025.0,,,no terminal clipping,,
+Rinehart Path,1,b13b4a833d,4,extrapolation,frames,2,10067.0,10066.493681930322,10066.493681930322,inherited,0.5063180696779455,0.5063180696779455
+Rinehart Path,1,b13b4a833d,4,extrapolation,mph,,14.59579381657279,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,4,combined,frames,1,10025.0,,,no terminal clipping,,
+Rinehart Path,1,b13b4a833d,4,combined,frames,2,10067.0,10066.493681930322,10066.493681930322,inherited,0.5063180696779455,0.5063180696779455
+Rinehart Path,1,b13b4a833d,4,combined,mph,,14.59579381657279,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,6,dimensions,frames,1,15637.0,,,no terminal clipping,,
+Rinehart Path,1,b13b4a833d,6,dimensions,frames,2,15678.0,15677.222402738751,15677.222402738751,inherited,0.7775972612489568,0.7775972612489568
+Rinehart Path,1,b13b4a833d,6,dimensions,mph,,14.951792430843573,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,6,extrapolation,frames,1,15637.0,,,no terminal clipping,,
+Rinehart Path,1,b13b4a833d,6,extrapolation,frames,2,15678.0,15677.222402738751,15677.222402738751,inherited,0.7775972612489568,0.7775972612489568
+Rinehart Path,1,b13b4a833d,6,extrapolation,mph,,14.951792430843573,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,6,combined,frames,1,15637.0,,,no terminal clipping,,
+Rinehart Path,1,b13b4a833d,6,combined,frames,2,15678.0,15677.222402738751,15677.222402738751,inherited,0.7775972612489568,0.7775972612489568
+Rinehart Path,1,b13b4a833d,6,combined,mph,,14.951792430843573,,,no terminal clipping+inherited,,
+Rinehart Path,1,b13b4a833d,490,dimensions,frames,1,1048.0,1045.2241008088756,1045.2241008088756,inherited,2.775899191124381,2.775899191124381
+Rinehart Path,1,b13b4a833d,490,dimensions,frames,2,1013.0,1012.3409338488218,1012.3409338488218,inherited,0.6590661511781946,0.6590661511781946
+Rinehart Path,1,b13b4a833d,490,dimensions,mph,,17.51494258134758,18.642465232231434,18.642465232231434,inherited+inherited,1.1275226508838543,1.1275226508838543
+Rinehart Path,1,b13b4a833d,490,extrapolation,frames,1,1048.0,1045.2241008088756,1045.2241008088756,inherited,2.775899191124381,2.775899191124381
+Rinehart Path,1,b13b4a833d,490,extrapolation,frames,2,1013.0,1012.3409338488218,1012.3409338488218,inherited,0.6590661511781946,0.6590661511781946
+Rinehart Path,1,b13b4a833d,490,extrapolation,mph,,17.51494258134758,18.642465232231434,18.642465232231434,inherited+inherited,1.1275226508838543,1.1275226508838543
+Rinehart Path,1,b13b4a833d,490,combined,frames,1,1048.0,1045.2241008088756,1045.2241008088756,inherited,2.775899191124381,2.775899191124381
+Rinehart Path,1,b13b4a833d,490,combined,frames,2,1013.0,1012.3409338488218,1012.3409338488218,inherited,0.6590661511781946,0.6590661511781946
+Rinehart Path,1,b13b4a833d,490,combined,mph,,17.51494258134758,18.642465232231434,18.642465232231434,inherited+inherited,1.1275226508838543,1.1275226508838543
+Rinehart Path,1,b3b30b356e,2,dimensions,frames,1,1387.0,,,no terminal clipping,,
+Rinehart Path,1,b3b30b356e,2,dimensions,frames,2,1435.0,1435.2938085429969,1435.2938085429969,inherited,0.2938085429968851,0.2938085429968851
+Rinehart Path,1,b3b30b356e,2,dimensions,mph,,12.771319589501427,,,no terminal clipping+inherited,,
+Rinehart Path,1,b3b30b356e,2,extrapolation,frames,1,1387.0,,,no terminal clipping,,
+Rinehart Path,1,b3b30b356e,2,extrapolation,frames,2,1435.0,1435.2938085429969,1435.2938085429969,inherited,0.2938085429968851,0.2938085429968851
+Rinehart Path,1,b3b30b356e,2,extrapolation,mph,,12.771319589501427,,,no terminal clipping+inherited,,
+Rinehart Path,1,b3b30b356e,2,combined,frames,1,1387.0,,,no terminal clipping,,
+Rinehart Path,1,b3b30b356e,2,combined,frames,2,1435.0,1435.2938085429969,1435.2938085429969,inherited,0.2938085429968851,0.2938085429968851
+Rinehart Path,1,b3b30b356e,2,combined,mph,,12.771319589501427,,,no terminal clipping+inherited,,
+Rinehart Path,1,b52088ad55,2,dimensions,frames,1,17729.0,,,no terminal clipping,,
+Rinehart Path,1,b52088ad55,2,dimensions,frames,2,17771.0,17771.619977283237,17771.619977283237,inherited,0.619977283236949,0.619977283236949
+Rinehart Path,1,b52088ad55,2,dimensions,mph,,14.595793816573382,,,no terminal clipping+inherited,,
+Rinehart Path,1,b52088ad55,2,extrapolation,frames,1,17729.0,,,no terminal clipping,,
+Rinehart Path,1,b52088ad55,2,extrapolation,frames,2,17771.0,17771.619977283237,17771.619977283237,inherited,0.619977283236949,0.619977283236949
+Rinehart Path,1,b52088ad55,2,extrapolation,mph,,14.595793816573382,,,no terminal clipping+inherited,,
+Rinehart Path,1,b52088ad55,2,combined,frames,1,17729.0,,,no terminal clipping,,
+Rinehart Path,1,b52088ad55,2,combined,frames,2,17771.0,17771.619977283237,17771.619977283237,inherited,0.619977283236949,0.619977283236949
+Rinehart Path,1,b52088ad55,2,combined,mph,,14.595793816573382,,,no terminal clipping+inherited,,
+Rinehart Path,1,bf676158f5,1,dimensions,frames,1,962.0,,,no terminal clipping,,
+Rinehart Path,1,bf676158f5,1,dimensions,frames,2,1012.0,1012.4438013720081,1012.4438013720081,inherited,0.4438013720081244,0.4438013720081244
+Rinehart Path,1,bf676158f5,1,dimensions,mph,,12.260461906635916,,,no terminal clipping+inherited,,
+Rinehart Path,1,bf676158f5,1,extrapolation,frames,1,962.0,,,no terminal clipping,,
+Rinehart Path,1,bf676158f5,1,extrapolation,frames,2,1012.0,1012.4438013720081,1012.4438013720081,inherited,0.4438013720081244,0.4438013720081244
+Rinehart Path,1,bf676158f5,1,extrapolation,mph,,12.260461906635916,,,no terminal clipping+inherited,,
+Rinehart Path,1,bf676158f5,1,combined,frames,1,962.0,,,no terminal clipping,,
+Rinehart Path,1,bf676158f5,1,combined,frames,2,1012.0,1012.4438013720081,1012.4438013720081,inherited,0.4438013720081244,0.4438013720081244
+Rinehart Path,1,bf676158f5,1,combined,mph,,12.260461906635916,,,no terminal clipping+inherited,,
+Rinehart Path,1,bf6b984d9d,339,dimensions,frames,2,17420.0,17417.35327745789,17417.35327745789,inherited,2.6467225421110925,2.6467225421110925
+Rinehart Path,1,bf6b984d9d,339,dimensions,frames,1,17368.0,,,too few reliable boxes,,
+Rinehart Path,1,bf6b984d9d,339,dimensions,mph,,11.788914919976865,,,too few reliable boxes+inherited,,
+Rinehart Path,1,bf6b984d9d,339,extrapolation,frames,2,17420.0,17417.35327745789,17417.35327745789,inherited,2.6467225421110925,2.6467225421110925
+Rinehart Path,1,bf6b984d9d,339,extrapolation,frames,1,17368.0,,,too few reliable boxes,,
+Rinehart Path,1,bf6b984d9d,339,extrapolation,mph,,11.788914919976865,,,too few reliable boxes+inherited,,
+Rinehart Path,1,bf6b984d9d,339,combined,frames,2,17420.0,17417.35327745789,17417.35327745789,inherited,2.6467225421110925,2.6467225421110925
+Rinehart Path,1,bf6b984d9d,339,combined,frames,1,17368.0,,,too few reliable boxes,,
+Rinehart Path,1,bf6b984d9d,339,combined,mph,,11.788914919976865,,,too few reliable boxes+inherited,,
+West Orange Path,0,bfbd4f0f1e,1,dimensions,frames,1,3779.0,,,no terminal clipping,,
+West Orange Path,0,bfbd4f0f1e,1,dimensions,frames,2,3831.0,3824.4768895674065,3824.4768895674065,inherited,6.523110432593512,6.523110432593512
+West Orange Path,0,bfbd4f0f1e,1,dimensions,mph,,11.39594452129366,,,no terminal clipping+inherited,,
+West Orange Path,0,bfbd4f0f1e,1,extrapolation,frames,1,3779.0,,,no terminal clipping,,
+West Orange Path,0,bfbd4f0f1e,1,extrapolation,frames,2,3831.0,3824.4768895674065,3824.4768895674065,inherited,6.523110432593512,6.523110432593512
+West Orange Path,0,bfbd4f0f1e,1,extrapolation,mph,,11.39594452129366,,,no terminal clipping+inherited,,
+West Orange Path,0,bfbd4f0f1e,1,combined,frames,1,3779.0,,,no terminal clipping,,
+West Orange Path,0,bfbd4f0f1e,1,combined,frames,2,3831.0,3824.4768895674065,3824.4768895674065,inherited,6.523110432593512,6.523110432593512
+West Orange Path,0,bfbd4f0f1e,1,combined,mph,,11.39594452129366,,,no terminal clipping+inherited,,
+West Orange Path,0,bfbd4f0f1e,4,dimensions,frames,1,15389.0,,,no terminal clipping,,
+West Orange Path,0,bfbd4f0f1e,4,dimensions,frames,2,15443.0,15440.95370297152,15440.95370297152,inherited,2.0462970284806943,2.0462970284806943
+West Orange Path,0,bfbd4f0f1e,4,dimensions,mph,,10.973874610238505,,,no terminal clipping+inherited,,
+West Orange Path,0,bfbd4f0f1e,4,extrapolation,frames,1,15389.0,,,no terminal clipping,,
+West Orange Path,0,bfbd4f0f1e,4,extrapolation,frames,2,15443.0,15440.95370297152,15440.95370297152,inherited,2.0462970284806943,2.0462970284806943
+West Orange Path,0,bfbd4f0f1e,4,extrapolation,mph,,10.973874610238505,,,no terminal clipping+inherited,,
+West Orange Path,0,bfbd4f0f1e,4,combined,frames,1,15389.0,,,no terminal clipping,,
+West Orange Path,0,bfbd4f0f1e,4,combined,frames,2,15443.0,15440.95370297152,15440.95370297152,inherited,2.0462970284806943,2.0462970284806943
+West Orange Path,0,bfbd4f0f1e,4,combined,mph,,10.973874610238505,,,no terminal clipping+inherited,,
+Rinehart Path,0,c56e915d02,7,dimensions,frames,1,15857.0,,,no terminal clipping,,
+Rinehart Path,0,c56e915d02,7,dimensions,frames,2,15916.0,15915.910281540439,15915.910281540439,inherited,0.08971845956148172,0.08971845956148172
+Rinehart Path,0,c56e915d02,7,dimensions,mph,,10.390222588122503,,,no terminal clipping+inherited,,
+Rinehart Path,0,c56e915d02,7,extrapolation,frames,1,15857.0,,,no terminal clipping,,
+Rinehart Path,0,c56e915d02,7,extrapolation,frames,2,15916.0,15915.910281540439,15915.910281540439,inherited,0.08971845956148172,0.08971845956148172
+Rinehart Path,0,c56e915d02,7,extrapolation,mph,,10.390222588122503,,,no terminal clipping+inherited,,
+Rinehart Path,0,c56e915d02,7,combined,frames,1,15857.0,,,no terminal clipping,,
+Rinehart Path,0,c56e915d02,7,combined,frames,2,15916.0,15915.910281540439,15915.910281540439,inherited,0.08971845956148172,0.08971845956148172
+Rinehart Path,0,c56e915d02,7,combined,mph,,10.390222588122503,,,no terminal clipping+inherited,,
+Rinehart Path,1,ca55ae466b,3,dimensions,frames,2,14813.0,14813.426686780325,14813.426686780325,inherited,0.42668678032532625,0.42668678032532625
+Rinehart Path,1,ca55ae466b,3,dimensions,frames,1,14849.0,14848.919814170742,14848.919814170742,inherited,0.08018582925797091,0.08018582925797091
+Rinehart Path,1,ca55ae466b,3,dimensions,mph,,17.028426119334807,17.27160809200817,17.27160809200817,inherited+inherited,0.24318197267336217,0.24318197267336217
+Rinehart Path,1,ca55ae466b,3,extrapolation,frames,2,14813.0,14813.426686780325,14813.426686780325,inherited,0.42668678032532625,0.42668678032532625
+Rinehart Path,1,ca55ae466b,3,extrapolation,frames,1,14849.0,14848.919814170742,14848.919814170742,inherited,0.08018582925797091,0.08018582925797091
+Rinehart Path,1,ca55ae466b,3,extrapolation,mph,,17.028426119334807,17.27160809200817,17.27160809200817,inherited+inherited,0.24318197267336217,0.24318197267336217
+Rinehart Path,1,ca55ae466b,3,combined,frames,2,14813.0,14813.426686780325,14813.426686780325,inherited,0.42668678032532625,0.42668678032532625
+Rinehart Path,1,ca55ae466b,3,combined,frames,1,14849.0,14848.919814170742,14848.919814170742,inherited,0.08018582925797091,0.08018582925797091
+Rinehart Path,1,ca55ae466b,3,combined,mph,,17.028426119334807,17.27160809200817,17.27160809200817,inherited+inherited,0.24318197267336217,0.24318197267336217
+West Orange Path,0,d35d82d1d2,8,dimensions,frames,2,14506.0,14504.795002235918,14504.795002235918,inherited,1.2049977640817815,1.2049977640817815
+West Orange Path,0,d35d82d1d2,8,dimensions,frames,1,14595.0,14597.359763728591,14597.359763728591,inherited,2.3597637285911333,2.3597637285911333
+West Orange Path,0,d35d82d1d2,8,dimensions,mph,,6.65830669066762,6.401888226497738,6.401888226497738,inherited+inherited,0.25641846416988123,0.25641846416988123
+West Orange Path,0,d35d82d1d2,8,extrapolation,frames,2,14506.0,14504.795002235918,14504.795002235918,inherited,1.2049977640817815,1.2049977640817815
+West Orange Path,0,d35d82d1d2,8,extrapolation,frames,1,14595.0,14597.359763728591,14597.359763728591,inherited,2.3597637285911333,2.3597637285911333
+West Orange Path,0,d35d82d1d2,8,extrapolation,mph,,6.65830669066762,6.401888226497738,6.401888226497738,inherited+inherited,0.25641846416988123,0.25641846416988123
+West Orange Path,0,d35d82d1d2,8,combined,frames,2,14506.0,14504.795002235918,14504.795002235918,inherited,1.2049977640817815,1.2049977640817815
+West Orange Path,0,d35d82d1d2,8,combined,frames,1,14595.0,14597.359763728591,14597.359763728591,inherited,2.3597637285911333,2.3597637285911333
+West Orange Path,0,d35d82d1d2,8,combined,mph,,6.65830669066762,6.401888226497738,6.401888226497738,inherited+inherited,0.25641846416988123,0.25641846416988123
+West Orange Path,2,d9e18c5806,1,dimensions,frames,1,4039.0,,,unstable dimensions,,
+West Orange Path,2,d9e18c5806,1,dimensions,frames,2,4066.0,4065.911254633064,4065.911254633064,inherited,0.08874536693610935,0.08874536693610935
+West Orange Path,2,d9e18c5806,1,dimensions,mph,,21.947749220476318,,,unstable dimensions+inherited,,
+West Orange Path,2,d9e18c5806,1,extrapolation,frames,1,4039.0,,,unstable dimensions,,
+West Orange Path,2,d9e18c5806,1,extrapolation,frames,2,4066.0,4065.911254633064,4065.911254633064,inherited,0.08874536693610935,0.08874536693610935
+West Orange Path,2,d9e18c5806,1,extrapolation,mph,,21.947749220476318,,,unstable dimensions+inherited,,
+West Orange Path,2,d9e18c5806,1,combined,frames,1,4039.0,,,unstable dimensions,,
+West Orange Path,2,d9e18c5806,1,combined,frames,2,4066.0,4065.911254633064,4065.911254633064,inherited,0.08874536693610935,0.08874536693610935
+West Orange Path,2,d9e18c5806,1,combined,mph,,21.947749220476318,,,unstable dimensions+inherited,,
+Rinehart Path,2,ddeee83755,1,dimensions,frames,1,5641.0,,,no terminal clipping,,
+Rinehart Path,2,ddeee83755,1,dimensions,frames,2,5710.0,5709.9419215181815,5709.9419215181815,inherited,0.05807848181848385,0.05807848181848385
+Rinehart Path,2,ddeee83755,1,dimensions,mph,,8.884396236174883,,,no terminal clipping+inherited,,
+Rinehart Path,2,ddeee83755,1,extrapolation,frames,1,5641.0,,,no terminal clipping,,
+Rinehart Path,2,ddeee83755,1,extrapolation,frames,2,5710.0,5709.9419215181815,5709.9419215181815,inherited,0.05807848181848385,0.05807848181848385
+Rinehart Path,2,ddeee83755,1,extrapolation,mph,,8.884396236174883,,,no terminal clipping+inherited,,
+Rinehart Path,2,ddeee83755,1,combined,frames,1,5641.0,,,no terminal clipping,,
+Rinehart Path,2,ddeee83755,1,combined,frames,2,5710.0,5709.9419215181815,5709.9419215181815,inherited,0.05807848181848385,0.05807848181848385
+Rinehart Path,2,ddeee83755,1,combined,mph,,8.884396236174883,,,no terminal clipping+inherited,,
+Rinehart Path,1,e4a6197bd6,1,dimensions,frames,1,4719.0,,,no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,dimensions,frames,2,4755.0,,,no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,dimensions,mph,,17.028426119335208,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,extrapolation,frames,1,4719.0,,,no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,extrapolation,frames,2,4755.0,,,no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,extrapolation,mph,,17.028426119335208,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,combined,frames,1,4719.0,,,no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,combined,frames,2,4755.0,,,no terminal clipping,,
+Rinehart Path,1,e4a6197bd6,1,combined,mph,,17.028426119335208,,,no terminal clipping+no terminal clipping,,
+Rinehart Path,1,e7bbe8c614,81,dimensions,frames,2,11946.0,11945.354447082991,11945.354447082991,inherited,0.6455529170088994,0.6455529170088994
+Rinehart Path,1,e7bbe8c614,81,dimensions,frames,1,12006.0,12009.670266112327,12009.670266112327,inherited,3.6702661123272264,3.6702661123272264
+Rinehart Path,1,e7bbe8c614,81,dimensions,mph,,10.217055671601367,9.531453136359302,9.531453136359302,inherited+inherited,0.6856025352420652,0.6856025352420652
+Rinehart Path,1,e7bbe8c614,81,extrapolation,frames,2,11946.0,11945.354447082991,11945.354447082991,inherited,0.6455529170088994,0.6455529170088994
+Rinehart Path,1,e7bbe8c614,81,extrapolation,frames,1,12006.0,12009.670266112327,12009.670266112327,inherited,3.6702661123272264,3.6702661123272264
+Rinehart Path,1,e7bbe8c614,81,extrapolation,mph,,10.217055671601367,9.531453136359302,9.531453136359302,inherited+inherited,0.6856025352420652,0.6856025352420652
+Rinehart Path,1,e7bbe8c614,81,combined,frames,2,11946.0,11945.354447082991,11945.354447082991,inherited,0.6455529170088994,0.6455529170088994
+Rinehart Path,1,e7bbe8c614,81,combined,frames,1,12006.0,12009.670266112327,12009.670266112327,inherited,3.6702661123272264,3.6702661123272264
+Rinehart Path,1,e7bbe8c614,81,combined,mph,,10.217055671601367,9.531453136359302,9.531453136359302,inherited+inherited,0.6856025352420652,0.6856025352420652
+Rinehart Path,1,eaa6b9cbc7,4,dimensions,frames,1,20070.0,,,sparse history,,
+Rinehart Path,1,eaa6b9cbc7,4,dimensions,frames,2,20162.0,20162.480819723543,20162.480819723543,inherited,0.48081972354339086,0.48081972354339086
+Rinehart Path,1,eaa6b9cbc7,4,dimensions,mph,,6.663297900679041,,,sparse history+inherited,,
+Rinehart Path,1,eaa6b9cbc7,4,extrapolation,frames,1,20070.0,,,sparse history,,
+Rinehart Path,1,eaa6b9cbc7,4,extrapolation,frames,2,20162.0,20162.480819723543,20162.480819723543,inherited,0.48081972354339086,0.48081972354339086
+Rinehart Path,1,eaa6b9cbc7,4,extrapolation,mph,,6.663297900679041,,,sparse history+inherited,,
+Rinehart Path,1,eaa6b9cbc7,4,combined,frames,1,20070.0,,,sparse history,,
+Rinehart Path,1,eaa6b9cbc7,4,combined,frames,2,20162.0,20162.480819723543,20162.480819723543,inherited,0.48081972354339086,0.48081972354339086
+Rinehart Path,1,eaa6b9cbc7,4,combined,mph,,6.663297900679041,,,sparse history+inherited,,
+Rinehart Path,1,eaa6b9cbc7,5,dimensions,frames,2,26835.0,26832.681276268857,26832.681276268857,inherited,2.318723731143109,2.318723731143109
+Rinehart Path,1,eaa6b9cbc7,5,dimensions,frames,1,26909.0,26906.936096045567,26906.936096045567,inherited,2.0639039544330444,2.0639039544330444
+Rinehart Path,1,eaa6b9cbc7,5,dimensions,mph,,8.284100311544574,8.255671532132471,8.255671532132471,inherited+inherited,0.028428779412102756,0.028428779412102756
+Rinehart Path,1,eaa6b9cbc7,5,extrapolation,frames,2,26835.0,26832.681276268857,26832.681276268857,inherited,2.318723731143109,2.318723731143109
+Rinehart Path,1,eaa6b9cbc7,5,extrapolation,frames,1,26909.0,26906.936096045567,26906.936096045567,inherited,2.0639039544330444,2.0639039544330444
+Rinehart Path,1,eaa6b9cbc7,5,extrapolation,mph,,8.284100311544574,8.255671532132471,8.255671532132471,inherited+inherited,0.028428779412102756,0.028428779412102756
+Rinehart Path,1,eaa6b9cbc7,5,combined,frames,2,26835.0,26832.681276268857,26832.681276268857,inherited,2.318723731143109,2.318723731143109
+Rinehart Path,1,eaa6b9cbc7,5,combined,frames,1,26909.0,26906.936096045567,26906.936096045567,inherited,2.0639039544330444,2.0639039544330444
+Rinehart Path,1,eaa6b9cbc7,5,combined,mph,,8.284100311544574,8.255671532132471,8.255671532132471,inherited+inherited,0.028428779412102756,0.028428779412102756
+Rinehart Path,0,eccdb06372,1,dimensions,frames,1,688.0,,,no terminal clipping,,
+Rinehart Path,0,eccdb06372,1,dimensions,frames,2,725.0,725.2988245752174,725.2988245752174,inherited,0.29882457521739525,0.29882457521739525
+Rinehart Path,0,eccdb06372,1,dimensions,mph,,16.5682073332211,,,no terminal clipping+inherited,,
+Rinehart Path,0,eccdb06372,1,extrapolation,frames,1,688.0,,,no terminal clipping,,
+Rinehart Path,0,eccdb06372,1,extrapolation,frames,2,725.0,725.2988245752174,725.2988245752174,inherited,0.29882457521739525,0.29882457521739525
+Rinehart Path,0,eccdb06372,1,extrapolation,mph,,16.5682073332211,,,no terminal clipping+inherited,,
+Rinehart Path,0,eccdb06372,1,combined,frames,1,688.0,,,no terminal clipping,,
+Rinehart Path,0,eccdb06372,1,combined,frames,2,725.0,725.2988245752174,725.2988245752174,inherited,0.29882457521739525,0.29882457521739525
+Rinehart Path,0,eccdb06372,1,combined,mph,,16.5682073332211,,,no terminal clipping+inherited,,
+Rinehart Path,0,eccdb06372,2,dimensions,frames,1,9791.0,,,no terminal clipping,,
+Rinehart Path,0,eccdb06372,2,dimensions,frames,2,9865.0,9865.39067981705,9865.39067981705,inherited,0.39067981705011334,0.39067981705011334
+Rinehart Path,0,eccdb06372,2,dimensions,mph,,8.284096956481697,,,no terminal clipping+inherited,,
+Rinehart Path,0,eccdb06372,2,extrapolation,frames,1,9791.0,,,no terminal clipping,,
+Rinehart Path,0,eccdb06372,2,extrapolation,frames,2,9865.0,9865.39067981705,9865.39067981705,inherited,0.39067981705011334,0.39067981705011334
+Rinehart Path,0,eccdb06372,2,extrapolation,mph,,8.284096956481697,,,no terminal clipping+inherited,,
+Rinehart Path,0,eccdb06372,2,combined,frames,1,9791.0,,,no terminal clipping,,
+Rinehart Path,0,eccdb06372,2,combined,frames,2,9865.0,9865.39067981705,9865.39067981705,inherited,0.39067981705011334,0.39067981705011334
+Rinehart Path,0,eccdb06372,2,combined,mph,,8.284096956481697,,,no terminal clipping+inherited,,
+Rinehart Path,2,eda207209a,526,dimensions,frames,1,21808.0,,,too few reliable boxes,,
+Rinehart Path,2,eda207209a,526,dimensions,frames,2,21859.0,21856.900190836364,21856.900190836364,inherited,2.099809163635655,2.099809163635655
+Rinehart Path,2,eda207209a,526,dimensions,mph,,12.020065496000806,,,too few reliable boxes+inherited,,
+Rinehart Path,2,eda207209a,526,extrapolation,frames,1,21808.0,,,too few reliable boxes,,
+Rinehart Path,2,eda207209a,526,extrapolation,frames,2,21859.0,21856.900190836364,21856.900190836364,inherited,2.099809163635655,2.099809163635655
+Rinehart Path,2,eda207209a,526,extrapolation,mph,,12.020065496000806,,,too few reliable boxes+inherited,,
+Rinehart Path,2,eda207209a,526,combined,frames,1,21808.0,,,too few reliable boxes,,
+Rinehart Path,2,eda207209a,526,combined,frames,2,21859.0,21856.900190836364,21856.900190836364,inherited,2.099809163635655,2.099809163635655
+Rinehart Path,2,eda207209a,526,combined,mph,,12.020065496000806,,,too few reliable boxes+inherited,,
+West Orange Path,1,f17cdd0ecc,1,dimensions,frames,2,1465.0,,,no terminal clipping,,
+West Orange Path,1,f17cdd0ecc,1,extrapolation,frames,2,1465.0,,,no terminal clipping,,
+West Orange Path,1,f17cdd0ecc,1,combined,frames,2,1465.0,,,no terminal clipping,,
+Pleasant Hill Path,0,f3c566b1c6,33,dimensions,frames,2,66273.0,,,no terminal clipping,,
+Pleasant Hill Path,0,f3c566b1c6,33,dimensions,frames,1,66342.0,66340.62323183962,66340.62323183962,inherited,1.3767681603785604,1.3767681603785604
+Pleasant Hill Path,0,f3c566b1c6,33,dimensions,mph,,7.403663530144822,,,inherited+no terminal clipping,,
+Pleasant Hill Path,0,f3c566b1c6,33,extrapolation,frames,2,66273.0,,,no terminal clipping,,
+Pleasant Hill Path,0,f3c566b1c6,33,extrapolation,frames,1,66342.0,66340.62323183962,66340.62323183962,inherited,1.3767681603785604,1.3767681603785604
+Pleasant Hill Path,0,f3c566b1c6,33,extrapolation,mph,,7.403663530144822,,,inherited+no terminal clipping,,
+Pleasant Hill Path,0,f3c566b1c6,33,combined,frames,2,66273.0,,,no terminal clipping,,
+Pleasant Hill Path,0,f3c566b1c6,33,combined,frames,1,66342.0,66340.62323183962,66340.62323183962,inherited,1.3767681603785604,1.3767681603785604
+Pleasant Hill Path,0,f3c566b1c6,33,combined,mph,,7.403663530144822,,,inherited+no terminal clipping,,
+Rinehart Path,2,f86a103d27,3,dimensions,frames,1,21540.0,,,no terminal clipping,,
+Rinehart Path,2,f86a103d27,3,dimensions,frames,2,21590.0,21589.655000645893,21589.655000645893,inherited,0.3449993541071308,0.3449993541071308
+Rinehart Path,2,f86a103d27,3,dimensions,mph,,12.260469255565006,,,no terminal clipping+inherited,,
+Rinehart Path,2,f86a103d27,3,extrapolation,frames,1,21540.0,,,no terminal clipping,,
+Rinehart Path,2,f86a103d27,3,extrapolation,frames,2,21590.0,21589.655000645893,21589.655000645893,inherited,0.3449993541071308,0.3449993541071308
+Rinehart Path,2,f86a103d27,3,extrapolation,mph,,12.260469255565006,,,no terminal clipping+inherited,,
+Rinehart Path,2,f86a103d27,3,combined,frames,1,21540.0,,,no terminal clipping,,
+Rinehart Path,2,f86a103d27,3,combined,frames,2,21590.0,21589.655000645893,21589.655000645893,inherited,0.3449993541071308,0.3449993541071308
+Rinehart Path,2,f86a103d27,3,combined,mph,,12.260469255565006,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,3,dimensions,frames,1,5447.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,3,dimensions,frames,2,5510.0,5510.204472590249,5510.204472590249,inherited,0.20447259024876985,0.20447259024876985
+Pleasant Hill Path,2,fb2a07a08f,3,dimensions,mph,,8.10877434254055,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,3,extrapolation,frames,1,5447.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,3,extrapolation,frames,2,5510.0,5510.204472590249,5510.204472590249,inherited,0.20447259024876985,0.20447259024876985
+Pleasant Hill Path,2,fb2a07a08f,3,extrapolation,mph,,8.10877434254055,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,3,combined,frames,1,5447.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,3,combined,frames,2,5510.0,5510.204472590249,5510.204472590249,inherited,0.20447259024876985,0.20447259024876985
+Pleasant Hill Path,2,fb2a07a08f,3,combined,mph,,8.10877434254055,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,11,dimensions,frames,1,9727.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,11,extrapolation,frames,1,9727.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,11,combined,frames,1,9727.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,18,dimensions,frames,1,13187.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,18,dimensions,frames,2,13241.0,13241.697033547242,13241.697033547242,inherited,0.6970335472415172,0.6970335472415172
+Pleasant Hill Path,2,fb2a07a08f,18,dimensions,mph,,9.460236732963931,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,18,extrapolation,frames,1,13187.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,18,extrapolation,frames,2,13241.0,13241.697033547242,13241.697033547242,inherited,0.6970335472415172,0.6970335472415172
+Pleasant Hill Path,2,fb2a07a08f,18,extrapolation,mph,,9.460236732963931,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,18,combined,frames,1,13187.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,18,combined,frames,2,13241.0,13241.697033547242,13241.697033547242,inherited,0.6970335472415172,0.6970335472415172
+Pleasant Hill Path,2,fb2a07a08f,18,combined,mph,,9.460236732963931,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,20,dimensions,frames,1,13269.0,13265.175276442766,13265.175276442766,inherited,3.8247235572343925,3.8247235572343925
+Pleasant Hill Path,2,fb2a07a08f,20,dimensions,frames,2,13332.0,13332.228018758678,13332.228018758678,inherited,0.228018758678445,0.228018758678445
+Pleasant Hill Path,2,fb2a07a08f,20,dimensions,mph,,8.108731910662307,7.618635159178317,7.618635159178317,inherited+inherited,0.49009675148399,0.49009675148399
+Pleasant Hill Path,2,fb2a07a08f,20,extrapolation,frames,1,13269.0,13265.175276442766,13265.175276442766,inherited,3.8247235572343925,3.8247235572343925
+Pleasant Hill Path,2,fb2a07a08f,20,extrapolation,frames,2,13332.0,13332.228018758678,13332.228018758678,inherited,0.228018758678445,0.228018758678445
+Pleasant Hill Path,2,fb2a07a08f,20,extrapolation,mph,,8.108731910662307,7.618635159178317,7.618635159178317,inherited+inherited,0.49009675148399,0.49009675148399
+Pleasant Hill Path,2,fb2a07a08f,20,combined,frames,1,13269.0,13265.175276442766,13265.175276442766,inherited,3.8247235572343925,3.8247235572343925
+Pleasant Hill Path,2,fb2a07a08f,20,combined,frames,2,13332.0,13332.228018758678,13332.228018758678,inherited,0.228018758678445,0.228018758678445
+Pleasant Hill Path,2,fb2a07a08f,20,combined,mph,,8.108731910662307,7.618635159178317,7.618635159178317,inherited+inherited,0.49009675148399,0.49009675148399
+Pleasant Hill Path,2,fb2a07a08f,21,dimensions,frames,1,13314.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,21,dimensions,frames,2,13376.0,13379.268259851982,13379.268259851982,inherited,3.268259851982293,3.268259851982293
+Pleasant Hill Path,2,fb2a07a08f,21,dimensions,mph,,8.23951455856315,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,21,extrapolation,frames,1,13314.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,21,extrapolation,frames,2,13376.0,13379.268259851982,13379.268259851982,inherited,3.268259851982293,3.268259851982293
+Pleasant Hill Path,2,fb2a07a08f,21,extrapolation,mph,,8.23951455856315,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,21,combined,frames,1,13314.0,,,no terminal clipping,,
+Pleasant Hill Path,2,fb2a07a08f,21,combined,frames,2,13376.0,13379.268259851982,13379.268259851982,inherited,3.268259851982293,3.268259851982293
+Pleasant Hill Path,2,fb2a07a08f,21,combined,mph,,8.23951455856315,,,no terminal clipping+inherited,,
+Pleasant Hill Path,2,fb2a07a08f,43,dimensions,frames,2,27949.0,27948.21003431109,27948.21003431109,inherited,0.7899656889094331,0.7899656889094331
+Pleasant Hill Path,2,fb2a07a08f,43,dimensions,frames,1,27982.0,27985.07166357198,27985.07166357198,inherited,3.071663571980025,3.071663571980025
+Pleasant Hill Path,2,fb2a07a08f,43,dimensions,mph,,15.48023273353333,13.858532728641803,13.858532728641803,inherited+inherited,1.621700004891526,1.621700004891526
+Pleasant Hill Path,2,fb2a07a08f,43,extrapolation,frames,2,27949.0,27948.21003431109,27948.21003431109,inherited,0.7899656889094331,0.7899656889094331
+Pleasant Hill Path,2,fb2a07a08f,43,extrapolation,frames,1,27982.0,27985.07166357198,27985.07166357198,inherited,3.071663571980025,3.071663571980025
+Pleasant Hill Path,2,fb2a07a08f,43,extrapolation,mph,,15.48023273353333,13.858532728641803,13.858532728641803,inherited+inherited,1.621700004891526,1.621700004891526
+Pleasant Hill Path,2,fb2a07a08f,43,combined,frames,2,27949.0,27948.21003431109,27948.21003431109,inherited,0.7899656889094331,0.7899656889094331
+Pleasant Hill Path,2,fb2a07a08f,43,combined,frames,1,27982.0,27985.07166357198,27985.07166357198,inherited,3.071663571980025,3.071663571980025
+Pleasant Hill Path,2,fb2a07a08f,43,combined,mph,,15.48023273353333,13.858532728641803,13.858532728641803,inherited+inherited,1.621700004891526,1.621700004891526
+Pleasant Hill Path,2,fb2a07a08f,71,dimensions,frames,1,55703.0,55698.797207758216,55698.797207758216,inherited,4.202792241783754,4.202792241783754
+Pleasant Hill Path,2,fb2a07a08f,71,dimensions,frames,2,55752.0,55753.21526523533,55753.21526523533,inherited,1.215265235332481,1.215265235332481
+Pleasant Hill Path,2,fb2a07a08f,71,dimensions,mph,,10.425564886297373,9.387560400210935,9.387560400210935,inherited+inherited,1.0380044860864377,1.0380044860864377
+Pleasant Hill Path,2,fb2a07a08f,71,extrapolation,frames,1,55703.0,55698.797207758216,55698.797207758216,inherited,4.202792241783754,4.202792241783754
+Pleasant Hill Path,2,fb2a07a08f,71,extrapolation,frames,2,55752.0,55753.21526523533,55753.21526523533,inherited,1.215265235332481,1.215265235332481
+Pleasant Hill Path,2,fb2a07a08f,71,extrapolation,mph,,10.425564886297373,9.387560400210935,9.387560400210935,inherited+inherited,1.0380044860864377,1.0380044860864377
+Pleasant Hill Path,2,fb2a07a08f,71,combined,frames,1,55703.0,55698.797207758216,55698.797207758216,inherited,4.202792241783754,4.202792241783754
+Pleasant Hill Path,2,fb2a07a08f,71,combined,frames,2,55752.0,55753.21526523533,55753.21526523533,inherited,1.215265235332481,1.215265235332481
+Pleasant Hill Path,2,fb2a07a08f,71,combined,mph,,10.425564886297373,9.387560400210935,9.387560400210935,inherited+inherited,1.0380044860864377,1.0380044860864377

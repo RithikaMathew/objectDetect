@@ -1,0 +1,43 @@
+group,value,method,unit,total,before,before_mae,before_paired_mae,before_within2,after,after_mae,after_paired_mae,after_within2,gained,lost
+all,all,dimensions,frames,250,152,1.4628,1.4628,106,152,1.4628,1.4628,106,0,0
+all,all,dimensions,mph,124,34,0.6199,0.6199,32,34,0.6199,0.6199,32,0,0
+all,all,extrapolation,frames,250,152,1.4628,1.4628,106,152,1.4628,1.4628,106,0,0
+all,all,extrapolation,mph,124,34,0.6199,0.6199,32,34,0.6199,0.6199,32,0,0
+all,all,combined,frames,250,152,1.4628,1.4628,106,152,1.4628,1.4628,106,0,0
+all,all,combined,mph,124,34,0.6199,0.6199,32,34,0.6199,0.6199,32,0,0
+site,Pleasant Hill Path,dimensions,frames,23,14,2.2388,2.2388,8,14,2.2388,2.2388,8,0,0
+site,Pleasant Hill Path,dimensions,mph,11,4,0.7993,0.7993,4,4,0.7993,0.7993,4,0,0
+site,Pleasant Hill Path,extrapolation,frames,23,14,2.2388,2.2388,8,14,2.2388,2.2388,8,0,0
+site,Pleasant Hill Path,extrapolation,mph,11,4,0.7993,0.7993,4,4,0.7993,0.7993,4,0,0
+site,Pleasant Hill Path,combined,frames,23,14,2.2388,2.2388,8,14,2.2388,2.2388,8,0,0
+site,Pleasant Hill Path,combined,mph,11,4,0.7993,0.7993,4,4,0.7993,0.7993,4,0,0
+site,Rinehart Path,dimensions,frames,172,98,1.1626,1.1626,75,98,1.1626,1.1626,75,0,0
+site,Rinehart Path,dimensions,mph,86,17,0.7467,0.7467,15,17,0.7467,0.7467,15,0,0
+site,Rinehart Path,extrapolation,frames,172,98,1.1626,1.1626,75,98,1.1626,1.1626,75,0,0
+site,Rinehart Path,extrapolation,mph,86,17,0.7467,0.7467,15,17,0.7467,0.7467,15,0,0
+site,Rinehart Path,combined,frames,172,98,1.1626,1.1626,75,98,1.1626,1.1626,75,0,0
+site,Rinehart Path,combined,mph,86,17,0.7467,0.7467,15,17,0.7467,0.7467,15,0,0
+site,West Orange Path,dimensions,frames,55,40,1.9265,1.9265,23,40,1.9265,1.9265,23,0,0
+site,West Orange Path,dimensions,mph,27,13,0.3988,0.3988,13,13,0.3988,0.3988,13,0,0
+site,West Orange Path,extrapolation,frames,55,40,1.9265,1.9265,23,40,1.9265,1.9265,23,0,0
+site,West Orange Path,extrapolation,mph,27,13,0.3988,0.3988,13,13,0.3988,0.3988,13,0,0
+site,West Orange Path,combined,frames,55,40,1.9265,1.9265,23,40,1.9265,1.9265,23,0,0
+site,West Orange Path,combined,mph,27,13,0.3988,0.3988,13,13,0.3988,0.3988,13,0,0
+fold,0,dimensions,frames,96,57,1.6826,1.6826,37,57,1.6826,1.6826,37,0,0
+fold,0,dimensions,mph,48,13,0.738,0.738,11,13,0.738,0.738,11,0,0
+fold,0,extrapolation,frames,96,57,1.6826,1.6826,37,57,1.6826,1.6826,37,0,0
+fold,0,extrapolation,mph,48,13,0.738,0.738,11,13,0.738,0.738,11,0,0
+fold,0,combined,frames,96,57,1.6826,1.6826,37,57,1.6826,1.6826,37,0,0
+fold,0,combined,mph,48,13,0.738,0.738,11,13,0.738,0.738,11,0,0
+fold,1,dimensions,frames,65,39,1.1997,1.1997,29,39,1.1997,1.1997,29,0,0
+fold,1,dimensions,mph,32,8,0.4338,0.4338,8,8,0.4338,0.4338,8,0,0
+fold,1,extrapolation,frames,65,39,1.1997,1.1997,29,39,1.1997,1.1997,29,0,0
+fold,1,extrapolation,mph,32,8,0.4338,0.4338,8,8,0.4338,0.4338,8,0,0
+fold,1,combined,frames,65,39,1.1997,1.1997,29,39,1.1997,1.1997,29,0,0
+fold,1,combined,mph,32,8,0.4338,0.4338,8,8,0.4338,0.4338,8,0,0
+fold,2,dimensions,frames,89,56,1.4222,1.4222,40,56,1.4222,1.4222,40,0,0
+fold,2,dimensions,mph,44,13,0.6164,0.6164,13,13,0.6164,0.6164,13,0,0
+fold,2,extrapolation,frames,89,56,1.4222,1.4222,40,56,1.4222,1.4222,40,0,0
+fold,2,extrapolation,mph,44,13,0.6164,0.6164,13,13,0.6164,0.6164,13,0,0
+fold,2,combined,frames,89,56,1.4222,1.4222,40,56,1.4222,1.4222,40,0,0
+fold,2,combined,mph,44,13,0.6164,0.6164,13,13,0.6164,0.6164,13,0,0

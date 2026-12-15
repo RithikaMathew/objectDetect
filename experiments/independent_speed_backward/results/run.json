@@ -1,0 +1,30 @@
+{
+  "split_sha256": "d13f875c4cdb8a485a80a1d0fbac2b1c51ba1c1efffddf9c47bb4e8ac58c5c80",
+  "checkpoints": {
+    "fold-0.pt": "9baa94efceb54435d02376720c7125a6e8e82fde34544e3bdb2a8aeaa8450801",
+    "fold-1.pt": "e469f7f06c27a5b778ac0086deee034fe4fcf1493151b4a7cbde8460c6792345",
+    "fold-2.pt": "ee28b9cc7ab1838c7ab63ef0b21b5fa9f1ab07afa0da1a9e4965a8a03cd40c71",
+    "pose-0.pt": "41dadc4d3838e840bdb712e9c6d13ddfab078f359fb87aafeb983a31813fbc88",
+    "pose-1.pt": "0dceac1d405e25429141beeeae8c3ebcc39f3cdf9df6c9bf45b7a8e411acb488",
+    "pose-2.pt": "a7bd076e8f751adc8a8b4dcc3bdd0e10f410d11d033598b4ca4f292c93f63640"
+  },
+  "decoded_frames_by_line": [
+    12250,
+    18250
+  ],
+  "requested_frames_by_line": [
+    12250,
+    18250
+  ],
+  "preprocessing_seconds": [
+    13.298508957028389,
+    17.176990083418787
+  ],
+  "videos": 82,
+  "corrected_lines": 54,
+  "lines_with_supplements": 229,
+  "suppressed_neighbor_crops": 1025,
+  "clocks": {
+    "PTS": 124
+  }
+}
