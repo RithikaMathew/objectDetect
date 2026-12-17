@@ -7,6 +7,7 @@ import shlex
 import threading
 import time
 import uuid
+from functools import lru_cache
 
 _guard = threading.RLock()
 _locks = {}
@@ -14,6 +15,8 @@ _locks = {}
 
 def status(directory):
     directory = Path(directory)
+    if os.getenv('CYCLESCOPE_ORANGE') and not (directory/'video.mp4').is_file():
+        directory = Path.home()/'.cache/cyclescope/xiangyan'/directory.name
     marker = directory/'video-cache.json'
     info = json.loads(marker.read_text()) if marker.exists() else {}
     return dict(cached=(directory/'video.mp4').is_file(), pinned=info.get('pinned', False),
@@ -36,10 +39,39 @@ def trim(root, keep):
         video.unlink(missing_ok=True); total -= size
 
 
+@lru_cache(maxsize=96)
+def _verified_clip(path, size, modified, expected):
+    from .independent import sha
+    return sha(path)==expected
+
+
+def local_clip(directory,state):
+    """Use a pre-existing verified clip without copying or evicting the original."""
+    expected=(state.get('meta') or {}).get('input_video_sha256')
+    if not expected or state.get('id')!=directory.name:return None
+    for root in (Path(os.getenv('CYCLE_DEV_DIR',Path.home()/'cycle-dev-clips')),
+                 Path.home()/'cycle-baxter-clips'):
+        path=root/(directory.name+'.mp4')
+        if path.is_file():
+            stat=path.stat()
+            if _verified_clip(path,stat.st_size,stat.st_mtime_ns,expected):return path
+    return None
+
+
 def ensure(directory, state, pinned=None):
     from . import hipergator
     from .independent import sha
-    directory = Path(directory); video = directory/'video.mp4'; marker = directory/'video-cache.json'
+    directory = Path(directory)
+    if not (directory/'video.mp4').is_file() and pinned is None:
+        cached=local_clip(directory,state)
+        if cached:return cached
+    if os.getenv('CYCLESCOPE_ORANGE'):
+        if (directory/'video.mp4').is_file():
+            return directory/'video.mp4'
+        # Keep each workstation's cache separate from the shared originals.
+        directory = Path.home()/'.cache/cyclescope/xiangyan'/directory.name
+        directory.mkdir(parents=True, exist_ok=True)
+    video = directory/'video.mp4'; marker = directory/'video-cache.json'
     with _guard:
         job_lock = _locks.setdefault(str(directory), threading.RLock())
     with job_lock:
@@ -51,7 +83,13 @@ def ensure(directory, state, pinned=None):
                 raise RuntimeError('Video is not locally available and has no verified remote copy.')
             incoming = directory/('video-cache-'+uuid.uuid4().hex+'.part')
             try:
-                hipergator.copy(remote.get('config') or hipergator.settings(), remote['directory']+'/video.mp4', str(incoming), download=True)
+                cfg = remote.get('config') or hipergator.settings()
+                if os.getenv('CYCLESCOPE_ORANGE'):
+                    cfg = hipergator.settings()
+                    import re
+                    if not re.fullmatch(r'/(orange|blue)/xiangyan/[A-Za-z0-9_./-]+',remote['directory']) or '..' in Path(remote['directory']).parts:
+                        raise RuntimeError('Expected a team video path.')
+                hipergator.copy(cfg, remote['directory']+'/video.mp4', str(incoming), download=True)
                 if sha(incoming) != expected: raise RuntimeError('Remote video hash differs from the inference input.')
                 incoming.replace(video)
                 info = dict(verified_sha256=expected, pinned=False)

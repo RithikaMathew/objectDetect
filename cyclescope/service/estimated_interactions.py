@@ -16,9 +16,31 @@ def secant_motion(rows):
     return out
 
 
-def analyze(root,state):
-    times=p.frame_times(root,state);meta=state['meta'];tracks=[];support={};paths={}
+def corrected_tracks(state,times):
+    """Only accepted, still visible tracker samples and explicit manual keys.
+    Keep gaps as gaps. Discard superseded tracking boxes from earlier edits.
+    """
     for t in state['tracks']:
+        if not p.windows.visible(t) or t['cls']!='cyclist' or not t.get('keys'):continue
+        visible={int(f):box for f,*box in t.get('boxes',[])}
+        boxes={int(f):box for f,*box in t.get('tracking_boxes',[]) if visible.get(int(f))==box}
+        boxes.update({int(f):box for f,box in t['keys'].items()})
+        rows={}
+        for f,(x,y,u,v) in sorted(boxes.items()):
+            if 0<=f<len(times) and u>x and v>y and np.isfinite([x,y,u,v]).all():
+                rows[f]=dict(frame=f+1,foot_x=(x+u)/2,foot_y=v,box_w=u-x,box_h=v-y,
+                             coasted=0,point_source='estimated_corrected_path')
+        if len(rows)>=2:
+            yield {**t,'source':'estimated_corrected_path','observations':list(rows.values())}
+
+
+def analyze(root,state,*,include_corrections=True):
+    times=p.frame_times(root,state);meta=state['meta'];tracks=[];support={};paths={}
+    corrections=list(corrected_tracks(state,times)) if include_corrections else []
+    window_state={**state,'tracks':state['tracks']+corrections}
+    selected,skipped=p.windows.select(window_state,times,p.PET_WINDOW,continuation=.5)
+    for t in selected:
+        if t.get('source')=='estimated_corrected_path':continue
         if t.get('deleted') or t.get('suppressed'):continue
         if t['cls'] not in ('cyclist','person','car','truck','bus','vehicle','other_vehicle'):continue
         try:proposal=assisted_path.infer(t,times,meta['width'],meta['height'])
@@ -38,6 +60,23 @@ def analyze(root,state):
             inferred_points=len(proposal['points']),skipped_gaps=proposal['skipped_gaps'],extrapolate_s=proposal['extrapolate_s'])
     derived_state={**state,'tracks':tracks}
     events,info=p.analyze(root,derived_state,motion_estimator=secant_motion)
+    if 'screening' in info:
+        info['screening']['counts']['vehicles_skipped']+=skipped
+        info['screening']['counts']['insufficient_anchors']=sum(x['status']=='insufficient_anchors' for x in support.values())
+    corrected_keys=set()
+    types=(state.get('interaction_settings') or {}).get('pair_types',p.interaction_settings.DEFAULT_TYPES)
+    if corrections and 'cyclist_vehicle' in types:
+        extra={**state,'tracks':corrections+[t for t in tracks if t['cls'] in p.interaction_settings.VEHICLES],
+               'interaction_settings':{**(state.get('interaction_settings') or {}),'pair_types':['cyclist_vehicle']}}
+        candidates,summary=p.analyze(root,extra,motion_estimator=secant_motion)
+        summary.pop('review_diagnostics',None)
+        existing={e['key'] for e in events}
+        for e in candidates:
+            if e['key'] not in existing:
+                corrected_keys.add(e['key'])
+                events.append(e)
+        summary['additional_pairs']=len(corrected_keys)
+        info['corrected_screen']=summary
     info.pop('review_diagnostics',None)
     info['assisted_paths']=paths
     for e in events:
@@ -53,6 +92,9 @@ def analyze(root,state):
             footprint='Same image footprint/grid kernels as original; no physical calibration',
             max_anchor_gap_s=2.,continuation_s=.5,independently_validated=False,
             warning='Assumes linear image motion between anchors. Zero interpolation residual is not accuracy or confidence. No geometry uncertainty interval is established.')
+        if e['key'] in corrected_keys:
+            e['metrics']['estimate_provenance'].update(method='corrected_tracker_image_timing_v1',
+                motion='Timestamped manual keys and retained tracker positions. No additional cyclist gap filling.')
     info['tracks']=support
     return events,info
 

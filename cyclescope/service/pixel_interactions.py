@@ -14,7 +14,7 @@ from pathlib import Path
 
 import cv2
 import numpy as np
-from . import gate_speed, interaction_settings
+from . import gate_speed, interaction_settings, interaction_windows as windows
 
 HORIZON = 5.0
 MAX_GAP = .20
@@ -25,7 +25,7 @@ _timestamp_lock = threading.Lock()
 @lru_cache(maxsize=8)
 def _decoded_times(path, size, mtime):
     """Cache presentation timestamps in display order; never infer VFR timing from FPS."""
-    video=Path(path);cache=video.with_name('interaction_frame_times.json')
+    video=Path(path);cache=video.with_name('interaction_frame_times.json' if video.name=='video.mp4' else video.name+'.pts.json')
     identity=[size,mtime]
     with _timestamp_lock:
         if cache.exists():
@@ -59,7 +59,12 @@ def frame_times(root,state):
     video=Path(os.getenv('DATA_DIR',str(Path(root)/'cyclescope/data/jobs')))/jid/'video.mp4'
     try:
         st=video.stat();return _decoded_times(str(video),st.st_size,st.st_mtime_ns)
-    except OSError:return ()
+    except OSError:
+        from .video_cache import local_clip
+        local=local_clip(video.parent,state)
+        if not local:return ()
+        st=local.stat()
+        return _decoded_times(str(local),st.st_size,st.st_mtime_ns)
 
 
 def zone_polygon(lines,width,height):
@@ -313,17 +318,32 @@ def analyze(root,state,*,audit=None,motion_estimator=None):
         return [],{**base,'reason':'Decoded frame timestamps unavailable or nonmonotonic; FPS-derived timing is not substituted.'}
     cell=max(2.,min(meta['width'],meta['height'])/60);base['cell_size_px']=cell
     subjects=[];vehicles=[];rejected=0
-    for track in state['tracks']:
+    timing={}
+    selected,skipped=windows.select(state,times,PET_WINDOW,diagnostics=timing)
+    screen=dict(vehicles_skipped=skipped,vehicles_processed=0,without_samples=0,subjects_outside_zone=0)
+    base['screening']=dict(counts=screen,intervals={},timing=timing)
+    for track in selected:
         if track.get('deleted') or track.get('suppressed') or track['cls'] not in ('cyclist','person','car','bus','truck','vehicle','other_vehicle'):continue
         rows,n=samples(track,times,zone);rejected+=n
-        if not rows:continue
+        if not rows:
+            screen['without_samples']+=1
+            continue
+        if track['cls']=='cyclist':
+            base['screening']['intervals'][str(track['id'])]=windows.intervals(rows)
+        if track['cls'] in interaction_settings.VEHICLES:screen['vehicles_processed']+=1
         # Vehicle motion outside the strip can predict entry within the horizon.
         item=(track,rows)
         (subjects if track['cls'] in ('cyclist','person') else vehicles).append(item)
+    vehicles=windows.restrict_vehicles(subjects,vehicles,pair_types,PET_WINDOW)
+    screen['vehicles_skipped']+=screen['vehicles_processed']-len(vehicles)
+    screen['vehicles_processed']=len(vehicles)
+    screen['vehicle_ids']=[v['id'] for v,_ in vehicles]
     events=[]
     base['ttc_status_counts']={};base['pet_status_counts']={}
     base['excluded_pair_reasons']={};base['insufficient_evidence_pairs']=0;base['candidate_pairs']=0; base['ttc_eligible_pairs']=0; base['pet_eligible_pairs']=0
     targets=vehicles+[item for item in subjects if ('cyclist_cyclist' in pair_types and item[0]['cls']=='cyclist') or ('cyclist_person' in pair_types and item[0]['cls']=='person')]
+    if subjects and not targets and skipped:
+        return [],{**base,'status':'evaluated','reason':'No vehicle tracks near the selected road users in time.','rejected_observations':rejected}
     if not subjects or not targets:return [],{**base,'status':'insufficient_evidence','reason':'Insufficient reliable timestamped subject/vehicle observations with valid box dimensions.','rejected_observations':rejected}
     # Temporal buckets avoid comparing every cyclist with an entire day's vehicles.
     buckets=defaultdict(set)
@@ -336,7 +356,9 @@ def analyze(root,state,*,audit=None,motion_estimator=None):
         return prepared[key]
     seen_pairs=set()
     for subject,a in subjects:
-        if not any(r['zone'] for r in a):continue
+        if not any(r['zone'] for r in a):
+            screen['subjects_outside_zone']+=1
+            continue
         candidates=set()
         for k in range(int(a[0]['t']//PET_WINDOW),int(a[-1]['t']//PET_WINDOW)+1):candidates.update(buckets[k])
         for i in sorted(candidates):
@@ -345,6 +367,9 @@ def analyze(root,state,*,audit=None,motion_estimator=None):
             identity=tuple(sorted((subject['id'],vehicle['id'])))
             if subject['id']==vehicle['id'] or pair_kind not in pair_types or identity in seen_pairs:continue
             seen_pairs.add(identity)
+            if not windows.near(a,b,PET_WINDOW):
+                screen['outside_context']=screen.get('outside_context',0)+1
+                continue
             ttc,pet=evaluate_pair(a,b,zone,cell,(prepare(a),prepare(b)));base['pairs_evaluated']+=1
             if ttc['status']=='insufficient_data' or pet['status']=='insufficient_data':base['insufficient_evidence_pairs']+=1
             te,pe=ttc['eligibility']['eligible'],pet['eligibility']['eligible']

@@ -115,7 +115,49 @@ def riders_for_video(root,folder,row,segment,state):
                     if notes:
                         reason=' · '.join(notes)
                 crossing_details.append(dict(name=name,count=len(marks),reason=reason))
-        riders.append(dict(video_id=row['id'],video_name=row['name'],track_id=tid,
+        # Match by physical line within the selected timing pair, including partial marks.
+        manual_frames={p['line']:p['frame'] for p in estimates.get('manual',{}).get('crossings',[])}
+        frame_errors={}
+        for method in ATOMIC:
+            points=list(estimates.get(method,{}).get('crossings',[]))
+            if method in recovered_methods:
+                points.extend(recovery[method]['automatic']['crossings'])
+            frame_errors[method]=[abs(p['frame']-manual_frames[p['line']])
+                                  for p in points if p['line'] in manual_frames]
+        diagnostics={}
+        for method in ATOMIC:
+            estimate=estimates.get(method,{})
+            points=estimate.get('crossings',[])
+            if method in recovered_methods:
+                points=points+recovery[method]['automatic']['crossings']
+            absent=method not in values
+            flags=estimate.get('reason') or ''
+            if method in recovered_methods:
+                flags='Automatic recovery supplied a missing crossing.'
+            if not absent and not flags and estimate.get('confidence')!='low':
+                continue
+            if absent and len(track.get('boxes',[]))<2 and len(track.get('keys',{}))<2:
+                action='Check identity and add keyframes to this cyclist at distinct visible positions.'
+            elif absent and status['status'] in ('available','running','queued','failed') and method not in ('original_box','track_based'):
+                action={'available':'Calculation available. Open Speed to calculate before annotating.',
+                        'failed':('HiPerGator refused the connection. Reconnect and retry video access.' if 'Connection refused' in str(status.get('reason')) else 'Calculation failed. Check video access and retry in Speed.'),
+                        'queued':'Await queued calculation.', 'running':'Calculation running. Wait for completion.'}[status['status']]
+            elif absent and status['status']=='unavailable' and status.get('reason'):
+                action=status['reason']
+            elif any(p.get('stagnant_boxes') or p.get('origin')=='extrapolated' for p in points):
+                action='Check the last visible wheel positions near the boundary. Correct stalled or clipped boxes.'
+            elif absent:
+                action='Check the missing line and trajectory support in Speed. Verify the timing pair before editing.'
+            else:
+                action='Compare the listed frames with front-tire contact. Correct the track only if it drifts.'
+            details=[{k:p[k] for k in ('line','frame','origin','confidence','basis','stagnant_boxes') if k in p} for p in points]
+            for point in details:
+                point['line']+=(gate or {}).get('line_offset',0)
+            diagnostics[method]=dict(reason=(missing.get(method) or flags) if absent else flags or 'Low trajectory support',
+                action=action,confidence=estimate.get('confidence'),assistance=estimate.get('assistance'),
+                crossings=details,
+                notes=estimate.get('line_notes',{}))
+        riders.append(dict(diagnostics=diagnostics,manual_frames=len(manual_frames),frame_errors=frame_errors,video_id=row['id'],video_name=row['name'],track_id=tid,
             speeds=values,missing=missing,recovered_methods=recovered_methods,assisted_methods=assisted_methods,reference=is_reference,reference_reason=reference_reason,
             manual_mark_count=manual_count,
             current_source=current['source'] if current else None,

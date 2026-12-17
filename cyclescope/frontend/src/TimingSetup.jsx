@@ -1,3 +1,4 @@
+import HomographySetup from './HomographySetup';
 import { useEffect, useState } from 'react';
 import Stage from './Stage';
 import CameraImage from './CameraImage';
@@ -44,7 +45,8 @@ export default function TimingSetup({job,setJob,done,stillSrc}){
  };
  if(advanced)return <><button className="btn" onClick={()=>setAdvanced(false)}>Back to timing lines</button><Calibrate job={job} setJob={setJob} done={done}/></>;
  const Surface=stillSrc?CameraImage:Stage;
- return <div className="split"><Surface src={stillSrc||api.videoUrl(job.id)} fps={job.meta.fps} render={render} onPoint={p=>{if(!busy)editPair(pair=>({points:pair.points.length<4?[...pair.points,p]:pair.points}));}}/><aside className="panel timing-setup"><h2>Timing lines</h2><p>Set these once for each camera view. They can be reused while the camera position and zoom stay the same.</p>
+ const place=p=>{if(!busy)editPair(pair=>({points:pair.points.length<4?[...pair.points,p]:pair.points}));};
+ const controls=<><h2>Timing lines</h2><p>Set these once for each camera view. They can be reused while the camera position and zoom stay the same.</p>
  {job.timing_gate&&<p className="save-notice">✓ Timing lines are already set for this camera.</p>}
  <p>Mark two lines for each speed measurement and enter that pair’s distance. Use a separate pair for each workbook distance.</p>
  <label className="field">Timing pair<select value={selected} disabled={busy} onChange={e=>setSelected(Number(e.target.value))}>
@@ -62,5 +64,7 @@ export default function TimingSetup({job,setJob,done,stillSrc}){
  {err&&<p className="error" role="alert">{err}</p>}<button className="btn primary" disabled={busy||pairs.some(pair=>pair.points.length!==4||pair.distance!==''&&(!Number.isFinite(Number(pair.distance))||Number(pair.distance)<=0))} onClick={()=>save(false)}>{busy?'Saving…':'Save timing lines'}</button>
  {!!info?.cameras.length&&<details><summary>Use an already saved camera view</summary><p>Choose only if the image has the same camera position, zoom and line locations.</p><select aria-label="Saved camera view" value={reuse} onChange={e=>setReuse(e.target.value)}><option value="">Choose a matching camera…</option>{info.cameras.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select><button className="btn" disabled={busy||!reuse} onClick={()=>save(true)}>Use saved lines</button></details>}
  {!stillSrc&&<details><summary>Advanced setup (optional)</summary><p>Regions and measured ground coordinates are only needed for area labels or ground-plane interaction metrics.</p><button className="btn" onClick={()=>setAdvanced(true)}>Open regions and measured calibration</button></details>}
- </aside></div>;
+ </>;
+ if(stillSrc)return <HomographySetup job={job} pair={selected} points={points} distance={distance} drawLines={render} placeLine={place}>{controls}</HomographySetup>;
+ return <div className="split"><Surface src={api.videoUrl(job.id)} fps={job.meta.fps} render={render} onPoint={place}/><aside className="panel timing-setup">{controls}</aside></div>;
 }

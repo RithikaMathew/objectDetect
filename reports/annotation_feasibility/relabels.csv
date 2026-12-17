@@ -1,0 +1,17 @@
+site,group,lighting,original,current,tracks
+Baxter,Baxter diagnostic,day,cyclist,motorcycle,1
+Pleasant Hill Path,screen further,day,bus,car,2
+Pleasant Hill Path,screen further,day,cyclist,car,2
+Pleasant Hill Path,screen further,day,cyclist,motorcycle,3
+Pleasant Hill Path,screen further,day,cyclist,person,30
+Pleasant Hill Path,screen further,day,unscored,bus,1
+Pleasant Hill Path,screen further,night,cyclist,person,1
+Rinehart Path,same archive as test,day,cyclist,motorcycle,2
+Rinehart Path,same archive as test,day,cyclist,person,7
+Rinehart Path,same archive as test,night,cyclist,person,8
+Rinehart Path,screen further,day,cyclist,motorcycle,8
+Rinehart Path,screen further,day,cyclist,person,29
+Rinehart Path,screen further,night,cyclist,person,6
+West Orange Path,same archive as test,day,cyclist,motorcycle,1
+West Orange Path,screen further,day,cyclist,motorcycle,17
+West Orange Path,screen further,day,cyclist,person,2

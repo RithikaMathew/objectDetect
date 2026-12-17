@@ -7,15 +7,28 @@ const parse = async (r) => {
   }
   return r.json();
 };
-const send = (method, url, body) =>
-  fetch(url, { method, headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }).then(parse);
+// Keep the revision the reviewer actually opened. Background polls must not advance it.
+const versions = new Map();
+async function readVersioned(id, response) {
+  const value = await parse(response);
+  const version = response.headers.get("X-CycleScope-Version");
+  if (version) versions.set(String(id), version);
+  return value;
+}
+const send = (method, url, body) => {
+  const id = url.match(/^\/api\/jobs\/([^/?]+)/)?.[1];
+  const headers = { "Content-Type": "application/json" };
+  if (versions.has(id)) headers["X-CycleScope-Version"] = versions.get(id);
+  return fetch(url, { method, headers, body: JSON.stringify(body) })
+    .then(response => readVersioned(id, response));
+};
 
 export const api = {
   geometry:(id,classes,{rider,signal}={})=>fetch(
     `/api/jobs/${id}/review-geometry?classes=${classes.join(',')}`+(rider==null?'':`&rider=${rider}`),
     {signal}
   ).then(parse).then(unpackReview),
-  interactions:id=>fetch(`/api/jobs/${id}/interaction-analysis`).then(parse),
+  interactions:(id,focus)=>fetch(`/api/jobs/${id}/interaction-analysis${focus?"?cyclist_only=true":""}`).then(parse),
   quality: (id,session='') => fetch(`/api/jobs/${id}/quality${session?'?session_id='+encodeURIComponent(session):''}`).then(parse),
   speedContact: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-contact?compact=true`,body),
   speedPreviews: (id,signal) => fetch(`/api/jobs/${id}/speed-previews`,{signal,cache:'no-store'}).then(parse),
@@ -42,7 +55,7 @@ export const api = {
   resumeResultImport:id=>send('POST',`/api/jobs/${id}/resume-result-import`),
   reprocess: (id) => send('POST', `/api/jobs/${id}/reprocess`),
   list: () => fetch("/api/jobs").then(parse),
-  get: (id,rider) => fetch(`/api/jobs/${id}?compact=true${rider==null?"":`&rider=${rider}`}`, {cache:"no-store",signal:AbortSignal.timeout(45000)}).then(parse).then(unpackReview),
+  get: (id,rider) => fetch(`/api/jobs/${id}?compact=true${rider==null?"":`&rider=${rider}`}`, {cache:"no-store",signal:AbortSignal.timeout(45000)}).then(response=>readVersioned(id,response)).then(unpackReview),
   upload: (file, sessionStart, clip = {}) => {
     const f = new FormData();
     f.append("file", file);

@@ -19,7 +19,11 @@ def ensure(directory,state):
     with guard:
         if target.is_file():return target
         args=['ffmpeg','-v','error','-nostdin','-ss','1','-i',str(directory/'video.mp4'),'-frames:v','1','-threads','1','-f','image2pipe','-vcodec','mjpeg','-q:v','3','pipe:1']
-        if (directory/'video.mp4').is_file():
+        from .video_cache import local_clip
+        local=directory/'video.mp4'
+        if not local.is_file():local=local_clip(directory,state)
+        if local:
+            args[args.index('-i')+1]=str(local)
             result=subprocess.run(args,capture_output=True,timeout=30)
             if result.returncode:raise RuntimeError('Could not extract the camera picture from the local video.')
             content=result.stdout

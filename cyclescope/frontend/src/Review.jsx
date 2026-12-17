@@ -1,3 +1,4 @@
+import InteractionScreen,{EmptyScreen,PairTable} from './InteractionScreen';
 import { useEffect, useMemo, useRef, useState } from "react";
 import Stage from "./Stage";
 import {observedTrail,drawObservedTrail} from "./interactionOverlay";
@@ -5,7 +6,7 @@ import ModelEvidence from "./ModelEvidence";
 import SpeedEditor from "./SpeedEditor";
 import SpeedMethodComparison, {SpeedMethodControls,useSpeedMethods} from "./SpeedMethodComparison";
 import CountComparison from "./CountComparison";
-import InteractionMetrics, {interactionReason} from "./InteractionMetrics";
+import InteractionMetrics from "./InteractionMetrics";
 import InteractionScope from "./InteractionScope";
 import { drawTimingLines, drawContact } from "./timingOverlay";
 import { api } from "./api";
@@ -131,9 +132,17 @@ export default function Review({ job, setJob, onCalibrate, riderId }) {
     }
   };
   const events = analysis.events.filter((e) => e.status !== "rejected");
-  const filteredEvents=analysis.events.filter(e=>interactionView==='all'||interactionView==='kept'&&e.status==='confirmed'||interactionView==='dismissed'&&e.status==='rejected'||interactionView==='unreviewed'&&e.status==='auto'||interactionView==='approach'&&e.metrics?.ttc?.status==='calculated'&&e.metrics.ttc.value_s>0||interactionView==='sequential'&&e.metrics?.pet?.status==='calculated'&&!e.metrics.pet.simultaneous_occupancy||interactionView==='overlap'&&e.metrics?.pet?.simultaneous_occupancy);
+  const [reconstructed,setReconstructed]=useState(false);
+  const estimated=reconstructed&&!!analysis.estimated_interactions;
+  const screenInfo=estimated?analysis.estimated_interactions:analysis.pixel_interactions;
+  const screeningCounts=screenInfo?.screening?.counts;
+  const vehicleCount=screeningCounts?.vehicle_ids?new Set([...screeningCounts.vehicle_ids,...(screenInfo.corrected_screen?.screening?.counts?.vehicle_ids||[])]).size:screeningCounts?.vehicles_processed;
+  const observedEvents=analysis.events.filter(e=>!e.estimate_only);
+  const reconstructedEvents=analysis.events.filter(e=>e.estimated_metrics);
+  const pathEvents=estimated?reconstructedEvents.map(e=>({...e,metrics:e.estimated_metrics,frame:e.estimated_frame??e.frame,time_s:e.estimated_time_s??e.time_s})):observedEvents;
+  const filteredEvents=pathEvents.filter(e=>interactionView==='all'||interactionView==='kept'&&e.status==='confirmed'||interactionView==='dismissed'&&e.status==='rejected'||interactionView==='unreviewed'&&e.status==='auto'||interactionView==='approach'&&e.metrics?.ttc?.status==='calculated'&&e.metrics.ttc.value_s>0||interactionView==='sequential'&&e.metrics?.pet?.status==='calculated'&&!e.metrics.pet.simultaneous_occupancy||interactionView==='overlap'&&e.metrics?.pet?.simultaneous_occupancy);
   const interactionScopeSignature=JSON.stringify(job.interaction_settings||null);
-  useEffect(()=>{setEventBulkKeys([]);setEventBulkMessage('');},[job.id,interactionView,interactionScopeSignature]);
+  useEffect(()=>{setEventBulkKeys([]);setEventBulkMessage('');},[job.id,interactionView,interactionScopeSignature,estimated]);
   const visibleEventKeys=new Set(filteredEvents.map(e=>e.key));
   const selectedEventKeys=eventBulkKeys.filter(key=>visibleEventKeys.has(key));
   const selectedEventSet=new Set(selectedEventKeys);
@@ -145,8 +154,9 @@ export default function Review({ job, setJob, onCalibrate, riderId }) {
       setEventBulkMessage(`${count} ${count===1?'interaction':'interactions'} ${status==='confirmed'?'kept for review':status==='rejected'?'dismissed':'marked unreviewed'}. Saved.`);
     }
   };
-  const refreshInteractions=async()=>{interactionAttempt.current=`${job.id}:${job.review_revision||''}`;setInteractionLoading(true);setErr('');try{const result=await api.interactions(job.id);setJob(current=>current.id===result.id&&current.review_revision===result.review_revision?{...current,analysis:result.analysis}:current);}catch(e){setErr(e.message);}finally{setInteractionLoading(false);}};
-  useEffect(()=>{if(tab==='events'&&analysis.interactions_pending&&!interactionLoading&&interactionAttempt.current!==`${job.id}:${job.review_revision||''}`)refreshInteractions();},[tab,job.id,job.review_revision,interactionLoading]);
+  const [cyclistFocus,setCyclistFocus]=useState(()=>!job.calibration);
+  const refreshInteractions=async(focus=cyclistFocus)=>{interactionAttempt.current=`${job.id}:${job.review_revision||''}`;setInteractionLoading(true);setErr('');try{const result=await api.interactions(job.id,focus===true);setJob(current=>current.id===result.id&&current.review_revision===result.review_revision?{...current,analysis:result.analysis}:current);}catch(e){setErr(e.message);}finally{setInteractionLoading(false);}};
+  useEffect(()=>{if(tab==='events'&&(analysis.interactions_pending||cyclistFocus&&(analysis.pixel_interactions?.screening?.timing==null||analysis.pixel_interactions?.pair_types?.join()!=='cyclist_vehicle'))&&!interactionLoading&&interactionAttempt.current!==`${job.id}:${job.review_revision||''}`)refreshInteractions();},[tab,job.id,job.review_revision,interactionLoading]);
   const selectedEvent = filteredEvents.find(e => e.key === eventKey) || filteredEvents[0];
   const jump = (frame) => setSeekTo({ frame, n: Math.random() });
   const run = async (p,onSave) => { setSaving(true); try { setErr(""); const result=await p;setJob(current=>applyJobEdit(current,result)); onSave?.(result); return true; } catch (e) { setErr(e.message); return false; } finally { setSaving(false); } };
@@ -211,6 +221,7 @@ export default function Review({ job, setJob, onCalibrate, riderId }) {
       ['1','true','yes'].includes(String(observation?.[key]).toLowerCase()));
     const key=track.keys?.[String(frame)];
     if(key||raw&&observation&&!predicted)return {box:key?[frame,...key]:raw,kind:key?'manual':'detection'};
+    if(tab==='events'&&!estimated)return {};
     const path=analysis.assisted_paths?.[String(track.id)]||track.assisted_path;
     const inferred=frameIndex(path?.points,'frame').get(frame);
     if(inferred){
@@ -238,7 +249,7 @@ export default function Review({ job, setJob, onCalibrate, riderId }) {
     if(tab==='events'&&showInteractionArea&&zone?.length){ctx.save();ctx.beginPath();zone.forEach(([x,y],i)=>i?ctx.lineTo(x*sx,y*sy):ctx.moveTo(x*sx,y*sy));ctx.closePath();ctx.fillStyle='#8461cc18';ctx.fill();ctx.strokeStyle='#8461cc';ctx.lineWidth=2;ctx.stroke();ctx.restore();}
 
     if(tab==='events'&&showTrajectories&&selectedEvent){for(const id of [selectedEvent.cyclist_id,selectedEvent.other_id]){const track=byId.get(id);if(track&&!hidden(track))drawObservedTrail(ctx,observedTrail(track,frame,meta.fps,interactionTimes),COLORS[track.cls]||'#fff',sx,sy);}}
-    if(tab==='events'&&showTrajectories&&selectedEvent){for(const id of [selectedEvent.cyclist_id,selectedEvent.other_id]){const tr=byId.get(id);if(!tr||hidden(tr))continue;const pts=(analysis.assisted_paths?.[String(tr.id)]||tr.assisted_path)?.points?.filter(p=>p.frame<=frame&&p.frame>=frame-Math.ceil(meta.fps*3))||[];ctx.save();ctx.strokeStyle=COLORS[tr.cls]||'#fff';ctx.setLineDash([5,4]);ctx.lineWidth=2;let prev=null;for(const p of pts){const [a,b,c,d]=p.box;const x=(a+c)/2*sx,y=d*sy;if(prev&&p.frame===prev.frame+1){ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(x,y);ctx.stroke();}prev={frame:p.frame,x,y};}ctx.restore();}}
+    if(tab==='events'&&estimated&&showTrajectories&&selectedEvent){for(const id of [selectedEvent.cyclist_id,selectedEvent.other_id]){const tr=byId.get(id);if(!tr||hidden(tr))continue;const pts=(analysis.assisted_paths?.[String(tr.id)]||tr.assisted_path)?.points?.filter(p=>p.frame<=frame&&p.frame>=frame-Math.ceil(meta.fps*3))||[];ctx.save();ctx.strokeStyle=COLORS[tr.cls]||'#fff';ctx.setLineDash([5,4]);ctx.lineWidth=2;let prev=null;for(const p of pts){const [a,b,c,d]=p.box;const x=(a+c)/2*sx,y=d*sy;if(prev&&p.frame===prev.frame+1){ctx.beginPath();ctx.moveTo(prev.x,prev.y);ctx.lineTo(x,y);ctx.stroke();}prev={frame:p.frame,x,y};}ctx.restore();}}
     for (const tr of speedWorkspace?(t?[t]:[]):tracks) {
       const visible=speedWorkspace?tr.id===t?.id:tab==='events'?!hidden(tr)&&(!focusPair||!selectedEvent||[selectedEvent.cyclist_id,selectedEvent.other_id].includes(tr.id)):shown(tr);
       if(!visible||tr.geometry_loaded===false)continue;
@@ -462,7 +473,7 @@ export default function Review({ job, setJob, onCalibrate, riderId }) {
 
       {!speedWorkspace&&<aside className={`panel review-panel${tab==='objects'?' objects-panel':''}`}>
         <nav className="tabs" aria-label="Panels">
-          {[["objects", `Objects (${tracks.filter((x) => !hidden(x)).length})`], ["events", `Interactions (${events.length})`], ["summary", "Summary"]].map(([k, label]) => (
+          {[["objects", `Objects (${tracks.filter((x) => !hidden(x)).length})`], ["events", `Interactions (${interactionLoading?"Updating…":analysis.interactions_pending?"Pending":events.length})`], ["summary", "Summary"]].map(([k, label]) => (
             <button key={k} className={tab === k ? "on" : ""} onClick={() => setTab(k)}>{label}</button>
           ))}
         </nav>
@@ -543,42 +554,47 @@ export default function Review({ job, setJob, onCalibrate, riderId }) {
         )}
 
         {tab === "events" && <section className="editor frozen-actions interaction-controls">
-          <h3>Interactions</h3><div className="btns"><label className="check"><input type="checkbox" checked={focusPair} onChange={e=>setFocusPair(e.target.checked)}/>Only show selected pair</label><label className="check"><input type="checkbox" disabled={!selectedEvent} checked={showTrajectories} onChange={e=>setShowTrajectories(e.target.checked)}/>Show selected pair trajectories</label></div>{showTrajectories&&<p className="muted">Dots show observed positions; dashed trails show inferred paths when enabled. These are image paths, not measured road paths.</p>}<p>Watch each pair before deciding. A listed pair is not a confirmed near miss.</p>
-          <p role="status">{!analysis.pixel_interactions?'Calibrated analysis':analysis.pixel_interactions.status==='not_performed'?'Analysis not performed: '+analysis.pixel_interactions.reason:analysis.pixel_interactions.status==='insufficient_evidence'?'Insufficient tracking evidence':`${analysis.pixel_interactions.pairs_evaluated||0} pairs checked · ${analysis.events.length} candidates${analysis.pixel_interactions.insufficient_evidence_pairs?` · ${analysis.pixel_interactions.insufficient_evidence_pairs} pairs have incomplete timing evidence`:''}`}</p>
-          <div className="btns"><button className="btn" disabled={interactionLoading} onClick={refreshInteractions}>{interactionLoading?'Updating interactions…':'Refresh interactions'}</button></div>
-          <details><summary>Flag a possible near miss manually</summary><p>Use the current video frame. This saves your observation without inventing TTC, PET or a risk percentage.</p><label>First object<select aria-label="Flag first object" value={flagSubject} onChange={e=>setFlagSubject(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Second object<select aria-label="Flag second object" value={flagOther} onChange={e=>setFlagOther(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Note<input value={flagNote} onChange={e=>setFlagNote(e.target.value)}/></label><button className="btn" disabled={saving||!flagSubject||!flagOther||flagSubject===flagOther} onClick={()=>run(api.flagEncounter(job.id,{subject_id:Number(flagSubject),other_id:Number(flagOther),frame:currentFrame.current,note:flagNote}))}>Save possible near miss</button></details>
-          {job.manual_encounters?.map(e=><p key={e.id}>Manually flagged: #{e.subject_id} + #{e.other_id} · frame {e.frame}. {e.note} <button className="link" onClick={()=>jump(e.frame)}>Show moment</button> · No metric assigned.</p>)}
-          <div className="interaction-bulk-controls" aria-label="Bulk interaction actions">
-            <button className="btn" disabled={saving} aria-pressed={eventBulkMode} onClick={()=>{setEventBulkMode(!eventBulkMode);setEventBulkKeys([]);setEventBulkMessage('');}}>{eventBulkMode?'Done selecting interactions':'Select multiple interactions'}</button>
-            {eventBulkMode&&<><p role="status">{selectedEventKeys.length} selected</p><div className="btns"><button className="btn" disabled={saving||!filteredEvents.length} onClick={()=>setEventBulkKeys(filteredEvents.map(e=>e.key))}>Select all shown ({filteredEvents.length})</button><button className="btn" disabled={saving||!selectedEventKeys.length} onClick={()=>setEventBulkKeys([])}>Clear interaction selection</button></div><div className="btns"><button className="btn" disabled={saving||!selectedEventKeys.length} onClick={()=>applyEventBulk('confirmed')}>Keep selected</button><button className="btn" disabled={saving||!selectedEventKeys.length} onClick={()=>applyEventBulk('rejected')}>Dismiss selected</button><button className="link" disabled={saving||!selectedEventKeys.length} onClick={()=>applyEventBulk('auto')}>Mark selected unreviewed</button></div></>}
-            {eventBulkMessage&&<p role="status">{eventBulkMessage}</p>}
-          </div>
-          {!eventBulkMode&&selectedEvent&&<><label className="field">Selected pair<select aria-label="Selected interaction" value={selectedEvent.key} onChange={e=>setEventKey(e.target.value)}>{filteredEvents.map(e=><option key={e.key} value={e.key}>#{e.cyclist_id} + #{e.other_id} · {clock(e.review_time_s??e.estimated_time_s??e.time_s)}</option>)}</select></label>
-          <p className="muted">{interactionTimes?.length?`Exact review uses recorded frame timestamps.`:interactionTimes===null?'Loading recorded frame timestamps…':'Recorded timestamps unavailable; nominal-FPS playback only. Exact evidence navigation is disabled.'}</p><div className="btns"><button className="btn primary" disabled={!interactionTimes?.length} onClick={()=>jump(selectedEvent.review_frame??selectedEvent.estimated_frame??selectedEvent.frame)}>Show moment</button><button className="btn" disabled={saving} onClick={()=>run(api.reviewMoment(job.id,selectedEvent.key,currentFrame.current))}>Use current frame as moment</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='confirmed'?'auto':'confirmed'))}>{selectedEvent.status==='confirmed'?'Kept for review ✓':'Keep: close interaction'}</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='rejected'?'auto':'rejected'))}>{selectedEvent.status==='rejected'?'Dismissed ✓':'Dismiss: unrelated'}</button></div></>}
-          <details className="interaction-legend"><summary>What do these results and buttons mean?</summary><dl>
-            <dt>Show moment</dt><dd>Jump to the saved review frame. Use current frame as moment corrects this bookmark without changing the calculations.</dd>
-            <dt>Keep: close interaction</dt><dd>The two road users appear physically close or one avoids the other. Save for further review; this does not prove a near miss. Click again to undo.</dd>
-            <dt>Dismiss: unrelated</dt><dd>They stay far apart, follow separate paths, or the pairing is a tracking error. Click again to undo.</dd>
-            <dt>TTC</dt><dd>Time until estimated areas overlap if current movement continues. Looks up to five seconds ahead.</dd>
-            <dt>PET</dt><dd>Time between one road user leaving a shared area and the other entering. Smaller gaps deserve attention.</dd>
-            <dt>Image overlap</dt><dd>Both appear in the same image area at once. Perspective or occlusion can cause this; it is not a sequential PET or proof of collision.</dd>
-            <dt>Near-miss confidence</dt><dd>Not available: no validated risk classifier or independently labelled near-miss test set supports a percentage. Detector confidence is a different score.</dd><dt>Not enough observations</dt><dd>Tracking is missing reliable frames. This does not mean safe or dangerous.</dd>
-          </dl><p>{analysis.pixel_interactions?'These estimates use image positions and real video timestamps, not measured road geometry. A review outline or timing-line distance does not establish lateral distances.':'These results use the existing ground-plane calibration and assumed footprints.'} No automatic near-miss classification is applied.</p></details>
-          <label className="field">Show comparisons<select aria-label="Interaction comparison filter" value={interactionView} onChange={e=>setInteractionView(e.target.value)}><option value="all">All candidates</option><option value="approach">Predicted approach</option><option value="sequential">Sequential passage</option><option value="overlap">Image overlap</option><option value="kept">Kept for review</option><option value="dismissed">Dismissed</option><option value="unreviewed">Not reviewed</option></select></label>
-          {analysis.pixel_interactions&&<details><summary>Advanced settings</summary><label className="check"><input type="checkbox" checked={showInteractionArea} onChange={e=>setShowInteractionArea(e.target.checked)}/>Show review area</label><InteractionScope key={job.id} job={job} busy={saving} save={body=>run(api.setInteractionSettings(job.id,body))}/></details>}
+          <h3>Interactions</h3>
+          {interactionLoading||analysis.interactions_pending?<p role="status">Calculating interaction candidates…</p>:<>
+            {analysis.estimated_interactions&&<div className="ix-paths" role="group" aria-label="Path evidence">
+              <button aria-pressed={!estimated} onClick={()=>setReconstructed(false)}>Observed ({observedEvents.length})</button>
+              <button aria-pressed={!!estimated} onClick={()=>setReconstructed(true)}>Reconstructed ({reconstructedEvents.length})</button>
+            </div>}
+            <div className="ix-stats">{[
+              ['Cyclists',tracks.filter(t=>!hidden(t)&&t.cls==='cyclist').length,'Visible cyclist tracks in this recording'],
+              ['Analyzed vehicles',vehicleCount??'—','Vehicle tracks analyzed with usable positions'],
+              ['Candidates',pathEvents.length,'Pairs in this view, including dismissed pairs'],
+              ['Reviewed',pathEvents.filter(e=>['confirmed','rejected'].includes(e.status)).length,'Kept or dismissed pairs']
+            ].map(([label,n,title])=><span key={label} title={title}><strong>{n}</strong>{label}</span>)}</div>
+            <p className="muted">{estimated?'Estimated image paths':analysis.pixel_interactions?'Observed image positions':'Calibrated paths'} · {estimated?'Unverified estimates.':'Review before drawing conclusions.'} {observedEvents.length&&reconstructedEvents.length?'Pairs can appear in both views.':''}</p>
+            {!pathEvents.length?<EmptyScreen info={screenInfo} estimated={estimated}/>:<>
+              {interactionView!=='all'&&<button className="link" onClick={()=>setInteractionView('all')}>Clear filter · {filteredEvents.length} shown</button>}
+              {filteredEvents.length?<PairTable rows={filteredEvents} selected={selectedEvent} clock={clock} busy={saving}
+                bulk={eventBulkMode} checked={selectedEventSet} toggle={(key,on)=>setEventBulkKeys(keys=>on?[...keys,key]:keys.filter(k=>k!==key))}
+                open={e=>{setEventKey(e.key);jump(e.review_frame??e.frame)}}/>:<p>No pairs match this filter.</p>}
+              {!eventBulkMode&&selectedEvent&&<div className="ix-actions">
+                <strong>#{selectedEvent.cyclist_id} + #{selectedEvent.other_id}</strong>
+                {estimated&&selectedEvent.metrics?.estimate_provenance?.method==='corrected_tracker_image_timing_v1'&&<small> · Manual keys and tracker estimates</small>}
+                <div className="btns"><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='confirmed'?'auto':'confirmed'))}>{selectedEvent.status==='confirmed'?'Kept for review ✓':'Keep: close interaction'}</button><button className="btn" disabled={saving} onClick={()=>run(api.setEvent(job.id,selectedEvent.key,selectedEvent.status==='rejected'?'auto':'rejected'))}>{selectedEvent.status==='rejected'?'Dismissed ✓':'Dismiss: unrelated'}</button></div>
+                {!interactionTimes?.length&&<small>{interactionTimes===null?'Loading timestamps…':'Approximate playback only. Recorded timestamps unavailable.'}</small>}
+                <details><summary>Pair evidence and bookmark</summary>
+                  <button className="btn" disabled={saving} onClick={()=>run(api.reviewMoment(job.id,selectedEvent.key,currentFrame.current))}>Use current frame as moment</button>
+                  {selectedEvent.mode==='pixel_approximate'?<InteractionMetrics event={{...selectedEvent,estimated_metrics:estimated?selectedEvent.metrics:undefined,review_diagnostics:estimated?undefined:selectedEvent.review_diagnostics}} onJump={interactionTimes?.length?jump:undefined}/>:<p>{selectedEvent.min_dist_m} m closest</p>}
+                </details>
+              </div>}
+            </>}
+          </>}
+                    <details><summary>Flag a possible near miss manually</summary><p>Use the current video frame. This saves your observation without inventing TTC, PET or a risk percentage.</p><label>First object<select aria-label="Flag first object" value={flagSubject} onChange={e=>setFlagSubject(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Second object<select aria-label="Flag second object" value={flagOther} onChange={e=>setFlagOther(e.target.value)}><option value="">Choose object</option>{tracks.filter(x=>!hidden(x)).map(x=><option key={x.id} value={x.id}>#{x.id} {x.cls}</option>)}</select></label><label>Note<input value={flagNote} onChange={e=>setFlagNote(e.target.value)}/></label><button className="btn" disabled={saving||!flagSubject||!flagOther||flagSubject===flagOther} onClick={()=>run(api.flagEncounter(job.id,{subject_id:Number(flagSubject),other_id:Number(flagOther),frame:currentFrame.current,note:flagNote}))}>Save possible near miss</button>          {job.manual_encounters?.map(e=><p key={e.id}>Manually flagged: #{e.subject_id} + #{e.other_id} · frame {e.frame}. {e.note} <button className="link" onClick={()=>jump(e.frame)}>Show moment</button> · No metric assigned.</p>)}</details>
+          <details><summary>Filters and review tools</summary>
+          <div className="btns"><label className="check"><input type="checkbox" checked={focusPair} onChange={e=>setFocusPair(e.target.checked)}/>Only show selected pair</label><label className="check"><input type="checkbox" disabled={!selectedEvent} checked={showTrajectories} onChange={e=>setShowTrajectories(e.target.checked)}/>Show selected pair trajectories</label></div>{showTrajectories&&<p className="muted">Dots show observed positions. Dashes show reconstructed motion.</p>}          <label className="field">Show comparisons<select aria-label="Interaction comparison filter" value={interactionView} onChange={e=>setInteractionView(e.target.value)}><option value="all">All candidates</option><option value="approach">Predicted approach</option><option value="sequential">Sequential passage</option><option value="overlap">Image overlap</option><option value="kept">Kept for review</option><option value="dismissed">Dismissed</option><option value="unreviewed">Not reviewed</option></select></label>          <div className="interaction-bulk-controls" aria-label="Bulk interaction actions">            <button className="btn" disabled={saving} aria-pressed={eventBulkMode} onClick={()=>{setEventBulkMode(!eventBulkMode);setEventBulkKeys([]);setEventBulkMessage('');}}>{eventBulkMode?'Done selecting interactions':'Select multiple interactions'}</button>            {eventBulkMode&&<><p role="status">{selectedEventKeys.length} selected</p><div className="btns"><button className="btn" disabled={saving||!filteredEvents.length} onClick={()=>setEventBulkKeys(filteredEvents.map(e=>e.key))}>Select all shown ({filteredEvents.length})</button><button className="btn" disabled={saving||!selectedEventKeys.length} onClick={()=>setEventBulkKeys([])}>Clear interaction selection</button></div><div className="btns"><button className="btn" disabled={saving||!selectedEventKeys.length} onClick={()=>applyEventBulk('confirmed')}>Keep selected</button><button className="btn" disabled={saving||!selectedEventKeys.length} onClick={()=>applyEventBulk('rejected')}>Dismiss selected</button><button className="link" disabled={saving||!selectedEventKeys.length} onClick={()=>applyEventBulk('auto')}>Mark selected unreviewed</button></div></>}            {eventBulkMessage&&<p role="status">{eventBulkMessage}</p>}          </div>
+          </details>
+          <details><summary>Advanced settings</summary>
+                    {!job.calibration&&<label className="check"><input type="checkbox" checked={cyclistFocus} disabled={interactionLoading||saving} onChange={e=>{setCyclistFocus(e.target.checked);refreshInteractions(e.target.checked)}}/>Cyclist–vehicle only · uncheck for saved pair types</label>}          <div className="btns"><button className="btn" disabled={interactionLoading} onClick={()=>refreshInteractions()}>{interactionLoading?'Updating interactions…':'Refresh interactions'}</button></div>          {analysis.pixel_interactions&&<><label className="check"><input type="checkbox" checked={showInteractionArea} onChange={e=>setShowInteractionArea(e.target.checked)}/>Show review area</label><InteractionScope key={job.id} job={job} busy={saving} save={body=>{setCyclistFocus(false);return run(api.setInteractionSettings(job.id,body))}}/></>}
+          </details>
+          {!interactionLoading&&<InteractionScreen info={screenInfo} estimated={estimated} jump={jump}/>}
+                    {!!analysis.pixel_interactions&&<details><summary>Calculation details & full results</summary><p>The footprint is the box width × bottom 15% of its height. Shared-area cells are {analysis.pixel_interactions.cell_size_px?.toFixed(1)||'unknown'} px wide. TTC needs continuous observed samples spanning at least 0.10 s; missing frames are not filled. PET searches up to 10 s apart. Grid size is a spatial approximation, not a danger-distance threshold.</p><p>Perspective, occlusion, assumed footprints and constant-motion prediction can produce false candidates. Same-direction passing needs reliable lateral geometry to assess physical clearance.</p><a className="btn" href={api.exportUrl(job.id,'json')}>Download full results</a></details>}
         </section>}
         {tab === "summary" && <section className="editor frozen-actions"><h3>Summary exports</h3><div className="btns"><a className="btn" href={api.exportUrl(job.id,"csv")}>Download CSV</a><a className="btn" href={api.exportUrl(job.id,"json")}>Download JSON</a></div></section>}
-        {tab === "events" && <ul className="list interaction-list">
-          {analysis.events.length===0&&<li className="muted pad">{!analysis.pixel_interactions?'No interactions found by the calibrated analysis.':analysis.pixel_interactions.status==='not_performed'?'Analysis not performed: '+analysis.pixel_interactions.reason:analysis.pixel_interactions.status==='insufficient_evidence'||analysis.pixel_interactions.insufficient_evidence_pairs>0?'Insufficient tracking evidence. No supported candidate could be established; this does not mean no near miss occurred.':'Analysis completed: no supported interactions found in the review area.'}</li>}
-          {!!analysis.events.length&&!filteredEvents.length&&<li className="muted pad">No pairs match this filter.</li>}
-          {filteredEvents.map(e=><li key={e.key} className={`event ${e.status}`}>
-            {eventBulkMode&&<label className="interaction-select"><input type="checkbox" aria-label={`Select interaction ${e.key}`} disabled={saving} checked={selectedEventSet.has(e.key)} onChange={ev=>setEventBulkKeys(keys=>ev.target.checked?[...keys,e.key]:keys.filter(k=>k!==e.key))}/>Select pair #{e.cyclist_id} + #{e.other_id}</label>}
-            <button disabled={saving} className={selectedEvent?.key===e.key?'row on':'row'} onClick={()=>{setEventKey(e.key);jump(e.review_frame??e.estimated_frame??e.frame);}}><span>{e.subject_cls==='person'?'Pedestrian':e.subject_cls||'cyclist'} #{e.cyclist_id} + {e.other_cls==='person'?'pedestrian':e.other_cls} #{e.other_id}<small className="facility">{e.mode==='pixel_approximate'?interactionReason(e):'Calibrated comparison'} · {clock(e.review_time_s??e.estimated_time_s??e.time_s)} playback</small></span><span className="meta">{e.status==='confirmed'?'Kept ✓':e.status==='rejected'?'Dismissed':'Not reviewed'}</span></button>
-            {e.mode==='pixel_approximate'?<InteractionMetrics event={e} onJump={interactionTimes?.length?frame=>{setEventKey(e.key);jump(frame);}:undefined}/>:<p className="muted pad">{e.min_dist_m} m closest · TTC {e.min_ttc_s!=null?`${e.min_ttc_s.toFixed(2)} s`:'unavailable'} · PET {e.metrics?.sampled_occupancy_pet_s!=null?`${e.metrics.sampled_occupancy_pet_s.toFixed(2)} s`:'unavailable'}</p>}
-          </li>)}
-          {!!analysis.pixel_interactions&&<li className="pad"><details><summary>Calculation details & full results</summary><p>The footprint is the box width × bottom 15% of its height. Shared-area cells are {analysis.pixel_interactions.cell_size_px?.toFixed(1)||'unknown'} px wide. TTC needs continuous observed samples spanning at least 0.10 s; missing frames are not filled. PET searches up to 10 s apart. Grid size is a spatial approximation, not a danger-distance threshold.</p><p>Perspective, occlusion, assumed footprints and constant-motion prediction can produce false candidates. Same-direction passing needs reliable lateral geometry to assess physical clearance.</p><a className="btn" href={api.exportUrl(job.id,'json')}>Download full results</a></details></li>}
-        </ul>}
-
         {tab === "summary" && (
           <div className="summary">
             <h3>Road users</h3>

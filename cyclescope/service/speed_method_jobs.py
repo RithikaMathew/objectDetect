@@ -19,7 +19,7 @@ REQUIRED = ('infer.py','linear_models.npz','live-resnet18-128.pt')
 LEGACY_WORKER_SHA='69aa880f6f9e2b2cb3344be086e2b2d007067b6a38c3aa345db185b4c3b406e2'
 # Cache epoch of the current numerical worker. Encoding NumPy scalars as native
 # JSON leaves existing successful method results valid. Bump when task semantics change.
-WORKER_CACHE_EPOCH = 'corrected-path-v2'
+WORKER_CACHE_EPOCH = 'recovery-only-v1'
 FROZEN_DESIGN = speed_methods.RESEARCH/'round3/b2/final_evaluation_design.json'
 _pool=ThreadPoolExecutor(max_workers=1,thread_name_prefix='speed-methods')
 _lock=threading.Lock()
@@ -78,6 +78,7 @@ def versions():
     if not checkpoint:
         return None
     files=[*(DEPLOYMENT/name for name in REQUIRED),FROZEN_DESIGN,
+           *(Path(__file__).with_name(name+'.py') for name in ('speed_recovery','recovery_images','recovery_motion')),
             DEPLOYMENT/'infer.py', DEPLOYMENT/'recover.py', Path(__file__),
            speed_methods.RESEARCH/'round2/pose_final.pt',
             speed_methods.RESEARCH/'round3/support/frozen_supplement.py',
@@ -103,7 +104,11 @@ def key_and_path(folder,state,track,gate,artifacts,*,legacy=False):
     gate=gate_speed.pairs(gate)[0]
     identity={key:track.get(key) for key in ('id','source','boxes','keys','observations')}
     if not legacy:
+        if track.get('tracking_boxes'):identity['tracking_boxes']=track['tracking_boxes']
         identity['manual_display_frames']=track.get('manual_display_frames', [])
+        identity['display_path']=live_speed.display_path(state,track)
+        identity['display_gap']=track.get('display_gap_proposal')
+        identity['assisted_path']=((state.get('analysis') or {}).get('assisted_paths') or {}).get(str(track['id'])) or track.get('assisted_path')
     peers=_serialized_peers(folder,state)
     meta=state['meta']
     file=folder/'video.mp4'
@@ -142,6 +147,31 @@ def can_run(state,track,gate):
             and bool(gate and len(gate.get('lines',[]))==2))
 
 
+def compatible_image_hits(folder,state,track,gate,current):
+    """Read earlier pixel models only if the full prior evidence signature matches.
+    New edits change keys or boxes and therefore cannot inherit stale proposals.
+    """
+    meta=state['meta']
+    if not meta.get('input_video_sha256'):return {}
+    identity={k:track.get(k) for k in ('id','source','boxes','keys','observations')}
+    peers=_serialized_peers(folder,state)
+    for path in sorted((folder/'speed-method-cache').glob(f"{track['id']}-*.json")):
+        try:
+            data=json.loads(path.read_bytes())
+            versions=data['artifacts']
+            if 'recovery_evidence' in data:continue
+            if any(versions.get(k)!=value for k,value in current.items() if not k.startswith('cyclescope/service/')):continue
+            evidence=dict(video=meta['input_video_sha256'],identity=identity,gate=gate_speed.pairs(gate)[0],
+                artifacts=versions,peers=peers,camera=state.get('camera_view_name'),fps=meta.get('fps'),
+                clock=meta.get('frame_timestamps_s') or clock_identity(folder))
+            key=hashlib.sha256(_evidence_json(evidence,peers,track['id']).encode()).hexdigest()
+            if path.stem==f"{track['id']}-{key}":
+                return {k:data['methods'][k] for k in ('ridge','logistic','resnet18','line_strip','pose')}
+        except (KeyError,ValueError,OSError):
+            continue
+    return {}
+
+
 def inspect(folder,state,track,gate):
     if not can_run(state,track,gate):
         if speed_methods.partition(state['id'])=='test':
@@ -162,6 +192,10 @@ def inspect(folder,state,track,gate):
         return {'status':'ready'},data
     cached=cached_direction(folder,state,track,gate,artifacts)
     previous={'methods':{'direction_shift':cached}} if cached else None
+    if not (folder/'video.mp4').is_file() and not video_cache.local_clip(folder,state):
+        images=compatible_image_hits(folder,state,track,gate,artifacts)
+        if images:
+            previous={'methods':images,'cached_images':True}
     with _lock:
         if key in _active:
             return {'status':'running'},previous
@@ -208,10 +242,18 @@ def prefill(data,stop,*,idle_interval=20):
             gate_version=gate_path.stat().st_mtime_ns
         except FileNotFoundError:
             gate_version=None
+        # Do not repeatedly try off-machine media when the SSH master is down.
+        import subprocess
+        from . import hipergator
+        cfg=hipergator.settings()
+        connected=subprocess.run(['ssh','-o',f'ControlPath={hipergator.CONTROL}','-O','check',
+                                  f"{cfg['user']}@{cfg['host']}"],capture_output=True).returncode==0
         for path in sorted(data.glob('*/state.json')):
             if stop.is_set():
                 return
             try:
+                if not connected and not (path.parent/'video.mp4').is_file():
+                    continue
                 if speed_methods.partition(path.parent.name)=='test':
                     continue
                 stat=path.stat()
@@ -269,50 +311,23 @@ def _run(key,path,folder,state,track,gate,artifacts):
         media=video_cache.ensure(folder,state)
         report(dict(stage='video_cache',status='complete',elapsed_s=perf_counter()-started))
         path.parent.mkdir(exist_ok=True)
-        meta={k:state['meta'][k] for k in ('fps','frames','width','height')}
-        def model_track(t):
-            return {k:v for k,v in t.items() if k in ('id','source','boxes','keys','observations','manual_display_frames')}
-        peers=[model_track(t) for t in state['tracks'] if not t.get('deleted') and not t.get('suppressed')]
-        from . import atomic_speed
-        archived={}
-        if speed_methods.partition(state['id'])=='development' and not live_speed.corrected(track) and not gate.get('pair_id'):
-            key_id=str(track['id'])
-            archived=dict(atomic_speed.recorded().get((state['id'],key_id),{}))
-            checkpoint=speed_methods.read(speed_methods.RESEARCH/'speed_review_checkpoint/development_website_predictions.json')
-            prior=checkpoint.get('videos',{}).get(state['id'],{}).get(key_id,{})
-            archived.update(direction_shift=prior.get('frozen',{}),original_box=prior.get('original_box',{}))
-        old_direction={} if gate.get('pair_id') else cached_direction(folder,state,track,gate,artifacts)
-        if len(archived.get('direction_shift',{}))<2 and len(old_direction)==2:
-            archived['direction_shift']=old_direction
-        saved={method:hits for method,hits in archived.items() if len(hits)==2}
-        other_boxes={}
-        if 'direction_shift' not in saved:
-            started=perf_counter()
-            support=(speed_methods.read(FROZEN_DESIGN).get('support_upgrade') or {})
-            support_path=speed_methods.RESEARCH/'round3/support'
-            if str(support_path) not in sys.path:
-                sys.path.insert(0,str(support_path))
-            from frozen_supplement import reference_boxes, windows
-            active_frames={frame for window in windows(track,gate['lines'],meta,support)
-                           for frame in window['slots']}
-            other_boxes=reference_boxes(peers,active_frames,exclude_track=track['id'])
-            report(dict(stage='peer_box_index',status='complete',
-                        elapsed_s=perf_counter()-started,
-                        active_frames=len(active_frames),peer_boxes=sum(map(len,other_boxes.values()))))
-        task=dict(saved=saved,id=state['id'],protected=not can_run(state,track,gate),track=model_track(track),
-                  other_boxes=other_boxes,video=str(media),meta=meta,gate=gate,
-                  times=speed_methods.playback_pts(state['meta'],folder),site=state.get('camera_view_name') or state.get('name',''))
+        if not can_run(state,track,gate):
+            raise ValueError('This track is not eligible for live recovery.')
+        meta=state['meta']
         deployment=str(DEPLOYMENT)
         if deployment not in sys.path:
             sys.path.insert(0,deployment)
-        from infer import evaluate
+        import infer
         progress_path=path.with_name(f'{track["id"]}-{key}.progress.jsonl')
         def progress(event):
             with progress_path.open('a') as stream:
                 stream.write(json.dumps(dict(video=state['id'],track=track['id'],**event),separators=(',',':'))+'\n')
         report(dict(stage='live_methods',status='started'))
-        inference=evaluate(task,progress=progress)
-        output=inference.get('methods',inference)
+        from . import speed_recovery
+        inference=speed_recovery.infer_current(infer,state,track,gate,media,
+            speed_methods.playback_pts(meta,folder),progress)
+        output=inference['methods']
+        evidence=inference['recovery_evidence']
         recovered_boxes=inference.get('recovered_boxes',{})
         details={}
         for method,hits in output.items():
@@ -340,7 +355,7 @@ def _run(key,path,folder,state,track,gate,artifacts):
             raise TypeError(f'Cannot store crossing result of type {type(value).__name__}')
 
         with tempfile.NamedTemporaryFile(mode='w',dir=path.parent,delete=False) as stream:
-            json.dump({'methods':output,'details':details,'artifacts':artifacts,
+            json.dump({'methods':output,'details':details,'artifacts':artifacts,'recovery_evidence':evidence,
                        'recovered_boxes':recovered_boxes,'timings':inference.get('timings',{})},stream,allow_nan=False,default=encode_scalar)
         Path(stream.name).replace(path)
         report(dict(stage='live_methods',status='complete',

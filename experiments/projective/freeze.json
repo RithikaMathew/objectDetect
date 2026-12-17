@@ -1,0 +1,1 @@
+{"code": "7338ec7d62c115f2d299a8ce477862de19d00539437cf09aa5bdae182e756092", "development": "f6ca0b68f87cf406b8caa2ec0e041806aac05b402d55eec4b5ac58b27c65244a", "thresholds": {"relaxed": [8, 0.4, 8], "standard": [12, 0.6, 12], "strict": [20, 1.0, 20]}}

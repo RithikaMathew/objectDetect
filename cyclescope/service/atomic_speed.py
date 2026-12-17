@@ -79,25 +79,28 @@ def comparison(state,track,gate,folder=None,live=None):
         direction_approved=rider.get('accepted',False)
         saved={**recorded().get((vid,tid),{}),'direction_shift':rider.get('frozen',{}),
                'original_box':rider.get('original_box',{})}
+    # Historical out-of-fold estimates belong to a different evaluation.
+    # Keep them visible separately, never as inputs to current recovery.
+    history={}
+    if split!='test' and not protocol:
+        history=saved
+        saved={}
     local={}
     if not protocol and split!='test' and len(lines)==2 and any(len(methods.get(k,{}))<2 for k in ('track_based','original_box')):
         local=geometry(track,meta,gate,legacy.playback_pts(meta,folder),order)
-    # The visual layer can change independently of the cached model outputs.
-    # Rebuild this inexpensive geometry from the current path on each request.
-    displayed = {}
-    if not protocol and split!='test' and len(lines)==2:
-        displayed = live_speed.display_path(state, track)
-        if displayed:
-            recovered = (live or {}).get('recovered_boxes') or {}
-            hits,notes,reason = live_speed.estimate(
-                dict(track, _display_speed=displayed), meta, gate,
-                legacy.playback_pts(meta,folder), allow_gap=True, corrections=True,
-                recovered_boxes=recovered)
-            current_hits = {str(order.index(slot)+1): {**hit,'review_reason':notes.get(slot)}
-                            for slot,hit in hits.items()}
-            local['track_based'] = (current_hits,notes,reason)
-            methods = {**methods,'track_based':current_hits}
-            saved.pop('track_based',None)
+    # Preserve baseline crossings. Display-only positions are additional evidence.
+    displayed={}
+    recovered={}
+    enabled=not protocol and split!='test' and len(lines)==2 and meta.get('fps') and meta.get('frames')
+    if enabled:
+        from . import speed_recovery
+        displayed=live_speed.display_path(state,track)
+        baseline={}
+        for key in ATOMIC:
+            generated=methods.get(key,local.get(key,({},None,None))[0])
+            historic=saved.get(key,{})
+            baseline[key]=historic if historic and len(historic)>=len(generated) else generated
+        recovered=speed_recovery.proposals(state,track,gate,folder,baseline,live)
     unavailable=[]
     automatic_frames={p['line']:p['frame'] for p in manual}
     for key in ATOMIC:
@@ -108,7 +111,8 @@ def comparison(state,track,gate,folder=None,live=None):
         archived_hits=saved.get(key,{})
         generated=methods.get(key,local_hits)
         archived=bool(archived_hits) and len(archived_hits)>=len(generated)
-        hits=archived_hits if archived else generated
+        hits=recovered.get(key,archived_hits if archived else generated)
+        filled=any(h.get('recovery') for h in hits.values())
         points=[]
         line_notes=dict(local_notes)
         warnings=[]
@@ -122,6 +126,7 @@ def comparison(state,track,gate,folder=None,live=None):
             reference=automatic_frames.get(number)
             points.append(dict(line=number,slot=slot,frame=hit['frame'],pts=hit.get('pts'),
                 display_projection=projected,difference_frames=hit['frame']-reference if reference is not None else None,
+                **{field:hit[field] for field in ('origin','confidence','assistance','basis','recovery','stagnant_boxes') if field in hit},
                 **legacy.contact_point(point)))
             if hit.get('review_reason'):
                 warning=legacy.REASONS.get(hit['review_reason'],hit['review_reason'])
@@ -169,14 +174,27 @@ def comparison(state,track,gate,folder=None,live=None):
         _,reference_speed,_=legacy.pair_clock(manual,meta,distance,not same_clock)
         reused=any(hit.get('reused_legacy_direction') for hit in hits.values())
         live_box_source=(live.get('details',{}).get(key,{}) if live else {}).get('box_source')
-        if displayed and key=='track_based':
+        if filled:
+            live_box_source='Current trajectory · missing crossings recovered'
+        elif displayed and key=='track_based':
             live_box_source='Current trajectory with inferred positions. Check estimated crossings.'
         result=dict(id=key,**REGISTRY[key],crossings=points,mph=estimate,elapsed_s=elapsed,clock=estimate_clock,
-            accepted=key=='direction_shift' and estimate is not None and (direction_approved if archived and direction_approved is not None else not warnings),
+            recovered=filled,
+            assistance='human-assisted' if any(p.get('assistance')=='human-assisted' for p in points) else 'automatic',
+            confidence=min((p['confidence'] for p in points if 'confidence' in p),
+                           key=('low','medium','high').index,default=None) if estimate is not None else None,
+            accepted=not filled and key=='direction_shift' and estimate is not None and (direction_approved if archived and direction_approved is not None else not warnings),
             reason=reason,line_notes=line_notes,
             reference_eligible=False,box_source=live_box_source or source,
-            provenance=('Recorded frozen holdout result' if split=='test' else 'Saved development prediction' if archived else 'Reused compatible frozen cache' if reused else 'Generated from current track'),
+            provenance=('Recovery only · original crossings retained' if filled else 'Recorded frozen holdout result' if split=='test' else 'Saved development prediction' if archived else 'Reused compatible frozen cache' if reused else 'Generated from current track'),
             difference_mph=estimate-reference_speed if estimate is not None and reference_speed is not None else None)
+        if (live or {}).get('cached_images') and key in methods:
+            result['cached_images']=True
+            result['provenance']='Matching cached image predictions · fresh video pending'
+        if history.get(key):
+            prior=list(history[key].values())
+            _,historic_mph,_=legacy.pair_clock(prior,meta,distance)
+            result['historical']={'mph':historic_mph,'frames':{str(k):v['frame'] for k,v in history[key].items()}}
         results.append(result)
     review_box_crossings=[]
     if split=='development' and not live_speed.corrected(track) and not protocol and len(lines)==2 and not gate.get('pair_id'):

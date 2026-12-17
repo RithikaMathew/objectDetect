@@ -23,7 +23,7 @@ export default function App() {
   const riderId=riderValue&&/^\d+$/.test(riderValue)?Number(riderValue):null;
   const blindSpeed=id&&riderId!=null&&new URLSearchParams(jobQuery).get('blind')==='1';
   const resultsLocation = hash.startsWith("#/location-results/") ? decodeURIComponent(hash.slice(19)) : null;
-  const setup = hash.match(/^#\/location-setup\/(lines|segments)\/(.+)$/);
+  const setup = hash.match(/^#\/location-setup\/(lines|segments|homography)\/(.+)$/);
   const section = hash === "#analyze" || hash === "#/analyze" ? "analyze" : hash === "#library" || hash === "#/library" ? "library" : hash === "#/guide" ? "guide" : "overview";
   const scrollToSection = () => {
     if (resultsLocation || setup || riderId!=null) { window.scrollTo(0,0); return; }

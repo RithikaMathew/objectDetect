@@ -1,0 +1,15 @@
+site,video,primary,reference,revision,excel,gate,still_sha256,proposals
+West Orange Path,0366a8a1e5,True,0366a8a1e5,a4060b507f8d4fc498e4a5754675eefa,Path,True,5c31c8720dec8adb7dc40f5c718607fbc53ef3dcf283c6df62575e6696f0f97b,Shared-use path 1|Travel lane 1|Travel lane 2|Grass 1|Grass 2
+Pleasant Hill Path,11c8f6e6cd,True,159ae3948b,0276b89e80c2493197da5599e29da569,Path,True,aab16e5a6424999c9cb59f6685c5799cf74cd344a97477dc866c98bf5a59e9f4,Shared-use path 1|Vegetation 1|Vegetation 2
+Baxter,21a293e4a1,True,21a293e4a1,da2388576151488981e97e95545e0642,Travel Lane,True,4fbd5fcae97d1c012c9318d592d84399cce3b4ebf73a50928a05e7e28a1d675a,Travel lane 1|Sidewalk 1|Sidewalk 2|Sidewalk 3|Grass 1|Grass 2|Terrain 1|Vegetation 1|Vegetation 2
+Rinehart Path,274144ce23,True,274144ce23,2bacd1e3fd504a8099803e01f984cc8d,Path,True,60d69480db3ca0b0e75ab8a6740f5b12f697575de948b6ebec13b9de2f71945d,Shared-use path 1|Travel lane 1|Grass 1|Grass 2|Grass 3|Terrain 1
+Edgewater N,440b613996,True,440b613996,730504166ee84f098ceb6944197de382,Bike Lane,False,039dc76830d7302cb16c276e0ecd394742fa06eb4ae9b79018de12b0703aedca,Bike lane 1|Travel lane 1|Travel lane 2|Travel lane 3|Sidewalk 1|Sidewalk 2|Sidewalk 3|Terrain 1
+Rinehart Path,51796bbea4,False,274144ce23,2bacd1e3fd504a8099803e01f984cc8d,Path,True,20ba8f55e81cb8c78ccd3e27804c91b7239b1fffc09fce779be93dc88985e9d5,Travel lane 1|Sidewalk 1
+West Orange Path,5f6b60084e,False,0366a8a1e5,a4060b507f8d4fc498e4a5754675eefa,Path,True,76ca4ffa8d240e879615520f59e7ea8d8461eaf94cc1086f950ade9295ab4106,
+Rinehart Path,99927af08f,False,274144ce23,2bacd1e3fd504a8099803e01f984cc8d,Path,True,fb63295c0260f8bdb391b561b39d4e9f8a7e6d012d26958dd8f7ec3838f51fe5,Travel lane 1|Sidewalk 1|Sidewalk 2|Terrain 1|Terrain 2
+Rinehart Path,9ba4e221b8,False,274144ce23,2bacd1e3fd504a8099803e01f984cc8d,Path,True,0ef4aaa784024360f565ea79976707a950a5a0304159734b5d434d4a5c78ad76,Travel lane 1|Travel lane 2|Travel lane 3|Sidewalk 1|Sidewalk 2|Sidewalk 3|Sidewalk 4|Grass 1|Grass 2|Grass 3|Grass 4
+Pleasant Hill Path,a5ae4ba78a,True,159ae3948b,0276b89e80c2493197da5599e29da569,Path,True,8e7c83c06647f6366cd3a19a40576b9db51617be892311cb0d5acd9d3146514c,Travel lane 1|Travel lane 2|Travel lane 3|Grass 1|Grass 2|Grass 3|Terrain 1|Terrain 2|Terrain 3|Vegetation 1
+Rinehart Path,bf6b984d9d,False,274144ce23,2bacd1e3fd504a8099803e01f984cc8d,Path,True,7cce013c64577a37a09c6970d08f89705ccc00abd540786243ffb73d5ac64846,Shared-use path 1|Travel lane 1|Travel lane 2|Terrain 1|Terrain 2|Terrain 3|Vegetation 1|Vegetation 2
+Aloma Path,c143e554a5,True,c143e554a5,1f10039e630a40b88c446e4870b025ba,Path,True,5b3708ed1b22f847ef4babd4783372e6ab6dcc74d0ec536568b4a868d4c82c77,Shared-use path 1|Travel lane 1|Travel lane 2|Sidewalk 1|Grass 1|Grass 2|Grass 3|Grass 4|Terrain 1|Vegetation 1|Vegetation 2|Vegetation 3
+Baxter,fee181df0b,False,21a293e4a1,da2388576151488981e97e95545e0642,Travel Lane,True,aa75b1a29a9c6340ec6c2468b79f36882d356351caaa9b89104295010aecbe83,Travel lane 1|Terrain 1|Vegetation 1|Vegetation 2
+Colonial upload,e1e789608c,True,e1e789608c,local,,False,f4a37d8dcbbe10db5d20755fe81fa7e67ad507b7458e19f2a544045278a343ff,Travel lane 1|Travel lane 2|Vegetation 1

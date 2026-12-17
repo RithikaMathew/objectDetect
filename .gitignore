@@ -96,3 +96,6 @@ cyclescope/data/location-queue-cache/
 **/matplotlib_cache/
 reports/cyclescope_research/tire_contact/pose_dataset/*/labels/*.cache
 .ruff_cache/
+
+# Mounted HiPerGator library location on this computer
+cyclescope/orange.local.json

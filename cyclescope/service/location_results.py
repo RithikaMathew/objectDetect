@@ -154,7 +154,12 @@ def _queue_revision(root, data, location, include_speed_inventory):
              speed_methods.RESEARCH/'split_manifest.json',
              speed_methods.RESEARCH/'round3/physical_marks.json',
              speed_methods.RESEARCH/'speed_review_checkpoint/development_website_predictions.json']
-    return hashlib.sha256(json.dumps((jobs,[(str(path),stamp(path)) for path in configs],
+    # Calculation state can change without producing a cache file (e.g. failed download).
+    pending=None
+    if include_speed_inventory:
+        with speed_method_jobs._lock:
+            pending=(sorted(speed_method_jobs._active), sorted(speed_method_jobs._errors))
+    return hashlib.sha256(json.dumps((jobs,pending,[(str(path),stamp(path)) for path in configs],
                                       speed_method_jobs.versions() if include_speed_inventory else None),sort_keys=True).encode()).hexdigest()
 
 
@@ -262,6 +267,10 @@ def _collect(root, data, location, time_of_day='all', segment=None, *,
     if include_speed_inventory:
         included=set(summary['included_ids'])
         speed_inventory=location_speed_inventory.summarize([r for r in rider_rows if r['video_id'] in included])
+        # Operational review also covers partial/unmatched intervals excluded from aggregate statistics.
+        exclusions={x['id']:x['reason'] for x in summary['excluded']}
+        speed_inventory['review_only']=[dict(r,excluded_reason=exclusions.get(r['video_id'],'Outside aggregate intervals'))
+                                        for r in rider_rows if r['video_id'] not in included]
     else:
         speed_inventory=None
     return dict(segments=[dict(name=name, cyclists=count) for name,count in sorted(segment_counts.items())],

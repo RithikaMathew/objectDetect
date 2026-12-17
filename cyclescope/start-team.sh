@@ -17,7 +17,14 @@ if [[ $# == 0 && ! -f "$CYCLESCOPE_HPG_CONFIG" ]]; then
 fi
 bash cyclescope/scripts/install-local.sh
 cyclescope/.venv/bin/python cyclescope/scripts/team_profile.py "$@"
-cyclescope/.venv/bin/python cyclescope/scripts/team_network.py
-bash cyclescope/connect_hipergator.sh
+orange="$(cyclescope/.venv/bin/python cyclescope/scripts/orange.py path)"
+if [[ -n "$orange" ]]; then
+    export CYCLESCOPE_ORANGE="$orange"
+    echo "Using shared HiPerGator review storage."
+    bash cyclescope/connect_hipergator.sh || echo "SSH unavailable. Only videos already on Orange or cached are available."
+else
+    cyclescope/.venv/bin/python cyclescope/scripts/team_network.py
+    bash cyclescope/connect_hipergator.sh
+fi
 export CYCLESCOPE_OPEN_BROWSER=1
 exec bash cyclescope/start.sh

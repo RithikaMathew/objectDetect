@@ -1,0 +1,79 @@
+site,variant,total,n,mae,matched,before,after,gain,new_mae
+Combined,edge,162,123,0.7361,123,0.7361,0.7361,0,
+Combined,audit,162,126,0.749,122,0.7371,0.7341,4,1.2024
+Combined,window_only,162,131,0.7634,123,0.7361,0.7361,8,1.1826
+Combined,threshold_only,162,134,0.7794,123,0.7361,0.7361,11,1.2631
+Combined,anchors,162,127,0.7361,123,0.7361,0.7209,4,1.2024
+Combined,complete,162,130,0.6775,120,0.7077,0.6853,10,0.5838
+Combined,segments,162,140,0.7322,123,0.7361,0.7149,17,0.8569
+Combined,smooth,162,140,0.733,123,0.7361,0.7127,17,0.8802
+Combined,short,162,149,0.7573,123,0.7361,0.7149,26,0.9577
+Combined,loose,162,151,0.745,123,0.7361,0.7019,28,0.9344
+Combined,tiered,162,151,0.7568,123,0.7361,0.7149,28,0.9409
+Combined,recovery,162,149,0.7748,123,0.7361,0.7361,26,0.9577
+Combined,review,162,151,0.7741,123,0.7361,0.7361,28,0.9409
+Development,edge,124,90,0.7298,90,0.7298,0.7298,0,
+Development,audit,124,90,0.74,89,0.7311,0.7291,1,1.7027
+Development,window_only,124,96,0.7275,90,0.7298,0.7298,6,0.6932
+Development,threshold_only,124,100,0.7768,90,0.7298,0.7298,10,1.2001
+Development,anchors,124,91,0.7389,90,0.7298,0.7281,1,1.7027
+Development,complete,124,94,0.6564,87,0.6903,0.6778,7,0.3902
+Development,segments,124,102,0.6944,90,0.7298,0.7186,12,0.5133
+Development,smooth,124,102,0.6988,90,0.7298,0.7186,12,0.5508
+Development,short,124,111,0.7312,90,0.7298,0.7186,21,0.7853
+Development,loose,124,113,0.7194,90,0.7298,0.7008,23,0.7924
+Development,tiered,124,113,0.731,90,0.7298,0.7186,23,0.7798
+Development,recovery,124,111,0.7403,90,0.7298,0.7298,21,0.7853
+Development,review,124,113,0.74,90,0.7298,0.7298,23,0.7798
+Pleasant Hill Path,edge,11,6,0.6522,6,0.6522,0.6522,0,
+Pleasant Hill Path,audit,11,5,0.6296,5,0.6591,0.6296,0,
+Pleasant Hill Path,window_only,11,7,0.5733,6,0.6522,0.6522,1,0.1002
+Pleasant Hill Path,threshold_only,11,8,0.9079,6,0.6522,0.6522,2,1.6751
+Pleasant Hill Path,anchors,11,6,0.6276,6,0.6522,0.6276,0,
+Pleasant Hill Path,complete,11,7,0.3272,5,0.3477,0.3101,2,0.3701
+Pleasant Hill Path,segments,11,9,0.4878,6,0.6522,0.5951,3,0.2732
+Pleasant Hill Path,smooth,11,9,0.4859,6,0.6522,0.5902,3,0.2774
+Pleasant Hill Path,short,11,10,0.6751,6,0.6522,0.5951,4,0.7951
+Pleasant Hill Path,loose,11,10,0.5446,6,0.6522,0.372,4,0.8036
+Pleasant Hill Path,tiered,11,10,0.6751,6,0.6522,0.5951,4,0.7951
+Pleasant Hill Path,recovery,11,10,0.7094,6,0.6522,0.6522,4,0.7951
+Pleasant Hill Path,review,11,10,0.7094,6,0.6522,0.6522,4,0.7951
+Rinehart Path,edge,86,67,0.7859,67,0.7859,0.7859,0,
+Rinehart Path,audit,86,68,0.7991,67,0.7859,0.7856,1,1.7027
+Rinehart Path,window_only,86,72,0.7877,67,0.7859,0.7859,5,0.8118
+Rinehart Path,threshold_only,86,72,0.7913,67,0.7859,0.7859,5,0.8627
+Rinehart Path,anchors,86,68,0.7994,67,0.7859,0.7859,1,1.7027
+Rinehart Path,complete,86,69,0.7107,65,0.7571,0.7429,4,0.1885
+Rinehart Path,segments,86,75,0.7476,67,0.7859,0.7756,8,0.5128
+Rinehart Path,smooth,86,75,0.7536,67,0.7859,0.7758,8,0.5675
+Rinehart Path,short,86,80,0.7431,67,0.7859,0.7756,13,0.5753
+Rinehart Path,loose,86,80,0.743,67,0.7859,0.7717,13,0.5948
+Rinehart Path,tiered,86,80,0.7431,67,0.7859,0.7756,13,0.5753
+Rinehart Path,recovery,86,80,0.7517,67,0.7859,0.7859,13,0.5753
+Rinehart Path,review,86,80,0.7517,67,0.7859,0.7859,13,0.5753
+West Orange Path,edge,27,17,0.5359,17,0.5359,0.5359,0,
+West Orange Path,audit,27,17,0.5359,17,0.5359,0.5359,0,
+West Orange Path,window_only,27,17,0.5359,17,0.5359,0.5359,0,
+West Orange Path,threshold_only,27,20,0.6723,17,0.5359,0.5359,3,1.4457
+West Orange Path,anchors,27,17,0.5359,17,0.5359,0.5359,0,
+West Orange Path,complete,27,18,0.5761,17,0.5359,0.5372,1,1.2373
+West Orange Path,segments,27,18,0.5761,17,0.5359,0.5372,1,1.2373
+West Orange Path,smooth,27,18,0.5772,17,0.5359,0.5384,1,1.2373
+West Orange Path,short,27,21,0.7126,17,0.5359,0.5372,4,1.4583
+West Orange Path,loose,27,23,0.7134,17,0.5359,0.5372,6,1.2128
+West Orange Path,tiered,27,23,0.7134,17,0.5359,0.5372,6,1.2128
+West Orange Path,recovery,27,21,0.7116,17,0.5359,0.5359,4,1.4583
+West Orange Path,review,27,23,0.7125,17,0.5359,0.5359,6,1.2128
+Baxter,edge,38,33,0.7534,33,0.7534,0.7534,0,
+Baxter,audit,38,36,0.7715,33,0.7534,0.7475,3,1.0356
+Baxter,window_only,38,35,0.8618,33,0.7534,0.7534,2,2.6507
+Baxter,threshold_only,38,34,0.787,33,0.7534,0.7534,1,1.8935
+Baxter,anchors,38,36,0.729,33,0.7534,0.7011,3,1.0356
+Baxter,complete,38,36,0.7326,33,0.7534,0.705,3,1.0356
+Baxter,segments,38,38,0.8335,33,0.7534,0.705,5,1.6817
+Baxter,smooth,38,38,0.8247,33,0.7534,0.6966,5,1.6708
+Baxter,short,38,38,0.8335,33,0.7534,0.705,5,1.6817
+Baxter,loose,38,38,0.8212,33,0.7534,0.705,5,1.5878
+Baxter,tiered,38,38,0.8335,33,0.7534,0.705,5,1.6817
+Baxter,recovery,38,38,0.8756,33,0.7534,0.7534,5,1.6817
+Baxter,review,38,38,0.8756,33,0.7534,0.7534,5,1.6817

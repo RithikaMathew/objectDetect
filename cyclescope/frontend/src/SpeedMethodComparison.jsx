@@ -5,13 +5,27 @@ import registry from '../../config/speed_methodologies.json';
 const frameText = frame => Number(frame.toFixed(2));
 const signed = (n,digits) => `${n>=0?'+':''}${n.toFixed(digits)}`;
 const liveMethods=new Set(['direction_shift','ridge','logistic','resnet18','line_strip','pose']);
-const needsLive=data=>data.methods.some(method=>liveMethods.has(method.id)&&method.crossings.length<2);
+const needsLive=data=>data.methods.some(method=>liveMethods.has(method.id)&&(method.crossings.length<2||method.recovered||method.cached_images));
+const confidenceLabel=value=>value ? value[0].toUpperCase()+value.slice(1)+' confidence' : 'Confidence unavailable';
+const assistLabel=value=>value==='human-assisted'?'Human-assisted':'Fully automatic';
+function Evidence({point}){
+  if(!point?.origin)return null;
+  const label={observed:'Observed',interpolated:'Interpolated',extrapolated:'Extrapolated',unverified:'Support unverified'}[point.origin];
+  const direction=point.basis?.endsWith('reverse')?' · reverse time':point.basis?.endsWith('forward')?' · forward':'';
+  return <>
+    <div className="crossing-evidence"><strong>{label}{direction}</strong>
+      <span data-confidence={point.confidence}>{confidenceLabel(point.confidence)}</span></div>
+    <small>{assistLabel(point.assistance)}{point.recovery?' · recovered crossing':''}</small>
+    {point.basis?.startsWith('own opposite')&&<small>Projected from this method’s other crossing</small>}
+    {point.recovery&&point.stagnant_boxes>0&&<small>Motion fit excluded {point.stagnant_boxes} stationary edge positions.</small>}
+  </>;
+}
 const livePollMs=1000;
 
 export function useSpeedMethods(job,trackId,enabled,pairId){
   const [result,setResult]=useState(null);
   const [poll,setPoll]=useState(0);
-  const key=`${job.id}:${trackId}:${job.review_revision||''}:${pairId}`;
+  const key=`${job.id}:${trackId}:${job.review_revision||''}:${job.edit_version||0}:${pairId}`;
   useEffect(()=>{
     if(!enabled||trackId==null)return;
     const controller=new AbortController();
@@ -99,6 +113,16 @@ export default function SpeedMethodComparison({result,method,lineOffset=0,jump,m
         {!manual&&<small className="speed-reliability">{method.accepted?'Accepted automatically':'Needs review'}</small>}</div>
       {comparison?.distance_feet!=null&&<small>{comparison.distance_feet} ft gate{method.elapsed_s!=null&&` · ${method.elapsed_s.toFixed(3)} s · ${method.clock}`}</small>}
     </div>}
+    {!manual&&method?.crossings?.length>0&&<div className="speed-source">
+      <strong>{assistLabel(method.assistance)}</strong>
+      {method.confidence&&<span data-confidence={method.confidence}>{confidenceLabel(method.confidence)}</span>}
+      {method.recovered&&<span>Missing crossings recovered</span>}
+    </div>}
+    {method?.cached_images&&<p className="speed-crossing-note">Using matching cached image predictions until video inference is available.</p>}
+    {method?.historical&&<details className="speed-workspace-details">
+      <summary>Historical research prediction{method.historical.mph!=null&&` · ${method.historical.mph.toFixed(2)} mph`}</summary>
+      Saved separately from this live prediction. {Object.entries(method.historical.frames).map(([line,f])=><span key={line}>Physical line {line} · frame {frameText(f)} </span>)}
+    </details>}
     {method?.reason&&<p className="speed-crossing-note">{method.reason}</p>}
     {canMark&&<button className="btn primary" disabled={busy||markingPoints} onClick={addPoints}>
       {markingPoints?'Click a crossing on the video':hasOneSavedPoint?'Add missing point':'Add two points'}
@@ -112,11 +136,13 @@ export default function SpeedMethodComparison({result,method,lineOffset=0,jump,m
         return <div className="speed-crossing-card" key={slot}>
           <strong>Line {lineOffset+slot+1}</strong>
           {frame!=null?<button className="link" onClick={()=>jump(frame)}>Frame {frameText(frame)}</button>:<span>{manual?'No saved mark':'No crossing estimate'}</span>}
+          {manual&&frame!=null?<small>Manual tire-contact mark</small>:<Evidence point={point}/>}
           {point?.difference_frames!=null&&<small>{signed(point.difference_frames,2)} frames vs manual</small>}
           {reason&&<small>{reason}</small>}
         </div>;
       })}
     </div>
+    {!manual&&method?.confidence&&<small className="speed-crossing-note">Confidence reflects trajectory support. Check estimates against the video before accepting them.</small>}
     {manual&&canMark&&<details className="speed-workspace-details">
       <summary>Correct or clear a point</summary>
       {[0,1].map(slot=><div className="btns" key={slot}>

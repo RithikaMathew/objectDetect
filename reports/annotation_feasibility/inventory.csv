@@ -1,0 +1,50 @@
+site,group,lighting,jobs,completed,keyed_tracks,multi_key_tracks,valid_keys,cyclist_keys,manual_keys,merged_keys,invalid_keys,completed_keys,decoded_keys,class_events,net_relabels,logged_relabels,pipeline_deleted,logged_deletes,deleted_cyclist,withdrawn,merge_sources,merged_tracks,suppressed,contact_points,contact_pairs,tracking_rows,opened_auto,unique_frames,clips_with_keys,archives_with_keys
+Aloma Path,all,all,121,1,7,0,7,7,5,2,0,5,7,0,0,0,4,4,4,0,3,2,0,14,7,872,14,5,2,2
+Aloma Path,screen further,day,79,0,2,0,2,2,2,0,0,0,2,0,0,0,2,2,2,0,0,0,0,2,1,578,9,1,1,1
+Aloma Path,screen further,night,42,1,5,0,5,5,3,2,0,5,5,0,0,0,2,2,2,0,3,2,0,12,6,294,5,4,1,1
+Baxter,Baxter diagnostic,day,5,5,4,0,4,4,0,4,0,4,0,1,1,1,1,1,1,0,4,4,0,0,0,743,2,4,4,4
+Baxter,Baxter diagnostic,night,11,11,25,3,29,29,15,14,0,29,0,0,0,0,7,7,7,0,16,12,0,12,6,1545,8,24,7,5
+Baxter,all,all,16,16,29,3,33,33,15,18,0,33,0,1,1,1,8,8,8,0,20,16,0,12,6,2288,10,28,11,9
+Carroll NBL,all,all,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Carroll NBL,screen further,day,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Colonial North,all,all,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Colonial North,screen further,night,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Columbia Ave,all,all,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Columbia Ave,screen further,night,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Daniels Path,all,all,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Daniels Path,screen further,day,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Daniels Path,screen further,night,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Edgewater N,all,all,109,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Edgewater N,screen further,day,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Edgewater N,screen further,night,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Lee Road N,all,all,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Lee Road N,screen further,night,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Pleasant Hill Path,all,all,11,11,6,3,9,9,3,6,0,9,9,35,39,33,68,67,27,2,14,3,0,22,10,401,77,9,2,2
+Pleasant Hill Path,screen further,day,7,7,6,3,9,9,3,6,0,9,9,34,38,32,65,64,27,2,14,3,0,22,10,401,63,9,2,2
+Pleasant Hill Path,screen further,night,4,4,0,0,0,0,0,0,0,0,0,1,1,1,3,3,0,0,0,0,0,0,0,0,14,0,0,0
+Rinehart Path,all,all,70,70,21,6,27,27,21,6,1,27,14,64,60,60,24,24,23,0,16,5,0,172,86,1560,188,26,16,13
+Rinehart Path,same archive as test,day,16,16,8,2,10,10,8,2,1,10,0,9,9,9,4,4,4,0,8,2,0,46,23,343,30,9,4,3
+Rinehart Path,same archive as test,night,10,10,2,1,3,3,3,0,0,3,0,8,8,8,3,3,3,0,2,0,0,26,13,122,24,3,2,2
+Rinehart Path,screen further,day,31,31,6,2,8,8,5,3,0,8,8,39,37,37,14,14,13,0,4,2,0,72,36,539,96,8,5,4
+Rinehart Path,screen further,night,13,13,5,1,6,6,5,1,0,6,6,8,6,6,3,3,3,0,2,1,0,28,14,556,38,6,5,4
+Total,Baxter diagnostic,all,16,16,29,3,33,33,15,18,0,33,0,1,1,1,8,8,8,0,20,16,0,12,6,2288,10,28,11,9
+Total,Baxter diagnostic,day,5,5,4,0,4,4,0,4,0,4,0,1,1,1,1,1,1,0,4,4,0,0,0,743,2,4,4,4
+Total,Baxter diagnostic,night,11,11,25,3,29,29,15,14,0,29,0,0,0,0,7,7,7,0,16,12,0,12,6,1545,8,24,7,5
+Total,all,all,394,139,69,13,88,88,55,33,1,86,33,120,120,114,140,139,98,2,62,27,0,277,137,5998,358,80,37,32
+Total,all,day,230,85,27,7,34,34,18,16,1,32,19,103,105,99,122,121,83,2,33,12,0,176,87,2903,256,32,17,15
+Total,all,night,164,54,42,6,54,54,37,17,0,54,14,17,15,15,18,18,15,0,29,15,0,101,50,3095,102,48,20,17
+Total,same archive as test,all,35,35,11,3,14,14,11,3,1,14,0,18,18,18,24,24,24,0,12,3,0,87,43,764,68,13,7,6
+Total,same archive as test,day,22,22,9,2,11,11,8,3,1,11,0,10,10,10,21,21,21,0,10,3,0,56,28,642,39,10,5,4
+Total,same archive as test,night,13,13,2,1,3,3,3,0,0,3,0,8,8,8,3,3,3,0,2,0,0,31,15,122,29,3,2,2
+Total,screen further,all,343,88,29,7,41,41,29,12,0,39,33,101,101,95,108,107,66,2,30,8,0,178,88,2946,280,39,19,17
+Total,screen further,day,203,58,14,5,19,19,10,9,0,17,19,92,94,88,100,99,61,2,19,5,0,120,59,1518,215,18,8,7
+Total,screen further,night,140,30,15,2,22,22,19,3,0,22,14,9,7,7,8,8,5,0,11,3,0,58,29,1428,65,21,11,10
+University SW Speed,all,all,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+University SW Speed,screen further,night,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+West Orange Path,all,all,41,41,6,1,12,12,11,1,0,12,3,20,20,20,36,36,36,0,9,1,0,57,28,877,69,12,6,6
+West Orange Path,same archive as test,day,6,6,1,0,1,1,0,1,0,1,0,1,1,1,17,17,17,0,2,1,0,10,5,299,9,1,1,1
+West Orange Path,same archive as test,night,3,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,2,0,5,0,0,0
+West Orange Path,screen further,day,20,20,0,0,0,0,0,0,0,0,0,19,19,19,19,19,19,0,1,0,0,24,12,0,47,0,0,0
+West Orange Path,screen further,night,12,12,5,1,11,11,11,0,0,11,3,0,0,0,0,0,0,0,6,0,0,18,9,578,8,11,5,5
+Winter Park Rd Speed,all,all,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Winter Park Rd Speed,screen further,night,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

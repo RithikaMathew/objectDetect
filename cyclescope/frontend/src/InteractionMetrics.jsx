@@ -13,6 +13,7 @@ export default function InteractionMetrics({event,showDetails=true,onJump}){
  return <div className="pad interaction-metrics"><div className="interaction-values">{['ttc','pet'].map(kind=>{const observed=event.metrics[kind];const estimated=observed.status!=='calculated'&&!!event.estimated_metrics?.[kind];const r=estimated?event.estimated_metrics[kind]:observed;const overlap=kind==='pet'&&r.simultaneous_occupancy===true;
  return <span key={kind}><strong>{kind==='ttc'?'TTC':'PET'}</strong> {estimated&&'Estimated '}{overlap?(estimated?'0.00 s · image overlap':'Image overlap'):r.status==='calculated'?`${r.value_s.toFixed(2)} s`:status(r.status,kind)}</span>;
  })}</div>
+ {event.estimated_metrics?.estimate_provenance?.method==='corrected_tracker_image_timing_v1'&&<p>Estimated from manual keys and tracker-supported boxes. Check cyclist identity.</p>}
  {event.estimated_metrics&&<p className="muted">Estimated values use reconstructed image paths, not verified motion or physical distances.</p>}
  {event.metrics.ttc.status==='insufficient_data'&&event.metrics.pet.status==='insufficient_data'&&!event.estimated_metrics&&<p className="muted">The boxes show an estimated path, but reliable motion and entry/exit frames are missing. You can keep or manually flag this encounter without a timing value.</p>}
  {showDetails&&<details className="interaction-technical"><summary>Evidence & limitations{review?.flags?.length?` · ${review.flags.length} review flags`:''}</summary>

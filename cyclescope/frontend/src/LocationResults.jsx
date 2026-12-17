@@ -1,3 +1,5 @@
+import {lazy,Suspense} from 'react';
+const HomographyReview=lazy(()=>import('./HomographyReview'));
 import {useEffect,useRef,useState} from 'react';
 import LocationSpeedMethods from './LocationSpeedMethods';
 import FrozenSpeedHoldout from './FrozenSpeedHoldout';
@@ -40,7 +42,7 @@ function SegmentPie({segments,selected,onSelect}){
 
 export default function LocationResults({location}){
   const [section,setSection]=useState('overview');
-  const [queueIssue,setQueueIssue]=useState('manual');
+  const [queueIssue,setQueueIssue]=useState('all');
   const [data,setData]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState('');
   const [timeOfDay,setTimeOfDay]=useState('all'),[segment,setSegment]=useState(''),[revision,setRevision]=useState(0);
   const onHoldout=section==='holdout';
@@ -122,11 +124,12 @@ export default function LocationResults({location}){
     </p>}
     {error&&<p role="alert">{error}</p>}{busy&&!data&&<p role="status">Loading saved reviews…</p>}
       <nav className="results-section-tabs" aria-label="Reviewed Results sections">
-        {[['overview','Overview'],['detection','Detection'],['speed','Speed Analysis'],['holdout','Frozen Holdout'],['queue','Review Queue']].filter(([id])=>id!=='holdout'||hasHoldout).map(([id,label])=>
+        {[['overview','Overview'],['detection','Detection'],['speed','Speed Analysis'],['homography','Homography Review'],['holdout','Frozen Holdout'],['queue','Review Queue']].filter(([id])=>id==='homography'?hasHoldout||location==='Baxter':id!=='holdout'||hasHoldout).map(([id,label])=>
           <button key={id} type="button" className="btn" aria-current={section===id?'page':undefined} onClick={()=>setSection(id)}>{label}</button>)}
       </nav>
     {section==='holdout'&&<FrozenSpeedHoldout key={location} location={location}/>}
-    {data&&section!=='holdout'&&<>
+    {section==='homography'&&<Suspense fallback={<p>Loading study cases…</p>}><HomographyReview key={location} location={location}/></Suspense>}
+    {data&&section!=='homography'&&section!=='holdout'&&<>
       <p className="results-summary">
         <strong>{data.reviewed}{data.reviewed!==data.ready&&<> of {data.ready}</>} videos reviewed</strong>
         <span>{data.filtered_reviewed!==data.reviewed&&<>Showing {data.filtered_reviewed} · </>}{a.videos!==data.reviewed&&<>{a.videos} comparable intervals · </>}{number(a.hours)} hours</span>
@@ -212,8 +215,8 @@ export default function LocationResults({location}){
         </section>
         {section==='speed'&&<div className="results-print-section"><LocationSpeedMethods location={location} timeOfDay={timeOfDay} segment={segment} videos={data.videos} revision={revision} inventory={data.speed_inventory} references={references}/></div>}
         {section==='speed'&&!data.speed_inventory&&busy&&<p role="status">Loading speed-method inventory…</p>}
-        {section==='queue'&&data.speed_inventory&&<SpeedReviewQueue key={queueIssue} initialFilter={queueIssue} inventory={data.speed_inventory}/>}
-        {section==='queue'&&!data.speed_inventory&&busy&&<p role="status">Loading review queue…</p>}
+        {section==='queue'&&data.speed_inventory&&!data.cached_snapshot?.refreshing&&<SpeedReviewQueue key={queueIssue} initialFilter={queueIssue} inventory={data.speed_inventory}/>}
+        {section==='queue'&&(!data.speed_inventory||data.cached_snapshot?.refreshing)&&busy&&<p role="status">Loading review queue…</p>}
         <details className="results-block results-video-details" hidden={section!=='overview'}><summary><strong>Reviewed videos</strong> · {data.filtered_reviewed}</summary><div className="results-table-wrap">
           <table className="results-video-table"><thead><tr><th>Video</th><th>Interval</th><th>Cyclists</th><th>Excel</th><th>Difference</th><th>Current mean speed · mph</th></tr></thead>
             <tbody>{data.videos.map(v=><tr key={v.id}><td><a href={`#/job/${v.id}`}>{v.name}</a></td>

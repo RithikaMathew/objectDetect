@@ -11,6 +11,9 @@ import webbrowser
 from urllib.request import urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
+# The legacy public gateway forwards only to port 8000.
+API_PORT = 8100 if os.getenv('CYCLESCOPE_ORANGE') else 8000
+WEB_PORT = 5174 if os.getenv('CYCLESCOPE_ORANGE') else 5173
 
 
 def listening(port):
@@ -21,18 +24,18 @@ def listening(port):
 
 def existing_api():
     try:
-        with urlopen('http://127.0.0.1:8000/openapi.json',timeout=2) as r:return json.load(r)['info']['title']=='CycleScope'
+        with urlopen(f'http://127.0.0.1:{API_PORT}/openapi.json',timeout=2) as r:return json.load(r)['info']['title']=='CycleScope'
     except Exception:return False
 
 
 def existing_frontend():
     try:
-        with urlopen('http://localhost:5173',timeout=2) as r:return 'CycleScope' in r.read().decode()
+        with urlopen(f'http://localhost:{WEB_PORT}',timeout=2) as r:return 'CycleScope' in r.read().decode()
     except Exception:return False
 
 
 def open_when_ready():
-    url = 'http://localhost:5173'
+    url = f'http://localhost:{WEB_PORT}'
     for _ in range(60):
         if existing_api() and existing_frontend():
             try:
@@ -51,16 +54,23 @@ def main():
     owned=[]
     try:
         for port,label,match,command,cwd in [
-            (8000,'API',existing_api,[sys.executable,'-m','uvicorn','cyclescope.service.main:app',
-                '--reload','--port','8000','--timeout-graceful-shutdown','5'],ROOT),
-            (5173,'frontend',existing_frontend,['npm','run','dev','--','--host','localhost','--strictPort'],ROOT/'cyclescope/frontend')]:
+            (API_PORT,'API',existing_api,[sys.executable,'-m','uvicorn','cyclescope.service.main:app',
+                '--reload','--port',str(API_PORT),'--timeout-graceful-shutdown','5'],ROOT),
+            (WEB_PORT,'frontend',existing_frontend,['npm','run','dev','--','--host','localhost','--port',str(WEB_PORT),'--strictPort'],ROOT/'cyclescope/frontend')]:
             if listening(port):
                 if not match():raise RuntimeError(f'Port {port} belongs to another service. Stop that service or change ports explicitly.')
+                if label == 'frontend' and os.getenv('CYCLESCOPE_ORANGE'):
+                    raise RuntimeError('A frontend is already on 5174. Stop it before restarting shared review.')
+                if label == 'API':
+                    with urlopen(f'http://127.0.0.1:{API_PORT}/api/config', timeout=3) as response:
+                        shared = json.load(response).get('shared_storage',False)
+                    if shared != bool(os.getenv('CYCLESCOPE_ORANGE')):
+                        raise RuntimeError('Stop the other CycleScope server before switching libraries.')
                 print(f'Reusing existing CycleScope {label} on {port}.',flush=True)
             else:
                 owned.append(subprocess.Popen(command,cwd=cwd,start_new_session=True))
                 print(f'Starting CycleScope {label} on {port}.',flush=True)
-        print('Open http://localhost:5173 . Press Ctrl+C to stop servers started by this launcher.',flush=True)
+        print(f'Open http://localhost:{WEB_PORT} . Press Ctrl+C to stop servers started by this launcher.',flush=True)
         if os.getenv('CYCLESCOPE_OPEN_BROWSER') == '1':
             open_when_ready()
         if not owned:return

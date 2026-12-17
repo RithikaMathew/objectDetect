@@ -22,7 +22,12 @@ from . import interaction_settings
 from . import repository, media, hipergator, execution, independent, review, library, gate_speed, timing_setup, manual_tracker, quality, help as project_help
 
 DATA = Path(os.getenv("DATA_DIR", str(Path(__file__).resolve().parents[1] / "data/jobs")))
-DATA.mkdir(parents=True, exist_ok=True)
+SHARED = os.getenv('CYCLESCOPE_ORANGE')
+if SHARED:
+    from . import shared_storage
+    DATA = shared_storage.workspace(SHARED)
+else:
+    DATA.mkdir(parents=True, exist_ok=True)
 lock = threading.Lock()
 write_lock = threading.RLock()
 shutdown = threading.Event()
@@ -42,11 +47,15 @@ def enqueue(jid, *, result_import=False):
 app = FastAPI(title="CycleScope")
 from .access import install as install_access
 install_access(app)
+if SHARED:
+    shared_storage.protect(app, SHARED)
 app.add_middleware(CORSMiddleware, allow_origins=os.getenv("CORS_ORIGINS", "http://localhost:5173").split(","),
                    allow_methods=["*"], allow_headers=["*"])
 
 from .study_routes import router as study_router
 app.include_router(study_router(repository.ROOT, DATA.parent/'research-frames'))
+from .projective_view import router as projective_router
+app.include_router(projective_router)
 
 
 # ---------- storage (one folder + state.json per job; swap for a DB in production) ----------
@@ -60,12 +69,14 @@ def jdir(jid: str) -> Path:
 
 
 def load(jid: str) -> dict:
-    state=json.loads((jdir(jid) / "state.json").read_text())
+    raw = (jdir(jid) / "state.json").read_bytes()
+    state = json.loads(raw)
     for track in state.get('tracks',[]):
         if 'speed_contacts' in track:
             track['speed_contacts']={k:v for k,v in track['speed_contacts'].items() if k in ('0_crossing','1_crossing')}
     from . import camera_regions
-    return camera_regions.apply(repository.ROOT,state)
+    state = camera_regions.apply(repository.ROOT,state)
+    return shared_storage.loaded(state, raw) if SHARED else state
 
 
 def save(jid: str, state: dict):
@@ -73,6 +84,10 @@ def save(jid: str, state: dict):
         if getattr(execution.local,'control',None) and execution.local.control.stop.is_set():
             state['status']='cancelling'
         p = DATA / jid / "state.json"
+        if SHARED:
+            shared_storage.store(p, state)
+            library.remember(p,state)
+            return
         tmp = p.with_suffix(".tmp")
         tmp.write_text(json.dumps(state))
         tmp.replace(p)
@@ -276,13 +291,14 @@ def list_jobs():
 
 @app.get("/api/config")
 def config():
-    return {"processing_workers": WORKERS, "processing_targets": ["local", "hipergator"],
+    return {"shared_storage": bool(SHARED), "processing_workers": WORKERS, "processing_targets": ["local", "hipergator"],
             "hipergator": {"host": hipergator.settings()["host"], "user": hipergator.settings()["user"]}}
 
 
 @app.on_event("startup")
 def resume_remote_jobs():
     shutdown.clear()
+    if SHARED: return
     from . import speed_method_jobs
     threading.Thread(target=speed_method_jobs.prefill,args=(DATA,shutdown),
                      name='speed-method-prefill',daemon=True).start()
@@ -320,7 +336,7 @@ def runtime_status():
     try:
         with socket.create_connection(('127.0.0.1',8765),timeout=.3):shared=True
     except OSError:shared=False
-    return dict(website_active=True,public_sharing_active=shared)
+    return dict(website_active=True,public_sharing_active=shared and not SHARED,shared_storage=bool(SHARED))
 
 
 @app.get('/api/hipergator/status')
@@ -368,6 +384,20 @@ def speed_holdout():
     if not path.is_file():
         raise HTTPException(404,'The frozen holdout report is unavailable.')
     return FileResponse(path,media_type='application/json')
+
+
+@app.get('/api/projective-study')
+def projective_study(location: str):
+    """Read a fixed comparison only. Never load it into a live job."""
+    from . import speed_methods
+    if location not in ('Baxter','West Orange Path','Pleasant Hill Path','Rinehart Path'):
+        return []
+    filename='baxter.json' if location=='Baxter' else 'dev.json'
+    path=repository.ROOT/'experiments/projective'/filename
+    if not path.exists():
+        return []
+    return [{k:v for k,v in r.items() if k!='trim'} for r in json.loads(path.read_bytes())
+            if r['site']==location and speed_methods.partition(r['video'])!='test']
 
 
 @app.get('/api/location-speed-methods')
@@ -594,16 +624,18 @@ def complete_review(jid: str, body: VideoReview, compact: bool=False):
         return s
 
 @app.get('/api/jobs/{jid}/interaction-analysis')
-def fresh_interaction_analysis(jid: str):
+def fresh_interaction_analysis(jid: str, cyclist_only: bool=False):
     # Snapshot under the write lock; expensive computation never holds that lock.
     with lock:
         state=load(jid)
         revision=state.get('review_revision')
+    if cyclist_only and not state.get('calibration'):
+        state={**state,'interaction_settings':{**(state.get('interaction_settings') or {}),'pair_types':['cyclist_vehicle']}}
     analysis=repository.analyze(state)
     analysis['interactions_pending']=False
     with lock:
         latest=load(jid)
-        if latest.get('review_revision')==revision:
+        if not cyclist_only and not SHARED and latest.get('review_revision')==revision:
             latest['analysis']=analysis
             latest.pop('analysis_pending_interactions',None)
             save(jid,latest)
@@ -1016,6 +1048,22 @@ def camera_setup_payload(state):
 @app.get('/api/jobs/{jid}/camera-setup')
 def camera_setup_metadata(jid: str):
     return camera_setup_payload(load(jid))
+
+
+@app.get('/api/jobs/{jid}/facility-drafts')
+def facility_drafts(jid: str):
+    from . import facility_drafts as drafts,camera_still,speed_methods
+    state=load(jid)
+    if state.get('research_label_only') or speed_methods.partition(jid)=='test':
+        raise HTTPException(403,'Choose a development reference picture for proposals.')
+    try:
+        picture=camera_still.ensure(jdir(jid),state)
+        setup=camera_setup_payload(state)
+        regions=drafts.proposals(picture,library.location(state),setup['timing_gate'],setup['workbook_facilities'])
+        validate_regions(regions)
+        return dict(regions=regions,revision=drafts.REV)
+    except (OSError,ImportError,RuntimeError,ValueError,subprocess.TimeoutExpired) as exc:
+        raise HTTPException(503,'Drafts unavailable. Check the camera picture and model download. Manual drawing is still available.') from exc
 
 
 @app.get('/api/jobs/{jid}/camera-still.jpg')
@@ -1500,3 +1548,44 @@ if os.getenv('CYCLESCOPE_SERVE_FRONTEND') == '1':
     if not (frontend/'index.html').is_file():
         raise RuntimeError('Build the frontend before starting: cd cyclescope/frontend && npm run build')
     app.mount('/',StaticFiles(directory=frontend,html=True),name='frontend')
+
+
+from . import ground_planes
+
+
+@app.get('/api/jobs/{jid}/ground-planes')
+def approved_planes(jid: str):
+    state = load(jid)
+    return ground_planes.read(ground_planes.store_path(DATA, state))
+
+
+@app.post('/api/jobs/{jid}/ground-planes')
+def approve_plane(jid: str, body: ground_planes.Approval):
+    from . import speed_methods
+    state = load(jid)
+    if state.get('research_label_only') or speed_methods.partition(jid) == 'test':
+        raise HTTPException(403, 'Select a development reference picture.')
+    if SHARED and shared_storage.request_version.get()['expected'] != state.revision:
+        raise HTTPException(409, 'Reload the camera before approving.')
+    return ground_planes.approve(ground_planes.store_path(DATA, state), state,
+                                 gate_speed.config(repository.ROOT, state), body)
+
+
+@app.get('/api/frame-width')
+def frame_width():
+    return json.loads((repository.ROOT/'experiments/frame_width/summary.json').read_bytes())
+
+
+@app.get('/api/jobs/{jid}/interval-recovery/{tid}')
+def interval_recovery(jid: str, tid: str, recalculate: bool=False):
+    from . import interval_tracking, speed_methods
+    if speed_methods.partition(jid) == 'test':
+        raise HTTPException(403, 'Reserved video')
+    case = next((c for c in interval_tracking.cases()
+                 if c['video']==jid and c['track']==tid), None)
+    if not case:
+        raise HTTPException(404, 'Not an interval review case')
+    try:
+        return interval_tracking.preview(jdir(jid), case, recalculate)
+    except (OSError, RuntimeError, KeyError, StopIteration, ValueError, IndexError) as exc:
+        raise HTTPException(422, 'Check the video, cyclist and both crossing marks before retrying.') from exc

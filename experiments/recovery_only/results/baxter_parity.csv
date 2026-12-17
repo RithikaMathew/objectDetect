@@ -1,0 +1,913 @@
+video,track,method,unit,line,actual,expected,match,source
+14d0230408,2,original_box,frames,1,11223.551512658503,11223.551512658503,True,Recovery only · original crossings retained
+14d0230408,2,original_box,frames,2,11181.899963302802,11181.899963302802,True,Recovery only · original crossings retained
+14d0230408,2,original_box,mph,,23.54864204620116,23.54864204620116,True,Recovery only · original crossings retained
+14d0230408,2,track_based,frames,1,11225.610726637835,11225.610726637835,True,Recovery only · original crossings retained
+14d0230408,2,track_based,frames,2,11181.916448493082,11181.916448493082,True,Recovery only · original crossings retained
+14d0230408,2,track_based,mph,,22.447736384076457,22.447736384076457,True,Recovery only · original crossings retained
+14d0230408,2,direction_shift,frames,1,11221.42357204348,11221.42357204348,True,Recovery only · original crossings retained
+14d0230408,2,direction_shift,frames,2,11179.772033131067,11179.772033131067,True,Recovery only · original crossings retained
+14d0230408,2,direction_shift,mph,,23.548642046202122,23.548642046202122,True,Recovery only · original crossings retained
+14d0230408,2,ridge,frames,1,,,True,Generated from current track
+14d0230408,2,ridge,frames,2,,,True,Generated from current track
+14d0230408,2,ridge,mph,,,,True,Generated from current track
+14d0230408,2,logistic,frames,1,11223.539609125612,11223.539609125612,True,Generated from current track
+14d0230408,2,logistic,frames,2,11185.519304667836,11185.519304667836,True,Generated from current track
+14d0230408,2,logistic,mph,,25.7977207032843,25.7977207032843,True,Generated from current track
+14d0230408,2,resnet18,frames,1,11222.537069804377,11222.537069804377,True,Generated from current track
+14d0230408,2,resnet18,frames,2,11185.428862234447,11185.428862234447,True,Generated from current track
+14d0230408,2,resnet18,mph,,26.431821112146345,26.431821112146345,True,Generated from current track
+14d0230408,2,line_strip,frames,1,,,True,Generated from current track
+14d0230408,2,line_strip,frames,2,,,True,Generated from current track
+14d0230408,2,line_strip,mph,,,,True,Generated from current track
+14d0230408,2,pose,frames,1,11230.07586166224,11230.07586166224,True,Generated from current track
+14d0230408,2,pose,frames,2,11183.985060982617,11183.985060982617,True,Generated from current track
+14d0230408,2,pose,mph,,21.28054072607723,21.28054072607723,True,Generated from current track
+14d0230408,3,original_box,frames,1,11229.39718418822,11229.39718418822,True,Recovery only · original crossings retained
+14d0230408,3,original_box,frames,2,11187.710873026434,11187.710873026434,True,Recovery only · original crossings retained
+14d0230408,3,original_box,mph,,23.529004866877393,23.529004866877393,True,Recovery only · original crossings retained
+14d0230408,3,track_based,frames,1,11229.444558553649,11229.444558553649,True,Recovery only · original crossings retained
+14d0230408,3,track_based,frames,2,11187.710870138053,11187.710870138053,True,Recovery only · original crossings retained
+14d0230408,3,track_based,mph,,23.50229381196987,23.50229381196987,True,Recovery only · original crossings retained
+14d0230408,3,direction_shift,frames,1,11228.467238813251,11228.467238813251,True,Generated from current track
+14d0230408,3,direction_shift,frames,2,11185.488767203697,11185.488767203697,True,Generated from current track
+14d0230408,3,direction_shift,mph,,22.821599613158146,22.821599613158146,True,Generated from current track
+14d0230408,3,ridge,frames,1,,,True,Generated from current track
+14d0230408,3,ridge,frames,2,,,True,Generated from current track
+14d0230408,3,ridge,mph,,,,True,Generated from current track
+14d0230408,3,logistic,frames,1,11223.583425719391,11223.583425719391,True,Generated from current track
+14d0230408,3,logistic,frames,2,11191.058820643075,11191.058820643075,True,Generated from current track
+14d0230408,3,logistic,mph,,30.15678229545644,30.15678229545644,True,Generated from current track
+14d0230408,3,resnet18,frames,1,11222.562917450954,11222.562917450954,True,Generated from current track
+14d0230408,3,resnet18,frames,2,11190.126926054307,11190.126926054307,True,Generated from current track
+14d0230408,3,resnet18,mph,,30.23917175401141,30.23917175401141,True,Generated from current track
+14d0230408,3,line_strip,frames,1,,,True,Generated from current track
+14d0230408,3,line_strip,frames,2,,,True,Generated from current track
+14d0230408,3,line_strip,mph,,,,True,Generated from current track
+14d0230408,3,pose,frames,1,11230.562285412192,11230.562285412192,True,Generated from current track
+14d0230408,3,pose,frames,2,11188.199585482173,11188.199585482173,True,Generated from current track
+14d0230408,3,pose,mph,,23.153328609376135,23.153328609376135,True,Generated from current track
+14d0230408,4,original_box,frames,1,11244.101596444958,11244.101596444958,True,Recovery only · original crossings retained
+14d0230408,4,original_box,frames,2,11195.49585284268,11195.49585284268,True,Recovery only · original crossings retained
+14d0230408,4,original_box,mph,,20.17945102097162,20.17945102097162,True,Recovery only · original crossings retained
+14d0230408,4,track_based,frames,1,11253.171779060578,11253.171779060578,True,Recovery only · original crossings retained
+14d0230408,4,track_based,frames,2,11196.73428956026,11196.73428956026,True,Recovery only · original crossings retained
+14d0230408,4,track_based,mph,,17.379182717371435,17.379182717371435,True,Recovery only · original crossings retained
+14d0230408,4,direction_shift,frames,1,11232.177014545981,11232.177014545981,True,Recovery only · original crossings retained
+14d0230408,4,direction_shift,frames,2,11194.060683753803,11194.060683753803,True,Recovery only · original crossings retained
+14d0230408,4,direction_shift,mph,,25.73273724028201,25.73273724028201,True,Recovery only · original crossings retained
+14d0230408,4,ridge,frames,1,,,True,Generated from current track
+14d0230408,4,ridge,frames,2,,,True,Generated from current track
+14d0230408,4,ridge,mph,,,,True,Generated from current track
+14d0230408,4,logistic,frames,1,11233.623423979372,11233.623423979372,True,Generated from current track
+14d0230408,4,logistic,frames,2,11199.301340430398,11199.301340430398,True,Generated from current track
+14d0230408,4,logistic,mph,,28.577446342263023,28.577446342263023,True,Generated from current track
+14d0230408,4,resnet18,frames,1,11232.528551287078,11232.528551287078,True,Generated from current track
+14d0230408,4,resnet18,frames,2,11198.750176778527,11198.750176778527,True,Generated from current track
+14d0230408,4,resnet18,mph,,29.03742802754573,29.03742802754573,True,Generated from current track
+14d0230408,4,line_strip,frames,1,,,True,Generated from current track
+14d0230408,4,line_strip,frames,2,,,True,Generated from current track
+14d0230408,4,line_strip,mph,,,,True,Generated from current track
+14d0230408,4,pose,frames,1,11238.5562922301,11238.5562922301,True,Generated from current track
+14d0230408,4,pose,frames,2,11197.275595616127,11197.275595616127,True,Generated from current track
+14d0230408,4,pose,mph,,23.76019300577725,23.76019300577725,True,Generated from current track
+14d0230408,5,original_box,frames,1,12218.216361060096,12218.216361060096,True,Recovery only · original crossings retained
+14d0230408,5,original_box,frames,2,12161.6574262754,12161.6574262754,True,Recovery only · original crossings retained
+14d0230408,5,original_box,mph,,17.34186516454032,17.34186516454032,True,Recovery only · original crossings retained
+14d0230408,5,track_based,frames,1,12220.070323364738,12220.070323364738,True,Recovery only · original crossings retained
+14d0230408,5,track_based,frames,2,12161.657421141901,12161.657421141901,True,Recovery only · original crossings retained
+14d0230408,5,track_based,mph,,16.791446846995925,16.791446846995925,True,Recovery only · original crossings retained
+14d0230408,5,direction_shift,frames,1,12205.227140260573,12205.227140260573,True,Recovery only · original crossings retained
+14d0230408,5,direction_shift,frames,2,12159.6373442373,12159.6373442373,True,Recovery only · original crossings retained
+14d0230408,5,direction_shift,mph,,21.514405628528458,21.514405628528458,True,Recovery only · original crossings retained
+14d0230408,5,ridge,frames,1,12208.48563245088,12208.48563245088,True,Recovery only · original crossings retained
+14d0230408,5,ridge,frames,2,12161.643757527254,12161.643757527254,True,Recovery only · original crossings retained
+14d0230408,5,ridge,mph,,20.93932545487984,20.93932545487984,True,Recovery only · original crossings retained
+14d0230408,5,logistic,frames,1,12209.82482261473,12209.82482261473,True,Recovery only · original crossings retained
+14d0230408,5,logistic,frames,2,12164.006373084385,12164.006373084385,True,Recovery only · original crossings retained
+14d0230408,5,logistic,mph,,21.40703536450725,21.40703536450725,True,Recovery only · original crossings retained
+14d0230408,5,resnet18,frames,1,12217.80787932275,12217.80787932275,True,Generated from current track
+14d0230408,5,resnet18,frames,2,12163.523870547142,12163.523870547142,True,Generated from current track
+14d0230408,5,resnet18,mph,,18.068625901572762,18.068625901572762,True,Generated from current track
+14d0230408,5,line_strip,frames,1,12204.742261487612,12204.742261487612,True,Generated from current track
+14d0230408,5,line_strip,frames,2,12162.224002018525,12162.224002018525,True,Generated from current track
+14d0230408,5,line_strip,mph,,23.068611869002282,23.068611869002282,True,Generated from current track
+14d0230408,5,pose,frames,1,12208.540578899383,12208.540578899383,True,Recovery only · original crossings retained
+14d0230408,5,pose,frames,2,12161.732496817554,12161.732496817554,True,Recovery only · original crossings retained
+14d0230408,5,pose,mph,,20.95444337476697,20.95444337476697,True,Recovery only · original crossings retained
+14d0230408,8,original_box,frames,1,19588.579661861986,19588.579661861986,True,Recovery only · original crossings retained
+14d0230408,8,original_box,frames,2,19646.131273312185,19646.131273312185,True,Recovery only · original crossings retained
+14d0230408,8,original_box,mph,,8.876429931572853,8.876429931572853,True,Recovery only · original crossings retained
+14d0230408,8,track_based,frames,1,19587.17554588211,19587.17554588211,True,Generated from current track
+14d0230408,8,track_based,frames,2,19646.131273312185,19646.131273312185,True,Generated from current track
+14d0230408,8,track_based,mph,,8.665025371488374,8.665025371488374,True,Generated from current track
+14d0230408,8,direction_shift,frames,1,19581.424684191497,19581.424684191497,True,Generated from current track
+14d0230408,8,direction_shift,frames,2,19639.305396570588,19639.305396570588,True,Generated from current track
+14d0230408,8,direction_shift,mph,,8.825958867995627,8.825958867995627,True,Generated from current track
+14d0230408,8,ridge,frames,1,,,True,Generated from current track
+14d0230408,8,ridge,frames,2,,,True,Generated from current track
+14d0230408,8,ridge,mph,,,,True,Generated from current track
+14d0230408,8,logistic,frames,1,19588.545750309582,19588.545750309582,True,Generated from current track
+14d0230408,8,logistic,frames,2,19638.55807868703,19638.55807868703,True,Generated from current track
+14d0230408,8,logistic,mph,,10.214535772847594,10.214535772847594,True,Generated from current track
+14d0230408,8,resnet18,frames,1,19585.694123843976,19585.694123843976,True,Generated from current track
+14d0230408,8,resnet18,frames,2,19637.499862454733,19637.499862454733,True,Generated from current track
+14d0230408,8,resnet18,mph,,9.860930628568905,9.860930628568905,True,Generated from current track
+14d0230408,8,line_strip,frames,1,,,True,Generated from current track
+14d0230408,8,line_strip,frames,2,,,True,Generated from current track
+14d0230408,8,line_strip,mph,,,,True,Generated from current track
+14d0230408,8,pose,frames,1,19584.981134690443,19584.981134690443,True,Generated from current track
+14d0230408,8,pose,frames,2,19643.765507559416,19643.765507559416,True,Generated from current track
+14d0230408,8,pose,mph,,8.690283900019182,8.690283900019182,True,Generated from current track
+14d0230408,289,original_box,frames,1,,,True,Generated from current track
+14d0230408,289,original_box,frames,2,,,True,Generated from current track
+14d0230408,289,original_box,mph,,,,True,Generated from current track
+14d0230408,289,track_based,frames,1,19323.748908529975,19323.748908529975,True,Recovery only · original crossings retained
+14d0230408,289,track_based,frames,2,19273.720267092536,19273.720267092536,True,Recovery only · original crossings retained
+14d0230408,289,track_based,mph,,19.60551162951132,19.60551162951132,True,Recovery only · original crossings retained
+14d0230408,289,direction_shift,frames,1,19316.37389033078,19316.37389033078,True,Recovery only · original crossings retained
+14d0230408,289,direction_shift,frames,2,19271.092062682874,19271.092062682874,True,Recovery only · original crossings retained
+14d0230408,289,direction_shift,mph,,21.660726486472388,21.660726486472388,True,Recovery only · original crossings retained
+14d0230408,289,ridge,frames,1,,,True,Generated from current track
+14d0230408,289,ridge,frames,2,,,True,Generated from current track
+14d0230408,289,ridge,mph,,,,True,Generated from current track
+14d0230408,289,logistic,frames,1,19316.788673235344,19316.788673235344,True,Generated from current track
+14d0230408,289,logistic,frames,2,19277.239975568897,19277.239975568897,True,Generated from current track
+14d0230408,289,logistic,mph,,24.800746077681758,24.800746077681758,True,Generated from current track
+14d0230408,289,resnet18,frames,1,19316.50284912961,19316.50284912961,True,Generated from current track
+14d0230408,289,resnet18,frames,2,19274.911440518157,19274.911440518157,True,Generated from current track
+14d0230408,289,resnet18,mph,,23.58269348117723,23.58269348117723,True,Generated from current track
+14d0230408,289,line_strip,frames,1,,,True,Generated from current track
+14d0230408,289,line_strip,frames,2,,,True,Generated from current track
+14d0230408,289,line_strip,mph,,,,True,Generated from current track
+14d0230408,289,pose,frames,1,19328.419140782695,19328.419140782695,True,Recovery only · original crossings retained
+14d0230408,289,pose,frames,2,19275.360041440337,19275.360041440337,True,Recovery only · original crossings retained
+14d0230408,289,pose,mph,,18.485755136999085,18.485755136999085,True,Recovery only · original crossings retained
+14d0230408,290,original_box,frames,1,,,True,Generated from current track
+14d0230408,290,original_box,frames,2,,,True,Generated from current track
+14d0230408,290,original_box,mph,,,,True,Generated from current track
+14d0230408,290,track_based,frames,1,19328.0475437115,19328.0475437115,True,Recovery only · original crossings retained
+14d0230408,290,track_based,frames,2,19279.490122341715,19279.490122341715,True,Recovery only · original crossings retained
+14d0230408,290,track_based,mph,,20.199539287524047,20.199539287524047,True,Recovery only · original crossings retained
+14d0230408,290,direction_shift,frames,1,19323.105997021026,19323.105997021026,True,Recovery only · original crossings retained
+14d0230408,290,direction_shift,frames,2,19277.474344484628,19277.474344484628,True,Recovery only · original crossings retained
+14d0230408,290,direction_shift,mph,,21.494667721168955,21.494667721168955,True,Recovery only · original crossings retained
+14d0230408,290,ridge,frames,1,,,True,Generated from current track
+14d0230408,290,ridge,frames,2,,,True,Generated from current track
+14d0230408,290,ridge,mph,,,,True,Generated from current track
+14d0230408,290,logistic,frames,1,19321.405006415745,19321.405006415745,True,Generated from current track
+14d0230408,290,logistic,frames,2,19280.944433839395,19280.944433839395,True,Generated from current track
+14d0230408,290,logistic,mph,,24.24180436783977,24.24180436783977,True,Generated from current track
+14d0230408,290,resnet18,frames,1,19320.109511208346,19320.109511208346,True,Generated from current track
+14d0230408,290,resnet18,frames,2,19280.616245090237,19280.616245090237,True,Generated from current track
+14d0230408,290,resnet18,mph,,24.835555994722608,24.835555994722608,True,Generated from current track
+14d0230408,290,line_strip,frames,1,,,True,Generated from current track
+14d0230408,290,line_strip,frames,2,,,True,Generated from current track
+14d0230408,290,line_strip,mph,,,,True,Generated from current track
+14d0230408,290,pose,frames,1,19329.193448628233,19329.193448628233,True,Generated from current track
+14d0230408,290,pose,frames,2,19279.794129886144,19279.794129886144,True,Generated from current track
+14d0230408,290,pose,mph,,19.85527765148536,19.85527765148536,True,Generated from current track
+21a293e4a1,33,original_box,frames,1,23450.37137974859,23450.37137974859,True,Recovery only · original crossings retained
+21a293e4a1,33,original_box,frames,2,23383.15240760391,23383.15240760391,True,Recovery only · original crossings retained
+21a293e4a1,33,original_box,mph,,14.591677113641476,14.591677113641476,True,Recovery only · original crossings retained
+21a293e4a1,33,track_based,frames,1,23447.618705941484,23447.618705941484,True,Recovery only · original crossings retained
+21a293e4a1,33,track_based,frames,2,23383.15240760391,23383.15240760391,True,Recovery only · original crossings retained
+21a293e4a1,33,track_based,mph,,15.21473286642476,15.21473286642476,True,Recovery only · original crossings retained
+21a293e4a1,33,direction_shift,frames,1,23431.98417525227,23431.98417525227,True,Recovery only · original crossings retained
+21a293e4a1,33,direction_shift,frames,2,23379.110012314806,23379.110012314806,True,Recovery only · original crossings retained
+21a293e4a1,33,direction_shift,mph,,18.550412712438177,18.550412712438177,True,Recovery only · original crossings retained
+21a293e4a1,33,ridge,frames,1,,,True,Generated from current track
+21a293e4a1,33,ridge,frames,2,,,True,Generated from current track
+21a293e4a1,33,ridge,mph,,,,True,Generated from current track
+21a293e4a1,33,logistic,frames,1,23431.59757321834,23431.59757321834,True,Generated from current track
+21a293e4a1,33,logistic,frames,2,23385.32433851549,23385.32433851549,True,Generated from current track
+21a293e4a1,33,logistic,mph,,21.19664771169936,21.19664771169936,True,Generated from current track
+21a293e4a1,33,resnet18,frames,1,23432.018137816467,23432.018137816467,True,Generated from current track
+21a293e4a1,33,resnet18,frames,2,23384.682682358205,23384.682682358205,True,Generated from current track
+21a293e4a1,33,resnet18,mph,,20.720989637486973,20.720989637486973,True,Generated from current track
+21a293e4a1,33,line_strip,frames,1,,,True,Generated from current track
+21a293e4a1,33,line_strip,frames,2,,,True,Generated from current track
+21a293e4a1,33,line_strip,mph,,,,True,Generated from current track
+21a293e4a1,33,pose,frames,1,23447.843352863772,23447.843352863772,True,Recovery only · original crossings retained
+21a293e4a1,33,pose,frames,2,23384.131218649636,23384.131218649636,True,Recovery only · original crossings retained
+21a293e4a1,33,pose,mph,,15.394826229721788,15.394826229721788,True,Recovery only · original crossings retained
+331458b7e5,4,original_box,frames,1,14567.654423859072,14567.654423859072,True,Recovery only · original crossings retained
+331458b7e5,4,original_box,frames,2,14494.112894118598,14494.112894118598,True,Recovery only · original crossings retained
+331458b7e5,4,original_box,mph,,13.337191885103966,13.337191885103966,True,Recovery only · original crossings retained
+331458b7e5,4,track_based,frames,1,14556.76274197158,14556.76274197158,True,Recovery only · original crossings retained
+331458b7e5,4,track_based,frames,2,14494.112894118598,14494.112894118598,True,Recovery only · original crossings retained
+331458b7e5,4,track_based,mph,,15.655861584361638,15.655861584361638,True,Recovery only · original crossings retained
+331458b7e5,4,direction_shift,frames,1,14549.655050749461,14549.655050749461,True,Recovery only · original crossings retained
+331458b7e5,4,direction_shift,frames,2,14490.219935383626,14490.219935383626,True,Recovery only · original crossings retained
+331458b7e5,4,direction_shift,mph,,16.502658934273025,16.502658934273025,True,Recovery only · original crossings retained
+331458b7e5,4,ridge,frames,1,,,True,Generated from current track
+331458b7e5,4,ridge,frames,2,,,True,Generated from current track
+331458b7e5,4,ridge,mph,,,,True,Generated from current track
+331458b7e5,4,logistic,frames,1,14547.453641281707,14547.453641281707,True,Generated from current track
+331458b7e5,4,logistic,frames,2,14496.03117801052,14496.03117801052,True,Generated from current track
+331458b7e5,4,logistic,mph,,19.074101114146774,19.074101114146774,True,Generated from current track
+331458b7e5,4,resnet18,frames,1,14549.221054863965,14549.221054863965,True,Generated from current track
+331458b7e5,4,resnet18,frames,2,14497.268439414047,14497.268439414047,True,Generated from current track
+331458b7e5,4,resnet18,mph,,18.879464878537657,18.879464878537657,True,Generated from current track
+331458b7e5,4,line_strip,frames,1,14540.947787690895,14540.947787690895,True,Recovery only · original crossings retained
+331458b7e5,4,line_strip,frames,2,14483.849832029046,14483.849832029046,True,Recovery only · original crossings retained
+331458b7e5,4,line_strip,mph,,17.178151411800982,17.178151411800982,True,Recovery only · original crossings retained
+331458b7e5,4,pose,frames,1,14552.013340618681,14552.013340618681,True,Recovery only · original crossings retained
+331458b7e5,4,pose,frames,2,14489.479744479928,14489.479744479928,True,Recovery only · original crossings retained
+331458b7e5,4,pose,mph,,15.684967411430593,15.684967411430593,True,Recovery only · original crossings retained
+49f2107574,2,original_box,frames,1,23025.123206717813,23025.123206717813,True,Recovery only · original crossings retained
+49f2107574,2,original_box,frames,2,22966.310874712064,22966.310874712064,True,Recovery only · original crossings retained
+49f2107574,2,original_box,mph,,16.67741022189003,16.67741022189003,True,Recovery only · original crossings retained
+49f2107574,2,track_based,frames,1,23032.843016058257,23032.843016058257,True,Recovery only · original crossings retained
+49f2107574,2,track_based,frames,2,22968.76753293903,22968.76753293903,True,Recovery only · original crossings retained
+49f2107574,2,track_based,mph,,15.307532912881186,15.307532912881186,True,Recovery only · original crossings retained
+49f2107574,2,direction_shift,frames,1,23014.82538655661,23014.82538655661,True,Generated from current track
+49f2107574,2,direction_shift,frames,2,22966.886787704792,22966.886787704792,True,Generated from current track
+49f2107574,2,direction_shift,mph,,20.460283422235996,20.460283422235996,True,Generated from current track
+49f2107574,2,ridge,frames,1,,,True,Generated from current track
+49f2107574,2,ridge,frames,2,,,True,Generated from current track
+49f2107574,2,ridge,mph,,,,True,Generated from current track
+49f2107574,2,logistic,frames,1,23013.857684294406,23013.857684294406,True,Generated from current track
+49f2107574,2,logistic,frames,2,22971.700678219284,22971.700678219284,True,Generated from current track
+49f2107574,2,logistic,mph,,23.266294248524314,23.266294248524314,True,Generated from current track
+49f2107574,2,resnet18,frames,1,23014.306340024053,23014.306340024053,True,Generated from current track
+49f2107574,2,resnet18,frames,2,22970.560210205484,22970.560210205484,True,Generated from current track
+49f2107574,2,resnet18,mph,,22.421118468754727,22.421118468754727,True,Generated from current track
+49f2107574,2,line_strip,frames,1,23016.368102928147,23016.368102928147,True,Recovery only · original crossings retained
+49f2107574,2,line_strip,frames,2,22964.792988923957,22964.792988923957,True,Recovery only · original crossings retained
+49f2107574,2,line_strip,mph,,19.01764550884187,19.01764550884187,True,Recovery only · original crossings retained
+49f2107574,2,pose,frames,1,23021.279915594685,23021.279915594685,True,Generated from current track
+49f2107574,2,pose,frames,2,22969.325697062162,22969.325697062162,True,Generated from current track
+49f2107574,2,pose,mph,,18.878881710344476,18.878881710344476,True,Generated from current track
+49f2107574,3,original_box,frames,1,25160.152721392613,25160.152721392613,True,Recovery only · original crossings retained
+49f2107574,3,original_box,frames,2,25103.221036940522,25103.221036940522,True,Recovery only · original crossings retained
+49f2107574,3,original_box,mph,,17.228321376245567,17.228321376245567,True,Recovery only · original crossings retained
+49f2107574,3,track_based,frames,1,25151.733664070183,25151.733664070183,True,Recovery only · original crossings retained
+49f2107574,3,track_based,frames,2,25103.221036940522,25103.221036940522,True,Recovery only · original crossings retained
+49f2107574,3,track_based,mph,,20.21818439788567,20.21818439788567,True,Recovery only · original crossings retained
+49f2107574,3,direction_shift,frames,1,25146.07394008069,25146.07394008069,True,Recovery only · original crossings retained
+49f2107574,3,direction_shift,frames,2,25100.76837103306,25100.76837103306,True,Recovery only · original crossings retained
+49f2107574,3,direction_shift,mph,,21.649375540453065,21.649375540453065,True,Recovery only · original crossings retained
+49f2107574,3,ridge,frames,1,,,True,Generated from current track
+49f2107574,3,ridge,frames,2,,,True,Generated from current track
+49f2107574,3,ridge,mph,,,,True,Generated from current track
+49f2107574,3,logistic,frames,1,25148.3498186779,25148.3498186779,True,Generated from current track
+49f2107574,3,logistic,frames,2,25107.401791559394,25107.401791559394,True,Generated from current track
+49f2107574,3,logistic,mph,,23.953232065733985,23.953232065733985,True,Generated from current track
+49f2107574,3,resnet18,frames,1,25147.418231855558,25147.418231855558,True,Generated from current track
+49f2107574,3,resnet18,frames,2,25106.14970259733,25106.14970259733,True,Generated from current track
+49f2107574,3,resnet18,mph,,23.767193098093625,23.767193098093625,True,Generated from current track
+49f2107574,3,line_strip,frames,1,25154.404039686506,25154.404039686506,True,Recovery only · original crossings retained
+49f2107574,3,line_strip,frames,2,25106.333264564124,25106.333264564124,True,Recovery only · original crossings retained
+49f2107574,3,line_strip,mph,,20.404025679847233,20.404025679847233,True,Recovery only · original crossings retained
+49f2107574,3,pose,frames,1,25153.763638927267,25153.763638927267,True,Generated from current track
+49f2107574,3,pose,frames,2,25105.523820577215,25105.523820577215,True,Generated from current track
+49f2107574,3,pose,mph,,20.332527680372213,20.332527680372213,True,Generated from current track
+4a4f335c8d,2,original_box,frames,1,6101.25461660011,6101.25461660011,True,Recovery only · original crossings retained
+4a4f335c8d,2,original_box,frames,2,6044.807564500164,6044.807564500164,True,Recovery only · original crossings retained
+4a4f335c8d,2,original_box,mph,,17.376238509720025,17.376238509720025,True,Recovery only · original crossings retained
+4a4f335c8d,2,track_based,frames,1,6094.556369792543,6094.556369792543,True,Recovery only · original crossings retained
+4a4f335c8d,2,track_based,frames,2,6044.807564500164,6044.807564500164,True,Recovery only · original crossings retained
+4a4f335c8d,2,track_based,mph,,19.715796651039945,19.715796651039945,True,Recovery only · original crossings retained
+4a4f335c8d,2,direction_shift,frames,1,6087.822926194923,6087.822926194923,True,Recovery only · original crossings retained
+4a4f335c8d,2,direction_shift,frames,2,6042.051715398022,6042.051715398022,True,Recovery only · original crossings retained
+4a4f335c8d,2,direction_shift,mph,,21.429128972080367,21.429128972080367,True,Recovery only · original crossings retained
+4a4f335c8d,2,ridge,frames,1,,,True,Generated from current track
+4a4f335c8d,2,ridge,frames,2,,,True,Generated from current track
+4a4f335c8d,2,ridge,mph,,,,True,Generated from current track
+4a4f335c8d,2,logistic,frames,1,6089.25264249484,6089.25264249484,True,Generated from current track
+4a4f335c8d,2,logistic,frames,2,6048.7437377132665,6048.7437377132665,True,Generated from current track
+4a4f335c8d,2,logistic,mph,,24.21289122574526,24.21289122574526,True,Generated from current track
+4a4f335c8d,2,resnet18,frames,1,6089.148569388936,6089.148569388936,True,Generated from current track
+4a4f335c8d,2,resnet18,frames,2,6047.618623605822,6047.618623605822,True,Generated from current track
+4a4f335c8d,2,resnet18,mph,,23.617595373243173,23.617595373243173,True,Generated from current track
+4a4f335c8d,2,line_strip,frames,1,6089.962452261762,6089.962452261762,True,Recovery only · original crossings retained
+4a4f335c8d,2,line_strip,frames,2,6040.958403146261,6040.958403146261,True,Recovery only · original crossings retained
+4a4f335c8d,2,line_strip,mph,,20.015431099383868,20.015431099383868,True,Recovery only · original crossings retained
+4a4f335c8d,2,pose,frames,1,6091.954295990102,6091.954295990102,True,Generated from current track
+4a4f335c8d,2,pose,frames,2,6046.034078934217,6046.034078934217,True,Generated from current track
+4a4f335c8d,2,pose,mph,,21.359605857193394,21.359605857193394,True,Generated from current track
+511b1facd3,4,original_box,frames,1,9737.645764431061,9737.645764431061,True,Generated from current track
+511b1facd3,4,original_box,frames,2,9769.744293790856,9769.744293790856,True,Generated from current track
+511b1facd3,4,original_box,mph,,15.915146741299518,15.915146741299518,True,Generated from current track
+511b1facd3,4,track_based,frames,1,9737.645764431061,9737.645764431061,True,Generated from current track
+511b1facd3,4,track_based,frames,2,9769.744293790856,9769.744293790856,True,Generated from current track
+511b1facd3,4,track_based,mph,,15.915146741299518,15.915146741299518,True,Generated from current track
+511b1facd3,4,direction_shift,frames,1,9734.946586003754,9734.946586003754,True,Generated from current track
+511b1facd3,4,direction_shift,frames,2,9767.034263779224,9767.034263779224,True,Generated from current track
+511b1facd3,4,direction_shift,mph,,15.920532867980825,15.920532867980825,True,Generated from current track
+511b1facd3,4,ridge,frames,1,9731.506445262838,9731.506445262838,True,Generated from current track
+511b1facd3,4,ridge,frames,2,9765.727504441567,9765.727504441567,True,Generated from current track
+511b1facd3,4,ridge,mph,,14.928018411532953,14.928018411532953,True,Generated from current track
+511b1facd3,4,logistic,frames,1,9737.609651062028,9737.609651062028,True,Generated from current track
+511b1facd3,4,logistic,frames,2,9765.243534730846,9765.243534730846,True,Generated from current track
+511b1facd3,4,logistic,mph,,18.486459327863233,18.486459327863233,True,Generated from current track
+511b1facd3,4,resnet18,frames,1,9736.214535575542,9736.214535575542,True,Generated from current track
+511b1facd3,4,resnet18,frames,2,9766.677635654834,9766.677635654834,True,Generated from current track
+511b1facd3,4,resnet18,mph,,16.76956506116995,16.76956506116995,True,Generated from current track
+511b1facd3,4,line_strip,frames,1,9734.087248012129,9734.087248012129,True,Recovery only · original crossings retained
+511b1facd3,4,line_strip,frames,2,9765.481462971638,9765.481462971638,True,Recovery only · original crossings retained
+511b1facd3,4,line_strip,mph,,16.272187649740495,16.272187649740495,True,Recovery only · original crossings retained
+511b1facd3,4,pose,frames,1,9735.5520711802,9735.5520711802,True,Recovery only · original crossings retained
+511b1facd3,4,pose,frames,2,9767.518915696008,9767.518915696008,True,Recovery only · original crossings retained
+511b1facd3,4,pose,mph,,15.980712399314028,15.980712399314028,True,Recovery only · original crossings retained
+81e35dd9c8,4,original_box,frames,1,19129.44222563628,19129.44222563628,True,Recovery only · original crossings retained
+81e35dd9c8,4,original_box,frames,2,19055.426531170648,19055.426531170648,True,Recovery only · original crossings retained
+81e35dd9c8,4,original_box,mph,,13.251746948256445,13.251746948256445,True,Recovery only · original crossings retained
+81e35dd9c8,4,track_based,frames,1,19120.311039453856,19120.311039453856,True,Recovery only · original crossings retained
+81e35dd9c8,4,track_based,frames,2,19053.002715863837,19053.002715863837,True,Recovery only · original crossings retained
+81e35dd9c8,4,track_based,mph,,14.57230306056386,14.57230306056386,True,Recovery only · original crossings retained
+81e35dd9c8,4,direction_shift,frames,1,19114.40007392156,19114.40007392156,True,Recovery only · original crossings retained
+81e35dd9c8,4,direction_shift,frames,2,19049.43253137858,19049.43253137858,True,Recovery only · original crossings retained
+81e35dd9c8,4,direction_shift,mph,,15.097342308977217,15.097342308977217,True,Recovery only · original crossings retained
+81e35dd9c8,4,ridge,frames,1,,,True,Generated from current track
+81e35dd9c8,4,ridge,frames,2,,,True,Generated from current track
+81e35dd9c8,4,ridge,mph,,,,True,Generated from current track
+81e35dd9c8,4,logistic,frames,1,19125.958423696993,19125.958423696993,True,Recovery only · original crossings retained
+81e35dd9c8,4,logistic,frames,2,19056.712359079105,19056.712359079105,True,Recovery only · original crossings retained
+81e35dd9c8,4,logistic,mph,,14.164520613078514,14.164520613078514,True,Recovery only · original crossings retained
+81e35dd9c8,4,resnet18,frames,1,19125.47269212498,19125.47269212498,True,Recovery only · original crossings retained
+81e35dd9c8,4,resnet18,frames,2,19056.393214303913,19056.393214303913,True,Recovery only · original crossings retained
+81e35dd9c8,4,resnet18,mph,,14.198679030851462,14.198679030851462,True,Recovery only · original crossings retained
+81e35dd9c8,4,line_strip,frames,1,,,True,Generated from current track
+81e35dd9c8,4,line_strip,frames,2,,,True,Generated from current track
+81e35dd9c8,4,line_strip,mph,,,,True,Generated from current track
+81e35dd9c8,4,pose,frames,1,19122.915056353148,19122.915056353148,True,Recovery only · original crossings retained
+81e35dd9c8,4,pose,frames,2,19054.70638165801,19054.70638165801,True,Recovery only · original crossings retained
+81e35dd9c8,4,pose,mph,,14.379947390981293,14.379947390981293,True,Recovery only · original crossings retained
+96b5bfbac9,1,original_box,frames,1,6423.334711842873,6423.334711842873,True,Recovery only · original crossings retained
+96b5bfbac9,1,original_box,frames,2,6343.496026512252,6343.496026512252,True,Recovery only · original crossings retained
+96b5bfbac9,1,original_box,mph,,12.285238669802846,12.285238669802846,True,Recovery only · original crossings retained
+96b5bfbac9,1,track_based,frames,1,6421.54583047475,6421.54583047475,True,Recovery only · original crossings retained
+96b5bfbac9,1,track_based,frames,2,6343.496026512252,6343.496026512252,True,Recovery only · original crossings retained
+96b5bfbac9,1,track_based,mph,,12.566813844273309,12.566813844273309,True,Recovery only · original crossings retained
+96b5bfbac9,1,direction_shift,frames,1,6407.1179778922005,6407.1179778922005,True,Recovery only · original crossings retained
+96b5bfbac9,1,direction_shift,frames,2,6339.575995465635,6339.575995465635,True,Recovery only · original crossings retained
+96b5bfbac9,1,direction_shift,mph,,14.521894690615156,14.521894690615156,True,Recovery only · original crossings retained
+96b5bfbac9,1,ridge,frames,1,,,True,Generated from current track
+96b5bfbac9,1,ridge,frames,2,,,True,Generated from current track
+96b5bfbac9,1,ridge,mph,,,,True,Generated from current track
+96b5bfbac9,1,logistic,frames,1,6405.279518804152,6405.279518804152,True,Generated from current track
+96b5bfbac9,1,logistic,frames,2,6346.649688146339,6346.649688146339,True,Generated from current track
+96b5bfbac9,1,logistic,mph,,16.729320837540676,16.729320837540676,True,Generated from current track
+96b5bfbac9,1,resnet18,frames,1,6410.202611582827,6410.202611582827,True,Generated from current track
+96b5bfbac9,1,resnet18,frames,2,6347.285428800334,6347.285428800334,True,Generated from current track
+96b5bfbac9,1,resnet18,mph,,15.589340049796094,15.589340049796094,True,Generated from current track
+96b5bfbac9,1,line_strip,frames,1,,,True,Generated from current track
+96b5bfbac9,1,line_strip,frames,2,,,True,Generated from current track
+96b5bfbac9,1,line_strip,mph,,,,True,Generated from current track
+96b5bfbac9,1,pose,frames,1,,,True,Generated from current track
+96b5bfbac9,1,pose,frames,2,,,True,Generated from current track
+96b5bfbac9,1,pose,mph,,,,True,Generated from current track
+a9d0715e40,1,original_box,frames,1,1704.3929986002836,1704.3929986002836,True,Generated from current track
+a9d0715e40,1,original_box,frames,2,1750.00157179809,1750.00157179809,True,Generated from current track
+a9d0715e40,1,original_box,mph,,11.20080458985424,11.20080458985424,True,Generated from current track
+a9d0715e40,1,track_based,frames,1,1704.3929986002836,1704.3929986002836,True,Generated from current track
+a9d0715e40,1,track_based,frames,2,1750.00157179809,1750.00157179809,True,Generated from current track
+a9d0715e40,1,track_based,mph,,11.20080458985424,11.20080458985424,True,Generated from current track
+a9d0715e40,1,direction_shift,frames,1,1700.3402326001071,1700.3402326001071,True,Generated from current track
+a9d0715e40,1,direction_shift,frames,2,1745.5431622629892,1745.5431622629892,True,Generated from current track
+a9d0715e40,1,direction_shift,mph,,11.301319725936201,11.301319725936201,True,Generated from current track
+a9d0715e40,1,ridge,frames,1,1697.3334317912845,1697.3334317912845,True,Generated from current track
+a9d0715e40,1,ridge,frames,2,1745.7165937619063,1745.7165937619063,True,Generated from current track
+a9d0715e40,1,ridge,mph,,10.558481966816741,10.558481966816741,True,Generated from current track
+a9d0715e40,1,logistic,frames,1,1705.0527244369061,1705.0527244369061,True,Generated from current track
+a9d0715e40,1,logistic,frames,2,1744.8723900029377,1744.8723900029377,True,Generated from current track
+a9d0715e40,1,logistic,mph,,12.829163339789813,12.829163339789813,True,Generated from current track
+a9d0715e40,1,resnet18,frames,1,1704.3644093958176,1704.3644093958176,True,Generated from current track
+a9d0715e40,1,resnet18,frames,2,1746.6277281117666,1746.6277281117666,True,Generated from current track
+a9d0715e40,1,resnet18,mph,,12.087379015759591,12.087379015759591,True,Generated from current track
+a9d0715e40,1,line_strip,frames,1,1698.9424101123345,1698.9424101123345,True,Recovery only · original crossings retained
+a9d0715e40,1,line_strip,frames,2,1744.232451203348,1744.232451203348,True,Recovery only · original crossings retained
+a9d0715e40,1,line_strip,mph,,11.279584146340792,11.279584146340792,True,Recovery only · original crossings retained
+a9d0715e40,1,pose,frames,1,1701.4044461301328,1701.4044461301328,True,Generated from current track
+a9d0715e40,1,pose,frames,2,1744.1906380335515,1744.1906380335515,True,Generated from current track
+a9d0715e40,1,pose,mph,,11.939664066732405,11.939664066732405,True,Generated from current track
+b0e6214262,1,original_box,frames,1,1667.7856147045109,1667.7856147045109,True,Recovery only · original crossings retained
+b0e6214262,1,original_box,frames,2,1623.499499436039,1623.499499436039,True,Recovery only · original crossings retained
+b0e6214262,1,original_box,mph,,22.147743067529532,22.147743067529532,True,Recovery only · original crossings retained
+b0e6214262,1,track_based,frames,1,1671.1736318168482,1671.1736318168482,True,Recovery only · original crossings retained
+b0e6214262,1,track_based,frames,2,1623.499499436039,1623.499499436039,True,Recovery only · original crossings retained
+b0e6214262,1,track_based,mph,,20.573786296001146,20.573786296001146,True,Recovery only · original crossings retained
+b0e6214262,1,direction_shift,frames,1,1665.9803462140535,1665.9803462140535,True,Recovery only · original crossings retained
+b0e6214262,1,direction_shift,frames,2,1621.2450697663699,1621.2450697663699,True,Recovery only · original crossings retained
+b0e6214262,1,direction_shift,mph,,21.925364484292476,21.925364484292476,True,Recovery only · original crossings retained
+b0e6214262,1,ridge,frames,1,1669.2250830685107,1669.2250830685107,True,Recovery only · original crossings retained
+b0e6214262,1,ridge,frames,2,1625.7024665571569,1625.7024665571569,True,Recovery only · original crossings retained
+b0e6214262,1,ridge,mph,,22.536263495180307,22.536263495180307,True,Recovery only · original crossings retained
+b0e6214262,1,logistic,frames,1,1668.8290398871486,1668.8290398871486,True,Recovery only · original crossings retained
+b0e6214262,1,logistic,frames,2,1625.1990277909645,1625.1990277909645,True,Recovery only · original crossings retained
+b0e6214262,1,logistic,mph,,22.48078630457295,22.48078630457295,True,Recovery only · original crossings retained
+b0e6214262,1,resnet18,frames,1,1668.3504892420692,1668.3504892420692,True,Recovery only · original crossings retained
+b0e6214262,1,resnet18,frames,2,1624.5415030785764,1624.5415030785764,True,Recovery only · original crossings retained
+b0e6214262,1,resnet18,mph,,22.388951067143132,22.388951067143132,True,Recovery only · original crossings retained
+b0e6214262,1,line_strip,frames,1,,,True,Generated from current track
+b0e6214262,1,line_strip,frames,2,,,True,Generated from current track
+b0e6214262,1,line_strip,mph,,,,True,Generated from current track
+b0e6214262,1,pose,frames,1,,,True,Generated from current track
+b0e6214262,1,pose,frames,2,,,True,Generated from current track
+b0e6214262,1,pose,mph,,,,True,Generated from current track
+b0e6214262,2,original_box,frames,1,1683.5710086365789,1683.5710086365789,True,Recovery only · original crossings retained
+b0e6214262,2,original_box,frames,2,1635.9740143490246,1635.9740143490246,True,Recovery only · original crossings retained
+b0e6214262,2,original_box,mph,,20.607129549252324,20.607129549252324,True,Recovery only · original crossings retained
+b0e6214262,2,track_based,frames,1,1680.1620698402999,1680.1620698402999,True,Recovery only · original crossings retained
+b0e6214262,2,track_based,frames,2,1636.087342757397,1636.087342757397,True,Recovery only · original crossings retained
+b0e6214262,2,track_based,mph,,22.253966316786936,22.253966316786936,True,Recovery only · original crossings retained
+b0e6214262,2,direction_shift,frames,1,1676.0175523382431,1676.0175523382431,True,Recovery only · original crossings retained
+b0e6214262,2,direction_shift,frames,2,1633.3667838712897,1633.3667838712897,True,Recovery only · original crossings retained
+b0e6214262,2,direction_shift,mph,,22.996950972901324,22.996950972901324,True,Recovery only · original crossings retained
+b0e6214262,2,ridge,frames,1,,,True,Generated from current track
+b0e6214262,2,ridge,frames,2,,,True,Generated from current track
+b0e6214262,2,ridge,mph,,,,True,Generated from current track
+b0e6214262,2,logistic,frames,1,1677.0006704134294,1677.0006704134294,True,Generated from current track
+b0e6214262,2,logistic,frames,2,1638.5856896312923,1638.5856896312923,True,Generated from current track
+b0e6214262,2,logistic,mph,,25.532682139246877,25.532682139246877,True,Generated from current track
+b0e6214262,2,resnet18,frames,1,1674.6300329302035,1674.6300329302035,True,Recovery only · original crossings retained
+b0e6214262,2,resnet18,frames,2,1631.1086242504387,1631.1086242504387,True,Recovery only · original crossings retained
+b0e6214262,2,resnet18,mph,,22.536885447693486,22.536885447693486,True,Recovery only · original crossings retained
+b0e6214262,2,line_strip,frames,1,1676.484297302945,1676.484297302945,True,Generated from current track
+b0e6214262,2,line_strip,frames,2,1640.4148237196937,1640.4148237196937,True,Generated from current track
+b0e6214262,2,line_strip,mph,,27.193003616667113,27.193003616667113,True,Generated from current track
+b0e6214262,2,pose,frames,1,1682.5161322667557,1682.5161322667557,True,Generated from current track
+b0e6214262,2,pose,frames,2,1637.6487693623246,1637.6487693623246,True,Generated from current track
+b0e6214262,2,pose,mph,,21.860820648842633,21.860820648842633,True,Generated from current track
+b0e6214262,3,original_box,frames,1,1844.3350922069683,1844.3350922069683,True,Recovery only · original crossings retained
+b0e6214262,3,original_box,frames,2,1798.875804644074,1798.875804644074,True,Recovery only · original crossings retained
+b0e6214262,3,original_box,mph,,21.576170203470824,21.576170203470824,True,Recovery only · original crossings retained
+b0e6214262,3,track_based,frames,1,1838.6024046542473,1838.6024046542473,True,Recovery only · original crossings retained
+b0e6214262,3,track_based,frames,2,1798.875804644074,1798.875804644074,True,Recovery only · original crossings retained
+b0e6214262,3,track_based,mph,,24.689685422485624,24.689685422485624,True,Recovery only · original crossings retained
+b0e6214262,3,direction_shift,frames,1,1834.0212740714412,1834.0212740714412,True,Recovery only · original crossings retained
+b0e6214262,3,direction_shift,frames,2,1796.5328612036212,1796.5328612036212,True,Recovery only · original crossings retained
+b0e6214262,3,direction_shift,mph,,26.16373692794707,26.16373692794707,True,Recovery only · original crossings retained
+b0e6214262,3,ridge,frames,1,,,True,Generated from current track
+b0e6214262,3,ridge,frames,2,,,True,Generated from current track
+b0e6214262,3,ridge,mph,,,,True,Generated from current track
+b0e6214262,3,logistic,frames,1,1835.4018472240941,1835.4018472240941,True,Generated from current track
+b0e6214262,3,logistic,frames,2,1801.3125003851876,1801.3125003851876,True,Generated from current track
+b0e6214262,3,logistic,mph,,28.772555509196472,28.772555509196472,True,Generated from current track
+b0e6214262,3,resnet18,frames,1,1833.3031806572917,1833.3031806572917,True,Generated from current track
+b0e6214262,3,resnet18,frames,2,1799.709238277604,1799.709238277604,True,Generated from current track
+b0e6214262,3,resnet18,mph,,29.196846269152385,29.196846269152385,True,Generated from current track
+b0e6214262,3,line_strip,frames,1,1835.0874006238773,1835.0874006238773,True,Recovery only · original crossings retained
+b0e6214262,3,line_strip,frames,2,1795.3106567500702,1795.3106567500702,True,Recovery only · original crossings retained
+b0e6214262,3,line_strip,mph,,24.658570990124165,24.658570990124165,True,Recovery only · original crossings retained
+b0e6214262,3,pose,frames,1,1836.8481066623701,1836.8481066623701,True,Generated from current track
+b0e6214262,3,pose,frames,2,1800.35870739531,1800.35870739531,True,Generated from current track
+b0e6214262,3,pose,mph,,26.8800592159856,26.8800592159856,True,Generated from current track
+b0e6214262,4,original_box,frames,1,4007.5774759731357,4007.5774759731357,True,Generated from current track
+b0e6214262,4,original_box,frames,2,4050.0202251133906,4050.0202251133906,True,Generated from current track
+b0e6214262,4,original_box,mph,,12.036278061410039,12.036278061410039,True,Generated from current track
+b0e6214262,4,track_based,frames,1,4007.5774759731357,4007.5774759731357,True,Generated from current track
+b0e6214262,4,track_based,frames,2,4050.0202251133906,4050.0202251133906,True,Generated from current track
+b0e6214262,4,track_based,mph,,12.036278061410039,12.036278061410039,True,Generated from current track
+b0e6214262,4,direction_shift,frames,1,4004.058164927375,4004.058164927375,True,Generated from current track
+b0e6214262,4,direction_shift,frames,2,4046.0560949489527,4046.0560949489527,True,Generated from current track
+b0e6214262,4,direction_shift,mph,,12.163761013200382,12.163761013200382,True,Generated from current track
+b0e6214262,4,ridge,frames,1,4000.764697155502,4000.764697155502,True,Generated from current track
+b0e6214262,4,ridge,frames,2,4045.501917902461,4045.501917902461,True,Generated from current track
+b0e6214262,4,ridge,mph,,11.41896423374484,11.41896423374484,True,Generated from current track
+b0e6214262,4,logistic,frames,1,4007.1829801064664,4007.1829801064664,True,Generated from current track
+b0e6214262,4,logistic,frames,2,4044.2907234815802,4044.2907234815802,True,Generated from current track
+b0e6214262,4,logistic,mph,,13.76673935863401,13.76673935863401,True,Generated from current track
+b0e6214262,4,resnet18,frames,1,4004.9512211745446,4004.9512211745446,True,Generated from current track
+b0e6214262,4,resnet18,frames,2,4042.4081243361015,4042.4081243361015,True,Generated from current track
+b0e6214262,4,resnet18,mph,,13.638413984597875,13.638413984597875,True,Generated from current track
+b0e6214262,4,line_strip,frames,1,,,True,Generated from current track
+b0e6214262,4,line_strip,frames,2,,,True,Generated from current track
+b0e6214262,4,line_strip,mph,,,,True,Generated from current track
+b0e6214262,4,pose,frames,1,4005.578115403724,4005.578115403724,True,Generated from current track
+b0e6214262,4,pose,frames,2,4044.9530790417944,4044.9530790417944,True,Generated from current track
+b0e6214262,4,pose,mph,,12.974049695039172,12.974049695039172,True,Generated from current track
+ba1184962b,112,original_box,frames,1,,,True,Generated from current track
+ba1184962b,112,original_box,frames,2,,,True,Generated from current track
+ba1184962b,112,original_box,mph,,,,True,Generated from current track
+ba1184962b,112,track_based,frames,1,1215.80526866237,1215.80526866237,True,Recovery only · original crossings retained
+ba1184962b,112,track_based,frames,2,1154.9473617669432,1154.9473617669432,True,Recovery only · original crossings retained
+ba1184962b,112,track_based,mph,,16.116840955929327,16.116840955929327,True,Recovery only · original crossings retained
+ba1184962b,112,direction_shift,frames,1,1206.8688499113346,1206.8688499113346,True,Recovery only · original crossings retained
+ba1184962b,112,direction_shift,frames,2,1152.3984241400453,1152.3984241400453,True,Recovery only · original crossings retained
+ba1184962b,112,direction_shift,mph,,18.006785259364786,18.006785259364786,True,Recovery only · original crossings retained
+ba1184962b,112,ridge,frames,1,,,True,Generated from current track
+ba1184962b,112,ridge,frames,2,,,True,Generated from current track
+ba1184962b,112,ridge,mph,,,,True,Generated from current track
+ba1184962b,112,logistic,frames,1,1210.2295869375118,1210.2295869375118,True,Generated from current track
+ba1184962b,112,logistic,frames,2,1158.8125456432135,1158.8125456432135,True,Generated from current track
+ba1184962b,112,logistic,mph,,19.076115069348024,19.076115069348024,True,Generated from current track
+ba1184962b,112,resnet18,frames,1,1208.6735324892777,1208.6735324892777,True,Generated from current track
+ba1184962b,112,resnet18,frames,2,1157.3637442201455,1157.3637442201455,True,Generated from current track
+ba1184962b,112,resnet18,mph,,19.11598777545231,19.11598777545231,True,Generated from current track
+ba1184962b,112,line_strip,frames,1,1216.5490954341194,1216.5490954341194,True,Recovery only · original crossings retained
+ba1184962b,112,line_strip,frames,2,1157.1193086620272,1157.1193086620272,True,Recovery only · original crossings retained
+ba1184962b,112,line_strip,mph,,16.504134857814794,16.504134857814794,True,Recovery only · original crossings retained
+ba1184962b,112,pose,frames,1,1216.3059741945933,1216.3059741945933,True,Recovery only · original crossings retained
+ba1184962b,112,pose,frames,2,1156.2817469005577,1156.2817469005577,True,Recovery only · original crossings retained
+ba1184962b,112,pose,mph,,16.340691027622373,16.340691027622373,True,Recovery only · original crossings retained
+ba1184962b,113,original_box,frames,1,,,True,Generated from current track
+ba1184962b,113,original_box,frames,2,,,True,Generated from current track
+ba1184962b,113,original_box,mph,,,,True,Generated from current track
+ba1184962b,113,track_based,frames,1,1204.6580012913766,1204.6580012913766,True,Recovery only · original crossings retained
+ba1184962b,113,track_based,frames,2,1156.1354278719864,1156.1354278719864,True,Recovery only · original crossings retained
+ba1184962b,113,track_based,mph,,20.214046502677043,20.214046502677043,True,Recovery only · original crossings retained
+ba1184962b,113,direction_shift,frames,1,1207.5207363410645,1207.5207363410645,True,Recovery only · original crossings retained
+ba1184962b,113,direction_shift,frames,2,1153.2761178205205,1153.2761178205205,True,Recovery only · original crossings retained
+ba1184962b,113,direction_shift,mph,,18.081746348284526,18.081746348284526,True,Recovery only · original crossings retained
+ba1184962b,113,ridge,frames,1,,,True,Generated from current track
+ba1184962b,113,ridge,frames,2,,,True,Generated from current track
+ba1184962b,113,ridge,mph,,,,True,Generated from current track
+ba1184962b,113,logistic,frames,1,,,True,Generated from current track
+ba1184962b,113,logistic,frames,2,1160.0496021398835,1160.0496021398835,True,Generated from current track
+ba1184962b,113,logistic,mph,,,,True,Generated from current track
+ba1184962b,113,resnet18,frames,1,1204.9650336239204,1204.9650336239204,True,Recovery only · original crossings retained
+ba1184962b,113,resnet18,frames,2,1156.2849850695552,1156.2849850695552,True,Recovery only · original crossings retained
+ba1184962b,113,resnet18,mph,,20.1486573528343,20.1486573528343,True,Recovery only · original crossings retained
+ba1184962b,113,line_strip,frames,1,1215.915029024662,1215.915029024662,True,Recovery only · original crossings retained
+ba1184962b,113,line_strip,frames,2,1157.1193086620272,1157.1193086620272,True,Recovery only · original crossings retained
+ba1184962b,113,line_strip,mph,,16.682116303011437,16.682116303011437,True,Recovery only · original crossings retained
+ba1184962b,113,pose,frames,1,1212.524058276379,1212.524058276379,True,Generated from current track
+ba1184962b,113,pose,frames,2,1157.786868816345,1157.786868816345,True,Generated from current track
+ba1184962b,113,pose,mph,,17.919027669928912,17.919027669928912,True,Generated from current track
+c6f7a12238,1,original_box,frames,1,2503.170599106726,2503.170599106726,True,Generated from current track
+c6f7a12238,1,original_box,frames,2,2549.8310906333927,2549.8310906333927,True,Generated from current track
+c6f7a12238,1,original_box,mph,,10.948296029368661,10.948296029368661,True,Generated from current track
+c6f7a12238,1,track_based,frames,1,2503.170599106726,2503.170599106726,True,Generated from current track
+c6f7a12238,1,track_based,frames,2,2549.8310906333927,2549.8310906333927,True,Generated from current track
+c6f7a12238,1,track_based,mph,,10.948296029368661,10.948296029368661,True,Generated from current track
+c6f7a12238,1,direction_shift,frames,1,2499.034879921088,2499.034879921088,True,Generated from current track
+c6f7a12238,1,direction_shift,frames,2,2545.4328394129434,2545.4328394129434,True,Generated from current track
+c6f7a12238,1,direction_shift,mph,,11.010242222655114,11.010242222655114,True,Generated from current track
+c6f7a12238,1,ridge,frames,1,2496.2097971760577,2496.2097971760577,True,Generated from current track
+c6f7a12238,1,ridge,frames,2,2546.0637886461122,2546.0637886461122,True,Generated from current track
+c6f7a12238,1,ridge,mph,,10.246980950379191,10.246980950379191,True,Generated from current track
+c6f7a12238,1,logistic,frames,1,2503.931863617,2503.931863617,True,Generated from current track
+c6f7a12238,1,logistic,frames,2,2545.1167152468543,2545.1167152468543,True,Generated from current track
+c6f7a12238,1,logistic,mph,,12.403895154291897,12.403895154291897,True,Generated from current track
+c6f7a12238,1,resnet18,frames,1,2503.6085383174936,2503.6085383174936,True,Generated from current track
+c6f7a12238,1,resnet18,frames,2,2547.1111194692508,2547.1111194692508,True,Generated from current track
+c6f7a12238,1,resnet18,mph,,11.743044471229325,11.743044471229325,True,Generated from current track
+c6f7a12238,1,line_strip,frames,1,2497.9390599686826,2497.9390599686826,True,Recovery only · original crossings retained
+c6f7a12238,1,line_strip,frames,2,2544.029690789401,2544.029690789401,True,Recovery only · original crossings retained
+c6f7a12238,1,line_strip,mph,,11.083655701069757,11.083655701069757,True,Recovery only · original crossings retained
+c6f7a12238,1,pose,frames,1,2499.49454358324,2499.49454358324,True,Generated from current track
+c6f7a12238,1,pose,frames,2,2543.656799262502,2543.656799262502,True,Generated from current track
+c6f7a12238,1,pose,mph,,11.567635586837772,11.567635586837772,True,Generated from current track
+c842626de9,5,original_box,frames,1,21168.569302470103,21168.569302470103,True,Recovery only · original crossings retained
+c842626de9,5,original_box,frames,2,21101.18701281917,21101.18701281917,True,Recovery only · original crossings retained
+c842626de9,5,original_box,mph,,14.55630475820209,14.55630475820209,True,Recovery only · original crossings retained
+c842626de9,5,track_based,frames,1,21160.044704051536,21160.044704051536,True,Recovery only · original crossings retained
+c842626de9,5,track_based,frames,2,21103.324928226913,21103.324928226913,True,Recovery only · original crossings retained
+c842626de9,5,track_based,mph,,17.29268554739452,17.29268554739452,True,Recovery only · original crossings retained
+c842626de9,5,direction_shift,frames,1,21153.628704590898,21153.628704590898,True,Recovery only · original crossings retained
+c842626de9,5,direction_shift,frames,2,21100.020807143363,21100.020807143363,True,Recovery only · original crossings retained
+c842626de9,5,direction_shift,mph,,18.296509496449662,18.296509496449662,True,Recovery only · original crossings retained
+c842626de9,5,ridge,frames,1,,,True,Generated from current track
+c842626de9,5,ridge,frames,2,,,True,Generated from current track
+c842626de9,5,ridge,mph,,,,True,Generated from current track
+c842626de9,5,logistic,frames,1,21152.61168640345,21152.61168640345,True,Generated from current track
+c842626de9,5,logistic,frames,2,21109.30889129316,21109.30889129316,True,Generated from current track
+c842626de9,5,logistic,mph,,22.65067454264002,22.65067454264002,True,Generated from current track
+c842626de9,5,resnet18,frames,1,21153.654779394863,21153.654779394863,True,Generated from current track
+c842626de9,5,resnet18,frames,2,21107.476719219063,21107.476719219063,True,Generated from current track
+c842626de9,5,resnet18,mph,,21.240326916412634,21.240326916412634,True,Generated from current track
+c842626de9,5,line_strip,frames,1,,,True,Generated from current track
+c842626de9,5,line_strip,frames,2,,,True,Generated from current track
+c842626de9,5,line_strip,mph,,,,True,Generated from current track
+c842626de9,5,pose,frames,1,21157.827525642457,21157.827525642457,True,Recovery only · original crossings retained
+c842626de9,5,pose,frames,2,21099.44288765257,21099.44288765257,True,Recovery only · original crossings retained
+c842626de9,5,pose,mph,,16.799582261835656,16.799582261835656,True,Recovery only · original crossings retained
+c842626de9,6,original_box,frames,1,23495.6337494405,23495.6337494405,True,Recovery only · original crossings retained
+c842626de9,6,original_box,frames,2,23431.110641236915,23431.110641236915,True,Recovery only · original crossings retained
+c842626de9,6,original_box,mph,,15.201337097020408,15.201337097020408,True,Recovery only · original crossings retained
+c842626de9,6,track_based,frames,1,23501.697946651704,23501.697946651704,True,Recovery only · original crossings retained
+c842626de9,6,track_based,frames,2,23433.47004735027,23433.47004735027,True,Recovery only · original crossings retained
+c842626de9,6,track_based,mph,,14.375899967633739,14.375899967633739,True,Recovery only · original crossings retained
+c842626de9,6,direction_shift,frames,1,23483.851475885418,23483.851475885418,True,Generated from current track
+c842626de9,6,direction_shift,frames,2,23431.103209198664,23431.103209198664,True,Generated from current track
+c842626de9,6,direction_shift,mph,,18.594687201855383,18.594687201855383,True,Generated from current track
+c842626de9,6,ridge,frames,1,,,True,Generated from current track
+c842626de9,6,ridge,frames,2,,,True,Generated from current track
+c842626de9,6,ridge,mph,,,,True,Generated from current track
+c842626de9,6,logistic,frames,1,23481.689247517592,23481.689247517592,True,Generated from current track
+c842626de9,6,logistic,frames,2,23437.33212643925,23437.33212643925,True,Generated from current track
+c842626de9,6,logistic,mph,,22.11228417309824,22.11228417309824,True,Generated from current track
+c842626de9,6,resnet18,frames,1,23482.421432388062,23482.421432388062,True,Generated from current track
+c842626de9,6,resnet18,frames,2,23435.783139065486,23435.783139065486,True,Generated from current track
+c842626de9,6,resnet18,mph,,21.030728099634693,21.030728099634693,True,Generated from current track
+c842626de9,6,line_strip,frames,1,,,True,Generated from current track
+c842626de9,6,line_strip,frames,2,,,True,Generated from current track
+c842626de9,6,line_strip,mph,,,,True,Generated from current track
+c842626de9,6,pose,frames,1,23485.586447078604,23485.586447078604,True,Generated from current track
+c842626de9,6,pose,frames,2,23435.614516541078,23435.614516541078,True,Generated from current track
+c842626de9,6,pose,mph,,19.627764871966196,19.627764871966196,True,Generated from current track
+c842626de9,7,original_box,frames,1,25063.962176491576,25063.962176491576,True,Recovery only · original crossings retained
+c842626de9,7,original_box,frames,2,25005.407056234093,25005.407056234093,True,Recovery only · original crossings retained
+c842626de9,7,original_box,mph,,16.750671213000864,16.750671213000864,True,Recovery only · original crossings retained
+c842626de9,7,track_based,frames,1,25053.76524012739,25053.76524012739,True,Recovery only · original crossings retained
+c842626de9,7,track_based,frames,2,25007.024548302248,25007.024548302248,True,Recovery only · original crossings retained
+c842626de9,7,track_based,mph,,20.984648306658286,20.984648306658286,True,Recovery only · original crossings retained
+c842626de9,7,direction_shift,frames,1,25049.721054952635,25049.721054952635,True,Recovery only · original crossings retained
+c842626de9,7,direction_shift,frames,2,25004.240918421565,25004.240918421565,True,Recovery only · original crossings retained
+c842626de9,7,direction_shift,mph,,21.56627740902849,21.56627740902849,True,Recovery only · original crossings retained
+c842626de9,7,ridge,frames,1,,,True,Generated from current track
+c842626de9,7,ridge,frames,2,,,True,Generated from current track
+c842626de9,7,ridge,mph,,,,True,Generated from current track
+c842626de9,7,logistic,frames,1,25051.647002421054,25051.647002421054,True,Generated from current track
+c842626de9,7,logistic,frames,2,25010.67185178708,25010.67185178708,True,Generated from current track
+c842626de9,7,logistic,mph,,23.937369872547613,23.937369872547613,True,Generated from current track
+c842626de9,7,resnet18,frames,1,25050.937600526708,25050.937600526708,True,Generated from current track
+c842626de9,7,resnet18,frames,2,25010.35590546077,25010.35590546077,True,Generated from current track
+c842626de9,7,resnet18,mph,,24.169442921862373,24.169442921862373,True,Generated from current track
+c842626de9,7,line_strip,frames,1,25052.480089520624,25052.480089520624,True,Recovery only · original crossings retained
+c842626de9,7,line_strip,frames,2,25004.361571598354,25004.361571598354,True,Recovery only · original crossings retained
+c842626de9,7,line_strip,mph,,20.38378077071743,20.38378077071743,True,Recovery only · original crossings retained
+c842626de9,7,pose,frames,1,,,True,Generated from current track
+c842626de9,7,pose,frames,2,,,True,Generated from current track
+c842626de9,7,pose,mph,,,,True,Generated from current track
+c842626de9,73,original_box,frames,1,,,True,Generated from current track
+c842626de9,73,original_box,frames,2,,,True,Generated from current track
+c842626de9,73,original_box,mph,,,,True,Generated from current track
+c842626de9,73,track_based,frames,1,21236.924577562633,21236.924577562633,True,Recovery only · original crossings retained
+c842626de9,73,track_based,frames,2,21180.65070072262,21180.65070072262,True,Recovery only · original crossings retained
+c842626de9,73,track_based,mph,,17.42971207931969,17.42971207931969,True,Recovery only · original crossings retained
+c842626de9,73,direction_shift,frames,1,21229.426361244474,21229.426361244474,True,Recovery only · original crossings retained
+c842626de9,73,direction_shift,frames,2,21177.717465143756,21177.717465143756,True,Recovery only · original crossings retained
+c842626de9,73,direction_shift,mph,,18.968446949843443,18.968446949843443,True,Recovery only · original crossings retained
+c842626de9,73,ridge,frames,1,,,True,Generated from current track
+c842626de9,73,ridge,frames,2,,,True,Generated from current track
+c842626de9,73,ridge,mph,,,,True,Generated from current track
+c842626de9,73,logistic,frames,1,21229.74275721277,21229.74275721277,True,Generated from current track
+c842626de9,73,logistic,frames,2,21185.21377432244,21185.21377432244,True,Generated from current track
+c842626de9,73,logistic,mph,,22.026940986237204,22.026940986237204,True,Generated from current track
+c842626de9,73,resnet18,frames,1,21228.450645574245,21228.450645574245,True,Generated from current track
+c842626de9,73,resnet18,frames,2,21183.772085387587,21183.772085387587,True,Generated from current track
+c842626de9,73,resnet18,mph,,21.95320106269863,21.95320106269863,True,Generated from current track
+c842626de9,73,line_strip,frames,1,21231.5576164658,21231.5576164658,True,Recovery only · original crossings retained
+c842626de9,73,line_strip,frames,2,21176.244609321497,21176.244609321497,True,Recovery only · original crossings retained
+c842626de9,73,line_strip,mph,,17.732485766297906,17.732485766297906,True,Recovery only · original crossings retained
+c842626de9,73,pose,frames,1,21233.85819924122,21233.85819924122,True,Generated from current track
+c842626de9,73,pose,frames,2,21181.43345493085,21181.43345493085,True,Generated from current track
+c842626de9,73,pose,mph,,18.709435949675473,18.709435949675473,True,Generated from current track
+e1b67ab7f6,3,original_box,frames,1,22721.22607242535,22721.22607242535,True,Recovery only · original crossings retained
+e1b67ab7f6,3,original_box,frames,2,22662.52419215052,22662.52419215052,True,Recovery only · original crossings retained
+e1b67ab7f6,3,original_box,mph,,16.708792913702354,16.708792913702354,True,Recovery only · original crossings retained
+e1b67ab7f6,3,track_based,frames,1,22720.566319980502,22720.566319980502,True,Recovery only · original crossings retained
+e1b67ab7f6,3,track_based,frames,2,22662.52419215052,22662.52419215052,True,Recovery only · original crossings retained
+e1b67ab7f6,3,track_based,mph,,16.898716363949262,16.898716363949262,True,Recovery only · original crossings retained
+e1b67ab7f6,3,direction_shift,frames,1,22720.08385709329,22720.08385709329,True,Recovery only · original crossings retained
+e1b67ab7f6,3,direction_shift,frames,2,22659.60982168901,22659.60982168901,True,Recovery only · original crossings retained
+e1b67ab7f6,3,direction_shift,mph,,16.219147637012174,16.219147637012174,True,Recovery only · original crossings retained
+e1b67ab7f6,3,ridge,frames,1,22720.53857707422,22720.53857707422,True,Recovery only · original crossings retained
+e1b67ab7f6,3,ridge,frames,2,22662.191072982067,22662.191072982067,True,Recovery only · original crossings retained
+e1b67ab7f6,3,ridge,mph,,16.81027157509907,16.81027157509907,True,Recovery only · original crossings retained
+e1b67ab7f6,3,logistic,frames,1,22715.131541988685,22715.131541988685,True,Generated from current track
+e1b67ab7f6,3,logistic,frames,2,22664.880545403394,22664.880545403394,True,Generated from current track
+e1b67ab7f6,3,logistic,mph,,19.51876693349081,19.51876693349081,True,Generated from current track
+e1b67ab7f6,3,resnet18,frames,1,22717.378948751917,22717.378948751917,True,Generated from current track
+e1b67ab7f6,3,resnet18,frames,2,22664.696196192228,22664.696196192228,True,Generated from current track
+e1b67ab7f6,3,resnet18,mph,,18.617805548944016,18.617805548944016,True,Generated from current track
+e1b67ab7f6,3,line_strip,frames,1,,,True,Generated from current track
+e1b67ab7f6,3,line_strip,frames,2,,,True,Generated from current track
+e1b67ab7f6,3,line_strip,mph,,,,True,Generated from current track
+e1b67ab7f6,3,pose,frames,1,22720.205686764843,22720.205686764843,True,Recovery only · original crossings retained
+e1b67ab7f6,3,pose,frames,2,22661.973510777123,22661.973510777123,True,Recovery only · original crossings retained
+e1b67ab7f6,3,pose,mph,,16.84356155910555,16.84356155910555,True,Recovery only · original crossings retained
+eddd194b61,2,original_box,frames,1,12773.374909508066,12773.374909508066,True,Generated from current track
+eddd194b61,2,original_box,frames,2,12808.527747651768,12808.527747651768,True,Generated from current track
+eddd194b61,2,original_box,mph,,14.532331608587622,14.532331608587622,True,Generated from current track
+eddd194b61,2,track_based,frames,1,12773.374909508066,12773.374909508066,True,Generated from current track
+eddd194b61,2,track_based,frames,2,12808.527747651768,12808.527747651768,True,Generated from current track
+eddd194b61,2,track_based,mph,,14.532331608587622,14.532331608587622,True,Generated from current track
+eddd194b61,2,direction_shift,frames,1,12770.443494903575,12770.443494903575,True,Generated from current track
+eddd194b61,2,direction_shift,frames,2,12804.92256280345,12804.92256280345,True,Generated from current track
+eddd194b61,2,direction_shift,mph,,14.816310178081647,14.816310178081647,True,Generated from current track
+eddd194b61,2,ridge,frames,1,12767.086913683299,12767.086913683299,True,Generated from current track
+eddd194b61,2,ridge,frames,2,12804.891171740273,12804.891171740273,True,Generated from current track
+eddd194b61,2,ridge,mph,,13.513095250873539,13.513095250873539,True,Generated from current track
+eddd194b61,2,logistic,frames,1,12773.948582880288,12773.948582880288,True,Generated from current track
+eddd194b61,2,logistic,frames,2,12804.21455962931,12804.21455962931,True,Generated from current track
+eddd194b61,2,logistic,mph,,16.878779197098865,16.878779197098865,True,Generated from current track
+eddd194b61,2,resnet18,frames,1,12773.271733198195,12773.271733198195,True,Generated from current track
+eddd194b61,2,resnet18,frames,2,12805.226758461711,12805.226758461711,True,Generated from current track
+eddd194b61,2,resnet18,mph,,15.986611676303811,15.986611676303811,True,Generated from current track
+eddd194b61,2,line_strip,frames,1,12772.21296247384,12772.21296247384,True,Generated from current track
+eddd194b61,2,line_strip,frames,2,12804.166053842142,12804.166053842142,True,Generated from current track
+eddd194b61,2,line_strip,mph,,15.98758764400492,15.98758764400492,True,Generated from current track
+eddd194b61,2,pose,frames,1,12771.718775751626,12771.718775751626,True,Generated from current track
+eddd194b61,2,pose,frames,2,12805.155976805707,12805.155976805707,True,Generated from current track
+eddd194b61,2,pose,mph,,15.277976988682164,15.277976988682164,True,Generated from current track
+fee181df0b,14,original_box,frames,1,26546.139816909512,26546.139816909512,True,Recovery only · original crossings retained
+fee181df0b,14,original_box,frames,2,26507.25474053349,26507.25474053349,True,Recovery only · original crossings retained
+fee181df0b,14,original_box,mph,,25.224005321432728,25.224005321432728,True,Recovery only · original crossings retained
+fee181df0b,14,track_based,frames,1,26549.136274921177,26549.136274921177,True,Recovery only · original crossings retained
+fee181df0b,14,track_based,frames,2,26507.25474053349,26507.25474053349,True,Recovery only · original crossings retained
+fee181df0b,14,track_based,mph,,23.419327551624495,23.419327551624495,True,Recovery only · original crossings retained
+fee181df0b,14,direction_shift,frames,1,26545.388891839953,26545.388891839953,True,Generated from current track
+fee181df0b,14,direction_shift,frames,2,26505.112079118033,26505.112079118033,True,Generated from current track
+fee181df0b,14,direction_shift,mph,,24.352406543472416,24.352406543472416,True,Generated from current track
+fee181df0b,14,ridge,frames,1,26543.963577076687,26543.963577076687,True,Generated from current track
+fee181df0b,14,ridge,frames,2,26505.512765186515,26505.512765186515,True,Generated from current track
+fee181df0b,14,ridge,mph,,25.50888879088422,25.50888879088422,True,Generated from current track
+fee181df0b,14,logistic,frames,1,26542.403502799334,26542.403502799334,True,Generated from current track
+fee181df0b,14,logistic,frames,2,26509.319396724793,26509.319396724793,True,Generated from current track
+fee181df0b,14,logistic,mph,,29.646785440825205,29.646785440825205,True,Generated from current track
+fee181df0b,14,resnet18,frames,1,26541.64161262198,26541.64161262198,True,Generated from current track
+fee181df0b,14,resnet18,frames,2,26508.314825712867,26508.314825712867,True,Generated from current track
+fee181df0b,14,resnet18,mph,,29.43089746600359,29.43089746600359,True,Generated from current track
+fee181df0b,14,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,14,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,14,line_strip,mph,,,,True,Generated from current track
+fee181df0b,14,pose,frames,1,26544.707854020166,26544.707854020166,True,Recovery only · original crossings retained
+fee181df0b,14,pose,frames,2,26506.46982533411,26506.46982533411,True,Recovery only · original crossings retained
+fee181df0b,14,pose,mph,,25.65083013567982,25.65083013567982,True,Recovery only · original crossings retained
+fee181df0b,312,original_box,frames,1,,,True,Generated from current track
+fee181df0b,312,original_box,frames,2,,,True,Generated from current track
+fee181df0b,312,original_box,mph,,,,True,Generated from current track
+fee181df0b,312,track_based,frames,1,26468.08406376635,26468.08406376635,True,Recovery only · original crossings retained
+fee181df0b,312,track_based,frames,2,26429.21836014628,26429.21836014628,True,Recovery only · original crossings retained
+fee181df0b,312,track_based,mph,,25.236578447665487,25.236578447665487,True,Recovery only · original crossings retained
+fee181df0b,312,direction_shift,frames,1,26463.68027330965,26463.68027330965,True,Recovery only · original crossings retained
+fee181df0b,312,direction_shift,frames,2,26427.053386571493,26427.053386571493,True,Recovery only · original crossings retained
+fee181df0b,312,direction_shift,mph,,26.779157720349517,26.779157720349517,True,Recovery only · original crossings retained
+fee181df0b,312,ridge,frames,1,,,True,Generated from current track
+fee181df0b,312,ridge,frames,2,,,True,Generated from current track
+fee181df0b,312,ridge,mph,,,,True,Generated from current track
+fee181df0b,312,logistic,frames,1,26466.61522383624,26466.61522383624,True,Generated from current track
+fee181df0b,312,logistic,frames,2,26432.34701681585,26432.34701681585,True,Generated from current track
+fee181df0b,312,logistic,mph,,28.62236069899323,28.62236069899323,True,Generated from current track
+fee181df0b,312,resnet18,frames,1,26462.595631096166,26462.595631096166,True,Generated from current track
+fee181df0b,312,resnet18,frames,2,26431.48016163534,26431.48016163534,True,Generated from current track
+fee181df0b,312,resnet18,mph,,31.522503156929666,31.522503156929666,True,Generated from current track
+fee181df0b,312,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,312,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,312,line_strip,mph,,,,True,Generated from current track
+fee181df0b,312,pose,frames,1,26469.392215572036,26469.392215572036,True,Recovery only · original crossings retained
+fee181df0b,312,pose,frames,2,26430.5746927263,26430.5746927263,True,Recovery only · original crossings retained
+fee181df0b,312,pose,mph,,25.26790270552839,25.26790270552839,True,Recovery only · original crossings retained
+fee181df0b,313,original_box,frames,1,,,True,Generated from current track
+fee181df0b,313,original_box,frames,2,,,True,Generated from current track
+fee181df0b,313,original_box,mph,,,,True,Generated from current track
+fee181df0b,313,track_based,frames,1,26472.84338827643,26472.84338827643,True,Recovery only · original crossings retained
+fee181df0b,313,track_based,frames,2,26436.15030542439,26436.15030542439,True,Recovery only · original crossings retained
+fee181df0b,313,track_based,mph,,26.73084633817694,26.73084633817694,True,Recovery only · original crossings retained
+fee181df0b,313,direction_shift,frames,1,26469.432187758885,26469.432187758885,True,Recovery only · original crossings retained
+fee181df0b,313,direction_shift,frames,2,26434.507122652147,26434.507122652147,True,Recovery only · original crossings retained
+fee181df0b,313,direction_shift,mph,,28.08404841121192,28.08404841121192,True,Recovery only · original crossings retained
+fee181df0b,313,ridge,frames,1,,,True,Generated from current track
+fee181df0b,313,ridge,frames,2,,,True,Generated from current track
+fee181df0b,313,ridge,mph,,,,True,Generated from current track
+fee181df0b,313,logistic,frames,1,26469.2527876372,26469.2527876372,True,Generated from current track
+fee181df0b,313,logistic,frames,2,26439.225274664786,26439.225274664786,True,Generated from current track
+fee181df0b,313,logistic,mph,,32.664621155827476,32.664621155827476,True,Generated from current track
+fee181df0b,313,resnet18,frames,1,26467.3659464767,26467.3659464767,True,Generated from current track
+fee181df0b,313,resnet18,frames,2,26437.661323941,26437.661323941,True,Generated from current track
+fee181df0b,313,resnet18,mph,,33.01968063806475,33.01968063806475,True,Generated from current track
+fee181df0b,313,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,313,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,313,line_strip,mph,,,,True,Generated from current track
+fee181df0b,313,pose,frames,1,26473.406247599865,26473.406247599865,True,Generated from current track
+fee181df0b,313,pose,frames,2,26437.39877871453,26437.39877871453,True,Generated from current track
+fee181df0b,313,pose,mph,,27.239830482448447,27.239830482448447,True,Generated from current track
+fee181df0b,314,original_box,frames,1,,,True,Generated from current track
+fee181df0b,314,original_box,frames,2,,,True,Generated from current track
+fee181df0b,314,original_box,mph,,,,True,Generated from current track
+fee181df0b,314,track_based,frames,1,26615.34667844383,26615.34667844383,True,Recovery only · original crossings retained
+fee181df0b,314,track_based,frames,2,26567.43286040796,26567.43286040796,True,Recovery only · original crossings retained
+fee181df0b,314,track_based,mph,,20.470866282539504,20.470866282539504,True,Recovery only · original crossings retained
+fee181df0b,314,direction_shift,frames,1,26607.32470855245,26607.32470855245,True,Recovery only · original crossings retained
+fee181df0b,314,direction_shift,frames,2,26564.921920840683,26564.921920840683,True,Recovery only · original crossings retained
+fee181df0b,314,direction_shift,mph,,23.131433198767503,23.131433198767503,True,Recovery only · original crossings retained
+fee181df0b,314,ridge,frames,1,,,True,Generated from current track
+fee181df0b,314,ridge,frames,2,,,True,Generated from current track
+fee181df0b,314,ridge,mph,,,,True,Generated from current track
+fee181df0b,314,logistic,frames,1,26608.059286109732,26608.059286109732,True,Generated from current track
+fee181df0b,314,logistic,frames,2,26569.833806237642,26569.833806237642,True,Generated from current track
+fee181df0b,314,logistic,mph,,25.659244846130115,25.659244846130115,True,Generated from current track
+fee181df0b,314,resnet18,frames,1,26607.437211295484,26607.437211295484,True,Generated from current track
+fee181df0b,314,resnet18,frames,2,26569.235254207397,26569.235254207397,True,Generated from current track
+fee181df0b,314,resnet18,mph,,25.675055492090888,25.675055492090888,True,Generated from current track
+fee181df0b,314,line_strip,frames,1,26608.805183617707,26608.805183617707,True,Generated from current track
+fee181df0b,314,line_strip,frames,2,26570.60728849594,26570.60728849594,True,Generated from current track
+fee181df0b,314,line_strip,mph,,25.67778662097257,25.67778662097257,True,Generated from current track
+fee181df0b,314,pose,frames,1,,,True,Generated from current track
+fee181df0b,314,pose,frames,2,,,True,Generated from current track
+fee181df0b,314,pose,mph,,,,True,Generated from current track
+fee181df0b,315,original_box,frames,1,,,True,Generated from current track
+fee181df0b,315,original_box,frames,2,,,True,Generated from current track
+fee181df0b,315,original_box,mph,,,,True,Generated from current track
+fee181df0b,315,track_based,frames,1,26485.65345029286,26485.65345029286,True,Recovery only · original crossings retained
+fee181df0b,315,track_based,frames,2,26447.357089952602,26447.357089952602,True,Recovery only · original crossings retained
+fee181df0b,315,track_based,mph,,25.61176179112222,25.61176179112222,True,Recovery only · original crossings retained
+fee181df0b,315,direction_shift,frames,1,26480.66912454518,26480.66912454518,True,Recovery only · original crossings retained
+fee181df0b,315,direction_shift,frames,2,26445.32343052474,26445.32343052474,True,Recovery only · original crossings retained
+fee181df0b,315,direction_shift,mph,,27.749844869191254,27.749844869191254,True,Recovery only · original crossings retained
+fee181df0b,315,ridge,frames,1,,,True,Generated from current track
+fee181df0b,315,ridge,frames,2,,,True,Generated from current track
+fee181df0b,315,ridge,mph,,,,True,Generated from current track
+fee181df0b,315,logistic,frames,1,26481.40573171384,26481.40573171384,True,Generated from current track
+fee181df0b,315,logistic,frames,2,26450.36754018616,26450.36754018616,True,Generated from current track
+fee181df0b,315,logistic,mph,,31.60097184940796,31.60097184940796,True,Generated from current track
+fee181df0b,315,resnet18,frames,1,26481.465909659655,26481.465909659655,True,Generated from current track
+fee181df0b,315,resnet18,frames,2,26449.497747770853,26449.497747770853,True,Generated from current track
+fee181df0b,315,resnet18,mph,,30.68168906488694,30.68168906488694,True,Generated from current track
+fee181df0b,315,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,315,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,315,line_strip,mph,,,,True,Generated from current track
+fee181df0b,315,pose,frames,1,26485.862465228485,26485.862465228485,True,Recovery only · original crossings retained
+fee181df0b,315,pose,frames,2,26446.87890699207,26446.87890699207,True,Recovery only · original crossings retained
+fee181df0b,315,pose,mph,,25.160282451902262,25.160282451902262,True,Recovery only · original crossings retained
+fee181df0b,316,original_box,frames,1,,,True,Generated from current track
+fee181df0b,316,original_box,frames,2,,,True,Generated from current track
+fee181df0b,316,original_box,mph,,,,True,Generated from current track
+fee181df0b,316,track_based,frames,1,26497.081871720784,26497.081871720784,True,Recovery only · original crossings retained
+fee181df0b,316,track_based,frames,2,26458.15999407876,26458.15999407876,True,Recovery only · original crossings retained
+fee181df0b,316,track_based,mph,,25.200153861027104,25.200153861027104,True,Recovery only · original crossings retained
+fee181df0b,316,direction_shift,frames,1,26491.194616731555,26491.194616731555,True,Recovery only · original crossings retained
+fee181df0b,316,direction_shift,frames,2,26456.12394326528,26456.12394326528,True,Recovery only · original crossings retained
+fee181df0b,316,direction_shift,mph,,27.967439233976513,27.967439233976513,True,Recovery only · original crossings retained
+fee181df0b,316,ridge,frames,1,,,True,Generated from current track
+fee181df0b,316,ridge,frames,2,,,True,Generated from current track
+fee181df0b,316,ridge,mph,,,,True,Generated from current track
+fee181df0b,316,logistic,frames,1,26492.7131243868,26492.7131243868,True,Generated from current track
+fee181df0b,316,logistic,frames,2,26461.332620323963,26461.332620323963,True,Generated from current track
+fee181df0b,316,logistic,mph,,31.25627098326381,31.25627098326381,True,Generated from current track
+fee181df0b,316,resnet18,frames,1,26491.611140767312,26491.611140767312,True,Generated from current track
+fee181df0b,316,resnet18,frames,2,26459.68315555707,26459.68315555707,True,Generated from current track
+fee181df0b,316,resnet18,mph,,30.7203009834161,30.7203009834161,True,Generated from current track
+fee181df0b,316,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,316,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,316,line_strip,mph,,,,True,Generated from current track
+fee181df0b,316,pose,frames,1,26494.26316890035,26494.26316890035,True,Recovery only · original crossings retained
+fee181df0b,316,pose,frames,2,26454.49170825154,26454.49170825154,True,Recovery only · original crossings retained
+fee181df0b,316,pose,mph,,24.661838738603915,24.661838738603915,True,Recovery only · original crossings retained
+fee181df0b,317,original_box,frames,1,,,True,Generated from current track
+fee181df0b,317,original_box,frames,2,,,True,Generated from current track
+fee181df0b,317,original_box,mph,,,,True,Generated from current track
+fee181df0b,317,track_based,frames,1,26509.23026539061,26509.23026539061,True,Recovery only · original crossings retained
+fee181df0b,317,track_based,frames,2,26467.843863383267,26467.843863383267,True,Recovery only · original crossings retained
+fee181df0b,317,track_based,mph,,23.69950047242142,23.69950047242142,True,Recovery only · original crossings retained
+fee181df0b,317,direction_shift,frames,1,26502.661522692506,26502.661522692506,True,Recovery only · original crossings retained
+fee181df0b,317,direction_shift,frames,2,26465.5870093962,26465.5870093962,True,Recovery only · original crossings retained
+fee181df0b,317,direction_shift,mph,,26.45583106235801,26.45583106235801,True,Recovery only · original crossings retained
+fee181df0b,317,ridge,frames,1,,,True,Generated from current track
+fee181df0b,317,ridge,frames,2,,,True,Generated from current track
+fee181df0b,317,ridge,mph,,,,True,Generated from current track
+fee181df0b,317,logistic,frames,1,26512.28618659919,26512.28618659919,True,Recovery only · original crossings retained
+fee181df0b,317,logistic,frames,2,26471.96983968427,26471.96983968427,True,Recovery only · original crossings retained
+fee181df0b,317,logistic,mph,,24.32852448863919,24.32852448863919,True,Recovery only · original crossings retained
+fee181df0b,317,resnet18,frames,1,26511.866045495033,26511.866045495033,True,Recovery only · original crossings retained
+fee181df0b,317,resnet18,frames,2,26471.251496382924,26471.251496382924,True,Recovery only · original crossings retained
+fee181df0b,317,resnet18,mph,,24.149891514096577,24.149891514096577,True,Recovery only · original crossings retained
+fee181df0b,317,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,317,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,317,line_strip,mph,,,,True,Generated from current track
+fee181df0b,317,pose,frames,1,26511.142200208327,26511.142200208327,True,Recovery only · original crossings retained
+fee181df0b,317,pose,frames,2,26470.14536124424,26470.14536124424,True,Recovery only · original crossings retained
+fee181df0b,317,pose,mph,,23.924709923829024,23.924709923829024,True,Recovery only · original crossings retained
+fee181df0b,318,original_box,frames,1,,,True,Generated from current track
+fee181df0b,318,original_box,frames,2,,,True,Generated from current track
+fee181df0b,318,original_box,mph,,,,True,Generated from current track
+fee181df0b,318,track_based,frames,1,26514.948147305986,26514.948147305986,True,Recovery only · original crossings retained
+fee181df0b,318,track_based,frames,2,26474.434883952476,26474.434883952476,True,Recovery only · original crossings retained
+fee181df0b,318,track_based,mph,,24.21026837349694,24.21026837349694,True,Recovery only · original crossings retained
+fee181df0b,318,direction_shift,frames,1,26509.05985533488,26509.05985533488,True,Recovery only · original crossings retained
+fee181df0b,318,direction_shift,frames,2,26472.231615472763,26472.231615472763,True,Recovery only · original crossings retained
+fee181df0b,318,direction_shift,mph,,26.632746380463917,26.632746380463917,True,Recovery only · original crossings retained
+fee181df0b,318,ridge,frames,1,,,True,Generated from current track
+fee181df0b,318,ridge,frames,2,,,True,Generated from current track
+fee181df0b,318,ridge,mph,,,,True,Generated from current track
+fee181df0b,318,logistic,frames,1,26510.666777065897,26510.666777065897,True,Generated from current track
+fee181df0b,318,logistic,frames,2,26477.425428396404,26477.425428396404,True,Generated from current track
+fee181df0b,318,logistic,mph,,29.506542682227987,29.506542682227987,True,Generated from current track
+fee181df0b,318,resnet18,frames,1,26509.15574375216,26509.15574375216,True,Generated from current track
+fee181df0b,318,resnet18,frames,2,26476.33859334306,26476.33859334306,True,Generated from current track
+fee181df0b,318,resnet18,mph,,29.88794648699912,29.88794648699912,True,Generated from current track
+fee181df0b,318,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,318,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,318,line_strip,mph,,,,True,Generated from current track
+fee181df0b,318,pose,frames,1,26512.30534999459,26512.30534999459,True,Generated from current track
+fee181df0b,318,pose,frames,2,26476.15348653028,26476.15348653028,True,Generated from current track
+fee181df0b,318,pose,mph,,27.131033722896092,27.131033722896092,True,Generated from current track
+fee181df0b,319,original_box,frames,1,,,True,Generated from current track
+fee181df0b,319,original_box,frames,2,,,True,Generated from current track
+fee181df0b,319,original_box,mph,,,,True,Generated from current track
+fee181df0b,319,track_based,frames,1,26558.724359918884,26558.724359918884,True,Recovery only · original crossings retained
+fee181df0b,319,track_based,frames,2,26518.19608861421,26518.19608861421,True,Recovery only · original crossings retained
+fee181df0b,319,track_based,mph,,24.201317413622753,24.201317413622753,True,Recovery only · original crossings retained
+fee181df0b,319,direction_shift,frames,1,26552.681572256202,26552.681572256202,True,Recovery only · original crossings retained
+fee181df0b,319,direction_shift,frames,2,26515.832842707594,26515.832842707594,True,Recovery only · original crossings retained
+fee181df0b,319,direction_shift,mph,,26.61793945539781,26.61793945539781,True,Recovery only · original crossings retained
+fee181df0b,319,ridge,frames,1,,,True,Generated from current track
+fee181df0b,319,ridge,frames,2,,,True,Generated from current track
+fee181df0b,319,ridge,mph,,,,True,Generated from current track
+fee181df0b,319,logistic,frames,1,26554.628492238677,26554.628492238677,True,Generated from current track
+fee181df0b,319,logistic,frames,2,26521.406236061623,26521.406236061623,True,Generated from current track
+fee181df0b,319,logistic,mph,,29.52350587964347,29.52350587964347,True,Generated from current track
+fee181df0b,319,resnet18,frames,1,26552.369462945626,26552.369462945626,True,Generated from current track
+fee181df0b,319,resnet18,frames,2,26520.43340494427,26520.43340494427,True,Generated from current track
+fee181df0b,319,resnet18,mph,,30.71254664145821,30.71254664145821,True,Generated from current track
+fee181df0b,319,line_strip,frames,1,,,True,Generated from current track
+fee181df0b,319,line_strip,frames,2,,,True,Generated from current track
+fee181df0b,319,line_strip,mph,,,,True,Generated from current track
+fee181df0b,319,pose,frames,1,26555.407761000522,26555.407761000522,True,Recovery only · original crossings retained
+fee181df0b,319,pose,frames,2,26514.58828130481,26514.58828130481,True,Recovery only · original crossings retained
+fee181df0b,319,pose,mph,,24.028665606842303,24.028665606842303,True,Recovery only · original crossings retained
