@@ -144,3 +144,30 @@ with TestClient(m.app) as c:
     assert c.get('/api/jobs').json()[0]['status']=='ready'
     assert (m.DATA/jid/state['raw_snapshot']).is_file()
 """],cwd=ROOT,env=env,check=True)
+
+
+def test_indexed_results_respect_shared_edits(tmp_path,monkeypatch):
+    from cyclescope.service import location_results as results
+    from hashlib import sha256
+    root=tmp_path/'orange'
+    monkeypatch.setenv('CYCLESCOPE_ORANGE',str(root))
+    index=root/'team-list'
+    index.mkdir(parents=True)
+    jid='a123456789'
+    rows={key:dict(id=key,location=location,modified_at=1)
+          for key,location in [(jid,'Baxter'),('b123456789','Other')]}
+    (index/'seed.json').write_text(json.dumps(rows))
+    path=root/'jobs'/jid/'state.json'
+    path.parent.mkdir(parents=True)
+    local=tmp_path/'cyclescope/data/jobs'/jid/'state.json'
+    local.parent.mkdir(parents=True)
+    local.write_text('{"version":1}')
+    manifest={jid:{'state.json':sha256(local.read_bytes()).hexdigest()}}
+    assert results._selection(tmp_path,root/'jobs','Baxter')==[(jid,rows[jid])]
+    assert results._review_state(tmp_path,path,manifest)['version']==1
+    path.write_text('{"version":2}')
+    (index/(jid+'.pending')).touch()
+    assert results._review_state(tmp_path,path,manifest)['version']==2
+    (index/(jid+'.pending')).unlink()
+    (index/(jid+'.json')).write_text(json.dumps(rows[jid]))
+    assert results._review_state(tmp_path,path,manifest)['version']==2

@@ -89,7 +89,8 @@ def versions():
            Path(live_speed.__file__), speed_methods.ROOT/'cyclescope/service/atomic_speed.py']
     if not all(path.is_file() for path in files):
         return None
-    return {str(p.relative_to(speed_methods.ROOT)):(WORKER_CACHE_EPOCH if p==Path(__file__) else
+    # The shared registry lives on Orange. Keep its logical key stable across mounts.
+    return {('cyclescope/config/speed_methodologies.json' if p==speed_registry.PATH else str(p.relative_to(speed_methods.ROOT))):(WORKER_CACHE_EPOCH if p==Path(__file__) else
             fingerprint_file(p,p.stat().st_size,p.stat().st_mtime_ns)) for p in files}
 
 
@@ -129,7 +130,7 @@ def cached_direction(folder,state,track,gate,artifacts):
     if live_speed.corrected(track):
         return {}
     old={key:value for key,value in artifacts.items()
-         if key not in (str(speed_registry.PATH.relative_to(speed_methods.ROOT)),
+         if key not in ('cyclescope/config/speed_methodologies.json',
                         str(Path(live_speed.__file__).relative_to(speed_methods.ROOT)))}
     old[str((DEPLOYMENT/'infer.py').relative_to(speed_methods.ROOT))]=LEGACY_WORKER_SHA
     _,path=key_and_path(folder,state,track,gate,old,legacy=True)

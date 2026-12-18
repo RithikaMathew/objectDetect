@@ -61,7 +61,11 @@ export default function SaveStatus(){
   const status=!online?'Disconnected':active?'Saving…':failed.some(([,v])=>v.status===409)?'Conflict':failed.length?'Unsaved':last;
   return <aside className={'save-state '+(!online||failed.length?'warning':'')}>
     <button aria-live="polite" onClick={()=>toggle(!show)}>{status}{failed.length?' · '+failed.length+' to check':''}</button>
-    {show&&<div><p>{failed.length?'Reconnect and reload the recording. Check whether each change was saved before reapplying it. No automatic retries.':'This shows the last submitted edit. Save any open drawings before leaving.'}</p>
+    {show&&<div><p>{failed.length?'Reconnect and reload the recording. Check whether each change was saved before reapplying it. No automatic retries.':
+      !online?'CycleScope can’t reach the server or shared storage. Keep this tab open while you reconnect.':
+      active?'CycleScope is saving your changes. Wait for Saved before leaving.':
+      last==='Saved'?'Your last submitted edit was saved. Save any unfinished drawings before leaving.':
+      'CycleScope can reach the website server and, in shared mode, the Orange library. To check your HiPerGator SSH connection, open Analyze and select Check connection.'}</p>
     {failed.map(([key,v])=><div key={key}><small>{v.method} {v.url} · {v.time}</small>
       <details><summary>View attempted edit</summary><pre>{v.body}</pre></details>
       <a download="cyclescope-edit.json" href={'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(v))}>Download copy</a>

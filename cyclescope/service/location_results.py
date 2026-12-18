@@ -1,5 +1,6 @@
 """Read-only summaries of explicitly finished location reviews."""
 import csv
+import os
 import hashlib
 import tempfile
 import json
@@ -72,7 +73,9 @@ def video_result(root, path, *, include_quality=True, state=None):
     stat = path.stat()
     region_file = camera_regions.path(root)
     region_revision = region_file.stat().st_mtime_ns if region_file.exists() else None
-    token = (stat.st_mtime_ns, stat.st_size, str(root), region_revision)
+    timing=team_paths.config(root,'timing_gates.json')
+    token = (stat.st_mtime_ns, stat.st_size, str(root), region_revision,
+             timing.stat().st_mtime_ns if timing.exists() else None)
     with _guard:
         old = _cache.get(str(path))
         if old and old[0] == token and (not include_quality or old[2]):
@@ -80,7 +83,12 @@ def video_result(root, path, *, include_quality=True, state=None):
     state = state if state is not None else json.loads(path.read_text())
     active = [t for t in state.get('tracks', []) if not t.get('deleted') and not t.get('suppressed')]
     cyclists = [t for t in active if t['cls']=='cyclist']
-    score = quality.scorecard(path.parent, state) if include_quality else None
+    evidence=path.parent
+    if os.getenv('CYCLESCOPE_ORANGE') and state.get('raw_snapshot'):
+        local=Path(root)/'cyclescope/data/jobs'/path.parent.name
+        if (local/state['raw_snapshot']).is_file():
+            evidence=local
+    score = quality.scorecard(evidence, state) if include_quality else None
     from . import speed_methods
 
     gate=gate_speed.config(root,state)
@@ -130,6 +138,31 @@ def gis_sites(root, location):
             if site['attributes']['ID'] in ids and site['coordinates']]
 
 
+def _indexed(data):
+    return bool(os.getenv('CYCLESCOPE_ORANGE')) and Path(data)==Path(os.environ['CYCLESCOPE_ORANGE'])/'jobs' and (Path(data).parent/'team-list/seed.json').is_file()
+
+
+def _selection(root,data,location):
+    if _indexed(data):
+        return sorted((row['id'],row) for row in library.team_rows(data) if row['location']==location)
+    aliases=location_aliases(root,location)
+    return [(p.parent.name,None) for p in sorted(Path(data).glob('*/state.json'))
+            if (hint:=header_location(p)) is None or current_speed_comparison.normalized(hint) in aliases]
+
+
+def _review_state(root,path,manifest):
+    # Only immutable seed rows can use the workstation copy. Every shared
+    # save writes a pending marker then publishes a per-recording summary.
+    jid=path.parent.name
+    index=path.parents[2]/'team-list'
+    local=Path(root)/'cyclescope/data/jobs'/jid/'state.json'
+    if jid in manifest and local.is_file() and not (index/(jid+'.json')).exists() and not (index/(jid+'.pending')).exists():
+        raw=local.read_bytes()
+        if hashlib.sha256(raw).hexdigest()==manifest[jid]['state.json']:
+            return json.loads(raw)
+    return json.loads(path.read_bytes())
+
+
 def _queue_revision(root, data, location, include_speed_inventory):
     from . import speed_method_jobs, speed_methods
 
@@ -140,14 +173,13 @@ def _queue_revision(root, data, location, include_speed_inventory):
         except FileNotFoundError:
             return None
 
-    aliases=location_aliases(root,location)
     jobs=[]
-    for path in sorted(Path(data).glob('*/state.json')):
-        hint=header_location(path)
-        if hint is not None and current_speed_comparison.normalized(hint) not in aliases:
+    for jid,brief in _selection(root,data,location):
+        folder=Path(data)/jid
+        if brief is not None and not include_speed_inventory:
+            jobs.append((brief,stamp(folder/'state.json')))
             continue
-        folder=path.parent
-        jobs.append((folder.name,stamp(path),stamp(folder/'speed-method-cache') if include_speed_inventory else None,
+        jobs.append((jid,stamp(folder/'state.json'),stamp(folder/'speed-method-cache') if include_speed_inventory else None,
                      stamp(folder/'video.mp4'),stamp(folder/'interaction_frame_times.json')))
     configs=[*sorted((Path(root)/'cyclescope/config').glob('*.json')),
              *sorted(Path(__file__).parent.glob('*.py')),
@@ -155,6 +187,8 @@ def _queue_revision(root, data, location, include_speed_inventory):
              speed_methods.RESEARCH/'split_manifest.json',
              speed_methods.RESEARCH/'round3/physical_marks.json',
              speed_methods.RESEARCH/'speed_review_checkpoint/development_website_predictions.json']
+    if _indexed(data):
+        configs.extend(Path(data).parent/'config'/name for name in ('timing_gates.json','camera_regions.json'))
     # Calculation state can change without producing a cache file (e.g. failed download).
     pending=None
     if include_speed_inventory:
@@ -170,10 +204,14 @@ def collect(root, data, location, time_of_day='all', segment=None, *,
                  prefer_cached_overview=prefer_cached_overview)
     if prefer_cached_overview:
         return _collect(root,data,location,time_of_day,segment,**options)
-    revision=_queue_revision(root,data,location,include_speed_inventory)
     identity=hashlib.sha256(json.dumps((location,time_of_day,segment,include_quality,include_speed_inventory)).encode()).hexdigest()
     folder=Path(data).parent/'location-queue-cache'
+    if _indexed(data):
+        folder=Path.home()/'.cache/cyclescope/xiangyan/location-queue-cache'
     path=folder/f'{identity}.json'
+    if cache_only and not path.is_file():
+        return None
+    revision=_queue_revision(root,data,location,include_speed_inventory)
     try:
         cached=json.loads(path.read_text())
         if cached.get('revision')==revision:
@@ -195,10 +233,11 @@ def collect(root, data, location, time_of_day='all', segment=None, *,
                 return cached['result']
         except (OSError,ValueError):
             pass
-        result=_collect(root,data,location,time_of_day,segment,**options)
+        with team_paths.report_settings():
+            result=_collect(root,data,location,time_of_day,segment,**options)
         if revision==_queue_revision(root,data,location,include_speed_inventory):
             try:
-                folder.mkdir(exist_ok=True)
+                folder.mkdir(exist_ok=True,parents=True)
                 with tempfile.NamedTemporaryFile(mode='w',dir=folder,delete=False) as stream:
                     json.dump(dict(revision=revision,result=result),stream)
                 Path(stream.name).replace(path)
@@ -215,17 +254,17 @@ def _collect(root, data, location, time_of_day='all', segment=None, *,
         if cached is not None:
             return cached
     ready=0; pending=0; reviewed=0
-    aliases=location_aliases(root,location)
     rows=[]
     rider_rows=[]
     if include_speed_inventory:
         from . import location_speed_inventory
-    for path in sorted(Path(data).glob('*/state.json')):
-        hint=header_location(path)
-        if hint is not None and current_speed_comparison.normalized(hint) not in aliases:
-            continue
-        state=json.loads(path.read_text())
-        brief=library.remember(path,state)
+    manifest=json.loads((Path(data).parent/'initial.json').read_bytes()) if _indexed(data) else {}
+    for jid,brief in _selection(root,data,location):
+        path=Path(data)/jid/'state.json'
+        state=None
+        if brief is None:
+            state=json.loads(path.read_bytes())
+            brief=library.remember(path,state)
         if brief['location'] != location or brief.get('research_label_only'):
             continue
         if brief['status'] != 'ready':
@@ -235,6 +274,7 @@ def _collect(root, data, location, time_of_day='all', segment=None, *,
         if brief['review_complete']:
             reviewed+=1
             if matches_time_of_day(brief,time_of_day):
+                if state is None:state=_review_state(root,path,manifest)
                 row=video_result(root,path,include_quality=include_quality,state=state)
                 rows.append(row)
                 if include_speed_inventory and row['counts']['cyclist']:

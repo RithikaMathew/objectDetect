@@ -33,7 +33,7 @@ def current(root,state):
     if not p.exists():return None
     key=identity(state)
     keys=[key,legacy_identity(state)]
-    return next((r for r in json.loads(p.read_text()) if r['camera'] in keys),None)
+    return next((r for r in team_paths.records(p) if r['camera'] in keys),None)
 
 
 def apply(root,state):

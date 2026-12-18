@@ -46,7 +46,7 @@ def config(root,state):
     path=team_paths.config(Path(root),'timing_gates.json')
     if not path.exists():return None
     source=state.get('remote_source',{}).get('path','')
-    for gate in json.loads(path.read_text()):
+    for gate in team_paths.records(path):
         matches=gate.get('source_directory') and '/'+gate['source_directory'].strip('/')+'/' in source
         if not matches and state.get('camera_view_id')!=gate['id']:continue
         if [meta.get('width'),meta.get('height')]!=gate['image_size']:continue
