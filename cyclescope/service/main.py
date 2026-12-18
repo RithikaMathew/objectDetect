@@ -85,7 +85,11 @@ def save(jid: str, state: dict):
             state['status']='cancelling'
         p = DATA / jid / "state.json"
         if SHARED:
-            shared_storage.store(p, state)
+            if not hasattr(state, "revision") and state.get("status")=="queued" and state.get("id")==jid:
+                state["submitted_by"]=hipergator.settings()["user"]
+                shared_storage.initialize(p,state)
+            else:
+                shared_storage.store(p, state)
             library.remember(p,state)
             return
         tmp = p.with_suffix(".tmp")
@@ -139,6 +143,14 @@ def _process(jid: str):
     from . import repository as pipeline
     d = DATA / jid
     s = load(jid)
+    if SHARED and s.get('remote',{}).get('job_id'):
+        remote=s['remote']
+        cfg=hipergator.settings()
+        if (remote.get('config')!=cfg or not str(remote['job_id']).isdigit()
+                or not remote.get('prepared') or Path(remote.get('directory','')).parent!=Path(cfg['remote_root'])):
+            raise HTTPException(409,'Cannot verify submitted job identity.')
+    if SHARED and (s.get('status')!='queued' or s.get('submitted_by')!=hipergator.settings()['user'] or s.get('tracks')):
+        return
     try:
         s["status"] = "processing"
         save(jid, s)
@@ -152,7 +164,10 @@ def _process(jid: str):
         else:
             info = s.get('source_media') or media.probe(raw)
             start,end = media.clip_range(info['duration_s'],s.get('clip_start_s',0),s.get('clip_end_s'))
-            media.extract(raw,out,start,end)
+            if SHARED and s.get('remote',{}).get('job_id'):
+                if not out.is_file():raise RuntimeError('The original GPU input is missing.')
+            else:
+                media.extract(raw,out,start,end)
         clip_clock = None
         if s.get('session_start'):
             clip_clock=(datetime.fromisoformat(s['session_start'])+timedelta(seconds=start)).strftime('%Y-%m-%d %H:%M:%S')
@@ -280,6 +295,8 @@ def help_source(key: str):
 # ---------- routes ----------
 @app.get("/api/jobs")
 def list_jobs():
+    if SHARED and (DATA.parent/'team-list/seed.json').is_file():
+        return library.team_rows(DATA)
     rows = []
     for d in sorted(DATA.iterdir(), key=lambda p: p.stat().st_mtime, reverse=True):
         if (d / "state.json").exists():
@@ -336,7 +353,7 @@ def runtime_status():
     try:
         with socket.create_connection(('127.0.0.1',8765),timeout=.3):shared=True
     except OSError:shared=False
-    return dict(website_active=True,public_sharing_active=shared and not SHARED,shared_storage=bool(SHARED))
+    return dict(website_active=True,public_sharing_active=shared and bool(SHARED),shared_storage=bool(SHARED))
 
 
 @app.get('/api/hipergator/status')
@@ -349,6 +366,8 @@ def hipergator_status():
 def cancel_remote(jid: str):
     state=load(jid)
     remote=state.get('remote',{})
+    if SHARED and (state.get('submitted_by')!=hipergator.settings()['user'] or remote.get('config')!=hipergator.settings()):
+        raise HTTPException(403,'Only the submitting account can cancel this job.')
     if state['status'] not in ('queued','processing') or not remote.get('job_id'):
         raise HTTPException(409,'No active submitted GPU job to cancel')
     try:
@@ -496,7 +515,12 @@ def resume_result_import(jid: str, bg: BackgroundTasks):
     with lock:
         state=load(jid)
         if state.get('status')=='ready':return {'id':jid,'status':'ready'}
-        if state.get('status') in ('queued','processing','cancelling'):raise HTTPException(409,'Result collection is already active')
+        if SHARED and (state.get('submitted_by')!=hipergator.settings()['user'] or state.get('tracks')
+                       or state.get('remote',{}).get('config')!=hipergator.settings()):
+            raise HTTPException(409,'Import only your own unreviewed jobs.')
+        active=execution.controls.get(jid)
+        if state.get('status') in ('queued','processing','cancelling') and (not SHARED or state['status']=='cancelling' or (active and not active.done.is_set())):
+            raise HTTPException(409,'Result collection is already active')
         remote=state.get('remote',{})
         if state.get('processing_target')!='hipergator' or not remote.get('prepared') or not remote.get('job_id') or not remote.get('directory'):
             raise HTTPException(409,'No existing submitted GPU job to import')
@@ -510,7 +534,7 @@ def resume_result_import(jid: str, bg: BackgroundTasks):
     if status!='COMPLETED':raise HTTPException(409,'Existing GPU job state is '+status+'; not importing')
     with lock:
         latest=load(jid)
-        if latest.get('status')!=state.get('status') or latest.get('review_revision')!=revision:raise HTTPException(409,'Video changed; retry after refreshing')
+        if (SHARED and latest.revision!=state.revision) or latest.get('status')!=state.get('status') or latest.get('review_revision')!=revision:raise HTTPException(409,'Video changed; retry after refreshing')
         (jdir(jid)/('before_import_resume_'+uuid.uuid4().hex+'.json')).write_text(json.dumps(latest))
         latest.setdefault('result_import_audit',[]).append({'saved':datetime.now(timezone.utc).isoformat(),'slurm_job_id':receipt,'previous_status':latest['status'],'previous_error':latest.get('error'),'scheduler_state':'COMPLETED'})
         latest.update(status='queued',progress=0)
@@ -1536,6 +1560,10 @@ def gate_review_frame(run_id: str,clip_id: str,frame: int):
         if not path.exists():
             path.parent.mkdir(parents=True,exist_ok=True)
             source=Path(row['video_path']);source=source if source.is_absolute() else repository.ROOT/source
+            if SHARED and not source.is_file():
+                source=DATA.parent/'study-media'/source.parent.parent.name/source.name
+                if not source.is_file() or independent.sha(source)!=row['video_sha256']:
+                    raise HTTPException(503,'Gate clip unavailable or changed.')
             result=subprocess.run(['ffmpeg','-v','error','-i',str(source),'-vf',f'select=eq(n\\,{frame})','-frames:v','1',str(path)],capture_output=True)
             if result.returncode or not path.exists():raise HTTPException(500,'Cannot decode review frame')
     return FileResponse(path,media_type='image/png')
@@ -1589,3 +1617,44 @@ def interval_recovery(jid: str, tid: str, recalculate: bool=False):
         return interval_tracking.preview(jdir(jid), case, recalculate)
     except (OSError, RuntimeError, KeyError, StopIteration, ValueError, IndexError) as exc:
         raise HTTPException(422, 'Check the video, cyclist and both crossing marks before retrying.') from exc
+
+
+def draft_folder(jid, key):
+    import hashlib
+    jdir(jid)
+    if not key or len(key)>160:
+        raise HTTPException(422,'Invalid draft key')
+    return DATA.parent/'homography-drafts'/jid/hashlib.sha256(key.encode()).hexdigest()
+
+
+@app.get('/api/jobs/{jid}/homography-draft')
+def read_plane_draft(jid: str, key: str):
+    folder=draft_folder(jid,key)
+    latest=max(folder.glob('[0-9]*.json'),default=None)
+    return json.loads(latest.read_bytes()) if latest else {'revision':0,'draft':None}
+
+
+@app.put('/api/jobs/{jid}/homography-draft')
+def save_plane_draft(jid: str,key: str,body: dict):
+    folder=draft_folder(jid,key)
+    if not isinstance(body.get('draft'),dict) or len(json.dumps(body))>32768:
+        raise HTTPException(422,'Invalid calibration draft')
+    folder.mkdir(parents=True,exist_ok=True)
+    guard=folder/'.saving'
+    try:
+        guard.mkdir()
+    except FileExistsError:
+        raise HTTPException(409,'Another calibration draft is being saved.')
+    tmp=guard/'pending'
+    try:
+        old=read_plane_draft(jid,key)
+        if old['revision']!=body.get('revision'):
+            raise HTTPException(409,'Draft changed. Reload and compare before saving.')
+        revision=old['revision']+1
+        record=dict(key=key,revision=revision,draft=body['draft'],saved=datetime.now(timezone.utc).isoformat())
+        tmp.write_text(json.dumps(record,allow_nan=False))
+        tmp.rename(folder/f'{revision:012d}.json')
+        return record
+    finally:
+        tmp.unlink(missing_ok=True)
+        guard.rmdir()

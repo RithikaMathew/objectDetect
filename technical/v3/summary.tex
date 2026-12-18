@@ -1,0 +1,18 @@
+{\color{ink}\Huge\bfseries CycleScope\par}
+{\Large Implementation manual and research report\par}
+Edition 3, 17 December 2026 \hfill CycleScope research project
+
+\section*{Can targeted review improve accuracy per minute?}
+Fixed cameras miss cyclists and sometimes classify pedestrians as cyclists. CycleScope combines automated tracking with human corrections. We can measure agreement and speed errors in the saved records. \textbf{The review-time question remains open.} Upload and completion times include idle periods. A prospective study must record active review time.
+
+\subsection*{What the data show}
+\textbf{Cyclist identification.} Across 153 reviewed videos at Pleasant Hill, Rinehart and West Orange, the pipeline matched 254 reviewed cyclist identities, proposed 236 unmatched cyclists and missed 31. Against assisted review, precision was \textbf{51.8\%}, recall \textbf{89.1\%} and F1 \textbf{65.5\%}. Removing false cyclist proposals is a substantial part of review.
+
+\textbf{Speed.} The retrospective test covered 31 videos, 70 manual crossings and 34 rider pairs. ResNet18 returned the most speeds, 22/34, with a mean absolute error (MAE) of \qty{0.902}{\mph}. Pose returned 15/34 at \qty{0.570}{\mph}. Only one rider had predictions from all eight methods. Lower error on fewer riders does not establish a better method. At Rinehart, switching from the workbook mean to each method's matched manual speeds changed the Track-Based gap from $+0.27$ to $-1.45$ mph and the Direction Shift gap from $+0.22$ to $-1.14$ mph. See Table~\ref{tab:overall}.
+
+\textbf{Classification and tracking pilots.} A classifier trained on frozen X-CLIP embeddings correctly classified 125/131 selected tracks when evaluated one location at a time. All had originally been called cyclists. Bidirectional tracking produced candidate matches for 26 of 29 missing boxes. Neither experiment establishes how much manual work can be eliminated.
+
+\textbf{Road and speed geometry.} Automatic facility polygons averaged 50.4\% intersection over union across 17 labeled camera--class pairs. A separate homography study returned 151/162 speeds with relaxed review tiers. Its inputs can include corrected trajectories. The assisted follow-up used human marks to locate video intervals.
+
+\medskip
+\textbf{Reading guide.} Part I covers the running system. Part II gives the research design, paired errors and experiments. The appendices document the data files, audit history and rendering rules. The experimental classifiers and tracking pilots remain separate from production.

@@ -99,3 +99,10 @@ reports/cyclescope_research/tire_contact/pose_dataset/*/labels/*.cache
 
 # Mounted HiPerGator library location on this computer
 cyclescope/orange.local.json
+
+# CycleScope overview branding
+!/cyclescope/frontend/src/assets/uf-logo.png
+!/cyclescope/frontend/src/assets/just-green-lab.jpeg
+
+cyclescope/hipergator.local.json.before-team
+cyclescope/hipergator.local.json.team.tmp

@@ -1,0 +1,9 @@
+1.18.1 2.5.5 (131, 512) 0.9999999185709559 1.0000000957233812
+Counter({('cyclist', False, True, False): 65, ('person', True, False, False): 58, ('cyclist', False, True, True): 8})
+Aloma Path 1 1 Counter({('cyclist', True): 3})
+Pleasant Hill Path 7 7 Counter({('person', False): 31, ('cyclist', True): 6, ('cyclist', False): 4})
+Rinehart Path 29 14 Counter({('cyclist', True): 43, ('person', False): 24, ('person', True): 2})
+West Orange Path 14 10 Counter({('cyclist', True): 17, ('person', False): 1})
+seconds median 0.005187562957871705 max diff 0.0
+eeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff
+{0: 'bus', 1: 'car', 2: 'cyclist', 3: 'other_vehicle', 4: 'person', 5: 'truck'} {'model': '/orange/xiangyan/rithika/vision/vision3/weights/rtdetr-l.pt', 'data': '/orange/xiangyan/rithika/vision/dataset_frames/roboflow_split_v1/data.yaml', 'epochs': 100, 'batch': 8, 'imgsz': 640}

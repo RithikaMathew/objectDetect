@@ -1,27 +1,30 @@
-My professor brought up an interesting question regarding the human-in-the-loop annotation workflow in CycleScope.
+This is much better, and the new per-rider numbers agree with the site tables: all eight overall MAEs match when recombined. But part of the page reduction comes from deleted content, which the change summary doesn't mention.
 
-Currently, whenever our object detection model misses a cyclist, produces an incorrect bounding box, misclassifies an object or generates an incorrect trajectory, I manually correct it through the website. My professor was wondering whether we could leverage these manual corrections as training data to improve the model so that fewer manual corrections are needed in the future.
+Fix first: missing material
 
-Could you investigate how we could accomplish this using our existing pipeline and accumulated human-in-the-loop annotations?
+Compared with your original .tex, I can't find these anywhere in the 44 pages:
 
-Specifically, please investigate:
+Holdout confidence intervals, RMSE, within-2-frame rates, common-prediction tables and inference times
+The missing-rider identity audit and end-to-end vs. matched-only denominators
+The 0.50 threshold sweep
+The frozen Direction Shift acceptance result (7/34)
+The detector label export table and the annotation protocol
+The before/after recovery tables. Appendix E.2 still discusses them, but they're gone.
 
-- Whether our existing manual annotations, newly added bounding boxes, corrected bounding boxes, classification changes and false-positive removals can be converted into training data.
-- Whether we can fine-tune our existing RT-DETR model using these corrections to improve cyclist detection, particularly in challenging conditions such as nighttime footage, shadows, occlusions and distant cyclists.
-- Whether fine-tuning a vision-language model (VLM), as suggested by my professor, would be beneficial compared to fine-tuning our existing object detector.
-- Whether active learning, continual learning, supervised fine-tuning, reinforcement learning or another human-in-the-loop learning approach would be most appropriate for our use case.
-- Whether manually corrected trajectories can also help improve tracking, rather than only object detection.
-- Whether we can propagate manual bounding-box corrections to neighboring frames to generate additional reliable training annotations automatically.
-- Whether we can establish a workflow where future corrections made through the website are automatically collected, validated and periodically used to improve the model.
+Some cuts may be fine, but each should be deliberate. I'd restore the uncertainty estimates, matched-only denominators, annotation protocol and E.2 tables.
 
-Please inspect our existing annotations across all locations and determine how much usable training data we already have. Break this down by annotation type, location, lighting conditions and unique annotated frames.
+A finding worth bringing forward
 
-I would also like you to investigate whether we have enough training data to meaningfully improve the model or whether additional annotations are necessary.
+At Rinehart, the workbook comparison makes Track-Based look close (+0.27 mph), but against the same riders' manual speeds it is −1.45 mph. Direction Shift similarly goes from +0.22 to −1.14. This shows why per-rider evaluation matters, and it deserves two sentences in Section 10 and one in the summary.
 
-Compare the potential approaches in terms of expected accuracy improvements, annotation requirements, computational cost, implementation complexity and compatibility with CycleScope.
+Smaller fixes
 
-The ultimate goal is to create a system that learns from our manual corrections over time, progressively reducing the amount of human intervention required.
+Page 5 has a doubled lead-in: "For Current Speed, using… For a frame-rate clock…"
+"v19" appears in Section 11 before Appendix B explains it.
+Section 10.1 is titled "Why the geometry methods reverse order" but concludes the cause isn't isolated. Try "Geometry-method ordering differs between evaluations".
+The data description now sits in Appendix B.1. Move a short version into Part II.
+Check the pose input size: Section 12.3 says 64 px, while Appendix C says prediction uses 128 px.
 
-Please recommend the most appropriate approach based on our actual data and existing architecture, rather than assuming that fine-tuning a vision-language model is necessarily the best solution.
+You could send this back to whatever made the edits:
 
-Do not begin training or modify the existing production models yet. First, provide a detailed investigation and proposed implementation plan. Ensure that training and evaluation data are properly separated by recording and location to prevent data leakage, and keep the reserved holdout protected.
+Compare the revised document with the original and list every removed section, table and result. Restore holdout intervals, matched-only denominators, the annotation protocol and the Appendix E.2 tables. Fix the items above and save as a new versioned file.

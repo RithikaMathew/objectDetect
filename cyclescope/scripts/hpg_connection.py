@@ -22,7 +22,7 @@ print('Return to Analyze → HiPerGator GPU → Check connection.')
 root = Path(__file__).resolve().parents[2]
 pending = root/'cyclescope/.share/pending-baxter.json'
 worker = root/'experiments/recovery_only/baxter_when_ready.py'
-if pending.is_file() and worker.is_file():
+if not os.getenv('CYCLESCOPE_ORANGE') and pending.is_file() and worker.is_file():
     with pending.with_name('baxter-replay.log').open('a') as log:
         subprocess.Popen([sys.executable, '-u', str(worker)], cwd=root,
                          stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT,

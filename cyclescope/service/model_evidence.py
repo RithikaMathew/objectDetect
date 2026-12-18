@@ -4,6 +4,7 @@ import io
 import math
 import os
 from functools import lru_cache
+from . import team_paths
 from pathlib import Path
 import zipfile
 
@@ -48,7 +49,7 @@ def archived(path,size,mtime):
 
 def for_state(root,state):
     jid=str(state.get('id',''))
-    archive=Path(os.getenv('DATA_DIR',str(Path(root)/'cyclescope/data/jobs')))/jid/'remote-evidence.zip' if jid.isalnum() else None
+    archive=team_paths.shared('jobs', os.getenv('DATA_DIR',str(Path(root)/'cyclescope/data/jobs')))/jid/'remote-evidence.zip' if jid.isalnum() else None
     evidence={}
     if archive and archive.exists():
         stat=archive.stat();evidence=archived(str(archive),stat.st_size,stat.st_mtime_ns)

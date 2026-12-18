@@ -1,8 +1,9 @@
 """Canonical labels for current speed views and exports."""
 import json
+from . import team_paths
 from pathlib import Path
 
-PATH = Path(__file__).resolve().parents[1] / 'config/speed_methodologies.json'
+PATH = team_paths.config(Path(__file__).resolve().parents[2], 'speed_methodologies.json')
 REGISTRY = json.loads(PATH.read_text())
 ATOMIC = tuple(key for key in REGISTRY if key not in ('current', 'excel', 'manual'))
 HISTORICAL = {

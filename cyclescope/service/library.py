@@ -108,3 +108,22 @@ def header_status(path):
     except ValueError:
         return None
     return None
+
+
+def team_rows(data):
+    """The immutable seed plus per-video changes avoids downloading all review JSON."""
+    folder=data.parent/'team-list'
+    rows=json.loads((folder/'seed.json').read_bytes())
+    dirty=set()
+    for entry in folder.iterdir():
+        if entry.name.startswith('.') or len(entry.stem)!=10 or not entry.stem.isalnum():
+            continue
+        if entry.suffix=='.json':
+            rows[entry.stem]=json.loads(entry.read_bytes())
+        elif entry.suffix=='.pending':
+            dirty.add(entry.stem)
+    for jid in dirty:
+        path=data/jid/'state.json'
+        if path.is_file():
+            rows[jid]=read(path)
+    return sorted(rows.values(),key=lambda row:row['modified_at'],reverse=True)

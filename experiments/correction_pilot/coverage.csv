@@ -1,0 +1,26 @@
+location,kind,boxes_or_reviews,unique_frames,unique_tracks,clips,day,night,dark,small,edge,overlap,no_other_saved_tracks
+All,Manual,33,31,27,17,19,14,9,2,0,1,16
+All,Screened,21,19,19,13,12,9,6,0,0,0,9
+All,Pool,54,50,27,17,31,23,15,2,0,1,25
+All,Relabel,77,77,77,29,71,6,0,6,0,16,23
+All,Removal,103,103,103,20,95,8,2,30,0,10,34
+Aloma Path,Manual,7,5,7,2,2,5,5,0,0,0,2
+Aloma Path,Screened,7,5,6,2,2,5,5,0,0,0,2
+Aloma Path,Pool,14,10,7,2,4,10,10,0,0,0,4
+Aloma Path,Relabel,0,0,0,0,0,0,0,0,0,0,0
+Aloma Path,Removal,4,4,4,2,2,2,2,1,0,3,0
+Pleasant Hill Path,Manual,9,9,6,2,9,0,0,0,0,1,2
+Pleasant Hill Path,Screened,4,4,3,2,4,0,0,0,0,0,0
+Pleasant Hill Path,Pool,13,13,6,2,13,0,0,0,0,1,2
+Pleasant Hill Path,Relabel,39,39,39,8,38,1,0,6,0,11,7
+Pleasant Hill Path,Removal,68,68,68,6,65,3,0,20,0,3,20
+Rinehart Path,Manual,14,14,11,10,8,6,3,2,0,0,9
+Rinehart Path,Screened,8,8,8,7,6,2,0,0,0,0,5
+Rinehart Path,Pool,22,22,11,10,14,8,3,2,0,0,14
+Rinehart Path,Relabel,32,32,32,16,27,5,0,0,0,3,14
+Rinehart Path,Removal,17,17,17,8,14,3,0,7,0,3,7
+West Orange Path,Manual,3,3,3,3,0,3,1,0,0,0,3
+West Orange Path,Screened,2,2,2,2,0,2,1,0,0,0,2
+West Orange Path,Pool,5,5,3,3,0,5,2,0,0,0,5
+West Orange Path,Relabel,6,6,6,5,6,0,0,0,0,2,2
+West Orange Path,Removal,14,14,14,4,14,0,0,2,0,1,7

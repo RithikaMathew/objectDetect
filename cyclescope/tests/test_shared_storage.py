@@ -3,10 +3,24 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 from fastapi import FastAPI, HTTPException
 from fastapi.testclient import TestClient
 from cyclescope.service import shared_storage as storage
-from cyclescope.scripts.orange import seed
+from cyclescope.scripts.orange import seed, verify_mount
+
+
+@patch("cyclescope.scripts.orange.sys.platform", "darwin")
+@patch("cyclescope.scripts.orange.subprocess.check_output")
+def test_orange_mount_layouts(mount):
+    for server in ("smb.rc.ufl.edu", "exasmb.rc.ufl.edu"):
+        for share, volume in (("orange", "orange"), ("orange/xiangyan", "xiangyan")):
+            mount.return_value = f"//user@{server}/{share} on /Volumes/{volume} (smbfs)"
+            verify_mount(Path(f"/Volumes/{volume}/xiangyan" if volume == "orange" else "/Volumes/xiangyan"))
+    for endpoint in ("other.example/orange/xiangyan", "smb.rc.ufl.edu/orange/other"):
+        mount.return_value = f"//user@{endpoint} on /Volumes/xiangyan (smbfs)"
+        with unittest.TestCase().assertRaises(RuntimeError):
+            verify_mount(Path("/Volumes/xiangyan"))
 
 
 class OrangeTests(unittest.TestCase):

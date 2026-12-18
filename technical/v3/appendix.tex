@@ -1,0 +1,397 @@
+\section{Site results and workbook context}\label{sites}
+Each site table uses the same rider-level metric as Table~\ref{tab:overall}. Speed error and signed bias are in \unit{\mph}. Dashes indicate no usable prediction. Timing errors use frames.
+
+\begin{table}[H]\centering\small\caption{Pleasant Hill paired speed and crossing results}\label{tab:pleasant}
+\input{tables/pleasant.tex}
+\end{table}
+
+\begin{table}[H]\centering\small\caption{Rinehart paired speed and crossing results}\label{tab:rinehart}
+\input{tables/rinehart.tex}
+\end{table}
+
+\begin{table}[H]\centering\small\caption{West Orange paired speed and crossing results}\label{tab:west}
+\input{tables/west.tex}
+\end{table}
+
+\subsection{Facility means answer a different question}
+The workbook describes a sample of facility users. Its mean cannot identify any particular rider. The gap below is the average among returned predictions minus the workbook mean in \unit{\mph}. Opposite rider errors can cancel, and the returned subset differs between methods. Pleasant Hill had no returned speeds.
+
+\begin{table}[H]\centering\small\caption{Rinehart facility comparison in miles per hour}\label{tab:excelRinehart}
+\input{tables/excelRinehart.tex}
+\end{table}
+
+\begin{table}[H]\centering\small\caption{West Orange facility comparison in miles per hour}\label{tab:excelWest}
+\input{tables/excelWest.tex}
+\end{table}
+
+\clearpage
+\section{Reproducibility and terminology}\label{training}
+Run \path{cyclescope/.venv/bin/python technical/v3/build_tables.py} and then \path{tectonic technical/v3/CycleScope-v3.tex} from the repository root. The distributed table fragments also compile without access to the research archives. Regeneration uses Python 3.10 or later, NumPy and local evidence files. No model execution is required.
+
+Two historical tables retain the previous manual's data in \path{technical/v3/fold_counts.csv} and \path{technical/v3/development_snapshot.csv}. They are transcriptions of the December audit, not fresh model runs.
+
+The generator joins \path{round2/final_rider_pairs.csv} to \path{track_matches.csv} and reads \path{retrospective_holdout/blind_predictions_20261208.tar.gz} under \path{reports/cyclescope_research/tire_contact}. It verifies video hashes, returned counts and aggregate speed means against the archived evaluation. The 272 method--rider records in \path{technical/v3/tables/riders.csv} include blank predictions for abstentions. Keep the identity-level file within the research team.
+
+Classification and recovery tables use \path{experiments/correction_pilot/classification.csv} and \path{reports/anchor_pilot/keys.csv}. Facility scores use \path{reports/road_iou/location_summary.csv}. Projection comparisons use the summary CSVs in \path{experiments/frame_width}, \path{experiments/trajectory_review} and \path{experiments/interval_tracking}.
+
+\textbf{Historical naming.} Atomic refers to one of the eight individual estimators. Round 2 denotes the earlier geometry and contact experiments, Round 3 the later model comparison. Gate B2 denotes the model comparison stage. Gate C (\path{gate_c}) denotes the later Direction Shift evaluation with supplemental detection. A timing gate is a physical image line. Phase 3 refers to the guided recovery audit. B200 names a GPU model. LR denotes logistic regression in method labels and learning rate in optimizer settings.
+Local and HiPerGator inference use \path{vision3/best/test_colonial/code/xclip_overlay_v19_colonial.py}, launched from \path{cyclescope/service/repository.py}. The wrapper uses chunk index 1 for normalized uploaded filenames, a supplied recording clock when available, and the profile parsed from \path{vision3/best/test_colonial/code/run_batch4.sh}. The v19 CLI supplies remaining defaults. The run command, pipeline log, provenance hashes for the input, weights and pipeline, and original snapshot identify the effective settings. Historical command lines and older imports can differ.
+
+\begin{table}[H]\centering\small\caption{Implementation and evidence locations}\label{tab:code}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{.25\textwidth}>{\raggedright\arraybackslash}X@{}}
+\toprule
+Subsystem & Primary evidence \\
+\midrule
+Frame inference and tracking & v19 overlay script, \path{run_batch4.sh}, command and provenance logs, track and trajectory CSVs.\\
+App and storage & \path{cyclescope/service/main.py}, \path{repository.py}, \path{review_payload.py}, \path{library.py}; frontend \path{App.jsx}, \path{Home.jsx}, \path{Job.jsx}, \path{Review.jsx}.\\
+Timing and regions & \path{cyclescope/config/timing_gates.json}, \path{camera_regions.json}, \path{gate_speed.py}, \path{timing_setup.py}, and per-job timing/review audit records.\\
+Study sources & \path{Bike Lane Study Counts/}, \path{data/video_site_mapping.csv}, \path{reports/cluster_returns/}, \path{manual/analysis/}, speed reference rows and source-cell mappings.\\
+Scoring and interactions & \path{quality.py}, \path{independent.py}, \path{pixel_interactions.py}, \path{estimated_interactions.py}, \path{clearance_metrics.py}, and saved candidate evidence.\\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+Previous Markdown files and dated LaTeX report sources can be read in Git revision \path{e77aab76bbc1329202a455bbadba35d4df65d3f5}. To reproduce a dated research artifact, use its source revision and associated data and manifest. This manual describes current implementation and does not rerun historical inference or independently validate physical outcomes.
+\paragraph{Review code and data sources.} \path{cyclescope/service/manual_tracker.py}, \path{cyclescope/service/review.py}, \path{cyclescope/service/count_comparison.py}, \path{cyclescope/service/location_results.py}, \path{Bike Lane Study Counts/ground_truth_bicycle_counts_v2.csv}, \path{data/video_site_mapping.csv}, \path{cyclescope/service/gate_speed.py}, \path{cyclescope/service/review_fast.py}, \path{cyclescope/service/current_speed_comparison.py}, \path{cyclescope/frontend/src/Review.jsx}, \path{cyclescope/service/location_speed_inventory.py}, \path{cyclescope/service/speed_methods.py}, \path{cyclescope/service/independent.py}, \path{cyclescope/service/quality.py}.
+
+\subsection{Archive, workbook and evaluation populations}
+
+CycleScope starts from Miovision road-camera recordings and two 2019 study workbooks. The four research goals are cyclist counts, facility use, speed and potentially unsafe interactions. Human review of the footage and tracked riders supports all four. The archive, workbook and reviewed-video samples describe different populations.
+
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.27\textwidth}>{\raggedright\arraybackslash}p{.68\textwidth}@{}}
+\caption{Source populations and evidence coverage}\label{tab:population}\\\toprule
+Population & Verified scope \\
+\midrule
+\endhead
+Full Miovision ZIP archive (MioZip) & 2019--2026. The archived inventory lists 9,085 video files, 179 site-folder/device groups and 138 distinct site-folder names after trimming and case normalization. The 138 names are an archive-label count. The same physical location can appear under different names, and one label can cover multiple cameras or placements. The measured total was about 9,057 playback hours. \\
+Archive collections & Annual recordings account for 101 folder names, 135 device groups and 6,648 files. Bike Lane Study accounts for 34 names, 39 groups and 2,279 files. Other collections account for 3 names, 5 groups and 158 files. \\
+2019 count workbook & The corrected source export includes 41 named study sites, dated April 17 through November 12, and 5,053 cyclist counts. The totals are 3,160 sidewalk (62.5\%), 1,125 bike lane (22.3\%), 531 path (10.5\%), and 237 travel lane (4.7\%). The interval-level research comparisons use the workbook's 15-minute hand counts where the recording and study interval can be aligned. The 41-site inventory lists 1,919 nominal one-hour files, including 48 for Colonial North. \\
+2019 speed workbook & Individual measured speeds and timing distances are organized by facility in Travel Lane, Bike Lane, Sidewalk and Path sheets. Study speed samples can cover fewer riders than the corresponding counts. Use the workbook rows and the table's sample size for facility-level comparisons. \\
+Review and tire-contact manifest & Three 2019 recordings: Rinehart Path (October 2), West Orange Path (October 15), and Pleasant Hill Path (November 12). The detector results below give the completed review totals. Independent timing and guided recovery use their own eligible subsets. \\
+\bottomrule
+\end{longtable}
+The archive evidence is under \path{reports/cluster_returns/20261028/full_archive_inventory/}. Its \path{camera_years.csv} supplies collection, site folder, device and years. \path{completed_totals.json} supplies measured durations. The workbook count source is \path{Bike Lane Study Counts/ground_truth_bicycle_counts_v2.csv}; the separate speed source is \path{Bike Lane Study Counts/bicyclist speeds.xlsx}. Exact reviewed-video IDs, archive source paths, gate IDs and clock provenance are in \path{reports/cyclescope_research/tire_contact/video_manifest.csv}. Separate GIS point counts are record-level observations with their own dates and coverage.
+
+\subsection{Reference construction and annotation protocol}\label{annotation}
+The existing CycleScope review permits adding missing tracks, removing false tracks, changing classes, merging duplicate IDs, and saving one first-contact frame per timing line. A completed cyclist review is an assisted reference. Workbooks and GIS totals have separate capture scopes. Spreadsheet speeds are group-level reference values.
+
+\textbf{Independent validation protocol (prospective).}
+For the research test, freeze all original video hashes, camera IDs, source intervals and capture-clock confidence, and assign every source video plus its augmented descendants to one split. Hold entire cameras out of development for the generalization arm. Record actual day/night from a verified local clock or a blinded assessment of illumination, and retain an unknown category. Label cyclists, pedestrians, motorcycles, and other confusing classes with visibility status, pixel size, and explicit ambiguous-frame exclusions. Distinguish a rider actively riding from a person walking beside a bicycle. Use an identity across all eligible frames of each passage; mark an ID split or an overlap with another road user. A second reviewer annotates a stratified subset independently with model predictions hidden, followed by documented adjudication. Record explicit empty frames for frame-wise evaluation. Existing independent sample designs prescribe seeded sampling across three temporal strata and complete class annotations per sampled frame. Isolated frame labels cannot validate identity continuity.
+\subsection{Available detector label export}
+The local \path{vision2.v1-six-class-corrected-v1.yolov8_extracted} export contains 540 YOLO-format label files in \texttt{train/labels}; no local validation or test label files are present in this export. The labels contain 1,650 boxes across six classes, including 64 cyclist boxes. Matching the pre-augmentation filename tokens yields 270 source-frame tokens and 30 recording tokens. The source export describes EXIF auto-orientation, two versions of each source image, random horizontal flip, and brightness/exposure adjustments. The filename audit counts variants and box instances, not distinct riders.
+
+
+\begin{table}[H]\centering\small\caption{Local detector label export by source token}\label{tab:export}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Site token & Label files & All boxes & Cyclist boxes & Small cyclist boxes \\
+\midrule
+AndersonSt & 54 & 64 & 0 & 0 \\
+BL-Colonial & 140 & 396 & 58 & 5 \\
+BikeLaneStudy-NBLUniversity & 62 & 180 & 0 & 0 \\
+ChurchAve & 62 & 60 & 4 & 0 \\
+CorrineDr\_val & 146 & 736 & 2 & 0 \\
+CurryFord-North & 76 & 214 & 0 & 0 \\
+\midrule
+Total & 540 & 1,650 & 64 & 5 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+Here, small means a normalized annotated box area below 1\% of the frame. It is a descriptive proxy, not a measured distance or a COCO small-object category. The export has no reliable occlusion, rider-distance, or lighting annotations. A \texttt{\_val} substring in a filename does not make the file a validation example. The JSON audit lists the label filenames, source-frame tokens, inferred recording tokens, and sampling tags. The deployed checkpoint refers to a separate HiPerGator YAML. The archived export does not establish exactly which videos entered that run's train, validation, and test splits. The original label audit had no HiPerGator access.
+
+\subsection{The deployed fine-tuning run}
+The project fine-tuned \textbf{RT-DETR-L}, initialized from \path{vision3/weights/rtdetr-l.pt} on HiPerGator. The website's X-CLIP model is the pretrained \texttt{microsoft/xclip-base-patch32} model used for prompt scoring at inference. The inspected runtime does not train or fine-tune X-CLIP.
+
+The deployed \path{rtdetr_v3/weights/best.pt} contains \texttt{train\_args}, \texttt{train\_metrics}, and per-epoch \texttt{train\_results}. We inspected the stored metadata without executing the model or unpickling executable objects. The following values identify the downloaded checkpoint, independently of the folder names of other experiments:
+\begin{itemize}
+\item Checkpoint SHA-256: \path{eeaf2553a7b66c7e0c2f1f189c0b036ef41d9fa3502b1a3b45703d47ce0faaff}. Embedded run name \texttt{rtdetr\_v3}, reported Ultralytics version 8.4.146.
+\item Dataset YAML: \path{/orange/xiangyan/rithika/vision/dataset_frames/roboflow_split_v1/data.yaml}. Stored class IDs in order 0--5: bus, car, cyclist, other vehicle, person, truck. The local six-class label export is under \path{vision2.v1-six-class-corrected-v1.yolov8_extracted}. The exact split manifests and frame overlap checks require the original cluster dataset.
+\item Requested 100 epochs, patience 20, batch 8, training image size 640, GPU device index 0, eight data workers, seed 42, deterministic mode and automatic mixed precision. The saved history has 38 epochs. The best recorded mAP50--95 occurs at epoch 18. The saved checkpoint has stripped optimizer state and an epoch field of $-1$; the epoch history supplies the training timeline.
+\item Optimizer selection was \texttt{auto}. The stored configuration fields include \texttt{lr0}=0.01, \texttt{lrf}=0.01, momentum 0.937, weight decay 0.0005 and a three-epoch warm-up. Automatic optimizer selection can override configured learning-rate or momentum defaults; identify the effective optimizer and initial learning rate from the original training log.
+\item Stored augmentation configuration: mosaic 1.0 with closing window 10 epochs, mixup 0, horizontal flip 0.5, vertical flip 0, translation 0.1, scale 0.5, and HSV hue/saturation/value 0.015/0.7/0.4. These describe the recorded configuration. Actual transforms and their interaction with the RT-DETR trainer are governed by the installed training implementation.
+\end{itemize}
+
+
+\begin{table}[H]\centering\small\caption{Detector validation across all classes}\label{tab:detector}
+\begin{tabularx}{\linewidth}{@{}Xrrrr@{}}
+\toprule
+Saved validation result & Precision & Recall & mAP50 & mAP50--95 \\
+\midrule
+Deployed v3 checkpoint & .66474 & .68138 & .62117 & .53207 \\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+These metrics refer to validation boxes across classes, not the website's cyclist track confusion matrix. mAP50 averages class average precision at intersection-over-union 0.50. mAP50--95 averages it over IoU thresholds from 0.50 to 0.95 in 0.05 increments. The checkpoint contains validation GIoU, classification, and L1 losses of 0.27326, 0.45735, and 0.06875 respectively. The embedded record does not give a separate held-out test result or per-class v3 AP. In particular, the local \path{vision3/finetune_runs/rtdetr_v2_overtriggers/finetune_summary.json} internally names \texttt{rtdetr\_v1}. Its numbers must not be attributed to v3.
+
+The training wrapper in \path{vision3/training/finetune_rtdetr.py} loads the starting weights, calls Ultralytics \texttt{train} with the chosen data and run arguments, then can load \texttt{best.pt} and explicitly evaluate the \texttt{test} split. The Slurm launcher is \path{vision3/training/run_finetune.slurm}. The checkpoint identifies the deployed run's configuration independently of whether the current wrapper was the exact entry point. Reproducing the training also requires the original YAML and image/label splits, resolved package versions and optimizer log. Fitting RT-DETR on a dataset, choosing a 0.25 runtime threshold, and applying X-CLIP fusion are separate operations.
+
+\begin{longtable}{@{}p{.27\textwidth}p{.66\textwidth}@{}}
+\caption{Detector and tracker operating settings}\label{tab:settings}\\\toprule
+Setting & Reference behavior \\ \midrule
+\endhead
+Detector confidence 0.25 & The frame predictor receives \path{--det-conf 0.25}. It filters RT-DETR candidates before tracking. A separate night threshold defaults to the same value. \\
+ByteTrack activation 0.25 & \path{--track-thr 0.25} is a separate tracker parameter. Supervision ByteTrack also receives a matching threshold of 0.8 and a lost-track buffer computed as $\lfloor3F\rfloor$, with the default three seconds and reported frame rate $F$. \\
+Full frame and slices & The full-frame input size is 1280. The reference enables SAHI-style inference with 640 px slices and 20\% overlap. Slice predictions are limited to the person/cyclist classes by default and map back to full frame coordinates. \\
+Overlap filters & Greedy score-sorted fusion drops same-class duplicate boxes when intersection over smaller area is at least 0.6 and intersection over union (IoU) is at least 0.3. The person branch additionally uses a 0.7 containment filter and suppresses overlapping person candidates at IoU greater than 0.4. \\
+Optional switches & TTA, low-light enhancement, an auxiliary vehicle detector, and motion diagnostics exist in v19. The usual website launch omits these switches. \\
+\bottomrule
+\end{longtable}
+The 0.25 values are operating thresholds. They are separate from X-CLIP's probabilities and from the final track decision. Optional raw detector JSONL is captured after confidence filtering and tile merging, before the person branch's suppression, tracking, X-CLIP, and label rules.
+
+
+\section{Speed training details}\label{sec:atomic-training}
+\subsection{Video splits and effective datasets}
+\path{split_manifest.json} gives the exact video IDs, sites and assignments. The split groups videos by site and presence of marks, sorts IDs and shuffles each group with Python seed 20261204. It holds out the rounded first 20\% of each group, reserving at least one video on each side for annotated groups of two or more. The remaining videos get round-robin fold IDs. Development folds 0, 1 and 2 have respectively 42, 41 and 39 videos, with site counts (4,24,14), (4,23,14) and (3,23,13) in Pleasant Hill, Rinehart and West Orange order. The 31 holdout videos break down as (2,18,11). Each outer development fold is evaluated by a fit on its complementary folds. Both crossings and all crops of a cyclist stay with the video. The CNN and Gate B2 development fold maps agree. \path{round3/cnn/plan.json} specifies the exact inner and outer video IDs for each CNN run. The reported 128 px fits are records 21, 47 and 73, all seed 20261204. Learning experiments also used 20261205 and 20261206.
+
+Each table cell reports contributing videos / distinct video--track cyclists / distinct physical-line annotations / input items. LR rows use labeled crops before any recovery additions. Ridge items are descriptors, formed from the five closest crops per crossing. Its 188 descriptors use 940 crops, with 375, 230 and 335 in the three evaluation folds. Pose fit and eval rows count one labeled crop per annotation. Pose trace rows count all adjacent-frame inputs used to estimate timing. CNN fit and stop rows count labeled original-stream crops. CNN eval rows count all outer inputs, including recovered boxes and crops in the exclusion window. These effective crop totals reconcile with the CNN run records. Refit pool rows describe the development inputs to the corresponding deployment fits. The pose refit uses all 183 training labels. The deployed CNN repeats only run 21.
+
+{\small
+\begin{longtable}{@{}llrrrr@{}}
+\caption{Effective training and evaluation samples by model and fold}\label{tab:training}\\\toprule
+Model & Fold / subset & Total & Pleasant Hill & Rinehart & West Orange \\
+\midrule
+\endhead
+\input{tables/folds.tex}
+
+\end{longtable}
+}
+\subsection{Fitting and model-level evidence}
+\paragraph{Original Bounding Box and Track-Based Speed.}
+These two methods have no speed-model training. In \path{cyclescope/service/live_speed.py}, \texttt{anchors} and \texttt{estimate} form bottom-centre positions and intersect their path with each timing line. The live original-box branch requires adjacent original detector observations. Track-Based allows saved corrections and bounded interpolation, and can use vetted redetections in live mode. The historical Original Box scoring artifact and live adjacent-only branch have separate provenance.
+
+\paragraph{Direction Shift.}
+For bottom centre $c_f$, box width $w_f$ and unit travel vector $\hat d$, the shifted sample is $c_f+\alpha w_f\hat d$. In \path{round2/gate_a.py}, \texttt{run.fit\_fraction} tests $-0.25,-0.20,\ldots,0.75$ of width. \texttt{evaluate\_experiment.objective} averages $\min(24,|\hat f-m|)$ over the comparable crossings and assigns 24 frames to missing proposals. Each fold selects $\alpha$ on the two complementary folds. All select 0.40, as does the pooled development refit in \path{round2/development_baselines.json}. \path{round3/gate_c/freeze.py} carries the fraction forward. The 90\% paired speed-accuracy target governed the later acceptance threshold, a separate selection from the geometric fraction. The frozen branch conditionally supplements boxes with the existing RT-DETR v3 detector at confidence .05. Direction Shift has no fitted speed weights.
+
+\paragraph{Ridge Regression Correction.}
+\path{round3/b1_models.py}, functions \texttt{descriptor}, \texttt{ridge} and \texttt{main}, fit the residual $y=m-f_0$ from a Direction Shift prior $f_0$. The five nearest $64\times64$ crops supply averaged, flattened $4\times4$ grayscale and $3\times3$ Canny grids (thresholds 50 and 120, area resampled and divided by 255). The nearest crop supplies $x_{\rm centre}/720$, $y_{\rm bottom}/480$, width/100, height/100, polarity, prior speed/15 and its availability bit, bracket, gap, residual, interval width, a trajectory-box bit, prior frame minus crop frame, zero-based line and three site indicators. Absent numeric prior features default to zero. The 42 features are standardized by training means and population standard deviations floored at .03. The batch solve is $(Z^\top Z+\alpha I)w=Z^\top(y-\bar y)$, with unpenalized intercept $\bar y$. The returned frame is $f_0+\operatorname{clip}(z^\top w+\bar y,-12,12)$. Inner leave-one-fold-out residual MAE selects $\alpha$ from .1, 1 and 10. All folds select 10. Seed 20261204 controls separate video resampling. There are no pretrained weights, augmentations, iterative epochs or early stopping. Fit duration, hardware model and standalone residual-loss logs are unavailable. On the 187 eligible residual-only development predictions, frame residual RMSE is 3.6408 and mean signed frame error is +0.1439. A paired Ridge speed requires two residual crossings. Historical Hybrid also has prior-only and pixel-fallback branches.
+
+\paragraph{Crop and Line-Strip Logistic Regression.}
+\texttt{prepare\_experiment.crop} pads the box by .35 times its greater side, clips to the image, area-resizes to $64\times64$ BGR and builds a mask $\operatorname{clip}(128+5\sigma d,0,255)$ from signed line distance $d$ and travel polarity $\sigma$. \texttt{pixels\_b0b.strip\_matrix} maps the line and its 20 px extensions into a $64\times64$ affine strip with 40 px on each side and replicated borders. \texttt{score\_b0b.strip\_features} supplies the strip's fixed horizontal geometry ramp. \texttt{evaluate\_experiment.features} concatenates flattened $12\times12$ grayscale, $8\times8$ geometry and $12\times12$ Sobel magnitude grids divided by 255, followed by an intercept. The 353-dimensional descriptor yields $p=\operatorname{sigmoid}(x^\top w)$. Labels are 0 if $f<m-2$ and 1 if $f>m+2$. The five central frames are excluded from training. \texttt{fit\_classifier} uses full-batch, class-balanced BCE, zero initialization and L-BFGS-B with analytic gradients and a 150-iteration cap. The penalty is $0.5\lambda\|w_{1:352}\|^2$. Round 2 selects $\lambda=.01$ from .01, .1 and 1 by OOF crossing objective on the pixel cohort. Strip LR reuses .01. There is no pretrained model, training augmentation or early-stopping checkpoint. The fit returns only coefficients, so actual optimizer iterations and termination status are unavailable. \path{round3/compute_log.txt} records the strip fit as local CPU. Its B200 time is for media and redetection. Isolated fit durations and exact CPU model are unavailable. Seed 20261204 controls grouping and separate resampling. Reflection in \texttt{b1\_models.probability} is an inference diagnostic.
+
+Saved OOF Crop LR logits in \path{round3/b1_probability.json} cover original and recovered streams. The metrics below threshold logits at zero, exclude the five central frames and use the after class as positive. BCE uses natural logarithms without regularization. Balanced BCE averages class-specific BCE.
+
+\begin{table}[H]\centering\small\caption{Crop logistic regression on held-out development folds}\label{tab:logistic}
+\begin{tabular}{lrrrrrrr}\toprule
+Fold & Crops & Accuracy & Precision & Recall & F1 & BCE & Bal.\ BCE \\
+\midrule
+0 & 3190 & .958621 & .995227 & .944721 & .969317 & .117853 & .096578 \\
+1 & 2099 & .969509 & .969568 & .984903 & .977175 & .088297 & .110803 \\
+2 & 2880 & .982292 & .992929 & .981528 & .987196 & .068422 & .063421 \\
+Pooled & 8169 & .969764 & .987792 & .967863 & .977726 & .092831 & .090076 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+The pooled TP/FP/TN/FN counts are 5421/67/2501/180. Comparable crop-level outputs are unavailable for Strip LR, the primary ResNet18 outputs and the holdout LR evaluation. Ridge has a continuous target. The classification metrics above do not measure crossing-level performance.
+
+\paragraph{ResNet18.}
+\path{round3/cnn/train.py}, functions \texttt{network}, \texttt{prep}, \texttt{resolve} and \texttt{fit\_one}, use ImageNet-1K weights \path{resnet18-f37072fd.pth}. The first $7\times7$ convolution copies the RGB weights and zeros channel four. The $512\mapsto1$ head emits an after logit. \path{round3/cnn/media.py} builds native $96\times96$ or $128\times128$ inputs using .35 padding and the signed line mask. The benchmark here uses 128 px. RGB is divided by 255 and standardized with ImageNet means (.485,.456,.406) and SDs (.229,.224,.225). Mask values map to $2(v/255-.5)$. Augmentation flips all channels together with probability .5 and varies RGB brightness and contrast independently in [.85,1.15], then clips RGB. All layers train with fused AdamW, learning rate .0002, weight decay .01, batch 128 and BCE with logits. Each epoch draws up to 1536 examples balanced by class, with replacement if a class is short. BF16 autocast is enabled on supported hardware. The inner, video-held validation score is balanced BCE. Improvement must exceed .002, with 12 epochs maximum, 3 minimum and patience 3. The best checkpoint is restored.
+
+
+\begin{table}[H]\centering\small\caption{Neural classifier training runs}\label{tab:cnn}
+\begin{tabular}{lrrrrr}\toprule
+Run & Fold & Actual epochs & Best epoch & Inner BCE & Worker seconds \\
+\midrule
+21 & 0 & 5 & 2 & .164207965 & 1.5960 \\
+47 & 1 & 11 & 8 & .103733815 & 1.4082 \\
+73 & 2 & 6 & 3 & .069862217 & 1.0137 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+Worker seconds include fitting, validation and prediction inside \texttt{fit\_one}. \path{round3/cnn/compute_log.txt} records 0.089 allocated B200 GPU-hours for the training array, including overhead and additional experiment fits. Checkpoint export job 54367873 uses run 21's recipe, split and seed. \path{live_deployment/live-resnet18-receipt.json} matches the checkpoint SHA-256 prefix \texttt{b0ee46817669}. The export receipt does not independently log epochs or elapsed time.
+
+\paragraph{YOLO11n-Pose.}
+\path{round2/train_pose.py} fine-tunes pretrained \path{round2/yolo11n-pose.pt} (SHA-256 prefix \texttt{869e83fcdffc}). It changes the 80-class head to one cyclist class and keypoint shape from $[17,3]$ to $[1,3]$. \texttt{pose\_experiment.dataset} takes the $64\times64$ padded crop at the manual frame, clips the box to the crop, rejects invalid labels and stores normalized centre, size and front-tire $(x,y)$ with visibility 2. The model uses 128 px for training and prediction. In \path{cyclescope/service/recovery_images.py}, Pose receives the smaller crop with \texttt{imgsz=128}. ResNet18 receives a separate 128-pixel crop taken directly from the frame. In \path{live_deployment/infer.py}, the worker passes the prepared crops to \path{round2/train_pose.py}. Its inference function defaults to 128 and forwards this value to the model. Job 54289037 used Ultralytics 8.4.146, PyTorch 2.13, Python 3.10 and a HiPerGator NVIDIA B200. All four fits requested and completed 60 epochs. Batch was 16, seed 20261204, deterministic mode on, zero loader workers, AMP off and patience 0. The selected checkpoint was epoch-60 \path{last.pt} for every fit. An independently verified best epoch is unavailable for these Round 2 fits. The top-level \path{pose_runs/} CSVs belong to the pilot.
+
+The training log resolves automatic optimizer selection to AdamW, LR .002, momentum .9 and .0005 decay for the decayed weights. Losses are box regression, class, DFL, pose localization and keypoint objectness, with respective gains 7.5, .5, 1.5, 12 and 1. Augmentation includes horizontal flip .5 with self-mapped contact, rotation 3 degrees, translation .07, scale .2 and HSV gains .015/.7/.4. Vertical flip, mosaic and mixup are disabled. Log durations are .019, .013, .013 and .015 hours for folds 0--2 and refit. The refit uses all 183 labels, with no independent validation. The deployed \path{round2/pose_final.pt} hash starts \texttt{d221ddba2303}.
+
+
+\begin{table}[H]\centering\small\caption{Pose model validation by fold}\label{tab:pose}
+\begin{tabular}{lrrrrrrrr}\toprule
+& \multicolumn{4}{c}{Box metrics} & \multicolumn{4}{c}{Keypoint metrics} \\
+Fold & P & R & AP50 & AP50--95 & P & R & AP50 & AP50--95 \\
+\midrule
+0 & .987 & 1 & .995 & .672 & .987 & 1 & .995 & .981 \\
+1 & .979 & .981 & .974 & .674 & .998 & 1 & .995 & .979 \\
+2 & .981 & .984 & .985 & .660 & .997 & 1 & .995 & .973 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+These are the final epoch validation lines as printed in \path{round2/pose2-54289037.log}. Final epoch training loss components in log order (box, pose, keypoint objectness, class, DFL) are (.7366,.0684,.1126,.3618,.9235), (.6342,.05532,.05837,.3264,.8838), (.649,.05813,.09171,.3318,.8759) and (.6558,.0541,.04429,.3217,.8869) for folds 0--2 and refit. Exact unrounded validation values and per-epoch validation loss CSVs are unavailable. AP measures localization on labeled crops. In the saved holdout trajectory evaluation, 2319 of 2471 crops supplied a keypoint, 64 had multiple detections and 88 had no detection.
+
+\paragraph{Research and deployment provenance.}
+Round 2 fixed the Crop LR and Pose models scored on its holdout. The later Round 3 OOF comparison includes the saved crop recovery and support decisions; it is distinct from the subsequent operational guided recovery audit. \path{live_deployment/export_linear.py} refits crop, strip and ridge coefficients from development inputs, writing \path{linear_models.npz} (SHA-256 prefix \texttt{efe4ac3843eb}). The ridge live gate requires a compatible unredetected prior and excludes manually keyed tracks. Guided recovery searches local windows around peer or manual guides using existing model weights. It does not train new parameters. Gate B2 subset training and the ResNet18 checkpoint export are separate model fits. Their results are not substitutes for the original OOF outputs.
+
+\subsection{Archived development estimates}\label{dev}
+Speed signed bias averages estimate minus reference. Frame MAE uses returned crossings. Speed MAE and bias use returned two-crossing speeds. The primary development table uses 250 eligible crossings and 124 independent pair references after the exposure exclusion. It combines \path{speed_method_comparison/development_results.json}, residual-only Ridge and the archived Track-Based geometry replay. The replay's recorded source hash begins \texttt{4398676ac605}; the current \path{live_speed.py} hash begins \texttt{7f815b54ccec}. The live API disables that archived benchmark on mismatch. Its values here are historical, with no claim of verification against the changed implementation.
+
+\begin{table}[H]\centering\small
+\caption{Archived development results after the exposure exclusion. Speed errors are in miles per hour.}\label{tab:development}
+\input{tables/development.tex}
+\end{table}
+\clearpage
+\section{Storage map and video retrieval}
+\subsection{Local workspace and JSON ownership}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.41\linewidth}>{\raggedright\arraybackslash}p{.51\linewidth}@{}}
+\caption{Storage ownership and retrieval paths}\label{tab:storage}\\\toprule
+Path relative to project root & Contents and role \\ \midrule
+\endhead
+\path{cyclescope/data/jobs/<job-id>/state.json} & Canonical editable state. Contains clip interval and source clock, source identifiers, remote receipt and status, meta including dimensions, FPS and input hash, track IDs, boxes and observations, saved speed contacts and overrides, merge history, review completion, interaction decisions, analysis, and audit fields. The API writes a temporary sibling and atomically renames it over the previous state. Later changes recompute or defer derived calculations. \\
+\path{cyclescope/data/jobs/<job-id>/upload} & Original locally uploaded bytes. May be the only local original. The normalized playback or selected clip is \texttt{video.mp4}. A full local analysis can use original upload bytes while the browser plays the compatible derivative. \\
+\path{cyclescope/data/jobs/<job-id>/video-cache.json} & Managed remote video verification, access and pin state. It describes the adjacent \texttt{video.mp4}. The original upload and manually pinned video are treated differently from evictable remote cache. \\
+\path{cyclescope/data/jobs/<job-id>/inference/<run-id>/} & Local detector command, provenance, log, optional pre-tracker raw detections, and original per-track/trajectory run outputs. Run folders distinguish reruns. \\
+\path{cyclescope/data/jobs/<job-id>/remote-result.json} and \path{remote-evidence.zip} & Returned HiPerGator result and inference evidence. They support import, comparison and recovery. The current human annotations are saved in \texttt{state.json}. \\
+\path{cyclescope/data/jobs/<job-id>/research/} & Original model snapshots with sibling \path{.sha256.json} files, captured remote evidence, and independent review designs and per-frame annotation events. Snapshot hashes support assisted scoring. \\
+\path{cyclescope/config/timing_gates.json} and \path{cyclescope/config/camera_regions.json} & Reusable timing lines with distance and camera provenance, and named image polygons with revisions. Some jobs also have a per-job geometry or calibration record in their state. \\
+\path{cyclescope/data/research-frames/} and \path{cyclescope/data/gate-review-frames/} & Rendered review frame stores for the research and timing views. These are separate from the primary job states and original video archive. \\
+\path{cyclescope/hipergator.local.json} and \path{cyclescope/.share/} & Per-host HiPerGator configuration and private Tailscale sharing state. They are environment-specific and not portable reviewer artifacts. \\
+\bottomrule
+\end{longtable}
+If \path{DATA_DIR} is set, the job root changes and the frame stores sit beside that root. Source workbooks, GIS shapefile, inventory, crosswalk and comparison files are repository inputs. For instance, \path{miovision_locations_09302024/} contains the GIS shapefile and DBF, \path{data/site_crosswalk/recording_gis_candidates.json} links archive labels to possible GIS sites, and \path{manual/analysis/} contains earlier reference comparisons. Those inputs are distinct from live JSON files.
+
+\subsection{How the GPU job finds the bytes}
+\begin{enumerate}
+\item For an upload, CycleScope probes the original locally and creates the selected \texttt{video.mp4}. The GPU path uses SCP to transfer that selected clip and the runner payload. For an archive-backed job, the persisted \texttt{remote\_source} stores an allowlisted archive-derived path, and can include the archive member, source interval and selection manifest.
+\item The default remote job root is \path{/orange/xiangyan/rithika/vision/cyclescope_jobs}. An individual job state stores the actual remote UUID directory and Slurm submission ID. Initial files include \texttt{request.json}, \texttt{job.slurm}, and \texttt{code.zip}, extracted into \texttt{workspace/}. The launcher uses \texttt{slurm.id} and a lock to avoid submitting a duplicate after an interrupted SSH response.
+\item For media already extracted under \path{/orange/xiangyan/rithika/vision/pilot_clips/}, the job may point \texttt{video.mp4} at it with a symlink. If the extracted source is absent, the Slurm worker reads the selected member of \path{/orange/xiangyan/rithika/vision/MioVision_Data.zip} inside its allocation. It extracts only that member and uses temporary files before committing the result. A requested quarter-hour window is trimmed in the worker, with requested/selected offsets, duration, shortfall and hashes saved in \texttt{source-window.json}. Replacing a job symlink with a prepared clip does not overwrite the archive media.
+\item The worker requires CUDA in a Slurm allocation. It writes \texttt{inference/}, \texttt{result.json}, \texttt{evidence.zip}, and terminal \texttt{\_SUCCESS} or \texttt{\_FAILED} receipts. The submit script writes \texttt{slurm.log}. The Mac polls \texttt{squeue} and \texttt{sacct}, downloads the result and evidence, verifies that inference used CUDA, and imports tracks into the local editable state. For archive-backed jobs it tries to retrieve metadata and presentation timestamps remotely before resorting to a full media download. Specialized batch tools may share a staged code archive across multiple job directories; check symlink targets before moving any job artifacts.
+\end{enumerate}
+
+\subsection{What happens when a reviewer presses Play}
+The browser sends a video request to the host API, including byte ranges as needed. It never connects directly to HiPerGator. For an existing local \texttt{video.mp4}, the API serves the file. On a cache miss, it needs a persisted remote directory and an expected inference-input hash. It uses the host's authenticated SSH/SCP session to fetch that job's remote \texttt{video.mp4} into a temporary file. The file is published locally only after the SHA-256 matches. A missing session, missing remote bytes, or hash mismatch prevents playback and surfaces a retryable error.
+
+The normal media limit is 8 GiB, controlled by \path{CYCLESCOPE_VIDEO_CACHE_GB}. Eviction runs for managed cache entries as part of media access, keeps the current clip, and skips pinned videos and entries touched within the last hour. Original uploads and legacy clips outside the managed cache are not pruned by that mechanism. Pinning copies to the hosting machine, so it helps when SSH is down, provided the local file and host remain available. A view can continue to display its saved counts or annotations when its source video is unavailable. The primary source files are \path{cyclescope/service/hipergator.py}, \path{cyclescope/service/remote_worker.py}, \path{cyclescope/service/video_cache.py}, and the video endpoint in \path{cyclescope/service/main.py}.
+
+\subsection{Retention and cleanup boundaries}
+Before archiving remote files, match remote job directories and symlink targets to current local \texttt{state.json} and check active Slurm jobs. A downloaded result JSON does not guarantee a downloaded video. In the local audit on 2 December 2026, 138 archive-backed job states had no local playback file. Removing the remote prepared clip can break first-open playback and subsequent cache misses. Keep the source archive, deployed checkpoint and training evidence, original annotations, and recovery receipts. Separate regenerable cache, exact duplicate exports, portable bundles and historical research artifacts by checking size, hashes and consumers. Deleting tracked historical files only removes working copies; it does not immediately remove the blobs from Git object storage.
+
+As of the local audit on 2 December 2026, \path{reports/} used approximately 382 MiB on disk. The 170 MiB Pleasant Hill pilot source clip was the largest file. The 44 MiB pixel-pairing verification folder and 20 MiB earlier diagnostic folder contain byte-identical copies of three baseline CSVs (roughly 18 MiB in total). The University pilot has a repeated 3.3 MiB track export. Four checked duplicates were converted to APFS shared-block copies, retaining their independent paths and contents. The clearance ZIP is a deliberately portable copy with included video. Preserve a usable archive or canonical source before dropping it. On HiPerGator, the cleanup retired 192 derived annotated overlay files (33.95 GiB) from 153 finished and reviewed jobs after matching the input provenance and imported model evidence. Their playback videos, result JSON files and evidence ZIPs were retained. The remote \path{archive/cyclescope-storage/} holds the removal receipt and the archived preflight run. A later duplicate-media pass replaced 84 historical clip copies on the Mac with relative links to byte-identical originals. One duplicate live playback file instead uses shared APFS blocks so each job can retain and evict its own path. In the historical HiPerGator media folders, replacing 116 byte-identical copies with verified relative links removed 9.13 GiB of duplicate allocated data. The previous preflight path remains a compatibility symlink.
+ 
+
+\clearpage
+\section{Guided recovery and queue audits}
+In \path{live_deployment/recover.py}, prior automatic estimates contribute one median vote per method family for each physical line. The overall median locates a candidate window. If available, a saved manual mark can centre a separate assisted window. Neither guide supplies the returned time, point or speed. The worker searches \(\pm20\) frames for independent local evidence and requires the chosen crossing to lie within eight frames of the guide. The local logistic and CNN traces require two supported samples on either side of their threshold, local pose uses its own keypoints, and geometry uses its own line-intersection rule. Shared boxes retain detector, correction, redetection and interpolated origins. Live redetection can feed the shared crop stream and Track-Based Speed; the review sidecar's redetected evidence comes from available validated cached detections. A complete original method pair takes precedence over any supplemental proposal.
+
+The Speed workspace exposes recovered automatic and manual-assisted candidates separately. Sidecars are bound to the source evidence fingerprint. A manual-assisted proposal requires its guiding saved mark to remain current. Review Queue filters include missing manual marks, missing crossing and method-specific failures. Reviewed and rejected decisions can carry an optional reason and save automatically; they are separate from crossing edits and video-review completion. Cyclist-only save advisories flag marks on the same physical line, zero elapsed time, elapsed time below 0.10 s, and a saved or implied speed outside 3--35 mph. These advisories allow saving so a reviewer can retain and explain exceptional evidence.
+
+\subsection{Missing second crossing: operational audit, 14 December 2026}
+\textbf{Which queue should I use?} Select the manual filter to find cyclists with fewer than two saved manual marks on a pair. Select \textbf{Missing second crossing} to find a comparison method with evidence on exactly one timing line and no usable speed. Either line can be missing. A cyclist with complete manual marks can still appear here.
+
+The audit covered 262 cyclists outside the reserved test split. Of the 322 in Section~\ref{sec:pair-review}, 60 belonged to that split. The remaining sample comprised 224 development cyclists and 38 Baxter cyclists outside the training split. Of 222 cyclists flagged by at least one method, 213 had a speed from another automatic method. All 222 had completed live runs. Another method's success establishes availability, not accuracy.
+
+
+\begin{table}[H]\centering\small\caption{Missing crossings by method in the December audit}\label{tab:queue}
+\begin{tabularx}{\linewidth}{@{}l r X@{}}
+\toprule
+Method & Cases & Evidence needed for a crossing\\
+\midrule
+Direction Shift & 116 & A supported crossing after shifting the box contact point along the direction of travel.\\
+Track-Based Speed & 111 & A unique crossing within the allowed time and displacement gaps.\\
+Original Bounding Box & 106 & Adjacent original detections on opposite sides of the line.\\
+Line-Strip Classifier & 103 & A clear transition in the image strip around the line, which may also contain other riders.\\
+YOLO11n-Pose & 92 & A consistent sequence of confident tire-contact points.\\
+Ridge Regression & 70 & A compatible Direction Shift estimate and rider crops.\\
+Logistic Regression & 33 & A supported before/after transition in rider-crop features.\\
+ResNet18 & 25 & A supported transition in the network's rider-crop probabilities.\\
+\midrule
+Total & 656 & Each cyclist can contribute one case per method.\\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+
+\textbf{What the evidence establishes.} Of 106 original-box cases, 72 paths did not span the line, 14 had a detection gap, 13 lacked enough positions and seven allowed multiple crossings. In a replay of Direction Shift before supplemental detection, 66 cases lacked a valid shifted crossing. In the other 50, the unshifted path had no supported crossing and the nearest box was over 40 pixels from the line. The saved classifier and pose summaries do not identify every failed threshold. The case list is in \path{crossing_failure_audit.csv} at the repository root.
+
+\textbf{Exploratory replay.} Allowing bounded interpolation between original observations recovered 13 of the 106 incomplete original-box speeds. Only two additions had manual comparisons. This is insufficient to estimate accuracy reliably. The deployed baseline still requires adjacent detections.
+
+\textbf{Preserving independence.} Record the source of boxes and search windows. Some live crop windows use Direction Shift for centring, and Ridge explicitly corrects its estimate. Evaluate any revised search on development videos using windows derived from the input track alone. Report coverage and error together. Keep consensus-guided and manual-assisted results separate from independent benchmarks.
+
+\clearpage
+\subsection{Development coverage and error}
+The Phase 3 queue audit covered 160 pending development riders (19 Pleasant Hill, 100 Rinehart, 41 West Orange). The independent replay resampled whole videos for error intervals and scored 248 physical-line crossings across 124 paired riders. Manual-assisted suggestions are outside both automatic coverage and the independent replay. Related operational exports are available in \path{live_deployment/GUIDED_RECOVERY_REPORT.md}, \path{live_deployment/guided_recovery_queue.csv}, and \path{live_deployment/guided_recovery_summary.json}.
+
+\textbf{Historical snapshot.} The two tables reproduce the December manual's before/after figures from the archived transcription in \path{guided_speeds.csv} and \path{guided_crossings.csv}. The later operational export contains a mixture of refreshed and older records. For example, its Original Box queue count ends at 56 speeds and 205 crossings, versus 57 and 206 here. Use these tables to interpret the historical audit. They do not certify present queue coverage. Speed MAE and the percentage within two mph use returned replay speeds.
+
+\begin{table}[H]\centering\small\caption{Guided recovery of speeds. Queue and paired replay use different riders.}\label{tab:guidedspeeds}
+\input{tables/guidedspeeds.tex}
+\end{table}
+
+\begin{table}[H]\centering\small\caption{Crossing coverage and paired speed agreement before and after recovery.}\label{tab:guidedcrossings}
+\input{tables/guidedcrossings.tex}
+\end{table}
+
+The pending queue initially had 100 Line-Strip speed abstentions and 67 Ridge abstentions. The guided pass added 70 Line-Strip speeds and one Ridge speed. Most Ridge abstentions lacked a complete original geometric prior. The audit also found a track with manual correction boxes outside the ridge input contract and one whose selected Direction Shift prior differed from the original geometry. For Pleasant Hill at 08:00, cyclist 12 in job \path{16f2efafd3}, an earlier detector replay found 24 supplemental detections near the missing crossing without a unique adjacent original-box bracket. The opposite line has an original bracket near frame 72397.16. The same rider's baseline strip traces decoded fully, but the strip included roadway motion and another cyclist. A later guided local trace supplied review-only strip points on both lines. This rider's investigation is separate from the 19-rider Pleasant Hill queue snapshot.
+
+Line-strip replay crossing MAE changed from 2.81 to 2.67 frames and paired agreement within \(\pm2\) mph from 94.1 to 88.6 percent as more speeds became available. The pose improvement was operational queue coverage; its independent replay counts stayed unchanged. Across methods, 157 of 160 queue riders had at least one automatic speed after recovery, up from 155. Three residual riders lacked enough supported line-1 evidence. In the original 155, 56 passed Direction Shift's frozen acceptance rule. This is the only method with a comparable frozen reliability gate in the queue. The paired benchmark includes both returned speeds and full eligible denominators to distinguish error from coverage.
+
+\subsection{Ground-plane calibration audit}
+The 122 development videos used site-consistent \(720\times480\) gates: 25 ft at Pleasant Hill, 30 ft at Rinehart and 29 ft at West Orange. Their learned road-plane calibrations projected the gate to 28.17, 38.17 and 40.45 ft respectively, errors of +12.7, +27.2 and +39.5 percent. Scaling to each saved gate forces zero error there. The gate endpoints lie outside the motor-vehicle observations used to learn the road-plane transforms, and the available GIS pins and image boundaries supply no surveyed point pairs to test transfer to the trail. The small post-scale variation across rows on the same gate does not measure error on a new baseline. No site established independent scale error below 10 percent, so the planned Theil--Sen trajectory-speed comparison stopped before computing speeds. A trail calibration needs at least four non-collinear ground/image correspondences spanning both directions on the trail, with separately measured longitudinal and width or diagonal segments for validation. See \path{round3/ground_geometry/audit.py} and \path{round3/ground_geometry/REPORT.md}.
+
+
+
+
+\section{How crossing estimates appear on video}
+
+The frame and display position are separate fields. \path{cyclescope/service/atomic_speed.py}, \texttt{comparison}, maps each physical line to its saved gate slot, uses an existing hit point if present, and otherwise calls \texttt{speed\_methods.projected\_point}. The result carries \texttt{frame}, \texttt{point} and \texttt{display\_projection}. In \path{cyclescope/frontend/src/Review.jsx}, the selected method's \texttt{crossings} supplies \texttt{visibleSpeedDots}. Each non-null point goes to \texttt{drawContact} in \path{cyclescope/frontend/src/timingOverlay.js}, which scales image $x,y$ by the canvas factors and paints the red 5 px circle. A null point can leave a valid crossing time with no dot.
+
+\paragraph{Geometry and Direction Shift.}
+For Original Box and Track-Based, \texttt{live\_speed.estimate} uses the bottom-centre trajectory itself. Between positions $c_0$ and $c_1$ on opposite sides of the line, let $d_i$ be their signed line distances. Then $u=-d_0/(d_1-d_0)$, $\hat f=f_0+u(f_1-f_0)$ and the returned point is $c_0+u(c_1-c_0)$. Historical points can already be stored in the receipt. For Direction Shift, \path{round3/gate_c/candidate_model.py} uses \texttt{predict\_track} and \texttt{frame\_geometry}. The time comes from shifted positions, while the recorded point can be the nearest supported detector bottom centre projected onto the line. Live \texttt{infer.evaluate} instead attaches a \texttt{location} point using the original box series at the returned time. A saved hit without a point uses the common projection fallback.
+
+\paragraph{Ridge and the three before/after classifiers.}
+Ridge returns the prior frame plus its clipped residual. Crop LR, ResNet18 and Strip LR return probabilities; \texttt{classifier\_predictions} in \path{evaluate_experiment.py} median-filters a trace with a 3-sample window and requires at least five observations, increasing end medians and one upward transition from $p_0\le .5$ to $p_1>.5$ within three frames. The crossing fraction is $u=(.5-p_0)/(p_1-p_0)$. Neither the classifier score nor the ridge residual supplies image coordinates. Strip LR's affine crop can supply a crossing time even when there is no usable box for a dot.
+
+In normal live mode, \path{live_deployment/infer.py} calls \verb|location| with the merged box series, predicted frame and line for Ridge and the three before/after classifiers. A live Pose hit supplies its own point. The per-line footprint can include trajectory-filled boxes and takes precedence for duplicate frame keys. The two bracketing boxes yield bottom centres $c_i=((x_{\min,i}+x_{\max,i})/2,y_{\max,i})$. For the predicted frame $f$ they produce $q=(1-t)c_0+t c_1$ with $t=(f-f_0)/(f_1-f_0)$. For line endpoints $a,b$ and $v=b-a$, the returned dot is
+\[
+                  a+v\,\frac{(q-a)\cdot v}{v\cdot v}.
+\]
+This is onto the infinite line. The dot can lie on a dashed extension. The live lookup allows an exact-frame box or a bracket of at most 30 frames, with no extrapolation. The archived time-only path instead uses \texttt{live\_speed.anchors(track)} and a maximum bracket of 12 frames, including saved corrections under the normal anchor priority. It also requires both sides except when an anchor falls exactly on the prediction. Guided recovery is a third code path. \path{live_deployment/recover.py} uses the support projection from \texttt{check\_support} when available and otherwise uses \texttt{location}; geometry recovery returns its intersection point.
+
+\paragraph{YOLO11n-Pose.}
+\texttt{round2/train\_pose.py:infer} runs the detector at confidence .05 and requires exactly one detection, keypoint confidence at least .35 and a point inside the processed crop. Ultralytics reports the keypoint $(x,y)$ in original crop coordinates with dimensions $(w,h)$. For the saved full-frame rectangle $(x_0,y_0,x_1,y_1)$ the mapped keypoint is
+\[
+               \left(x_0+x\frac{x_1-x_0}{w},\
+                     y_0+y\frac{y_1-y_0}{h}\right).
+\]
+The trace uses the mapped keypoint's signed distance to the timing line times travel polarity. \texttt{infer} median-filters distances over three samples, requires five points, increasing end medians and a unique upward zero crossing with at most a three-frame gap, and rejects a raw distance jump above 18 px/frame. If smoothed distances bracket zero, $u=-d_0/(d_1-d_0)$ and $\hat f=f_0+u(f_1-f_0)$. For a newly generated ordinary live hit, \texttt{infer.evaluate} requests \texttt{include\_point=True}. The Pose function interpolates the full-frame keypoints $p_0,p_1$ using the same fraction $u$ and orthogonally projects the result $(1-u)p_0+up_1$ onto the line. Projection keeps the dot on the line when median-smoothed distances differ from the raw bracket geometry. \texttt{infer.evaluate} preserves this point and uses the box lookup only for a hit with no point. Frame, PTS, support checks, speed and scores are unchanged by the new display coordinates. Saved OOF results that contain only timing still use the archived box projection. Guided recovery retains its separate support-based overlay.
+
+For every method, when both event timestamps are available the speed uses interpolated playback PTS, with nominal FPS as a pairwise fallback. \texttt{speed\_methods.pair\_clock} computes time difference and converts the configured gate length divided by elapsed seconds to mph. Changing a display-only projection does not change timing or speed.
+
+\paragraph{Real development cyclist examples.}
+The following examples use West Orange video \path{106f56e8a1}, physical line 2. Archived points come from \path{speed_review_checkpoint/development_website_predictions.json} and \path{live_deployment/track_based_development.json}. Projected points apply \texttt{speed\_methods.projected\_point} to the saved OOF times and current saved track state, using the reference line geometry. Values are rounded for presentation. No inference was required.
+
+\begin{table}[H]\centering\small\caption{Frame and marker position on a West Orange recording}\label{tab:dot}
+\begin{tabular}{lrrrl}\toprule
+Method & Track & Predicted frame & Point (px) & Source \\
+\midrule
+Original Box & 3 & 9681.74918 & (583.42,299.48) & Saved \\
+Track-Based & 3 & 9682.17449 & (582.33,296.89) & Saved replay \\
+Direction Shift & 3 & 9677.25341 & (584.62,302.34) & Saved \\
+Ridge & 3 & 9677.12121 & (576.37,282.75) & Projected \\
+Crop LR & 3 & 9678.68465 & (578.13,286.94) & Projected \\
+ResNet18 & 3 & 9681.47640 & (581.48,294.88) & Projected \\
+Strip LR & 11 & 22284.65590 & (591.39,318.40) & Projected \\
+Pose & 3 & 9678.02364 & (577.44,285.29) & Projected \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+For track 3, the manual frame is 9677. Ridge applied a correction of about $-0.13219$ frames to 9677.25341. The archived Crop LR logits give smoothed probabilities .373748 and .558150 at 9678 and 9679, hence a .68465-frame interpolation. The stored Pose motion trace has mapped keypoints $(579.5535,290.9418)$ and $(589.7610,288.3692)$ at these frames, with signed distances $-.245986$ and $10.159275$ px. They remain unchanged by the median in this bracket, yielding $u=.023641$. The historical display projection in the table follows the saved box path. Applying the new live interpolation rule to the saved keypoints gives $(579.7948,290.8810)$ px at the same frame. This was verified by passing the saved development keypoints through the timing function without running a model. The ResNet18 and strip receipts retain fractional frames, but do not retain the per-frame probabilities required to reproduce their exact brackets independently.
+
+\input{holdout-audit}
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{rtdetr} Y. Zhao et al. DETRs Beat YOLOs on Real-time Object Detection. CVPR, 2024.
+\url{https://openaccess.thecvf.com/content/CVPR2024/html/Zhao_DETRs_Beat_YOLOs_on_Real-time_Object_Detection_CVPR_2024_paper.html}
+\bibitem{bytetrack} Y. Zhang et al. ByteTrack: Multi-Object Tracking by Associating Every Detection Box. ECCV, 2022.
+\url{https://arxiv.org/abs/2110.06864}
+\bibitem{sahi} F. C. Akyon et al. Slicing Aided Hyper Inference and Fine-tuning for Small Object Detection. ICIP, 2022.
+\url{https://arxiv.org/abs/2202.06934}
+\bibitem{xclip} B. Ni et al. Expanding Language-Image Pretrained Models for General Video Recognition. ECCV, 2022.
+\url{https://arxiv.org/abs/2208.02816}
+\bibitem{ssam} FHWA. Surrogate Safety Assessment Model and Validation: Final Report. FHWA-HRT-08-051, 2008.
+\url{https://www.fhwa.dot.gov/publications/research/safety/08051/}
+\end{thebibliography}

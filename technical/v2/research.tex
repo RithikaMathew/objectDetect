@@ -1,0 +1,394 @@
+\part{Research methods and evaluation}
+\section{Research question}
+\textbf{Data.} CycleScope uses fixed-camera Miovision recordings and two 2019 workbooks for cyclist counts and facility speeds. The review audit covers 153 completed videos at three Florida sites. The speed split uses Pleasant Hill, Rinehart and West Orange. Baxter contributes to later diagnostic comparisons. A reviewed identity, a manual tire contact and a workbook observation represent distinct units. Appendix~\ref{annotation} documents how the annotations were made.
+
+Fixed-view road cameras can help study cyclist counts, speeds, and facility use. Distant riders occupy few pixels, nighttime illumination changes detector behavior, partially occluded tracks may require merging, and a correct count can conceal offsetting false positives and misses. A research workflow needs to preserve enough evidence to distinguish these failures and to measure the time spent correcting them.
+
+The study asks whether targeted human review can reduce error per minute of reviewer effort, how that tradeoff varies by camera and illumination, and whether front-tire localization improves upon box-based timing. Three units must remain distinct: frame detections for AP, track identities for cyclist agreement, and rider crossings for speed and facility analyses.
+
+
+Active review duration was never logged consistently. The efficiency comparison therefore requires prospective data collection.
+\section{Related work and research gap}
+RT-DETR provides transformer object detection \cite{rtdetr}; ByteTrack associates video detections across frames \cite{bytetrack}. SAHI motivates using overlapping tiles for small targets \cite{sahi}. The Microsoft X-CLIP implementation adapts pretrained vision-language representations to video recognition \cite{xclip}. CycleScope uses these components directly or adapts their ideas to its pipeline. The study contribution to test is an auditable link between model proposals, human corrections, and error versus review effort. We make no priority claim based on this focused review of the literature.
+
+FHWA's Surrogate Safety Assessment Model describes time to collision (TTC) and post-encroachment time (PET) in a surrogate-safety context \cite{ssam}. CycleScope can screen candidate interactions using image trajectories or calibrated coordinates. The uncalibrated pixel estimates are useful for review triage; they do not establish physical collision risk, a surveyed distance, or a validated near miss.
+
+\section{Which samples answer which question?}\label{cohorts}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[box] (all) at (0,0){153 reviewed videos\\three path sites};
+\node[box,fill=sea!10] (dev) at (5.6,1){122 development\\42 / 41 / 39 videos};
+\node[box] (test) at (5.6,-1){31 retrospective test\\70 marks, 34 speeds};
+\node[box] (fit) at (11.2,1){Rotate held-out fold\\fit on other two};
+\node[box] (lock) at (11.2,-1){Frozen inference\\score after prediction};
+\draw[flow] (all.east)--(dev.west);
+\draw[flow] (all.east)--(test.west);
+\draw[flow] (dev)--(fit);
+\draw[flow] (test)--(lock);
+\end{tikzpicture}
+\caption{Video assignment for speed estimation}\label{fig:split}
+\end{figure}
+Group videos by location and mark availability, sort IDs and shuffle with seed 20261204. Reserve approximately one fifth per stratum and distribute the remainder round-robin. For learned methods, rotate development folds to generate out-of-fold predictions before final refitting where applicable. Eligibility differs by model. Section~\ref{sec:atomic-training} gives the effective counts. Earlier studies had already inspected the reserved set, so its later eight-method comparison is retrospective.
+
+
+\begin{table}[H]\centering\small\caption{Evaluation units and exclusions}\label{tab:groups}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Question & Evaluation unit and separation rule\\\midrule
+Track classification & 131 selected tracks from 51 clips at four sites. Omit one site at a time. Aloma replaces Baxter in this experiment.\\
+Automatic recovery & 33 manual boxes on 31 frames in 17 selected clips. Only the scoring stage reads the reference geometry.\\
+Facility boundaries & 17 labeled camera--class pairs. Saved polygons provide the comparison. No model fitting.\\
+Projection speed & 124 development riders plus 38 Baxter diagnostic riders. No reserved test footage. Saved corrections can affect trajectory geometry.\\
+\bottomrule
+\end{tabularx}
+
+\end{table}
+These samples overlap in source material. Their denominators cannot be added. A correctly classified track, a matched box, a well-aligned facility and an accurate speed answer different questions.
+
+An out-of-fold (OOF) prediction comes from a model fitted without the target fold. The site-separated classification experiment below uses a different split.
+\section{Agreement with human review}
+The app compares the hash-verified original pipeline snapshot with reviewed final identities. It grants at most one same-class original track per retained identity. Thus a matched original cyclist is a true positive (TP), an unmatched original cyclist proposal is a false positive (FP), and a reviewed cyclist without a matching original cyclist is a false negative (FN). Duplicate IDs merged into one cyclist can add FP. A relabel from person into cyclist can add FN, and a cyclist relabeled out of the class can add FP. Manual changes are also reported as additions, removals, merges and relabels. A reviewed cyclist can have required edits and still match an original cyclist identity, so those counts answer a different question from TP, FP, and FN.
+
+Aggregate cyclist agreement sums TP, FP and FN across scored videos before computing metrics:
+\[
+ \mathrm{Precision}=\frac{TP}{TP+FP},\qquad
+ \mathrm{Recall}=\frac{TP}{TP+FN},\qquad
+ F_1=\frac{2TP}{2TP+FP+FN}.
+\]
+A zero denominator makes its metric unavailable. The matrix cannot count a meaningful number of true-negative identities, so conventional accuracy and a false-positive rate with a true-negative denominator are unavailable. The website displays matrix scenarios and the actual operands used. For example, the inspected West Orange results had 65 TP, 64 FP and 7 FN. In location summaries the segment filter leaves model agreement at the selected time's all-segment scope because false detections do not necessarily have a defensible segment.
+
+These are assisted pipeline agreement scores after tracking, classification and rules. They do not establish independent frame-detector accuracy. Independent evaluation requires a pre-edit raw detector capture, a complete independently annotated sample with verified frame indices and class/box labels, recorded sampling design, and a separate matching/evaluation procedure. Historical detector comparison, motion fusion probes, and calibration sensitivity results are specific to their source runs. Compare their configuration and matched input coverage before generalizing. The workspace stores original and edited identities, timing contacts, speed and merge audits separately for this reason.
+
+\begin{table}[H]\centering\small\caption{Original cyclist proposals compared with reviewed identities}\label{tab:counts}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Site & Videos & Reviewed cyclists & TP & FP & FN \\
+\midrule
+Pleasant Hill Path & 13 & 54 & 53 & 69 & 1 \\
+Rinehart Path & 88 & 159 & 136 & 103 & 23 \\
+West Orange Path & 52 & 72 & 65 & 64 & 7 \\
+\midrule
+Total & 153 & 285 & 254 & 236 & 31 \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+Of 490 cyclist proposals, 254 matched the 285 reviewed cyclists. This gives \textbf{51.8\% precision, 89.1\% recall and 65.5\% F1}. The false positives and false negatives explain why counts alone can hide identity errors.
+TP requires an original cyclist proposal linked to the retained cyclist identity. Multiple original cyclist proposals for one retained identity can create FP. A retained cyclist without a matching original cyclist is FN; this includes a previously wrong-class object as well as a missing detection. The standard review denominator has no countable track-level true negatives. Aggregate agreement sums counts before scoring. Counts are for completed saved review jobs and may span selected positive clips or overlapping intervals; they are not population estimates.
+
+Using the results page's day band (08:00--17:59) and night band (18:00--07:59), the day subset has 99 jobs and 189 TP, 207 FP, 13 FN; the night subset has 54 jobs and 65 TP, 29 FP, 18 FN. These are descriptive bins; daylight, sites, video selection, and conditions are confounded. The review records 95 surviving original cyclist proposals relabeled as pedestrian, 35 relabeled as motorcycle, and two relabeled as car. Removed or merged tracks have separate dispositions. These observed corrections are not a per-class independent confusion matrix.
+
+\subsection{Human effort versus accuracy}
+The 153 reviews contain 31 active manually added cyclists, 88 deleted original cyclist proposals excluding merges, and 39 non-undone cyclist merge actions. The final cyclist tracks retain 323 crossing marks; the saved audit histories contain 345 added or changed crossing positions for the final cyclist IDs. Historical omissions and marks entered under an old ID can make these metrics incomplete. Under a conservative recorded-edit screen, 110 of 285 retained cyclist tracks (38.6\%) carried the original cyclist identity and had no recorded substantive edit: 33 of 54 at Pleasant Hill, 44 of 159 at Rinehart, and 33 of 72 at West Orange. The screen excludes merged IDs, recorded class/deletion changes, manual box keys, and saved or audited speed edits. Opening a track without a substantive edit does not prove it would be safe to skip.
+
+Review duration cannot be reconstructed from the time between upload, edits, and completion. For the prospective study, report active minutes per video hour and per audited cyclist, corrections per hour, and error versus cumulative active minutes. Use random assignment or counterbalance reviewers across independent clips to avoid memory effects. Compare count absolute error and signed bias, identity precision/recall/F1 and timing error to the blinded reference at matched review budgets. On the double-labeled subset, report matched-identity agreement, count differences, and absolute differences in tire-contact frame and speed. Include agreement on the condition-specific categorical judgments, with an explicit denominator and chance-adjusted statistic where valid.
+
+\section{Rider-level results on the retrospective speed test}\label{sec:eight-method-test}
+The frozen run used 31 verified detector snapshots containing 73 original cyclist tracks. Human marks, manual boxes and guided recovery were withheld from inference. Scoring linked the original identity to the reviewed rider within the same video and site. Eight of the 34 reference riders had no matching original cyclist result. Two additional individual marks can score crossings but cannot define a speed.
+
+Use the manual speed of rider $i$ as $v_i$. For method $m$, let $R_m$ contain riders with two predicted physical crossings more than one frame apart. Use the absolute difference between presentation timestamps (PTS), falling back to frame separation divided by frame rate when needed. With distance $D$ in feet and time in seconds,
+\[
+ \hat v_{mi}=\frac{3600D}{5280|t_2-t_1|},\qquad
+ \mathrm{MAE}_m=\frac{1}{|R_m|}\sum_{i\in R_m}|\hat v_{mi}-v_i|.
+\]
+Bias averages signed prediction minus manual speed. Report both errors in \unit{\mph}. Missing predictions remain in coverage denominators and contribute no error term. Frame MAE uses individual returned crossings.
+
+\begin{table}[H]\centering\small\caption{Matched rider speed errors and timing errors on the 31 test videos}\label{tab:overall}
+\input{tables/overall.tex}
+\end{table}
+
+ResNet18 returned 22 speeds, followed by crop logistic regression with 20. Pose had lower MAE on 15 riders. Original Box had only one speed, so its error describes one rider. Direction Shift yielded the lowest frame MAE on its 30 returned crossings. Only 12 marks and one speed were common to all methods. Appendix~\ref{sites} gives site results and the facility-level workbook comparison.
+
+\textbf{Why the reference matters.} At Rinehart, Track-Based averaged $+0.27$ mph relative to the facility workbook mean but $-1.45$ mph against the same seven riders' manual speeds. Direction Shift likewise changed from $+0.22$ to $-1.14$ mph on three riders, showing how a facility mean can conceal systematic underestimation in the returned sample.
+
+The 34 eligible pairs include eight without a linked original cyclist. Appendix~\ref{uncertainty} separates identification losses from missing crossings and reports uncertainty. The separate frozen acceptance study is described in Appendix~\ref{acceptance}.
+
+\subsection{Geometry-method ordering differs between evaluations}
+On development, archived Track-Based returned 96/250 crossings and Original Box 140/250. The two rows came from separate saved evaluations (Appendix~\ref{dev}). The archived Track-Based replay used the saved job trajectory and enabled gap handling without supplying the later supplemental detection stream. Its implementation fingerprint differs from the current service. The two rows therefore need not be nested.
+
+In the frozen test worker, Original Box required adjacent original observations. Track-Based allowed bounded gaps and could use supplemental detector boxes from the Direction Shift search, while estimating its own intersections. The results were 34/70 for Track-Based and 18/70 for Original Box. The videos and input policies both changed. Isolating each cause would require replaying both versions on identical inputs.
+\clearpage
+\section{Detection, tracking and classification}
+RT-DETR extracts multiscale image features with a backbone, processes them with a hybrid encoder, and uses transformer object queries to predict boxes and class scores. Person and cyclist proposals use the person tracker. Cars, buses, trucks and other vehicles use the vehicle branch. Vehicle filters include default mean confidence 0.45, aspect ratio 0.35--4.5, minimum 15 observations, 40 px displacement, and straightness of at least 0.35.
+
+The deployed RT-DETR-L detector was previously fine-tuned on six road-user classes. It combines full-frame and overlapping tiled predictions before tracking. The operating confidence and track activation thresholds are both 0.25. Appendix~\ref{training} records the training settings.
+Separate ByteTrack instances link detections across time. Person ID stitching can attach a new raw ID to the closest inactive canonical track when the gap is positive and no more than five seconds and the centre is within $\max(150,2\max(w,h))$ original image pixels at defaults. These associations can occasionally combine two different people or split one person. Observed bottom-centre trajectory points are $(c_x,c_y+h/2)$, where image $y$ increases downward. The overlay smooths the display box with an EMA weight of 0.5. Optical-flow coasting can continue a mature track for up to 2 s after lost detections, with a minimum 0.7 s track history. Coasted rows carry an explicit flag and are excluded from observation-only calculations.
+
+\subsection{X-CLIP and final class fusion}
+The pretrained video-text model is \texttt{microsoft/xclip-base-patch32}. Version 19 (v19) of the CycleScope detection and tracking pipeline takes a square crop of side $\max(1.6\max(w,h),48)$ pixels centred on the current observed box, clips it at the image boundary, resizes it to $224\times224$ with cubic interpolation, and converts BGR to RGB. The buffer holds up to 30 crops. A scoring update requires at least eight crops, with a minimum stride of three decoded frames. Eight positions sampled evenly across the current buffer form the video input. Four prompts are scored in order:
+\begin{enumerate}
+\item \emph{a person riding a bicycle}
+\item \emph{a person riding a bike on the road}
+\item \emph{a person walking}
+\item \emph{a person standing still}
+\end{enumerate}
+For update $i$, the video-text logits $z_{ij}$ are softmax-normalized over the four prompts. Sum the two bicycle probabilities into $B_i$ and the two walking/standing probabilities into $P_i$:
+\[
+ p_{ij}=\frac{e^{z_{ij}}}{\sum_{k=1}^4 e^{z_{ik}}}, \quad
+ B_i=p_{i1}+p_{i2},\quad P_i=p_{i3}+p_{i4}.
+\]
+The track aggregates these raw probabilities using the box height as the weight, $w_i=\max(h_i,1)$:
+\[
+ \bar B=\frac{\sum_i w_iB_i}{\sum_iw_i},\qquad
+ \bar P=\frac{\sum_i w_iP_i}{\sum_iw_i}.
+\]
+Closer or larger crop observations can carry more weight. A separate EMA of each update uses $\alpha=0.5$, initialized to the first prediction, and the code records the label streak. The final track class starts with the argmax of the height-weighted raw probabilities.
+
+For $N_d$ detector observations, the displayed original detector mean is $\sum_i c_i/N_d$, where $c_i$ is the original frame detector confidence. The detector-side voting percentage is $q=100N_b/N_d$, where $N_b$ counts detector observations classed as cyclist. The final output is a rule-based class and eligibility decision. There is no weighted arithmetic blend of RT-DETR confidence and X-CLIP probabilities.
+\begin{enumerate}
+\item Start with the X-CLIP argmax. With at least 20 detector observations, the saved detector veto turns an initial cyclist label into pedestrian when $q<15$. A configurable promotion can reverse an initial pedestrian label if $q$ reaches its threshold. Promotion is disabled in the reference.
+\item Motion can revise the post-veto label. The algorithm uses a centred moving average of roughly half a second with odd window length and edge padding. It sums Euclidean steps of the smoothed contact points, divides by the first-to-last observation time, then divides by mean box height. Net displacement under 30 px means static for the direction test. The reference requires lateral motion and at least 1.5 s of evidence. It changes a cyclist to pedestrian below 0.8 body heights/s if $q<50$, and a pedestrian to cyclist above 2.0 heights/s if $q\ge50$. Perspective and box height affect the result. These values have no mph interpretation.
+\item The default person-track count minimum is 3 s. With a supplied real camera clock, the 21:00--06:00 period is selected by track midpoint. A final cyclist can pass the short-night rule at 0.3 s with $q\ge90$ and $\bar B\ge0.90$. This exception is not available when the clock is unknown. The enabled static filter rejects a track spanning at least 3 s when net displacement is below 5 px and normalized path speed below 0.05 heights/s. Optional additional person displacement, box-height and mean-confidence cutoffs default to zero.
+\end{enumerate}
+The original track CSV exposes the detector mean and class vote, the weighted X-CLIP values and final label. The review UI reads original evidence rather than inventing a score for human additions. Merged objects can show multiple original members.
+
+\section{Speed estimators and decision rules}
+
+\subsection{Evidence, line identity and the timebase}
+A detector observation, an explicit correction box, a redetected box and an interpolated box carry different provenance. Track samples shown on the canvas can be predicted or interpolated even where no detector observation exists. A box is a region in image pixels. Its bottom centre approximates ground contact, while the tire-contact branches estimate where the front tire touches the ground. Gate speed divides the saved physical gate distance by elapsed time, so a change in image pixels is used to locate the two events. Neither apparent box width nor pixel travel is converted directly to feet. For the method comparison, a crossing at fractional frame \(f+u(g-f)\) uses interpolation between playback presentation timestamps (PTS) when available, with saved FPS as the fallback. The stored UI slot and arrival order are separate. Research uses left-to-right physical line identity, and manual auditing uses the click coordinates against line geometry to resolve historical slot swaps. A candidate on the dashed extension can provide a gate-distance equivalent if the crossing path lies outside the calibrated corridor. The actual distance travelled on that detour remains unknown.
+
+\subsection{Geometry methods}
+\begin{description}
+\item[Original Bounding Box.] Intersects the segment connecting successive detected bottom centres with each timing line. It requires adjacent original observations, excludes manually corrected, coasted, predicted and interpolated samples, and abstains where the path does not bracket a crossing or supports several distinct crossings. The review recovery pass can search an alternate window for a unique adjacent-original pair. This preserves the original detector baseline.
+\item[Track-Based Speed.] Intersects the bottom-centre path with the lines using observations, saved corrections, and vetted recovered detections where available. Multiple boxes at one timestamp obey the saved evidence priority. The ordinary estimator bounds a non-adjacent bracket to one second and the displacement to four times the greater endpoint box width. It rejects ambiguous pairs. The separate guided review pass uses at most 12 frames per bracket and only proposes crossings on the marked stripe.
+\item[Direction Shift.] Moves the bottom-centre proxy forward by 0.4 times the box width along estimated motion, then uses timing geometry and support checks. The final research candidate supplements this geometry with RT-DETR v3 at confidence 0.05 for the affected local windows. The frozen acceptance policy uses a 48 px edge clearance requirement, direct support near estimated crossings and a 28-frame track-gap cutoff. Acceptance and returning a candidate are different states.
+\end{description}
+
+\subsection{Before/after classifiers and contact pose}
+\textbf{Rider-crop Logistic Regression.}
+The input descriptor has 353 entries\@. It contains 144 grayscale values from a \(12\times12\) area-resampled crop, 64 signed-line geometry mask values from \(8\times8\), 144 \(12\times12\) Sobel gradient-magnitude values, and an intercept. Pixel and mask values are divided by 255. OpenCV computes horizontal and vertical Sobel derivatives before reducing the magnitude grid. The model fits class-balanced binary cross-entropy with L-BFGS-B, at most 150 iterations, and an L2 coefficient of 0.01 on the non-intercept weights.
+
+\textbf{Line-Strip Logistic Regression.}
+This branch uses the same 353-dimensional descriptor layout, solver and regularization. It affine-warps a \(64\times64\) strip into a line-aligned coordinate system oriented by travel, and supplies a fixed aligned geometry ramp. The geometry entries are constant across aligned samples. The rider-crop classifier follows the tracked rider. The strip instead watches the timing line and can respond to background motion, another cyclist or a vehicle, or lose contrast at the image edge. A usable strip can still be decoded when a rider box is missing.
+
+\textbf{ResNet18 Before/After.}
+The CNN starts from pretrained ResNet18 and replaces the first convolution with four input channels. It copies the pretrained RGB filters, initializes the signed line-distance channel weights to zero and replaces the classifier with a single logit. The RGB channels receive ImageNet normalization and the scaled geometry channel is centred separately. Training uses joint horizontal flips of pixels and geometry and RGB brightness/contrast augmentation. The outer folds are grouped by video, and early stopping uses videos held out from the fold's training pool. Research compared 96 px and 128 px full-resolution crops. The deployed checkpoint uses 128 px crops with 35 percent padding and sigmoid probabilities. The earlier resolution sweep that always reduced images to \(12\times12\) descriptors measures a different representation.
+
+\textbf{Labels, interpolation and abstention.}
+For mark \(m\), the label is 0 when \(f<m-2\) and 1 when \(f>m+2\). Frames \(m-2\) through \(m+2\), including the human mark, are excluded from training. At inference the ordinary classifier requires at least five samples and applies a three-sample median filter. The median of its last three smoothed samples must exceed that of its first three. It then requires exactly one supported upward threshold crossing with a bracket no wider than three frames. If \(p_i\le .5<p_j\), the fractional frame is
+\[
+       \hat f = f_i + (f_j-f_i)\frac{0.5-p_i}{p_j-p_i}.
+\]
+It computes PTS separately from that fraction. Scoring uses \(\hat f-m\) with no half-frame correction or rounding. For example, smoothed probabilities 0.42 and 0.62 at frames 99 and 100 give 99.4, hence an error of \(-0.6\) frames against frame 100. The first visible contact is recorded on an integer frame, which can make a continuous crossing estimate earlier than that mark. An abstention can also reflect insufficient valid crops or a flat, reversed or ambiguous probability trace.
+
+\textbf{YOLO11n-Pose.}
+A fine-tuned neural pose model predicts one front-tire contact keypoint from a rider crop. The worker prepares a $64\times64$ pixel rider crop. The pose model processes it at an inference image size of 128 pixels with detection confidence 0.05 and accepts exactly one predicted instance, an in-crop point and keypoint confidence at least 0.35. It maps the point back to source pixels, computes signed distance to the line in the direction of motion, median-filters the trace and interpolates a unique supported zero crossing. It rejects a local signed-distance jump over 18 px per frame. Ordinary pose requires a bracket of at most three frames; guided review uses up to six frames with persistent nearby evidence. Low keypoint confidence, occlusion and competing instances can remove the observations needed to form a bracket.
+
+\subsection{Ridge correction and archived research combinations}
+Ridge is a linear residual regressor, called Hybrid in the historical experiments. Its target is the human frame minus the geometric Direction Shift frame, and the correction is added to that prior. The deployed fit has penalty \(\alpha=10\), a separate unpenalized target mean, standardized predictors with a minimum scale of 0.03 and a prediction clamp of \(\pm12\) frames. The fit solves the regularized normal equations. The 42 predictors comprise 25 crop appearance entries averaged across up to five nearest crops (16 grayscale values from \(4\times4\) and 9 Canny edge values from \(3\times3\), thresholds 50/120), four box location and size values, direction polarity, prior speed and its availability flag, bracket, gap, residual, interval width, inferred-box flag, prior-minus-nearest-crop frame offset, physical line indicator, and three site indicators. The standard live worker checks that the selected Direction Shift geometry agrees with its original unredetected prior. The guided branch can recover a local descriptor for a compatible unredetected crossing. Manual correction keys and an incompatible changed prior remain outside the fitted contract. A redetected-prior refit worsened crossing MAE from 2.09 to 2.70 frames on 18 crossings and was kept experimental.
+
+
+\section{Interaction screening}
+Time to collision (TTC) predicts the time until two moving footprints first overlap. Post-encroachment time (PET) measures the interval from one road user's departure from a shared area to the other's arrival. Image-space estimates depend on perspective and footprint assumptions.
+\subsection{Image-space TTC}
+\textbf{Inputs.} The pixel fallback uses observed contact proxies, detected box dimensions and actual video presentation timestamps. Predicted, interpolated/coasted and invalid observations are excluded. Missing observed frames split continuous runs; so do time gaps above 0.20 s. Missing timestamps are not replaced with FPS-derived timing.
+
+\textbf{Footprint assumption.} Each observed object is represented by an axis-aligned image rectangle centred at its bottom-contact proxy, with width $w$ and height $0.15h$, where $w,h$ are its detection-box dimensions. These rectangles are not recovered physical ground surfaces.
+
+\textbf{Velocity estimation.} At observation time $t_0$, a causal fit over the preceding 0.5 s estimates
+\begin{equation}
+(\widehat{\mathbf a},\widehat{\mathbf v})
+=\arg\min_{\mathbf a,\mathbf v}\sum_k
+\|\mathbf p_k-\mathbf a-\mathbf v(t_k-t_0)\|^2.
+\end{equation}
+At least three observations spanning 0.10 s within the same run are required. Both objects must have a usable fit at the same observed frame. The current observed position is used as the projection origin; the fitted slope supplies velocity.
+
+\textbf{Swept-rectangle test.} Define relative position $\mathbf r=\mathbf p_B-\mathbf p_A$, relative velocity $\mathbf u=\mathbf v_B-\mathbf v_A$ and summed half-extents $\mathbf H$. For each axis $j\in\{x,y\}$, solve
+\begin{equation}
+|r_j+u_j\tau|\le H_j,\qquad 0\le\tau\le5\ \mathrm{s}.
+\end{equation}
+For $u_j\ne0$, the two endpoints are $(-H_j-r_j)/u_j$ and $(H_j-r_j)/u_j$. Their sorted interval is intersected with the other axis and the horizon. A static separated axis rejects collision. TTC is the earliest supported overlap inside the monitoring region. If overlap starts outside the region, the exceptional zone-entry check uses 0.05 s steps.
+
+The pair summary retains the minimum TTC across eligible observations. Consequently, a later already-overlapping proxy can reduce an earlier positive TTC to zero. A displayed 0.00 can also be a small positive number rounded to two decimals. Neither establishes a physical crash.
+
+\textbf{Parallel travel.} A faster follower can have TTC while travelling parallel to the leader. Side-by-side movement with sufficient lateral separation has no predicted collision. The algorithm tests footprint overlap, not intersection of infinitely thin centre lines.
+
+
+\subsection{PET and ground-plane analysis}
+\textbf{Pixel PET.} Observed rectangles are rasterized into square cells of side
+\begin{equation}
+c=\max\left(2,\frac{\min(W,H)}{60}\right)\ \mathrm{pixels}.
+\end{equation}
+For $720\times480$ video, $c=8$ pixels. This is a spatial discretization choice, not a danger-distance threshold. Sharing a cell does not imply touching or occupying identical pixels.
+
+For a shared cell, split occupancy into continuous episodes and compare passages up to 10 s apart. Let $e^-$ be the first object's last occupied sample, $e^+$ its next observed sample, $i^-$ the second object's preceding sample and $i^+$ its first occupied sample. The code forms
+\begin{equation}
+L=i^- - e^+,\quad U=i^+ - e^-,\quad
+\widehat{PET}=(L+U)/2\quad\text{for accepted }L\ge0.
+\end{equation}
+Missing boundary samples or uncertain ordering yield insufficient data. The code selects the smallest candidate first; a selected negative lower bound is rejected rather than searching again for a different accepted episode. PET does not require simultaneous observations or velocity fits.
+
+\textbf{Simultaneous occupancy.} Overlapping episode spans produce raw PET zero. The UI reports \emph{image overlap}, separately from sequential PET. Raw zero and sampling bounds remain provenance; they do not capture geometry error or establish physical collision.
+
+\textbf{Scope and eligibility.} With saved gates, the default region is the image-clipped strip between extended yellow lines, including adjacent road/grass. Without a gate or saved outline the image is the fallback scope. An optional convex conflict outline restricts it. A candidate needs predicted in-zone overlap and/or shared occupancy within the PET search window; time proximity alone is insufficient. Default pairs are cyclist--vehicle and pedestrian--vehicle; cyclist--cyclist and cyclist--pedestrian are opt-in. No universal near-miss threshold is adopted.
+
+\textbf{Calibrated branch.} A valid paired-landmark homography maps contacts to ground coordinates. The existing default branch uses frame/FPS timestamps, centred local line fits and assumed road-aligned physical rectangles (e.g., cyclist length 1.8 m, default width 0.8 m; car 4.5 by 1.8 m). TTC uses the same interval-overlap principle; PET uses 0.5 m occupancy cells. It requires at least three common fitted frames before calculating either metric, and a broad 20 m observed-centre cutoff limits candidate work. At least two moving vehicle paths are required to estimate road direction. These restrictions differ from the pixel branch; calibration does not automatically validate dimensions or timing.
+
+\subsection{Assisted motion is shown separately}
+Reconstructed image paths can supply separate estimated TTC/PET when a track has enough anchors. The implementation uses bounded gap interpolation and short continuation: the displayed default permits anchor gaps up to 2 s and up to 0.5 s continuation. Its retrospective velocity uses a two-position secant on the timestamped reconstructed path, where the observed-only branch uses a causal fit. Its timing, support flags and reconstructed boxes are descriptive and have separate provenance from observed-only metrics. Some pairs still lack a shared conflict area or sufficient passage boundaries. Keep/Dismiss applies to the reviewed candidate and does not establish an independently verified near miss.
+
+In calibration mode, footprint dimensions and a road axis are assumptions. Reported centre distance is the ground-plane Euclidean distance between projected contacts. Clearance uses the gap between the assumed oriented footprints, not directly measured vehicle or cyclist edges. In image mode, any image separation or overlap remains pixel geometry, affected by perspective. The approach does not convert a pixel TTC/PET estimate into a physical clearance, or use yellow-line mph as a trajectory velocity input.
+
+\textbf{Pilot outcome.} Reviewers examined three candidate interactions and confirmed no near misses. This small selected set cannot estimate event prevalence or the number of missed events.
+\clearpage
+\section{Learning from classification corrections}\label{probe}
+\textbf{Question.} Can a classifier recover pedestrian errors among tracks originally labeled cyclist? Among 141 eligible tracks, 131 had usable cached video features. The ten excluded tracks were corrected pedestrians. All 58 remaining negatives changed from cyclist to person. All 73 positives retained cyclist with contact or box evidence. Of these, 65 had paired contact entries without manual box keys and eight had manual keys. The current reviewed class supplies the target. Merged-away, suppressed and deleted records are excluded. No manual crossing time enters the feature vector, although edited boxes can change the crops.
+
+\subsection{Confusion matrices on the same 131 tracks}
+Each row reports a two-by-two confusion matrix for one method. C denotes cyclist and P pedestrian. Correct decisions are in the first and fourth numeric columns. The third numeric column counts pedestrians mistakenly retained as cyclists.
+
+\begin{table}[H]\centering\small\caption{Confusion matrices in row form. Each two-column block gives predictions C and P for one reviewed class.}\label{tab:classification}
+\input{tables/classification.tex}
+\end{table}
+The original class is the saved result of detection, tracking, video classification and rules. Selecting original cyclists guarantees 73 correct cyclist decisions and zero correct pedestrian decisions for that baseline. The new model corrected 56 pedestrian errors and lost four cyclists, all at Pleasant Hill. The net gain was $52/131=39.7$ percentage points. This measures reclassification on selected cases. It cannot establish cyclist recall in unfiltered footage.
+
+\subsection{Leave-one-location-out evaluation}
+Each row trains on the other three locations. Counts are cyclist / pedestrian. No separate validation or final test set was used for this classifier.
+
+\begin{table}[H]\centering\small\caption{Classification training and evaluation counts by omitted site}\label{tab:folds}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Omitted site & Train & Evaluate & Correct & Clips / sources & Accuracy\\\midrule
+Aloma & 70 / 58 & 3 / 0 & 3 / 0 & 1 / 1 & 100\%\\
+Pleasant Hill & 63 / 27 & 10 / 31 & 6 / 31 & 7 / 7 & 90.2\%\\
+Rinehart & 30 / 32 & 43 / 26 & 43 / 24 & 29 / 14 & 97.1\%\\
+West Orange & 56 / 57 & 17 / 1 & 17 / 1 & 14 / 10 & 100\%\\\bottomrule
+\end{tabular}
+
+\end{table}
+The code checks that named parent recordings never cross a fold boundary. A track participates in training for other folds. Repeated real-world riders, duplicate content under other filenames and overlap with detector pretraining cannot be ruled out. Comparing several classifiers on these folds introduces selection uncertainty. Aloma has no pedestrian examples.
+
+\subsection{Feature extraction and training}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[box] (a) at (0,0){Eight RGB crops\\from one track};
+\node[box] (b) at (5.5,0){Frozen X-CLIP\\512 features};
+\node[box,fill=sea!10] (c) at (11,0){Logistic classifier\\cyclist probability};
+\node[box] (d) at (5.5,-1.9){Reviewed classes\\training sites only};
+\draw[flow] (a)--(b);
+\draw[flow] (b)--(c);
+\draw[flow] (d.east)-| node[tag,pos=.26]{fit only} (c.south);
+\end{tikzpicture}
+\caption{Training a classifier on frozen features}\label{fig:probe}
+\end{figure}
+At evaluation the omitted site's images follow only the upper path. The lower path supplies supervision during fitting.
+
+Select eight evenly spaced observations from up to 30 central boxes, rejecting incomplete samples or spans over 120 frames. Centre a square of side $\max(48,1.6\max(w,h))$ pixels on each box, clip to image bounds and resize to $224\times224$ with bicubic interpolation. Microsoft X-CLIP base patch32 runs in evaluation mode on the Mac GPU via MPS. Cache the unit-length video embedding $x$. Prompt scores were compared separately.
+
+Each fold fits 512 coefficients and one intercept. For cyclist target $y_i=1$, logit $z_i=w^\top x_i+b$ and class size $n_{y_i}$ in the training data, minimize
+\[
+\sum_{i=1}^{N}\frac{N}{2n_{y_i}}\left[\log(1+e^{z_i})-y_i z_i\right]+\tfrac12\lVert w\rVert_2^2.
+\]
+SciPy L-BFGS-B uses float64, zero initialization, analytic gradients, a full batch and default stopping options. The intercept is unpenalized. Predict cyclist at sigmoid probability $\geq0.5$. The penalty and threshold were fixed without a tuning split. A separate standardized model using the detector vote, mean confidence and archived X-CLIP score obtained 120/131 (91.6\%). These inputs and motion features are absent from the embedding classifier.
+
+\textbf{Reproducibility.} A CPU replay on Apple M3 Pro reproduced all 131 saved probabilities exactly. The median for four fits and predictions was 5.19 ms across 20 warm repetitions. This excludes extraction and file access. Original wall time was unrecorded. No X-CLIP weights, adapters or detector weights changed. The fitted heads were discarded. The archived v3 detector hash matched the local checkpoint.
+
+\clearpage
+\section{Automatic recovery from detector anchors}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[box] (a) at (0,0){Earlier frames\\reverse search};
+\node[box,fill=sea!12] (b) at (5.5,0){RT-DETR seed\\frame $t$};
+\node[box] (c) at (11,0){Later frames\\forward search};
+\node[box,text width=62mm] (d) at (5.5,-2){Check competing identities, motion,\\duplicate boxes and agreement};
+\draw[flow] (b)--(a);
+\draw[flow] (b)--(c);
+\draw[flow] (a.south)|-(d);
+\draw[flow] (c.south)|-(d);
+\end{tikzpicture}
+\caption{Automatic proposal generation in both directions}\label{fig:tracking}
+\end{figure}
+The first detection can fall inside a rider's visible trajectory. Reference boxes enter only after candidate generation.
+
+Match filtered cyclist detections to non-coasted ByteTrack observations on the same frame at intersection over union (IoU) $\geq0.4$. Skip ambiguous matches within 0.1 of a rival. Retain unmatched detections as isolated seeds. Search gaps and open ends to the next anchor or 150 frames each way. Lucas--Kanade optical flow requires five moving features with round-trip error below 1.5 pixels and horizontal displacement above 0.7 pixels. Stop if a rival track overlaps above 0.5 IoU. Fixed box size and predominantly horizontal motion limit generalization.
+
+In a separate one-seed trial, prompt SAM 2.1 Tiny with the strongest cyclist detection per clip. Decode forward and reversed windows at three-frame strides up to 90 frames per side. Stop at an absent mask and linearly fill intervening frames. Crop-based RT-DETR checks at offsets of 15, 30 and 60 frames in either direction confirmed only 3/72 proposals, all already supported by raw detections.
+
+
+\begin{table}[H]\centering\small\caption{Manual boxes matched at the annotated frame}\label{tab:anchors}
+\input{tables/anchors.tex}
+\end{table}
+Each method retains raw boxes. Score one-to-one matches at IoU $\geq0.5$ on 31 frames from 27 tracks in 17 correction-selected clips. Either combines both flow directions. Filtered suppresses duplicate proposals at IoU $\geq0.5$ in raw, flow, SAM order. Supported instead requires agreement of flow with opposite flow for the same ID or with SAM. Raw plus single-seed SAM matched eight keys. The seed budgets differ.
+
+West Orange clip \path{5f6b60084e} had one cyclist detection at frame 2727. Optical flow and SAM matched frame 2696. Across clips, candidates covered 26/29 raw misses. Over 116,000 directional proposals competed across the footage. A geometric match alone cannot verify identity or quantify labor saved. Measure review minutes, added boxes, false proposals and identity switches on consecutive future recordings before deployment.
+
+\clearpage
+\section{Road segmentation and facility use}\label{road}
+\textbf{Automatic proposals.} Frozen NVIDIA SegFormer-B0 Cityscapes processes $768\times512$ RGB input. Resize logits to the original frame before taking the winning class. Road and sidewalk start from semantic labels. Grass requires terrain and green color after smoothing and morphological opening. Missing green support leaves terrain unassigned as grass. No additional fine-tuning was performed.
+
+\textbf{Facility rules.} Bike lanes and shared-use paths have no dedicated network output. The workbook prioritizes the expected facility, with a location-name fallback. For a bike lane, seek at least four elongated aligned white marks spanning over half the image. Require 65\% road support below the fitted line. Follow neutral pavement until a solid boundary, loss of pavement or the image margin. Exclude vegetation and accept median strip heights of 4--45\% of the frame. Shoulders and parking strips remain confounders.
+
+For paths and fallback bike lanes, open the union of road and sidewalk with a $13\times13$ kernel. Relabel the component containing the mean timing-line endpoint position if the hint is unambiguous and the component occupies less than half the frame. Close each class with a $7\times7$ kernel and simplify external contours above the 0.8\% area cutoff. Reviewers can inspect all proposals, adjust vertices, delete or add polygons. Keep saved drawings separate from automatic scores.
+
+
+\begin{table}[H]\centering\small\caption{Facility intersection over union by camera and rule set (percent)}\label{tab:road}
+\input{tables/road.tex}
+\end{table}
+\textbf{Pixel intersection over union (IoU).} Rasterize the union of polygons per class at native resolution. Compute $100|P\cap R|/|P\cup R|$ against saved polygons. Missing predictions score zero. Dashes denote unlabeled classes. Deduplicate shared profiles and average the two Pleasant Hill development stills before weighting the 17 site--class pairs equally. The reconstructed original rules scored 54.5\%, current rules 50.4\% and current rules without timing lines 35.7\%. Workbook priority changed ordering only. Bike lane and sidewalk have one labeled site each. Unlabeled classes cannot establish false-positive rates. Reference independence is uncertain.
+\subsection{From polygons to usage}
+Reviewers draw named polygons in original image coordinates and save camera/resolution-specific geometry. The existing location summary tests cyclist contact positions against each polygon independently and also recognizes saved track facility labels. The bottom centre is a proxy for ground contact. A rider may be counted in several segments. This is membership, not an exclusive assignment at every frame. The object-view primary facility uses the most frequent point classification; the first matching polygon wins a point in an overlap in that branch. The location report instead preserves overlapping memberships. The historical Colonial demonstration used a 70 percent occupancy threshold. Its sidewalk, bike-lane, road and uncertain counts were 2, 2, 0 and 3 for cyclists and 10, 0, 1 and 2 for pedestrians.
+
+The audit adds a conservative observed interval total per polygon. Both endpoints of an adjacent observed-frame interval must lie within that polygon; each contributes \(1/F\) seconds. Predictions, coasted points and observation gaps contribute no dwell time. Intersecting polygons may claim the same interval. Manual tracks with only isolated keyframes can contribute zero seconds even when passage membership is established. Segment counts and mean speeds describe riders who occupied that polygon, using their whole-gate speeds. Segment dwell and segment-specific velocity answer different questions.
+
+For an exclusive behavior analysis, preregister polygon priority or mark overlap as ambiguous, use actual frame times where available, define a minimum dwell for a switch, and report uncertainty. Independently annotate facility entry/exit and ambiguous boundaries. Stratify global unmatched original proposals by original trajectory occupancy and unmatched reviewed cyclists by final occupancy. This audit reports those counts in the JSON for error localization. Without independent facility labels, they cannot establish facility classification accuracy or bias.
+
+
+\clearpage
+\section{Independent homography and trajectory recovery}\label{ground}
+The eight crossing methods estimate when a rider reaches each gate. Independent homography estimates a longitudinal velocity from a sequence of ground positions. A sufficient interior segment can yield a speed even when neither crossing is visible. This experimental estimate stays separate from the eight baselines.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[scale=.91]
+\fill[sea!9] (0,.35)--(6,1.1)--(6,3.05)--(0,2.75)--cycle;
+\fill[sea!22] (1,.475)--(4.9,.9625)--(4.9,2.995)--(1,2.8)--cycle;
+\draw[ink] (0,0) rectangle (6,3.5);
+\draw[ink,dashed] (1,.475)--(1,2.8) (4.9,.9625)--(4.9,2.995);
+\draw[warm,very thick] (0,.35)--(6,1.1) (0,2.75)--(6,3.05);
+\foreach \x/\y/\l in {1/.475/A,4.9/.9625/B,1/2.8/C,4.9/2.995/D}{
+\fill[ink] (\x,\y) circle (2pt) node[above right,font=\small]{\l};}
+\draw[flow] (.45,.65)--(.65,2.6);
+\draw[flow] (6.4,1.75)--node[tag,above]{$H$}(8.3,1.75);
+\fill[sea!22] (9,0) rectangle (13,3.5);
+\draw[ink] (9,0) node[below]{A} rectangle (13,3.5) node[above]{D};
+\node[below] at (13,0){B};
+\node[above] at (9,3.5){C};
+\draw[<->] (9,.55)--node[tag]{width}(13,.55);
+\draw[<->] (13.5,0)--node[tag,right]{length}(13.5,3.5);
+\node at (3,-.7){Camera coordinates};
+\node at (11,-.7){Ground coordinates};
+\end{tikzpicture}
+\caption{Lateral extension of a ground-plane calibration}\label{fig:projection}
+\end{figure}
+The dark region is the reference quadrilateral. The arrow lies in the lateral extension between the same two gates. A finite projection outside the quadrilateral does not guarantee metric accuracy.
+
+In the folder's Homography panel, yellow-line mode uses the measured gate separation and a normalized transverse width. Independent mode accepts four corners in order A, B, D, C with measured length AC and width AB in feet. Select the surface, check the bird's-eye preview and approve separately. The timing lines remain unchanged. Use separate surveyed planes where elevations or slopes differ. A normalized width cannot justify lateral distances, metric clearances or physical vehicle footprints.
+
+Write $(u,v,w)^\top=H(x,y,1)^\top$ and take $s=u/w$ along the direction of travel after scaling to feet. Reject singular projections. With position times $t_i$ and total span $T$, the longitudinal estimate in mph is
+\[
+\hat v=\frac{3600}{5280}\left|\operatorname{median}_{i<j,\ t_j-t_i\ge T/3}
+\frac{s_j-s_i}{t_j-t_i}\right|.
+\]
+Box bottom centres approximate ground contact. Clipping, rider lean and changing perspective can move that proxy. Extending gate boundaries laterally adds evidence without extending the observed time interval. For TTC and PET, both road users require compatible geometry and timestamps. Validate with independent landmarks before interpreting physical conflict distances.
+
+\subsection{What changed when the usable strip widened?}
+The original rectangle returned 67/162 speeds. Keeping both longitudinal limits and extending laterally returned 123/162. On 65 common riders MAE changed from 0.763 to 0.733 mph. For the 50 common development riders it increased from 0.640 to 0.661 mph. Baxter rose from 15/38 to 33/38 with frozen evidence. Restoring tracker support gave 36/38. More coverage alone does not establish lower error.
+
+\textbf{Evidence and segments.} Frozen Study reproduces the archived support selection. Evidence Audit restores tracker samples obscured by display inference. The later full-evidence search prioritizes manual keys, aligned detector observations and tracker positions, once per frame. Remove terminal stalls while protecting manual keys. Allow bracketed interpolation up to 0.50 s with overlap required beyond 0.25 s. Exclude clipped borders and split discontinuities. For interpolated fits, require anchor span of at least 70\% and anchor velocity agreement within 10\%.
+
+Try longest intervals first, then leading, central and trailing 85\%, 70\% and 55\% windows. Strict fits require 12 samples, 0.60 s, 12 ft, 2--40 mph, a 90th-percentile residual below the smaller of 1.2 ft and 8\% of displacement, half-slope deviation at most 25\% and at most 5\% velocity change under two-pixel calibration perturbations. Short and loose review tiers reduce support to 8/0.4 s/8 ft and 6/0.3 s/6 ft respectively. The loose tier also relaxes residual and velocity checks.
+
+
+\begin{table}[H]\centering\small\caption{Independent homography. Speed errors use miles per hour.}\label{tab:homography}
+\input{tables/homography.tex}
+\end{table}
+Errors use returned riders. New errors compare additions to the 123 frozen speeds for the first four rows and to the 151 tiered speeds for the final two rows. The 39 initial failures comprised short sample counts (12), high residual (9), insufficient time (8), short displacement (5), insufficient unclipped in-strip points (3), insufficient input (1) and unstable velocity (1).
+
+\textbf{Eleven remaining cases.} The assisted study decoded between manual marks with 12 extra frames at each end. It compared optical flow, SAM 2.1, targeted re-detection and combined paths. Manual elapsed time was excluded from fitting, but the interval itself uses human information. Three active cases need motion review. A deleted Pleasant Hill identity remains unresolved. Baxter already had 38/38 speeds at 0.834 mph MAE before this step. These results cannot be described as fully automatic.
+
+
+\section{Limitations and prospective evaluation}
+The historical audit covers selected completed videos from three locations. Selection, reused cameras, mixed lighting, and potential overlap across clips limit external validity. Historical temporal matching can pair nearby but different road users. Assistance can anchor the human review to a proposal, and uncaught misses may remain. Detector validation could include source dependencies that the local label inventory cannot rule out. File size is not physical distance, and timing-line projection is sensitive to camera view and tire visibility. The sorted source tokens and checksummed detector snapshots support provenance, but do not replace site-level split verification or independent annotations. This audit does not treat unavailable outcomes as zeros.
+
+
+\subsection{Next independent comparison}
+Freeze the original pipeline on consecutive new recordings such as Edgewater. Compare baseline, recovery alone, classification alone and both on identical footage. Measure complete speeds, identity switches, cyclist recall, false positives, added boxes and reviewer minutes per video hour. Include empty intervals and missed riders. Reserve a separate camera for final assessment. A larger vision-language model warrants comparison if contextual errors persist. A classifier alone cannot recover an object with no localized evidence.

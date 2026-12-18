@@ -1,3 +1,4 @@
+import usePlaneDraft from './usePlaneDraft';
 import {useState,useEffect,useRef} from 'react';
 import CameraImage from './CameraImage';
 
@@ -77,6 +78,10 @@ export default function HomographySetup({job,pair,points,distance,drawLines,plac
  const [overlay,show]=useState(true),[bird,preview]=useState(false);
  const [corner,setCorner]=useState(0),[message,say]=useState(''),[busy,setBusy]=useState(false);
  const id=pair+'/'+surface,approved=store?.areas[id];
+ const teamDraft=usePlaneDraft(job.id,'camera/'+id,say);
+ const backupKey='cyclescope-area:'+job.id+':'+id;
+ let backup;
+ try{backup=JSON.parse(sessionStorage.getItem(backupKey))}catch{}
  const measured=(modes[id]||approved?.mode)==='measured';
  const draft=drafts[id]||(approved?.mode==='measured'?approved:empty());
  const auto=points.slice();
@@ -99,6 +104,7 @@ export default function HomographySetup({job,pair,points,distance,drawLines,plac
  useEffect(()=>{setCorner(0);say('')},[id]);
  function update(fields){
   setDrafts(old=>({...old,[id]:{...draft,...fields}}));say('Unsaved calibration');
+  try{sessionStorage.setItem(backupKey,JSON.stringify({...draft,...fields}))}catch{say('Keep this tab open. Draft backup unavailable.')}
  }
  function place([x,y],i=corner){
   const next=q.slice();
@@ -117,6 +123,7 @@ export default function HomographySetup({job,pair,points,distance,drawLines,plac
     body:JSON.stringify({surface,pair,revision:store.revision,mode:measured?'measured':'automatic',corners:q,length:Number(area.length),width:measured?Number(area.width):null})});
    const result=await r.json();
    if(!r.ok)throw Error(typeof result.detail==='string'?result.detail:'Check dimensions and corners.');
+   try{sessionStorage.removeItem(backupKey)}catch{}
    setStore({...result,version:r.headers.get('X-CycleScope-Version')});say('Approved and saved on the server.');
   }catch(e){say(e.message)}finally{setBusy(false)}
  }
@@ -157,6 +164,11 @@ export default function HomographySetup({job,pair,points,distance,drawLines,plac
    :<p>{ready?'Longitudinal scale only. Width is one normalized unit.':'Mark two lines and enter their distance, or select Independent above.'}</p>}
    {q.length===4&&q.every(Boolean)&&!ok&&<p role="alert">Check the four endpoints form a convex rectangle in perspective.</p>}
    {approved&&<small>{matches?'Approved on server':'Current preview differs from server approval'} · {approved.mode} · reference {approved.reference} · pair {pair+1}</small>}
+   {measured&&<div className="btns">
+    <button className="btn" disabled={!teamDraft.loaded} onClick={()=>teamDraft.save(draft)}>Save server draft</button>
+    {backup&&!drafts[id]&&<button className="btn" onClick={()=>update(backup)}>Restore tab draft</button>}
+    {teamDraft.draft&&<button className="btn" onClick={()=>update(teamDraft.draft)}>Load server draft</button>}
+   </div>}
    <button className="btn primary" disabled={!ready||busy||!store||matches} onClick={save}>Approve calibration</button>
    <p role="status">{message}</p>
    {!measured&&children}

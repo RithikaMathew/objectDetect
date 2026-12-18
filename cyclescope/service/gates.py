@@ -2,6 +2,7 @@
 from datetime import datetime,timezone
 import json
 import math
+from . import team_paths
 from pathlib import Path
 import uuid
 from .independent import sha,exclusive
@@ -61,11 +62,11 @@ def validate(row,value):
 
 def latest(folder,row):
  values={e['encounter_id']:dict(e,gates=row['gates']) for e in row['encounters']}
- for path in sorted((folder/'reviews'/row['clip_id']).glob('*.json'),key=lambda p:p.stat().st_mtime_ns):
+ for path in sorted((team_paths.sessions(folder/'reviews','gate_reviews/'+folder.name+'/reviews')/row['clip_id']).glob('[!.]*.json'),key=lambda p:p.stat().st_mtime_ns):
   value=json.loads(path.read_text());values[value['encounter_id']]=value
  for value in values.values():
   if value.get('entry_frames') is not None:value.update(elapsed(row,value['entry_frames'],value['exit_frames']))
  return list(values.values())
 
 def save(folder,row,value):
- result=validate(row,value);dest=folder/'reviews'/row['clip_id'];dest.mkdir(parents=True,exist_ok=True);exclusive(dest/(uuid.uuid4().hex+'.json'),result);return result
+ result=validate(row,value);dest=team_paths.sessions(folder/'reviews','gate_reviews/'+folder.name+'/reviews')/row['clip_id'];dest.mkdir(parents=True,exist_ok=True);exclusive(dest/(uuid.uuid4().hex+'.json'),result);return result

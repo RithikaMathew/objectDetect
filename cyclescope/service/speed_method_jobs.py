@@ -6,6 +6,7 @@ import hashlib
 import json
 import logging
 import os
+from . import team_paths
 from pathlib import Path
 import sys
 import tempfile
@@ -231,7 +232,7 @@ def prefill(data,stop,*,idle_interval=20):
     from . import gate_speed, library
 
     data=Path(data)
-    gate_path=speed_methods.ROOT/'cyclescope/config/timing_gates.json'
+    gate_path=team_paths.config(speed_methods.ROOT,'timing_gates.json')
     completed={}
     while not stop.is_set():
         artifacts=versions()

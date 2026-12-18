@@ -11,7 +11,7 @@ import webbrowser
 from urllib.request import urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
-# The legacy public gateway forwards only to port 8000.
+# The authenticated public gateway forwards only to the Orange API on 8100.
 API_PORT = 8100 if os.getenv('CYCLESCOPE_ORANGE') else 8000
 WEB_PORT = 5174 if os.getenv('CYCLESCOPE_ORANGE') else 5173
 
@@ -60,10 +60,18 @@ def main():
             if listening(port):
                 if not match():raise RuntimeError(f'Port {port} belongs to another service. Stop that service or change ports explicitly.')
                 if label == 'frontend' and os.getenv('CYCLESCOPE_ORANGE'):
-                    raise RuntimeError('A frontend is already on 5174. Stop it before restarting shared review.')
+                    with urlopen(f'http://localhost:{WEB_PORT}/api/config',timeout=15) as response:
+                        if not json.load(response).get('shared_storage'):
+                            raise RuntimeError('The running frontend is not connected to Orange.')
                 if label == 'API':
-                    with urlopen(f'http://127.0.0.1:{API_PORT}/api/config', timeout=3) as response:
+                    with urlopen(f'http://127.0.0.1:{API_PORT}/api/config', timeout=15) as response:
                         shared = json.load(response).get('shared_storage',False)
+                    if shared:
+                        profile=Path(os.environ.get('CYCLESCOPE_HPG_CONFIG',ROOT/'cyclescope/hipergator.local.json'))
+                        with urlopen(f'http://127.0.0.1:{API_PORT}/api/config',timeout=15) as response:
+                            user=json.load(response)['hipergator']['user']
+                        if profile.exists() and json.loads(profile.read_bytes()).get('user')!=user:
+                            raise RuntimeError('A different account is running this API. Stop it first.')
                     if shared != bool(os.getenv('CYCLESCOPE_ORANGE')):
                         raise RuntimeError('Stop the other CycleScope server before switching libraries.')
                 print(f'Reusing existing CycleScope {label} on {port}.',flush=True)

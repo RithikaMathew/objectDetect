@@ -15,7 +15,7 @@ def available(state,gate):
 
 
 def saved(folder,tid):
-    return list((Path(folder)/'blind-speed-references'/str(tid)).glob('*.json'))
+    return list((Path(folder)/'blind-speed-references'/str(tid)).glob('[!.]*.json'))
 
 
 def clip_info(folder,state,track,gate):

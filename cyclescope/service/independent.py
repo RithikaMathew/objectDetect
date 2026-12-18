@@ -18,8 +18,32 @@ def sha(path):
     return h.hexdigest()
 
 def exclusive(path,value):
-    with Path(path).open('x') as f:json.dump(value,f,indent=2,allow_nan=False)
-    Path(path).chmod(0o444)
+    path=Path(path)
+    if not os.getenv('CYCLESCOPE_ORANGE'):
+        with path.open('x') as f:json.dump(value,f,indent=2,allow_nan=False)
+        path.chmod(0o444)
+        return
+    temp=path.with_name(uuid.uuid4().hex+'.pending')
+    try:
+        with temp.open('x') as f:
+            json.dump(value,f,indent=2,allow_nan=False)
+            f.flush()
+            os.fsync(f.fileno())
+        publish(temp,path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def publish(temp,path):
+    # SMB may not support hard links. Serialize publication by destination.
+    guard=path.with_name('.'+path.name+'.creating')
+    guard.mkdir()
+    try:
+        if path.exists() or path.is_symlink():
+            raise FileExistsError(path)
+        temp.rename(path)
+    finally:
+        guard.rmdir()
 
 def capture_evidence(dest, source):
     """Retry-safe immutable extraction; existing bytes must match exactly."""
@@ -27,8 +51,12 @@ def capture_evidence(dest, source):
     try:
         with temp.open('xb') as output:shutil.copyfileobj(source,output,1024*1024)
         digest=sha(temp)
-        temp.chmod(0o444)
-        try:os.link(temp,dest)
+        try:
+            if os.getenv('CYCLESCOPE_ORANGE'):
+                publish(temp,dest)
+            else:
+                temp.chmod(0o444)
+                os.link(temp,dest)
         except FileExistsError:
             if dest.is_symlink() or sha(dest)!=digest:
                 raise ValueError('Conflicting original evidence retained: '+str(dest))
@@ -108,6 +136,6 @@ def read_session(folder,sid):
     if len(sid)!=32 or not sid.isalnum():raise ValueError('Invalid session ID')
     path=Path(folder)/'research'/'independent'/sid
     design=json.loads((path/'design.json').read_text());labels={}
-    for p in sorted((path/'labels').glob('*.json'),key=lambda p:p.stat().st_mtime_ns):
+    for p in sorted((path/'labels').glob('[!.]*.json'),key=lambda p:p.stat().st_mtime_ns):
         event=json.loads(p.read_text());labels[str(event['frame'])]=event
     return dict(design=design,labels=labels)

@@ -1,0 +1,108 @@
+\part{Implementation and operations}\label{part:implementation}
+
+\section{Pipeline and project architecture}
+CycleScope applies a fine-tuned frame detector, tracks objects across frames, classifies person tracks from time-series crops, and applies counting rules. The original model evidence and human edits are stored separately. The location results report cyclist-only counts, speeds, and model agreement.
+
+Three uses of geometry are distinct. Pipeline motion rules use trajectories in pixels and normalize motion by apparent box height. Yellow-line speed uses pixels and trajectories to locate crossing times; the physical distance comes from a workbook. A calibrated trajectory maps contact pixels through a homography into metres. Image-space interaction screening also uses pixel trajectories, with different eligibility, geometry and timing.
+
+The React/Vite frontend under \path{cyclescope/frontend} talks to the FastAPI service. Vite serves port 5173 and proxies to port 8000. The shared gateway serves the built UI and streams API and video requests to the same API. Workspace data defaults to \path{cyclescope/data/jobs}, with \path{DATA_DIR} as an override. The API serializes mutations. Run one writer process per workspace. A job directory can contain \path{state.json}, media or a remote reference, logs, immutable original model evidence and review artifacts.
+
+FFmpeg and FFprobe inspect and prepare the chosen elapsed interval. The browser can use a compatible derivative. The inference path uses the prepared source clip. Distinguish original recording clock, original file offset, clip-relative time, and decoded presentation timestamps (PTS). The detector exports one-based frames, and imported observation frame $k$ is UI frame $k-1$.
+
+\clearpage
+\section{How reviewers, code and compute connect}\label{network}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\node[box] (git) at (0,0) {GitHub\\\texttt{speed} branch};
+\node[box] (host) at (5.5,0) {Host checkout\\VS Code and Bash};
+\node[box] (local) at (11,0) {Local browser\\React via Vite 5173};
+\node[box] (rev) at (0,-2.5) {Remote reviewer\\React in browser};
+\node[box] (gw) at (5.5,-2.5) {Share gateway 8765\\built UI and proxy};
+\node[box,fill=sea!12] (api) at (11,-2.5) {FastAPI 8000\\review and jobs};
+\node[box] (cache) at (11,-5) {Host disk\\jobs or video cache};
+\node[box,fill=sea!12] (orange) at (5.5,-5) {HiPerGator Orange\\shared review files};
+\node[box] (ssh) at (0,-5) {HiPerGator login\\job submission};
+\node[box] (gpu) at (0,-7.4) {Slurm allocation\\GPU inference};
+\node[box] (blue) at (5.5,-7.4) {Blue job workspace\\run files and results};
+\draw[flow] (git)--node[tag,above]{clone / pull}(host);
+\draw[flow] (host)--node[tag,above]{start UI}(local);
+\draw[flow] (host.south east)--node[tag,above,sloped]{start service}(api.north west);
+\draw[flow,<->] (local)--node[tag,right]{API}(api);
+\draw[flow,<->] (rev)--node[tag,above]{Tailscale}node[tag,below]{Funnel}(gw);
+\draw[flow,<->] (gw)--node[tag,above]{API}node[tag,below]{video}(api);
+\draw[flow,<->] (api)--node[tag,right]{files}(cache);
+\draw[flow,<->] ([xshift=-8mm]api.south)--node[tag,below,sloped]{Orange mount}(orange.east);
+\draw[flow,<->] (api.south west) -- ++(-.65,-.5) -| node[tag,pos=.25]{SSH / SCP} (ssh.north);
+\draw[flow] (ssh)--node[tag,right]{schedule}(gpu);
+\draw[flow,<->] (gpu)--node[tag,above]{read / write}(blue);
+\end{tikzpicture}
+\caption{Code distribution, reviewer access, storage and GPU jobs}\label{fig:network}
+\end{figure}
+Arrows distinguish startup and submission from two-way requests and file transfers. The host runs the web services. The GPU allocation runs inference. The backend uses SSH for commands and SCP for transfers. GitHub distributes source code. Review state and videos travel separately.
+
+\textbf{Team launch.} On the speed branch, \path{bash cyclescope/start-team.sh} installs local dependencies and prompts for the HiPerGator username when creating a profile. A recognized Orange mount selects shared storage and attempts SSH. Without the mount, the launcher checks Tailscale and connects via SSH. Authentication can still require Duo. The launcher opens the local UI.
+
+\textbf{Remote access.} The optional \path{bash cyclescope/share.sh} starts a gateway and Tailscale Funnel. Funnel exposes a public HTTPS endpoint. Application login depends on the gateway configuration. Joining a private tailnet alone does not restrict a Funnel URL. Keep authentication enabled. Neither launcher provides automatic failover. Sleep or shutdown interrupts service on that host.
+
+\textbf{Shared editing.} Orange mode verifies a workspace marker, checks a content revision and locks writes across machines. A conflicting editor must reload. A second host must use the same mount to see the same review records. A Git pull alone cannot synchronize edits. Local mode uses the job tree documented below.
+
+\section{Reviewing a recording}
+A reviewer can add a missed object, change a box or class, soft-delete or suppress false objects, and explicitly merge detections of one identity. The original snapshot and changes are retained. Opening an object may mark it reviewed, whereas explicit completion attests to reviewing the video. Scientific edits reopen completion.
+
+Manual display boxes interpolate corresponding coordinates between keyframes. Track forward uses sparse pyramidal Lucas--Kanade flow inside a box, with round-trip error below 1.5 px, at least six surviving features and at least half the original features retained. A RANSAC partial affine fit uses a 2 px reprojection allowance, at least six inliers and a 60\% inlier fraction. Accepted frame-to-frame scales are strictly between 0.9 and 1.1. The process stops on loss of evidence, frame boundaries or the requested duration. Keyframes and their interpolation take priority in the display.
+
+Named facility polygons are saved in source pixels for the camera identity and matching image size. Their coordinates label where a cyclist travelled and do not establish metric scale. Location results combine cyclist contact points intersecting those polygons with available saved track facility labels. One cyclist may occupy multiple segments. The dropdown lists occupied segments for the selected time, while all saved names are shown. Selecting a segment projects the review onto cyclist IDs in that segment; whole-location Excel reference values stay fixed. The difference is the filtered review value minus the whole Excel reference.
+
+Count comparison uses the original source and nominal recording interval, including the coverage tolerance, without prorating. Comparable disjoint intervals define the denominator; overlaps and unmatched intervals are excluded. The 15-minute comparison accepts a shortfall of up to 2 s and excess coverage up to 1 s. The hourly comparison allows 60 s in either direction. Comparison requires a ready job with clip offset zero and known duration. Archive file counts use returned inventory, not a count of completed site reviews. Overview distinguishes detected visibility of yellow markings at a study group from a saved camera-specific gate. Its speed filter identifies linked workbook or historical comparison data.
+
+\section{Timing-line speed and manual review}
+\subsection{Yellow lines: pixel positions establish crossing times}
+A camera can have several timing pairs. Each pair has two lines in source image coordinates and its own physical separation. A crossing on one pair cannot complete a measurement on another. A separate physical separation is supplied from the corresponding workbook for that camera: 25 ft at Pleasant Hill Path, 30 ft at Rinehart Path, and 29 ft at West Orange Path. The image separation is never converted from pixels into feet by this method. It also does not sum the cyclist's travelled pixel distance.
+
+For line through image points $A,B$, write $s(P)=(B-A)\times(P-A)$. A crossing occurs when usable positions $P_0,P_1$ bracket the line. The intersection fraction is $\alpha=s(P_0)/(s(P_0)-s(P_1))$. The crossing point is $P_0+\alpha(P_1-P_0)$ and the crossing frame is $f_0+\alpha(f_1-f_0)$. Normal pipeline crossings use observed noncoasted bottom centres. A manual track can use its saved display boxes, including interpolated and assisted positions. For a merged track, corrected display frames supplement the observations. A crossing can be estimated across missing frames when the timing support is adequate. Coarse timing is rejected if any crossing bracket exceeds 1 s, if the brackets overlap or leave no positive lower travel time, or if the combined widths exceed half the estimated elapsed time. An ambiguous uncorrected line with repeated crossings needs review.
+
+For Current Speed, using zero-based crossing frames $f_1,f_2$ and reported rate $F$:
+For a frame-rate clock at $F$ frames per second, use
+\[
+ t_i=f_i/F,\qquad \Delta t=|t_2-t_1|,\qquad
+ v_{\mathrm{mph}}=\frac{D_{\mathrm{ft}}}{\Delta t}\frac{3600}{5280}.
+\]
+One frame of separation or less is rejected. When a crossing has before/after support, the separation bounds use the last crossing's earliest/latest frame minus the first crossing's latest/earliest frame. Manual marks use a one-frame allowance at each line. These are timing-only bounds, not confidence intervals including scale, position, or clock error. A stop between the lines contributes to elapsed time. The reported value is average speed through the gate. It is independent of crossing direction. For extension crossings or a detour outside the marked corridor, the result is an equivalent rate using the nominal gate distance; actual ground distance along the detour is unknown.
+
+Saved manual line clicks take precedence over automatic crossing estimates for their respective lines. A numeric reviewed speed takes precedence over calculated mph while preserving the computed estimate. The interaction velocity calculation remains independent of those edits to speed values.
+
+\subsection{Reviewing a rider and interpreting speed coverage}\label{sec:pair-review}
+\textbf{Replay a cyclist.} Select the cyclist and click \textbf{Speed} beside \textbf{Object review}. Clicking Speed again pauses the video at the first frame of the selected track, even when the rider is already near the exit. Use the speed method dropdown to inspect Track-Based Speed. For a camera without timing lines, use \textbf{Set timing lines} in the review banner.
+
+\textbf{Read the rider check mark.} A check mark means that both crossing slots have saved points on the same timing pair. It does not certify the distance, elapsed time, independence of the annotation or completion of the video review. Check the pair and its distance if a marked cyclist has no usable speed.
+
+\textbf{Manual Speed.} The location report checks each configured pair in camera order and uses the first usable pair of manual front-tire marks. It filters invalid marks and uses playback timestamps when available, falling back to the saved frame rate. Each included cyclist contributes at most one speed. Coverage divides the number of cyclists with usable manual speeds by the included cyclist count. The mean uses only those usable measurements, with equal weight per cyclist.
+
+\textbf{Current Speed.} A saved numeric override takes precedence. Otherwise, the system tries every pair with two manual marks before considering pairs with fewer marks. It keeps camera order within each group and selects the first usable result. For a partially marked pair, a tracked crossing can supply the missing time. For an unmarked pair, the track can supply both times. If none qualifies, the speed remains unavailable. The eight comparison methods are reported independently.
+
+\textbf{Location audit, 14 December 2026.} These counts cover completed reviews in comparable, non-overlapping intervals. Each row counts cyclist tracks within videos. A person appearing in two videos can contribute twice.
+
+
+\begin{table}[H]\centering\small\caption{Manual and current speed availability by location}\label{tab:location}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Location & Videos & Cyclists & Manual Speed & Current Speed\\
+\midrule
+Baxter & 16 & 38 & 38 & 38\\
+Rinehart Path & 88 & 159 & 114 & 159\\
+West Orange Path & 51 & 71 & 32 & 71\\
+Pleasant Hill Path & 13 & 54 & 12 & 51\\
+\midrule
+Total & 168 & 322 & 196 & 319\\
+\bottomrule
+\end{tabular}
+
+\end{table}
+At Baxter, six riders used the primary pair and 32 used the second. The earlier summary counted only the primary pair, and Current Speed could accept a tracking estimate before examining the second pair. Both calculations now use all 38 manual pairs. Both means round to 20.84 mph. The small difference before rounding comes from the clocks used. Agreement here cannot establish automatic accuracy because the two measures share the same marks.
+
+West Orange had one additional marked rider in a video that fell outside the interval-duration tolerance. The saved marks remain available in that video.
+\section{Location-wide method comparisons and blind speed review}
+
+Location reports distinguish the full reviewed cyclist count, available speeds for each method, and the independent reference cohort used for research accuracy. The ordinary missing-manual queue checks for a saved two-line mark pair regardless of when predictions were seen. Both blinded and prediction-visible manual marks are Manual Speed in ordinary review. Research eligibility still uses exposure provenance to guard against circular evaluation. The website workbook comparison uses all available results per methodology and displays the sample size. The workbook facility mean is descriptive. Individual error is measured against independent Manual Speed using saved development predictions. A shared-rider summary is supplementary when all eight methods have available results. The separate development geometry replay supplies the Track-Based Speed benchmark. It passes only saved tracks and gate geometry to the estimator and preserves whether each track has manual corrections. Trained classifiers and the ridge are scored using saved video-grouped validation outputs, independently of the operational cache.
+
+The reviewed-location batch utility reuses complete results or queues missing predictions for eligible tracks. Routine batch processing excludes the retrospective test cohort. Blind speed review opens the video with the timing lines and the reviewer's own new contact marks, without boxes, previous marks, or prediction overlays. A reviewer attests that they have not seen these for the rider and saves one front-tire contact per physical line. The server checks physical-line assignment and elapsed time. The stored receipt includes reviewer, marks, gate geometry, distance, video identity, clock, and save time. Receipts are separate from ordinary speed edits and from the frozen benchmark, allowing a future prospective comparison without changing the original cohort.

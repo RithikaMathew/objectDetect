@@ -99,15 +99,17 @@ def verify_mount(group):
             source, _, destination = line.partition(" on ")
             endpoint = source.split("@")[-1].lstrip("/").lower()
             mounted = Path(destination.split(" (")[0])
-            if (
-                endpoint in ("smb.rc.ufl.edu/orange", "exasmb.rc.ufl.edu/orange")
-                and group == mounted / "xiangyan"
+            server, _, share = endpoint.partition("/")
+            if server not in ("smb.rc.ufl.edu", "exasmb.rc.ufl.edu"):
+                continue
+            if (share == "orange" and group == mounted / "xiangyan") or (
+                share == "orange/xiangyan" and group == mounted
             ):
                 return
         raise RuntimeError(
             "Connect to UF Orange in Finder and select the mounted xiangyan folder."
         )
-    if not any(os.path.ismount(p) for p in (group, *group.parents) if p != Path("/")):
+    if not any(os.path.ismount(p) for p in (group, group.parent) if p != Path("/")):
         raise RuntimeError("Mount the UF Orange share and specify its xiangyan folder.")
 
 

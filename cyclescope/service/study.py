@@ -2,6 +2,7 @@
 from datetime import datetime, timezone
 import json
 import math
+from . import team_paths
 from pathlib import Path
 import random
 import re
@@ -24,7 +25,7 @@ def event(folder, value):
 
 
 def events(folder):
-    return sorted((json.loads(p.read_text()) for p in folder.glob('*.json')), key=lambda r: (r['saved'], r['id']))
+    return sorted((json.loads(p.read_text()) for p in folder.glob('[!.]*.json')), key=lambda r: (r['saved'], r['id']))
 
 
 def audit(root, run=None):
@@ -44,7 +45,7 @@ def facility_catalog(root, run=None, session='primary'):
     folder, data = audit(root, run)
     rows = data['riders']
     repeat = set(random.Random(20261118).sample(sorted(r['encounter_id'] for r in rows), max(1, math.ceil(len(rows) / 5))))
-    labels = events(folder / 'labels' / session)
+    labels = events(team_paths.sessions(folder/'labels','facility_media/'+folder.name+'/labels') / session)
     latest = {r['encounter_id']: r for r in labels}
     clean = []
     for r in rows:
@@ -82,7 +83,7 @@ def save_facility(root, run, session, value):
         missing.append('View all evidence samples; partial/missing media needs Ambiguous or Cannot see')
     if missing and not allow_draft:raise ValueError('; '.join(missing))
     complete=not missing
-    return event(folder / 'labels' / session, dict(encounter_id=rider['encounter_id'], session=session,
+    return event(team_paths.sessions(folder/'labels','facility_media/'+folder.name+'/labels') / session, dict(encounter_id=rider['encounter_id'], session=session,
         annotator=annotator, blind_to_speed=value.get('blind_to_speed') if type(value.get('blind_to_speed')) is bool else None,
         speeds_hidden_in_interface=True,blinding_basis='Review interface hides speeds; prior reviewer exposure not assessed',
         in_timed_facility=choice, actual_facility=actual,
@@ -112,6 +113,8 @@ def media_clip(root, run, clip_id):
     if not row: raise ValueError('Unknown source clip')
     path = folder / 'clips' / (clip_id + '.mp4')
     expected = json.loads((folder / '_SUCCESS').read_text())['hashes'][path.name]
+    if not path.is_file():
+        path=team_paths.shared(Path('study-media')/run/path.name,path)
     if sha(path) != expected: raise ValueError('Source clip hash mismatch')
     return path, row
 
@@ -245,7 +248,7 @@ def passage(value, definition, meta):
 
 
 def protocol_folder(root, run, clip_id):
-    return Path(root)/'reports/timing_lines/protocol'/identifier(run)/identifier(clip_id)
+    return team_paths.sessions(Path(root)/'reports/timing_lines/protocol','protocol')/identifier(run)/identifier(clip_id)
 
 
 

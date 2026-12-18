@@ -10,7 +10,7 @@ export default function FolderSetup({location,tool}){
  const [listed,setListed]=useState(false);
  const [jobs,setJobs]=useState([]),[id,setId]=useState(''),[job,setJob]=useState(null),[err,setErr]=useState(''),[notice,setNotice]=useState(''),[saving,setSaving]=useState(false);
  useEffect(()=>{api.list().then(rows=>{const ready=daylightCameras(rows.filter(j=>j.location===location&&j.status==='ready'&&!j.research_label_only));setListed(true);setJobs(ready);setId(ready[0]?.id||'');}).catch(e=>setErr(e.message));},[location]);
- useEffect(()=>{if(!id)return;let active=true;setJob(null);setNotice('');fetch(`/api/jobs/${id}/camera-setup`).then(async r=>{if(!r.ok)throw Error('Could not load camera setup.');return r.json();}).then(j=>{if(active)setJob(j);}).catch(e=>{if(active)setErr(e.message);});return()=>{active=false;};},[id]);
+ useEffect(()=>{if(!id)return;let active=true;setJob(null);setNotice('');api.cameraSetup(id).then(j=>{if(active)setJob(j);}).catch(e=>{if(active)setErr(e.message);});return()=>{active=false;};},[id]);
  return <section><a className="btn quiet" href="#library">← Video library</a><h1>{location} · {tool==='lines'?'Draw Yellow Lines & Homography':'Road segments'}</h1><label className="field">Reference picture<select aria-label="Reference picture" disabled={saving} value={id} onChange={e=>setId(e.target.value)}>{jobs.map(j=><option key={j.id} value={j.id}>{j.name}</option>)}</select></label>{tool==='lines'&&<><p className="muted">A single cached picture is loaded, preferably from a recording near 1 PM. Road segments are shared across this location’s reference pictures at the same image size. Check the view has not moved or zoomed; other camera views need their own markings.</p>{id&&<p className="muted">{cameraHour(jobs.find(j=>j.id===id)||{})==null?'Capture time is unknown; choose a visibly clear daylight picture.':cameraHour(jobs.find(j=>j.id===id)||{})<8||cameraHour(jobs.find(j=>j.id===id)||{})>=18?'No preferred daytime recording is selected. Choose another picture if this view is dark.':'Chosen by recorded clock time; check the picture is clear.'}</p>}</>}{err&&<p role="alert">{err}</p>}{notice&&<p role="status">{notice}</p>}{listed&&!jobs.length?<p>No ready reference pictures in this folder yet.</p>:!job||job.id!==id?<p>Loading camera setup…</p>:tool==='lines'?<TimingSetup stillSrc={`/api/jobs/${id}/camera-still.jpg`} key={id} job={job} setJob={setJob} done={()=>setNotice('✓ Timing lines saved for this camera view.')}/>:<Segments key={id} job={job} location={location} onBusy={setSaving} /> }</section>;
 }
 
@@ -23,11 +23,19 @@ const paint=(r,i)=>({...r,color:r.color||color(i)});
 function initialWorkspace(key,job){
  let old;
  try{old=JSON.parse(localStorage.getItem(key));}catch{}
- if(old?.version===2)return old;
+ const baseProfile=job.region_profile?.id||null;
+ if(old?.version===2){
+   if(old.baseProfile!==baseProfile&&job.regions?.length){
+     const backup=key+':recovery:'+Date.now();
+     try{localStorage.setItem(backup,JSON.stringify(old))}catch{return {...old,collision:true}}
+     if(!confirm('The shared road segments changed. Load your earlier drawing for comparison? Cancel opens the latest shared version. A recovery copy is kept in this browser.'))old=null;
+     else return {...old,collision:true};
+   }else return old;
+ }
  const items=(old?.regions??job.regions??[]).map(paint);
  const auto=!job.regions?.length&&(!old||old.group||old.edit?.proposal&&!items.length);
  const pending=auto?(old?.suggestions||[]).filter(r=>r.name!==old?.edit?.proposal):[];
- const workspace={version:2,items,auto:!!auto,dirty:!!old,draw:null};
+ const workspace={version:2,baseProfile,items,auto:!!auto,dirty:!!old,draw:null};
  if(old?.draft?.length){
    const i=old.edit?.index??-1;
    const shape={name:old.name||'New segment',points:old.draft,type:old.edit?.type||old.name||'Other',color:items[i]?.color||color(items.length)};
@@ -206,9 +214,9 @@ function Segments({job,location,onBusy}){
  async function save(){
    setBusy(true);setError('');
    try{
-     const response=await fetch('/api/jobs/'+job.id+'/camera-regions',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({regions:work.items})});
-     if(!response.ok)throw Error((await response.json()).detail||'Could not save');
-     setWork({...work,dirty:false,auto:false});setHistory([]);setAi(null);
+     if(work.collision&&!confirm('Saving this recovered drawing will replace the latest shared polygons. Have you compared both versions?'))return;
+     const result=await api.saveCameraRegions(job.id,work.items);
+     setWork({...work,dirty:false,auto:false,collision:false,baseProfile:result.profile?.id||null});setHistory([]);setAi(null);
    }catch(e){setError(e.message)}finally{setBusy(false)}
  }
  const current=draw||active;

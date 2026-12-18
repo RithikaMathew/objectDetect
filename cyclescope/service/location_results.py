@@ -8,6 +8,7 @@ import threading
 from collections import Counter
 from datetime import datetime
 from statistics import mean, median
+from . import team_paths
 from pathlib import Path
 from . import camera_regions, coverage, gate_speed, library, current_speed_comparison, quality, site_inventory
 
@@ -292,7 +293,7 @@ def cached_overview(root,location):
     snapshot_mtime=path.stat().st_mtime_ns
     changed=[]
     for video in snapshot.get('aggregate',{}).get('included_ids',[]):
-        state=Path(root)/'cyclescope/data/jobs'/video/'state.json'
+        state=team_paths.shared('jobs',Path(root)/'cyclescope/data/jobs')/video/'state.json'
         if not state.is_file() or state.stat().st_mtime_ns>snapshot_mtime:
             changed.append(video)
     stamp=datetime.fromtimestamp(path.stat().st_mtime).isoformat(timespec='minutes')

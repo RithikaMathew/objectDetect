@@ -1,3 +1,4 @@
+import usePlaneDraft from './usePlaneDraft';
 import {folderArea,extents,surfaces} from './HomographySetup';
 import {useEffect,useState} from 'react';
 import registry from '../../config/speed_methodologies.json';
@@ -30,6 +31,7 @@ export default function ProjectionLimits({data,path,url}){
  const [draft,setDraft]=useState(()=>read(storage('Road')));
  const [corner,setCorner]=useState(0),[applied,apply]=useState(null);
  const [status,message]=useState('');
+ const teamDraft=usePlaneDraft(data.video,'projection/'+data.pair+'/'+plane,message);
  const [reply,setReply]=useState(null);
  const custom=mode==='custom',baxter=data.site==='Baxter';
  const ready=!custom||!!applied;
@@ -92,7 +94,9 @@ export default function ProjectionLimits({data,path,url}){
     <div className="btns">{order.map(i=><button key={i} className={corner===i?'btn primary':'btn'} aria-pressed={corner===i} onClick={()=>setCorner(i)}>{'ABCD'[i]} {q[i]?.join(', ')}</button>)}
     <button className="btn" onClick={()=>{edit(blank());setCorner(0)}}>Clear draft</button>
     <button className="btn primary" disabled={!q.every(Boolean)||!(length>0&&width>0)} onClick={()=>apply(draft)}>Evaluate area</button>
-    {fit&&<button className="btn" onClick={save}>Save local area</button>}</div>
+    {fit&&<button className="btn" onClick={save}>Save local area</button>}
+    {teamDraft.loaded&&<button className="btn" onClick={()=>teamDraft.save(draft)}>Save server draft</button>}
+    {teamDraft.draft&&<button className="btn" onClick={()=>edit(teamDraft.draft)}>Load server draft</button>}</div>
     <p role="status">{status}</p>
     <small>Draft edits are local. Approve shared calibrations in Draw Yellow Lines &amp; Homography. Verify camera alignment before reuse. Surface labels identify presets. Choose the correct surface for this rider. The yellow lines and production settings stay unchanged.</small>
   </fieldset>}

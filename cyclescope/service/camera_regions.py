@@ -2,6 +2,7 @@
 import json
 import uuid
 from datetime import datetime, timezone
+from . import team_paths
 from pathlib import Path
 
 
@@ -24,7 +25,7 @@ def identity(state):
     return legacy_identity(state)
 
 
-def path(root):return Path(root)/'cyclescope/config/camera_regions.json'
+def path(root):return team_paths.config(Path(root),'camera_regions.json')
 
 
 def current(root,state):

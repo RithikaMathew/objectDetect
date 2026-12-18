@@ -1,0 +1,41 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.85in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,booktabs,longtable,tabularx,array,xurl,xcolor}
+
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\definecolor{ink}{HTML}{16344B}
+\definecolor{sea}{HTML}{007C79}
+\definecolor{warm}{HTML}{A14B20}
+\tikzset{box/.style={draw=ink!70,fill=ink!5,rounded corners=3pt,align=center,minimum height=12mm,text width=37mm,font=\small},
+flow/.style={-{Stealth[length=2mm]},thick,draw=sea},
+tag/.style={font=\footnotesize,fill=white,inner sep=1pt,text=ink}}
+
+\usepackage{siunitx,float,caption}
+\DeclareSIUnit\mph{mph}
+\captionsetup{font=small,labelfont={bf,color=ink},skip=5pt}
+\setcounter{tocdepth}{1}
+\setlength{\intextsep}{9pt}
+\renewcommand{\arraystretch}{1.08}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{3em}
+\newcommand{\src}[1]{\texttt{#1}}
+\title{CycleScope\\\large Technical Manual and Research Methods}
+\author{CycleScope research project}
+\date{17 December 2026}
+
+\begin{document}
+\input{summary}
+\clearpage
+{\small\setlength{\parskip}{0pt}\tableofcontents}
+\clearpage
+\input{implementation}
+\clearpage
+\input{research}
+\clearpage
+\appendix
+\input{appendix}
+\end{document}

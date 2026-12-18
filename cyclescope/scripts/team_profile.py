@@ -17,6 +17,21 @@ def configure(args):
     user = args[0] if args else saved.get('user')
     if not isinstance(user, str) or not re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9_.-]*', user):
         raise ValueError('Invalid HiPerGator username.')
+    if path.exists() and 'user' not in saved:
+        # A legacy time-only profile previously used the owner's defaults.
+        if set(saved)-{'time'}:
+            raise ValueError('Existing account settings have no username. Check the local profile.')
+        backup=path.with_suffix('.json.before-team')
+        if not backup.exists():
+            with backup.open('xb') as out:
+                out.write(path.read_bytes())
+        saved['user']=user
+        if user!='rmathew1':
+            saved['remote_root']=f'/blue/xiangyan/{user}/cyclescope_jobs'
+        tmp=path.with_suffix('.json.team.tmp')
+        with tmp.open('x') as out:
+            json.dump(saved,out,indent=2)
+        tmp.replace(path)
     if path.exists():
         if saved.get('user') != user:
             raise ValueError('Existing HiPerGator profile differs. No changes made.')

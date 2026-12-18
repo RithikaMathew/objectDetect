@@ -1,0 +1,123 @@
+\clearpage
+\section{Holdout uncertainty and identity audit}\label{uncertainty}
+\subsection{Who enters the denominator?}
+Whole-pipeline coverage counts every eligible manual reference. Matched-only coverage restricts the denominator to riders linked to an eligible original cyclist track. The common-prediction analysis asks a third question. How accurate were the methods on the same cases?
+
+End-to-end versus matched-only denominators are 70 versus 53 crossings and 34 versus 26 speeds. The site denominators are 2 versus 2 crossings and 1 versus 1 speeds at Pleasant Hill, 56 versus 42 and 28 versus 21 at Rinehart, and 12 versus 9 and 5 versus 4 at West Orange. Matched-only numerators are the same returned-prediction counts as end-to-end because the original run used a matched detector identity for every scored prediction. The separate \emph{Frozen Holdout} website tab displays both denominators alongside crossing and speed results.
+
+\begin{table}[H]\centering\small\caption{Whole-pipeline and identity-linked coverage}\label{tab:matched}
+\input{tables/matched.tex}
+\end{table}
+The identity join uses \path{track_matches.csv}. The eight missing speed identities are six manually added riders without a supported original match, one merged rider without a supported original match, and one rider reidentified with an original track labeled unscored. These are whole-pipeline coverage failures. The audit establishes an absent eligible identity, but cannot distinguish every missing detection from a detector or tracker fragmentation error for riders with no matching original track. The nine rider-mark groups missing from crossing evaluation include these eight speed-eligible riders and West Orange's single-line-only rider in \path{6e0937e749}.
+
+\begin{table}[H]\centering\small\caption{Eight riders without an eligible original cyclist identity}\label{tab:identities}
+\begin{tabular}{@{}llrl@{}}\toprule
+Site & Video & Rider & Frozen identity audit \\
+\midrule
+Rinehart & \texttt{02fbc969bc} & 39 & Reidentified to original track 1, unscored \\
+Rinehart & \texttt{02fbc969bc} & 40 & Manually added, no supported match \\
+Rinehart & \texttt{0d4f91eab1} & 469 & Manually added, no supported match \\
+Rinehart & \texttt{0d4f91eab1} & 470 & Manually added, no supported match \\
+Rinehart & \texttt{50f0edf966} & 33 & Manually added, no supported match \\
+Rinehart & \texttt{7551f9cd0e} & 74 & Manually added, no supported match \\
+Rinehart & \texttt{7551f9cd0e} & 75 & Merged, no supported match \\
+West Orange & \texttt{0b2859e1f4} & 148 & Manually added, no supported match \\
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\clearpage
+\subsection{Speed uncertainty by rider}
+The paired analysis uses the same returned speeds as Section~\ref{sec:eight-method-test}. Root mean square error (RMSE) gives greater weight to large deviations. Both speed errors use mph. For each of 10,000 draws, resample videos with replacement within each site and carry all of a video's eligible riders together. Recalculate rider-weighted MAE on returned speeds. The 2.5th and 97.5th percentiles of usable draws form the interval. The seed is 20261208. A dash means there is insufficient between-video variation or fewer than two contributing videos. Pleasant Hill returned no speed. These new intervals supplement the archived timing analysis.
+
+\begin{table}[H]\centering\small\caption{Rider errors and 95\% intervals for speed MAE across locations}\label{tab:pairedoverall}
+\input{tables/pairedoverall.tex}
+\end{table}
+
+\begin{table}[H]\centering\small\caption{Rinehart rider errors and 95\% intervals for speed MAE}\label{tab:pairedrinehart}
+\input{tables/pairedrinehart.tex}
+\end{table}
+
+\begin{table}[H]\centering\small\caption{West Orange rider errors and 95\% intervals for speed MAE}\label{tab:pairedwest}
+\input{tables/pairedwest.tex}
+\end{table}
+
+\clearpage
+\begingroup
+\renewcommand{\arraystretch}{0.98}
+\setlength{\intextsep}{5pt}
+\subsection{Timing errors on all eligible marks}
+The archived intervals follow the same video resampling design. All timing errors use frames. Bias is prediction minus manual frame. The last column counts estimates within two frames as a percentage of returned crossings. Coverage includes missing predictions.
+
+\begin{table}[H]\centering\footnotesize\caption{All sites. All eligible marks}\label{tab:timesoverallall}
+\input{tables/timesoverallall.tex}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\caption{Pleasant Hill. All eligible marks}\label{tab:timespleasantall}
+\input{tables/timespleasantall.tex}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\caption{Rinehart. All eligible marks}\label{tab:timesrinehartall}
+\input{tables/timesrinehartall.tex}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\caption{West Orange. All eligible marks}\label{tab:timeswestall}
+\input{tables/timeswestall.tex}
+\end{table}
+\clearpage
+\subsection{Timing on the same crossings}
+The eight methods shared 12 marks across the three sites. This comparison holds the marks fixed, selecting cases on which every method succeeded. It does not measure end-to-end performance.
+
+\begin{table}[H]\centering\footnotesize\caption{All sites. Common marks only}\label{tab:timesoverallcommoneight}
+\input{tables/timesoverallcommoneight.tex}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\caption{Pleasant Hill. Common marks only}\label{tab:timespleasantcommoneight}
+\input{tables/timespleasantcommoneight.tex}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\caption{Rinehart. Common marks only}\label{tab:timesrinehartcommoneight}
+\input{tables/timesrinehartcommoneight.tex}
+\end{table}
+
+\begin{table}[H]\centering\footnotesize\caption{West Orange. Common marks only}\label{tab:timeswestcommoneight}
+\input{tables/timeswestcommoneight.tex}
+\end{table}
+
+\clearpage
+\endgroup
+\subsection{Speed on the common rider}
+Only one West Orange rider had two usable predictions from all eight methods. Neither Pleasant Hill nor Rinehart had a common speed. The absolute errors below are single observations. They cannot establish a ranking. The facility mean at West Orange was 10.766 mph. The workbook does not identify this rider.
+
+\begin{table}[H]\centering\small\caption{Common West Orange rider, in miles per hour}\label{tab:commonrider}
+\input{tables/commonrider.tex}
+\end{table}
+Pleasant Hill cyclist 2 in \path{5688d75391} is an exact lineage match to detector cyclist 2. The manual crossings are at playback frames 84879 and 84903. The original track has 15 observations, and its final box is at frame 84900 with bottom-centre $x=469.9$ px, well short of the second manual click at $x=573$ px. All eight methods returned line 1, between frames 84877.835 and 84882.585, and all abstained on line 2. Supplemental RT-DETR ran for 20.23 s and the final Direction Shift output still had only one crossing. The preserved output does not identify a specific failed second-line detection or association. The comparison has one speed-eligible Pleasant Hill cyclist, so this single outcome accounts for zero speed coverage there.
+
+At Rinehart the workbook mean is 12.9233 mph and the full manual holdout mean is 14.4403 mph ($n=28$). For every method with a speed, its returned subset's manual mean exceeds the workbook mean (13.133--14.643 mph). On those same riders the method-minus-manual biases span $-1.446$ to $+0.044$ mph. At West Orange the workbook mean is 10.7662 mph and the full manual holdout mean is 8.6102 mph ($n=5$). The returned subsets have manual means of 7.597--9.296 mph and method-minus-manual biases of $-0.507$ to $+0.440$ mph. Thus the shared directions of the Excel gaps are already present in the matched manual comparisons. The workbook lacks the recording periods, directions and cyclist IDs needed to determine which differences in sample composition explain those gaps. Every available Rinehart signed-gap interval includes zero. At West Orange, the Direction Shift and Ridge intervals lie below zero under the archival bootstrap assumptions, each on three returned speeds. The two methods with one returned speed have no interval.
+
+The frozen gates are 30 ft at Rinehart (18 videos) and 29 ft at West Orange (11 videos). There is one fixed pixel-line geometry per site. The distances agree with the workbook's \texttt{Path} zone lengths and the owner-confirmed gate settings. No independent field survey is recorded. The retained video audit compares frame count, hash and elapsed presentation timestamps against the source or trim receipt. All 29 source-to-playback mappings agree to within 1 ms, with a maximum absolute difference of 0.889 ms at both sites. The completed run's saved playback clocks match the probe. Recomputing all 68 Rinehart and 23 West Orange returned method speeds using frame delta divided by nominal FPS, instead of interpolated PTS, changes any speed by at most 0.000024 mph and 0.000013 mph respectively. The clock convention cannot account for the mph-scale gaps. The conversion uses $3600/5280$, while the comparison uses the original workbook MPH values.
+
+\clearpage
+\subsection{Inference time}
+The activated production worker ran on CPU with two Torch threads. Bundle times include peer indexing for individual cyclists. Per-video bundle times omit staging and clock verification. The recorded method-stage timings include first-use model loading where it occurs. Shared decoding is measured separately, so component times are not standalone algorithm runtimes. Per-site timing summaries and stage sample sizes are in \path{retrospective_holdout/evaluation_20261208/inference_time.csv}.
+
+\begin{table}[H]\centering\small\caption{Recorded CPU time in seconds, with first and third quartiles}\label{tab:runtime}
+\input{tables/runtime.tex}
+\end{table}
+Supplemental detection ran 47 times for 73 original cyclist tracks. The median call took 26.17 s and the stage consumed 1216 of 1278 accumulated rider seconds (95.2\%). The timer covers model loading on first use, window decoding, CPU RT-DETR inference on full frames at 640 px input in ordered batches of up to 12, and association and fit. The archive does not time those operations individually. Reconstructed windows contain 2964 frame instances across 273 batches. There are 271 distinct video/frame batch keys, so exact batch memoization would skip only two batches on this cohort. A decoded-frame cache could avoid decoding up to 153 repeated frame requests if it returns byte-identical images, but leaves model-forward cost in place. Profile the stages on development media first. Any GPU, precision, image-size or batch-layout change needs an exact-output parity check before it can be called prediction-preserving. No inference path or model setting was changed for this audit.
+
+\subsection{Frozen Direction Shift acceptance study}\label{acceptance}
+The earlier single-method evaluation used Direction Shift with supplemental low-confidence RT-DETR detections. It returned 41/70 crossings and 10/34 speeds (MAE 0.966 mph, bias $-0.479$ mph, nine within two mph). Of those ten proposals, seven passed the acceptance policy, giving 7/34 accepted riders. All seven were within two mph, with an exact 95\% binomial interval of 59.0--100\% for conditional accuracy. Timing MAE was 1.58 frames over all proposals and 2.34 on the accepted subset. On development, 27/124 were accepted and all 27 were within two mph.
+
+The later eight-method run returned 6/34 Direction Shift speeds under a different inference protocol. The two counts come from different runs. Do not interpret the seven as a subset of those six. The earlier freeze is recorded in \path{round3/ROUND3.md}.
+\clearpage
+\subsection{Classifier threshold sensitivity}
+The classifier implementations fix .50 as the logistic or sigmoid decision boundary. The original selection logs do not establish a sweep of this threshold. To check the claim, a retrospective replay used only the saved OOF Crop LR logits in \path{round3/b1_probability.json} and the 250 eligible development marks after exposure exclusions. For each threshold from .05 to .95 in .05 increments, it applied sigmoid, the existing 3-sample median filter, increasing-end and unique-transition checks, and a maximum 3-frame bracket. The table contrasts the optimum of different objectives on that fixed grid.
+
+\begin{table}[H]\centering\small\caption{Development crop classifier. Errors and penalized loss use frames.}\label{tab:sweep}
+\input{tables/sweep.tex}
+\end{table}
+At .50, the mean capped error with a 24-frame charge for missing crossings is lowest on that grid. At .25, MAE among returned crosses is lowest. The conclusion is development-only and objective-dependent. The archive lacks per-frame ResNet18 and Line-Strip scores for the same check, so their .50 threshold cannot be verified as optimal. No threshold was changed or evaluated against test labels.
+The complete 19-threshold grid, including returns, MAE, RMSE, signed frame bias, within-two-frame fraction and penalized loss, is in \path{retrospective_holdout/development_threshold_sweep.csv}. The historical 24-frame charge is roughly 0.80 s at 29.97 fps and equals the original per-side crop context in \path{experiment_config.json}. The code explains the purpose: penalize abstentions so an estimator cannot win by returning only easy crossings. The same cap limits the influence of gross timing misses, treating an absent proposal like an error at or beyond the cap. The archive contains no experiment establishing 24 as the optimal penalty. It is a fixed coverage-aware scoring convention, distinct from the two-frame accuracy tolerance and from ordinary MAE.

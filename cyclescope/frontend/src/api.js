@@ -8,19 +8,22 @@ const parse = async (r) => {
   return r.json();
 };
 // Keep the revision the reviewer actually opened. Background polls must not advance it.
-const versions = new Map();
+const versions = new Map(), configs = new Map();
 async function readVersioned(id, response) {
   const value = await parse(response);
   const version = response.headers.get("X-CycleScope-Version");
+  const config=response.headers.get("X-CycleScope-Config");
+  if(config) configs.set(String(id),config);
   if (version) versions.set(String(id), version);
   return value;
 }
 const send = (method, url, body) => {
   const id = url.match(/^\/api\/jobs\/([^/?]+)/)?.[1];
   const headers = { "Content-Type": "application/json" };
+  if(configs.has(id)) headers["X-CycleScope-Config"]=configs.get(id);
   if (versions.has(id)) headers["X-CycleScope-Version"] = versions.get(id);
   return fetch(url, { method, headers, body: JSON.stringify(body) })
-    .then(response => readVersioned(id, response));
+    .then(response => /\/(?:speed-methods\/run|independent(?:\/.*)?|resume-result-import|cancel-remote)$/.test(url.split('?')[0]) ? parse(response) : readVersioned(id, response));
 };
 
 export const api = {
@@ -39,6 +42,8 @@ export const api = {
   setSpeedQueueDecision: (id,tid,body) => send('PUT',`/api/jobs/${id}/tracks/${tid}/speed-queue-decision`,body),
   runSpeedMethods: (id,tid,pairId='') => send('POST',`/api/jobs/${id}/tracks/${tid}/speed-methods/run`+(pairId?'?pair_id='+encodeURIComponent(pairId):''),{}),
   completeReview: (id,complete,resolveInvalidMarks=false) => send('PUT',`/api/jobs/${id}/review-completion?compact=true`,{complete,resolve_invalid_marks:resolveInvalidMarks}),
+  cameraSetup:id=>fetch(`/api/jobs/${id}/camera-setup`).then(r=>readVersioned(id,r)),
+  saveCameraRegions:(id,regions)=>send("PUT",`/api/jobs/${id}/camera-regions`,{regions}),
   timingSetup: id => fetch(`/api/jobs/${id}/timing-setup`).then(parse),
   saveTimingSetup: (id,body,setupOnly=false) => send('PUT',`/api/jobs/${id}/timing-setup${setupOnly?'?setup_only=true':''}`,body),
   follow: (id,tid,seconds=10,clear=false) => send('POST',`/api/jobs/${id}/tracks/${tid}/follow`,{seconds,clear}),

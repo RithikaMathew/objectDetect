@@ -10,6 +10,7 @@ import subprocess
 import threading
 from collections import defaultdict
 from functools import lru_cache
+from . import team_paths
 from pathlib import Path
 
 import cv2
@@ -56,7 +57,7 @@ def frame_times(root,state):
     if supplied is not None:return supplied
     jid=str(state.get('id',''))
     if not jid.isalnum():return ()
-    video=Path(os.getenv('DATA_DIR',str(Path(root)/'cyclescope/data/jobs')))/jid/'video.mp4'
+    video=team_paths.shared('jobs', os.getenv('DATA_DIR',str(Path(root)/'cyclescope/data/jobs')))/jid/'video.mp4'
     try:
         st=video.stat();return _decoded_times(str(video),st.st_size,st.st_mtime_ns)
     except OSError:

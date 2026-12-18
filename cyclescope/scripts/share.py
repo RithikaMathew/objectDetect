@@ -24,15 +24,15 @@ def main():
     PRIVATE.mkdir(exist_ok=True,mode=0o700);PRIVATE.chmod(0o700)
     tailscale=shutil.which('tailscale');daemon=shutil.which('tailscaled')
     if not tailscale or not daemon:raise RuntimeError('First install the sharing tool: brew install tailscale')
-    if not (ROOT/'cyclescope/frontend/dist/index.html').is_file():
+    if not (ROOT/'cyclescope/frontend/node_modules').is_dir():
         subprocess.run(['npm','ci','--prefix','cyclescope/frontend'],cwd=ROOT,check=True)
-        subprocess.run(['npm','run','build','--prefix','cyclescope/frontend'],cwd=ROOT,check=True)
+    subprocess.run(['npm','run','build','--prefix','cyclescope/frontend'],cwd=ROOT,check=True)
     try:
-        with urlopen('http://127.0.0.1:8000/openapi.json',timeout=10) as response:
-            if json.load(response)['info']['title']!='CycleScope':raise RuntimeError('Port 8000 is not CycleScope')
-    except OSError:raise RuntimeError('First start CycleScope in another terminal: bash cyclescope/start.sh')
+        with urlopen('http://127.0.0.1:8100/api/config',timeout=10) as response:
+            if not json.load(response).get('shared_storage'):raise RuntimeError('Orange review required')
+    except OSError:raise RuntimeError('First start CycleScope in another terminal: bash cyclescope/start-team.sh')
     if listening(8765):raise RuntimeError('Port 8765 is already in use. Stop the previous sharing terminal first.')
-    credentials=PRIVATE/'reviewer.json'
+    credentials=PRIVATE/'orange-reviewer.json'
     if not credentials.exists():
         with open(credentials,'x',opener=lambda path,flags:os.open(path,flags,0o600)) as stream:
             json.dump(dict(username='reviewer',password=secrets.token_urlsafe(24)),stream)
@@ -53,6 +53,7 @@ def main():
     env={**os.environ,'CYCLESCOPE_PUBLIC':'1','CYCLESCOPE_ACCESS_USER':login['username'],
          'CYCLESCOPE_ACCESS_PASSWORD':login['password'],
          'CYCLESCOPE_ACCESS_MIN_LENGTH':str(login.get('minimum_length',16)),
+         'CYCLESCOPE_PUBLIC_EDITS':'1' if login.get('public_edits') is True else '0',
          'CYCLESCOPE_SHARE_ANONYMOUS':'0' if login.get('login_required',True) else '1'}
     gateway=subprocess.Popen([sys.executable,'-m','uvicorn','cyclescope.service.share_gateway:create_app',
         '--factory','--host','127.0.0.1','--port','8765'],cwd=ROOT,env=env)
@@ -64,11 +65,11 @@ def main():
             time.sleep(.1)
         else:raise RuntimeError('Sharing entrance did not become ready')
         if sys.platform=='darwin':awake=subprocess.Popen(['caffeinate','-i','-w',str(gateway.pid)])
-        print('Share the HTTPS link below privately with your professor.',flush=True)
+        print('Share the HTTPS link below privately with authorized reviewers.',flush=True)
         if not login.get('login_required',True):
-            print('No login required for viewing or corrections.',flush=True)
+            print('No sign-in. Public editing enabled.' if login.get('public_edits') else 'No sign-in. Public viewing only.',flush=True)
         elif os.getenv('CYCLESCOPE_SHARE_QUIET_CREDENTIALS')=='1':
-            print('Reviewer login is stored privately in cyclescope/.share/reviewer.json',flush=True)
+            print('Reviewer login is stored privately in cyclescope/.share/orange-reviewer.json',flush=True)
         else:
             print('Username: '+login['username']+'\nPassword: '+login['password'],flush=True)
         print('Keep this terminal open and Mac connected to power. Ctrl+C stops sharing.',flush=True)
@@ -96,7 +97,7 @@ def stop():
 if __name__=='__main__':
     try:
         if sys.argv[1:]==['login']:
-            login=json.loads((PRIVATE/'reviewer.json').read_text())
+            login=json.loads((PRIVATE/'orange-reviewer.json').read_text())
             if login.get('login_required',True):print('Username: '+login['username']+'\nPassword: '+login['password'])
             else:print('Login is disabled. Open the website directly.')
         elif sys.argv[1:]==['stop']:stop()

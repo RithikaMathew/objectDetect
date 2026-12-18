@@ -3,9 +3,10 @@ from collections import defaultdict
 from functools import lru_cache
 import json
 import math
+from . import team_paths
 from pathlib import Path
 
-REGISTRY = Path(__file__).resolve().parents[1] / 'config/invalid_marks.json'
+REGISTRY = team_paths.config(Path(__file__).resolve().parents[2], 'invalid_marks.json')
 REVIEW_LABEL = 'Invalid mark removed, re-review needed'
 
 

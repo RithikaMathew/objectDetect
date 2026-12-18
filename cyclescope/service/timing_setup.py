@@ -4,11 +4,12 @@ import json
 import math
 import uuid
 from datetime import datetime,timezone
+from . import team_paths
 from pathlib import Path
 from . import gate_speed,library
 
 
-def registry(root):return Path(root)/'cyclescope/config/timing_gates.json'
+def registry(root):return team_paths.config(Path(root),'timing_gates.json')
 
 
 def options(root,state):

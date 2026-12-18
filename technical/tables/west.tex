@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lcS[table-format=1.3]S[table-format=-1.3]cS[table-format=2.3]@{}}\toprule
+Method & Speeds & {MAE} & {Bias} & Crossings & {Frame MAE}\\\midrule
+Original Box & 1/5 & 0.384 & -0.384 & 4/12 & 6.394 \\
+Track-Based & 1/5 & 0.384 & -0.384 & 5/12 & 5.836 \\
+Direction Shift & 3/5 & 0.507 & -0.507 & 7/12 & 1.698 \\
+Ridge & 3/5 & 0.491 & -0.491 & 7/12 & 2.525 \\
+Crop logistic & 4/5 & 0.709 & 0.186 & 8/12 & 3.167 \\
+ResNet18 & 4/5 & 0.485 & -0.173 & 8/12 & 3.068 \\
+Strip logistic & 3/5 & 0.365 & 0.365 & 7/12 & 3.631 \\
+Pose & 4/5 & 0.440 & 0.440 & 8/12 & 2.582 \\
+\bottomrule\end{tabular}

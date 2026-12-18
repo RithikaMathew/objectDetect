@@ -49,6 +49,11 @@ def local_clip(directory,state):
     """Use a pre-existing verified clip without copying or evicting the original."""
     expected=(state.get('meta') or {}).get('input_video_sha256')
     if not expected or state.get('id')!=directory.name:return None
+    if os.getenv('CYCLESCOPE_ORANGE'):
+        cached=Path.home()/'.cache/cyclescope/xiangyan'/directory.name/'video.mp4'
+        if cached.is_file():
+            stat=cached.stat()
+            if _verified_clip(cached,stat.st_size,stat.st_mtime_ns,expected):return cached
     for root in (Path(os.getenv('CYCLE_DEV_DIR',Path.home()/'cycle-dev-clips')),
                  Path.home()/'cycle-baxter-clips'):
         path=root/(directory.name+'.mp4')
@@ -120,7 +125,7 @@ def review_playback(source):
 
 def remote_media(remote):
     from . import hipergator, media
-    cfg = remote.get('config') or hipergator.settings()
+    cfg = hipergator.settings() if os.getenv('CYCLESCOPE_ORANGE') else (remote.get('config') or hipergator.settings())
     playback=remote['directory']+'/video.mp4'
 
     def probe(args,timeout):

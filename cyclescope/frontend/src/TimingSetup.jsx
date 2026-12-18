@@ -12,7 +12,13 @@ export default function TimingSetup({job,setJob,done,stillSrc}){
  const [selected,setSelected]=useState(0);
  const [info,setInfo]=useState(null),[name,setName]=useState(''),[reuse,setReuse]=useState(''),[err,setErr]=useState(''),[busy,setBusy]=useState(false),[advanced,setAdvanced]=useState(false);
  const {points,distance}=pairs[selected];
- const editPair=change=>setPairs(old=>old.map((pair,index)=>index===selected?{...pair,...change(pair)}:pair));
+ const backupKey='cyclescope-lines:'+job.id;
+ const [backup,setBackup]=useState(()=>{try{return JSON.parse(sessionStorage.getItem(backupKey))}catch{return null}});
+ const revise=next=>{
+   setPairs(next);
+   try{sessionStorage.setItem(backupKey,JSON.stringify({pairs:next,name}))}catch{setErr('Timing draft could not be backed up. Keep this tab open.')}
+ };
+ const editPair=change=>revise(pairs.map((pair,index)=>index===selected?{...pair,...change(pair)}:pair));
  useEffect(()=>{(job.timing_setup_info?Promise.resolve(job.timing_setup_info):api.timingSetup(job.id)).then(d=>{
    setInfo(d);setName(d.location);
    if(!job.timing_gate)setPairs(old=>old.map((pair,index)=>index===0?{...pair,distance:d.workbook_distance_feet??''}:pair));
@@ -38,7 +44,8 @@ export default function TimingSetup({job,setJob,done,stillSrc}){
    try{
      const saved=await api.saveTimingSetup(job.id,shared?{reuse_id:reuse}:{...serialize(pairs[0]),name,
        additional_pairs:pairs.slice(1).map(pair=>({...serialize(pair),id:pair.id}))},Boolean(stillSrc));
-     setJob(saved);setSelected(0);
+     try{sessionStorage.removeItem(backupKey)}catch{}
+     setBackup(null);setJob(saved);setSelected(0);
      setPairs([makePair(saved.timing_gate),...(saved.timing_gate?.additional_pairs||[]).map(makePair)]);
      done();
    }catch(e){setErr(e.message);}finally{setBusy(false);}
@@ -46,15 +53,16 @@ export default function TimingSetup({job,setJob,done,stillSrc}){
  if(advanced)return <><button className="btn" onClick={()=>setAdvanced(false)}>Back to timing lines</button><Calibrate job={job} setJob={setJob} done={done}/></>;
  const Surface=stillSrc?CameraImage:Stage;
  const place=p=>{if(!busy)editPair(pair=>({points:pair.points.length<4?[...pair.points,p]:pair.points}));};
- const controls=<><h2>Timing lines</h2><p>Set these once for each camera view. They can be reused while the camera position and zoom stay the same.</p>
+ const controls=<><h2>Timing lines</h2>
+ {backup&&<button className="btn" onClick={()=>{setSelected(0);setPairs(backup.pairs);setName(backup.name);setBackup(null)}}>Restore unsaved timing draft from this tab</button>}<p>Set these once for each camera view. They can be reused while the camera position and zoom stay the same.</p>
  {job.timing_gate&&<p className="save-notice">✓ Timing lines are already set for this camera.</p>}
  <p>Mark two lines for each speed measurement and enter that pair’s distance. Use a separate pair for each workbook distance.</p>
  <label className="field">Timing pair<select value={selected} disabled={busy} onChange={e=>setSelected(Number(e.target.value))}>
    {pairs.map((pair,i)=><option key={i} value={i}>Lines {i*2+1} and {i*2+2}{pair.distance!==''?` · ${pair.distance} ft`:''}</option>)}
  </select></label>
  <div className="btns">
-   <button className="btn" disabled={busy||pairs.length>=16} onClick={()=>{setSelected(pairs.length);setPairs(old=>[...old,makePair()]);}}>Add timing pair</button>
-   {selected>0&&<button className="btn" disabled={busy} onClick={()=>{setPairs(old=>old.filter((_,i)=>i!==selected));setSelected(0);}}>Remove this pair</button>}
+   <button className="btn" disabled={busy||pairs.length>=16} onClick={()=>{setSelected(pairs.length);revise([...pairs,makePair()]);}}>Add timing pair</button>
+   {selected>0&&<button className="btn" disabled={busy} onClick={()=>{revise(pairs.filter((_,i)=>i!==selected));setSelected(0);}}>Remove this pair</button>}
  </div>
  <p role="status">{points.length===4?'Both lines in this pair are marked.':`Click endpoint ${points.length%2+1} of line ${selected*2+Math.floor(points.length/2)+1}.`}</p>
  <div className="btns"><button className="btn" disabled={busy||!points.length} onClick={()=>editPair(pair=>({points:pair.points.slice(0,-1)}))}>Undo point</button><button className="btn" disabled={busy||!points.length} onClick={()=>editPair(()=>({points:[]}))}>Redraw this pair</button></div>

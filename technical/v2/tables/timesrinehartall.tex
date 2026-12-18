@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Method & Returned & MAE & 95\% interval & RMSE & Bias & $\pm2$ (\%)\\\midrule
+Original Box & 13/56 & 3.81 & 2.87 to 4.70 & 4.19 & 3.81 & 7.69 \\
+Track-Based & 28/56 & 4.36 & 3.23 to 5.63 & 5.20 & 3.39 & 17.86 \\
+Direction Shift & 22/56 & 1.10 & 0.77 to 1.49 & 1.41 & 0.21 & 90.91 \\
+Ridge & 22/56 & 0.96 & 0.68 to 1.27 & 1.28 & 0.34 & 86.36 \\
+Crop logistic & 37/56 & 2.27 & 1.16 to 3.53 & 3.84 & -0.75 & 70.27 \\
+ResNet18 & 39/56 & 2.20 & 1.45 to 3.06 & 3.66 & -0.93 & 74.36 \\
+Strip logistic & 28/56 & 2.66 & 1.77 to 3.58 & 3.43 & -0.63 & 53.57 \\
+Pose & 31/56 & 2.10 & 1.57 to 2.60 & 2.70 & 0.64 & 64.52 \\
+\bottomrule\end{tabular}

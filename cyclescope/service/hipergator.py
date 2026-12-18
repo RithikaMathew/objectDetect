@@ -177,7 +177,11 @@ def run(video, clock, state, persist, wait=time.sleep):
     copy(cfg,remote+'/evidence.zip',str(local/'remote-evidence.zip'),download=True)
     result=json.loads((local/'remote-result.json').read_text())
     if result.get('meta',{}).get('device')!='cuda':raise RuntimeError('Remote result did not confirm CUDA execution')
+    if os.getenv('CYCLESCOPE_ORANGE') and str(result['meta'].get('slurm_job_id'))!=str(remote_info['job_id']):
+        raise RuntimeError('GPU receipt mismatch. Results not imported.')
     expected=result.get('meta',{}).get('input_video_sha256')
+    if os.getenv('CYCLESCOPE_ORANGE') and not state.get('remote_source') and (not expected or sha(video)!=expected):
+        raise RuntimeError('GPU result video identity mismatch. Results not imported.')
     if state.get('remote_source'):
         if Path(video).is_file() and expected and sha(video) != expected:
             # A prior full-hour/source selection is not the new inference input.

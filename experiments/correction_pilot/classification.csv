@@ -1,0 +1,91 @@
+sample,site,method,n,tp,fp,tn,fn,accuracy,cyclist_recall,pedestrian_recall
+archived,Combined,pipeline,141,73,68,0,0,0.5177304964539007,1.0,0.0
+archived,Combined,detector,141,73,39,29,0,0.723404255319149,1.0,0.4264705882352941
+archived,Combined,XCLIP,141,73,66,2,0,0.5319148936170213,1.0,0.029411764705882353
+archived,Combined,both_vote,141,73,37,31,0,0.7375886524822695,1.0,0.45588235294117646
+archived,Combined,confidence_fusion,141,73,48,20,0,0.6595744680851063,1.0,0.29411764705882354
+archived,Combined,score_head,141,69,7,61,4,0.9219858156028369,0.9452054794520548,0.8970588235294118
+archived,Aloma Path,pipeline,3,3,0,0,0,1.0,1.0,
+archived,Aloma Path,detector,3,3,0,0,0,1.0,1.0,
+archived,Aloma Path,XCLIP,3,3,0,0,0,1.0,1.0,
+archived,Aloma Path,both_vote,3,3,0,0,0,1.0,1.0,
+archived,Aloma Path,confidence_fusion,3,3,0,0,0,1.0,1.0,
+archived,Aloma Path,score_head,3,3,0,0,0,1.0,1.0,
+archived,Pleasant Hill Path,pipeline,41,10,31,0,0,0.24390243902439024,1.0,0.0
+archived,Pleasant Hill Path,detector,41,10,13,18,0,0.6829268292682927,1.0,0.5806451612903226
+archived,Pleasant Hill Path,XCLIP,41,10,31,0,0,0.24390243902439024,1.0,0.0
+archived,Pleasant Hill Path,both_vote,41,10,13,18,0,0.6829268292682927,1.0,0.5806451612903226
+archived,Pleasant Hill Path,confidence_fusion,41,10,19,12,0,0.5365853658536586,1.0,0.3870967741935484
+archived,Pleasant Hill Path,score_head,41,10,3,28,0,0.926829268292683,1.0,0.9032258064516129
+archived,Rinehart Path,pipeline,78,43,35,0,0,0.5512820512820513,1.0,0.0
+archived,Rinehart Path,detector,78,43,25,10,0,0.6794871794871795,1.0,0.2857142857142857
+archived,Rinehart Path,XCLIP,78,43,33,2,0,0.5769230769230769,1.0,0.05714285714285714
+archived,Rinehart Path,both_vote,78,43,23,12,0,0.7051282051282052,1.0,0.34285714285714286
+archived,Rinehart Path,confidence_fusion,78,43,28,7,0,0.6410256410256411,1.0,0.2
+archived,Rinehart Path,score_head,78,39,4,31,4,0.8974358974358975,0.9069767441860465,0.8857142857142857
+archived,West Orange Path,pipeline,19,17,2,0,0,0.8947368421052632,1.0,0.0
+archived,West Orange Path,detector,19,17,1,1,0,0.9473684210526315,1.0,0.5
+archived,West Orange Path,XCLIP,19,17,2,0,0,0.8947368421052632,1.0,0.0
+archived,West Orange Path,both_vote,19,17,1,1,0,0.9473684210526315,1.0,0.5
+archived,West Orange Path,confidence_fusion,19,17,1,1,0,0.9473684210526315,1.0,0.5
+archived,West Orange Path,score_head,19,17,0,2,0,1.0,1.0,1.0
+matched,Combined,pipeline,131,73,58,0,0,0.5572519083969466,1.0,0.0
+matched,Combined,detector,131,73,30,28,0,0.7709923664122137,1.0,0.4827586206896552
+matched,Combined,XCLIP,131,73,57,1,0,0.5648854961832062,1.0,0.017241379310344827
+matched,Combined,both_vote,131,73,29,29,0,0.7786259541984732,1.0,0.5
+matched,Combined,confidence_fusion,131,73,39,19,0,0.7022900763358778,1.0,0.3275862068965517
+matched,Combined,score_head,131,69,7,51,4,0.916030534351145,0.9452054794520548,0.8793103448275862
+matched,Combined,default_window,131,67,42,16,6,0.6335877862595419,0.9178082191780822,0.27586206896551724
+matched,Combined,action,131,59,5,53,14,0.8549618320610687,0.8082191780821918,0.9137931034482759
+matched,Combined,camera,131,64,20,38,9,0.7786259541984732,0.8767123287671232,0.6551724137931034
+matched,Combined,embedding_head,131,69,2,56,4,0.9541984732824428,0.9452054794520548,0.9655172413793104
+matched,Combined,scores_and_prompts,131,66,5,53,7,0.9083969465648855,0.9041095890410958,0.9137931034482759
+matched,Combined,conservative,131,73,44,14,0,0.6641221374045801,1.0,0.2413793103448276
+matched,Aloma Path,pipeline,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,detector,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,XCLIP,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,both_vote,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,confidence_fusion,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,score_head,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,default_window,3,2,0,0,1,0.6666666666666666,0.6666666666666666,
+matched,Aloma Path,action,3,1,0,0,2,0.3333333333333333,0.3333333333333333,
+matched,Aloma Path,camera,3,2,0,0,1,0.6666666666666666,0.6666666666666666,
+matched,Aloma Path,embedding_head,3,3,0,0,0,1.0,1.0,
+matched,Aloma Path,scores_and_prompts,3,2,0,0,1,0.6666666666666666,0.6666666666666666,
+matched,Aloma Path,conservative,3,3,0,0,0,1.0,1.0,
+matched,Pleasant Hill Path,pipeline,41,10,31,0,0,0.24390243902439024,1.0,0.0
+matched,Pleasant Hill Path,detector,41,10,13,18,0,0.6829268292682927,1.0,0.5806451612903226
+matched,Pleasant Hill Path,XCLIP,41,10,31,0,0,0.24390243902439024,1.0,0.0
+matched,Pleasant Hill Path,both_vote,41,10,13,18,0,0.6829268292682927,1.0,0.5806451612903226
+matched,Pleasant Hill Path,confidence_fusion,41,10,19,12,0,0.5365853658536586,1.0,0.3870967741935484
+matched,Pleasant Hill Path,score_head,41,10,3,28,0,0.926829268292683,1.0,0.9032258064516129
+matched,Pleasant Hill Path,default_window,41,8,24,7,2,0.36585365853658536,0.8,0.22580645161290322
+matched,Pleasant Hill Path,action,41,5,4,27,5,0.7804878048780488,0.5,0.8709677419354839
+matched,Pleasant Hill Path,camera,41,6,12,19,4,0.6097560975609756,0.6,0.6129032258064516
+matched,Pleasant Hill Path,embedding_head,41,6,0,31,4,0.9024390243902439,0.6,1.0
+matched,Pleasant Hill Path,scores_and_prompts,41,9,3,28,1,0.9024390243902439,0.9,0.9032258064516129
+matched,Pleasant Hill Path,conservative,41,10,19,12,0,0.5365853658536586,1.0,0.3870967741935484
+matched,Rinehart Path,pipeline,69,43,26,0,0,0.6231884057971014,1.0,0.0
+matched,Rinehart Path,detector,69,43,17,9,0,0.7536231884057971,1.0,0.34615384615384615
+matched,Rinehart Path,XCLIP,69,43,25,1,0,0.6376811594202898,1.0,0.038461538461538464
+matched,Rinehart Path,both_vote,69,43,16,10,0,0.7681159420289855,1.0,0.38461538461538464
+matched,Rinehart Path,confidence_fusion,69,43,20,6,0,0.7101449275362319,1.0,0.23076923076923078
+matched,Rinehart Path,score_head,69,39,4,22,4,0.8840579710144928,0.9069767441860465,0.8461538461538461
+matched,Rinehart Path,default_window,69,40,17,9,3,0.7101449275362319,0.9302325581395349,0.34615384615384615
+matched,Rinehart Path,action,69,37,1,25,6,0.8985507246376812,0.8604651162790697,0.9615384615384616
+matched,Rinehart Path,camera,69,39,8,18,4,0.8260869565217391,0.9069767441860465,0.6923076923076923
+matched,Rinehart Path,embedding_head,69,43,2,24,0,0.9710144927536232,1.0,0.9230769230769231
+matched,Rinehart Path,scores_and_prompts,69,38,2,24,5,0.8985507246376812,0.8837209302325582,0.9230769230769231
+matched,Rinehart Path,conservative,69,43,25,1,0,0.6376811594202898,1.0,0.038461538461538464
+matched,West Orange Path,pipeline,18,17,1,0,0,0.9444444444444444,1.0,0.0
+matched,West Orange Path,detector,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,XCLIP,18,17,1,0,0,0.9444444444444444,1.0,0.0
+matched,West Orange Path,both_vote,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,confidence_fusion,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,score_head,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,default_window,18,17,1,0,0,0.9444444444444444,1.0,0.0
+matched,West Orange Path,action,18,16,0,1,1,0.9444444444444444,0.9411764705882353,1.0
+matched,West Orange Path,camera,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,embedding_head,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,scores_and_prompts,18,17,0,1,0,1.0,1.0,1.0
+matched,West Orange Path,conservative,18,17,0,1,0,1.0,1.0,1.0

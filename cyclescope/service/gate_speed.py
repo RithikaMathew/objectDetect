@@ -3,6 +3,7 @@ import json
 
 SPEED_CLASSES=frozenset(("cyclist","car","truck","bus","motorcycle","vehicle","other_vehicle"))
 import math
+from . import team_paths
 from pathlib import Path
 
 
@@ -42,7 +43,7 @@ def confirmed_distance(gate):
 def config(root,state):
     meta=state.get('meta') or {};saved=state.get('timing_gate')
     if saved and [meta.get('width'),meta.get('height')]==saved.get('image_size'):return confirmed_distance(saved)
-    path=Path(root)/'cyclescope/config/timing_gates.json'
+    path=team_paths.config(Path(root),'timing_gates.json')
     if not path.exists():return None
     source=state.get('remote_source',{}).get('path','')
     for gate in json.loads(path.read_text()):

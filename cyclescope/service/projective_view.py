@@ -5,11 +5,11 @@ from functools import lru_cache
 import cv2
 import numpy as np
 from fastapi import APIRouter, HTTPException, Response
-from . import repository, speed_methods, video_cache
+from . import repository, speed_methods, video_cache, team_paths
 
 router = APIRouter()
 base = repository.ROOT / "experiments/projective_audit"
-jobs = repository.ROOT / "cyclescope/data/jobs"
+jobs = team_paths.shared("jobs",repository.ROOT / "cyclescope/data/jobs")
 
 
 @router.get("/api/projective-locations")

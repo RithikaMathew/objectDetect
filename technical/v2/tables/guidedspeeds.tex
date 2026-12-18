@@ -1,0 +1,11 @@
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& \multicolumn{2}{c}{Queue speeds} & \multicolumn{2}{c}{Replay speeds} & \multicolumn{2}{c}{MAE (mph)}\\Method & Before & After & Before & After & Before & After\\\midrule
+Original Bounding Box & 54 & 57 & 27 & 29 & 1.30 & 1.22 \\
+Track-Based Speed & 46 & 49 & 4 & 6 & 0.63 & 0.46 \\
+Direction Shift & 70 & 70 & 36 & 36 & 0.53 & 0.53 \\
+Ridge Regression & 93 & 94 & 65 & 65 & 1.12 & 1.12 \\
+Rider-crop Logistic & 137 & 137 & 83 & 85 & 1.13 & 1.14 \\
+ResNet18 & 139 & 139 & 87 & 87 & 0.94 & 0.94 \\
+Line-Strip Logistic & 60 & 130 & 34 & 79 & 0.82 & 0.98 \\
+YOLO11n-Pose & 87 & 102 & 42 & 42 & 0.98 & 0.98 \\
+\bottomrule\end{tabular}

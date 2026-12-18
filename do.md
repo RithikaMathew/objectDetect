@@ -1,32 +1,21 @@
-I've implemented HiPerGator shared-storage support in CycleScope. **The actual migration is still pending because HiPerGator is refusing SSH connections and your Orange drive isn't mounted.**
+Please proceed with making CycleScope fully collaborative and independent of my MacBook.
 
-### What I've implemented
+First, allow the current Orange migration to finish and verify that all 454 reviews have been transferred successfully without losing any existing annotations.
 
-- Centralized storage under `/orange/xiangyan/cyclescope-review-v1`.
-- Shared bounding boxes, manual annotations and saved analysis.
-- Automatic backups of previous annotation versions.
-- Protection against teammates overwriting each other's edits.
-- Individual video caching.
-- The same single Bash launcher for teammates.
+Then:
 
-The local storage tests and website build passed.
+- Remove mandatory Tailscale installation from the team setup. Keep Tailscale optional for public website hosting.
+- Simplify the team setup so teammates can launch CycleScope through VS Code using start-team.sh.
+- Centralize road segments, yellow timing lines, camera calibration, homography drafts, research annotation sessions and other remaining local research settings in Orange.
+- Address the blocked shared editing endpoints so authorized teammates can use the existing CycleScope features independently.
+- Ensure the public Tailscale website uses the same Orange library instead of the old local storage.
+- Add clear Saved, Saving, Disconnected and Conflict indicators.
+- Prevent silent data loss, accidental overwrites and fallback to outdated local storage.
+- Preserve unsaved edits during connection interruptions.
+- Ensure authorized teammates can independently submit HiPerGator processing jobs and safely import results without overwriting manual annotations.
 
-### What I need you to do now
+Please preserve all existing annotations, research results, configurations and historical revisions. Do not remove any existing functionality.
 
-1. Connect to the **UF VPN**.
-2. Open Finder and press **Cmd + K**.
-3. Enter:
+Finally, test the complete workflow using two independent team accounts, including a scenario where my MacBook is completely shut down.
 
-```text
-smb://smb.rc.ufl.edu/orange/xiangyan
-```
-
-4. Click **Connect** and sign in with your UF credentials.
-
-If that fails, try UF's [alternative Orange server](https://docs.rc.ufl.edu/data_transfer/samba_access/).
-
-```text
-smb://exasmb.rc.ufl.edu/orange/xiangyan
-```
-
-**Once you're connected, tell me.** I can then verify permissions and storage capacity before migrating your library.
+My goal is for everyone to have the same CycleScope functionality and shared research data, regardless of whose laptop is running, without requiring Tailscale for independent local use.

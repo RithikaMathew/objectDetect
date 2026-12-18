@@ -3,6 +3,7 @@ from . import execution, site_inventory, timing_evidence, coverage
 import csv
 import json
 import os
+from . import team_paths
 from pathlib import Path
 import subprocess
 import sys
@@ -117,7 +118,7 @@ def dashboard():
         for r in matches:
             r.setdefault('references',[]).append(ref)
             r['notes'].append('Workbook-to-camera association is a candidate alias, not verified person-level validation.')
-    gate_path=ROOT/'cyclescope/config/timing_gates.json'
+    gate_path=team_paths.config(ROOT,'timing_gates.json')
     saved_gate_locations=set()
     saved_gate_cameras=set()
     if gate_path.exists():

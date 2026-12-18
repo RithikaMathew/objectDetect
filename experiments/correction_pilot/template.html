@@ -1,0 +1,75 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CycleScope · Annotation review</title>
+<style>
+*{box-sizing:border-box}body{font:15px/1.45 system-ui;color:#163447;background:#f2f6f7;margin:0}main{max-width:1480px;margin:auto;padding:22px}header,.bar,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:26px;letter-spacing:-.6px;margin:2px 0}small,.muted{color:#506779}b.brand{color:#04736e;letter-spacing:1.6px;font-size:12px}button,select{background:white;border:1px solid #c6d5de;padding:9px 12px;border-radius:7px;font:inherit;color:inherit;cursor:pointer}button:hover{border-color:#048879}button:disabled{opacity:.48;cursor:default}.primary{background:#096e65;color:white;border-color:#096e65}.bar,.panel{background:white;padding:16px;border:1px solid #dbe5e8;border-radius:12px;margin-top:16px}.bar label{display:grid;gap:4px;font-size:13px;color:#506779}select{color:#163447}#case{max-width:320px}.bar{align-items:end}.spacer{flex:1}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}.single{grid-template-columns:minmax(0,850px);justify-content:center}figure{margin:0;min-width:0;background:#102937;border-radius:10px;overflow:hidden}svg{display:block;width:100%;cursor:zoom-in}figcaption{padding:10px 12px;color:white;font-size:14px}h2{font-size:19px;margin:0}#tag{background:#daefe9;color:#08645b;border-radius:6px;padding:4px 10px}#metrics{padding:10px 0;font-variant-numeric:tabular-nums}#warning{border-left:4px solid #d59b3c;padding:10px 14px;background:#fff7e7;margin:12px 0}#decision{padding:6px;color:#06695e;font-weight:600}#msg{font-size:13px}dialog{width:min(1200px,96vw);padding:8px;border:none;border-radius:8px}dialog::backdrop{background:#07202ddd}dialog svg{cursor:zoom-out}.strip label{display:flex;align-items:center;gap:5px}input{accent-color:#096e65} @media(max-width:800px){.grid{grid-template-columns:1fr}main{padding:10px}#case{max-width:82vw}}
+</style>
+<main><header><div><b class="brand">CYCLESCOPE / RESEARCH</b><h1>Training annotation review</h1><small>Experimental preview · Decisions stay in this browser. Export to keep a copy. No model updates.</small></div><div class="strip"><span id="total"></span><button id="export">Export decisions</button></div></header>
+<div class="bar"><label>Review queue<select id="kind"><option>Screened</option><option>Manual</option><option>Relabel</option><option>Removal</option><option>Filtered out</option></select></label>
+<label>Location<select id="site"><option value="">All locations</option></select></label><label>Clock band<select id="light"><option value="">Day and night</option><option>Day</option><option>Night</option></select></label><label>Example<select id="case"></select></label><div class="spacer"></div><button id="prev">← Previous</button><span id="count"></span><button id="next">Next →</button></div>
+<section id="panel" class="panel"><div class="strip"><h2 id="title"></h2><span id="tag"></span><span class="spacer"></span><label><input id="boxes" type="checkbox" checked>Target boxes</label><label><input id="extra" type="checkbox">Other objects</label></div>
+<div id="metrics"></div><div id="images" class="grid"></div>
+<small>Click a frame to enlarge it. Green marks the manual box, cyan the proposal and orange the original pipeline track. Other objects appear in dashed white. Turn both overlays off to see the original image.</small>
+<div id="warning"></div><div class="strip"><label><input type="checkbox" id="identity">Same object and correct class</label><label><input type="checkbox" id="geometry">Box fits visible extent</label><label id="fullLabel"><input type="checkbox" id="full">All six classes checked and completely labeled</label></div>
+<div class="strip" style="margin-top:15px"><button class="primary" id="approve">Approve box</button><button id="flag">Needs review</button><button id="reject">Reject</button><button id="reset">Clear decision</button><span id="decision"></span></div>
+<p class="muted" id="msg"></p></section><p id="empty" hidden>No examples match these filters.</p>
+<details class="panel"><summary>What the checks mean</summary><p>Screened candidates passed optical flow overlap and reverse SAM 2 overlap of at least 0.60, area, edge, identity and diversity checks. These are geometric checks, not a probability that the label is correct. Clock night is before 08:00 or from 18:00. Dark means median grayscale below 60. Other object warnings combine live-study track snapshots and detector suggestions where available. A clear screen never guarantees completeness.</p><p>Relabel and removal queues show one representative pipeline box per available track. Neither is an approved training box. A removal might be a duplicate, a counting decision or a false positive. No negative image is exported. Approvals are review records only. Source grouping, reviewer checks and dataset validation must still pass before training.</p></details></main>
+<dialog id="zoom" aria-label="Enlarged frame"></dialog>
+<script>
+const data=__DATA__,checks=__CHECKS__,pictures=__PICTURES__;
+const $=id=>document.getElementById(id), all=data.map(r=>r.id), storeKey='cyclescope-pilot-__VERSION__';
+let decisions={},list=[],pos=0,others=[],eligible=false;
+try{decisions=JSON.parse(localStorage.getItem(storeKey)||'{}')}catch{}
+const group=r=>r.kind==='Propagated'?(r.status==='Screened'?'Screened':'Filtered out'):r.kind;
+for(const k of ['Screened','Manual','Relabel','Removal','Filtered out']){const opt=Array.from($('kind').options).find(o=>o.text===k);opt.value=k;opt.text=k+' ('+data.filter(r=>group(r)===k).length+')'}
+for(const s of [...new Set(data.map(r=>r.site))].sort())$('site').add(new Option(s,s));
+function filter(){
+ list=data.filter(r=>group(r)===$('kind').value&&(!$('site').value||r.site===$('site').value)&&(!$('light').value||r.light===$('light').value));
+ $('case').replaceChildren(...list.map((r,i)=>new Option('#'+r.t+' · '+r.v+' · '+r.f,i)));pos=0;render()
+}
+function image(r,f,b,title,col,other){
+ const rect=(b,color,dash='')=>b?'<rect x="'+b[0]+'" y="'+b[1]+'" width="'+(b[2]-b[0])+'" height="'+(b[3]-b[1])+'" fill="none" stroke="'+color+'" stroke-width="2.5" stroke-dasharray="'+dash+'"/>':'';
+ const k=r.v+'-'+f;
+ return '<figure><figcaption>'+title+' · frame '+f+'</figcaption><svg viewBox="0 0 720 480"><image width="720" height="480" href="'+pictures[k]+'"/>'+($('extra').checked?other.map(x=>rect(x,'white','6 4')).join(''):'')+($('boxes').checked?rect(b,col):'')+'</svg></figure>'
+}
+function draw(){
+ const r=list[pos];if(!r)return;
+ $('images').className='grid'+(r.seed==null?' single':'');
+ $('images').innerHTML=(r.seed!=null?image(r,r.seed,r.seedBox,'Manual anchor','#46ff9e',[]):'')+image(r,r.f,r.b,r.kind==='Propagated'?'SAM 2.1 Tiny':r.kind==='Manual'?'Manual key':'Original pipeline geometry',r.kind==='Manual'?'#46ff9e':r.kind==='Propagated'?'#41eaff':'#ffc34b',others);
+ for(const svg of $('images').querySelectorAll('svg'))svg.onclick=()=>{$('zoom').replaceChildren(svg.cloneNode(true));$('zoom').showModal()}
+}
+$('zoom').onclick=()=>$('zoom').close();
+function buttons(){
+ const r=list[pos];if(!r)return;
+ $('approve').disabled=!eligible||!$('identity').checked||!$('geometry').checked;
+ $('approve').textContent=$('full').checked?'Approve complete frame':'Approve box only';
+ $('decision').textContent=decisions[r.id]?.decision||'Pending';
+ $('total').textContent=Object.keys(decisions).length+' decisions';
+}
+function render(){
+ const r=list[pos];$('case').selectedIndex=pos;$('panel').hidden=!r;$('empty').hidden=!!r;
+ $('prev').disabled=pos===0;$('next').disabled=pos>=list.length-1;$('count').textContent=(r?pos+1:0)+' / '+list.length;
+ if(!r)return;
+ const k=r.v+'-'+r.f, more=checks[k]||[];
+ others=[...r.other.map(x=>x[2]),...more.map(x=>x[2])];
+ eligible=['Screened','Manual'].includes(group(r));
+ $('title').textContent=r.site+' · #'+r.t+' · '+r.clock.replace('T',' ')+' · '+r.light;
+ $('tag').textContent=r.status;
+ $('metrics').textContent=(r.kind==='Relabel'?r.orig+' → '+r.cls:r.kind==='Removal'?'Removed '+r.cls+' track':r.cls)+' · Median gray '+r.luma+(r.seed!=null?' · Flow IoU '+r.agreement.toFixed(2)+' · Reverse IoU '+(r.reverse==null?'untested':r.reverse.toFixed(2)):'')+' · '+(r.flags.join(' · ')||'No automatic difficulty flag');
+ $('warning').textContent=eligible?(others.length?'Possible missing labels. Check '+r.other.length+' other saved tracks and '+more.length+' extra detector suggestions. They can overlap. Complete-frame approval is blocked.':'No additional object flagged. Inspect the full image for missing objects before approving.'):(r.kind==='Removal'?'Confirm why this track was removed. Deletion alone does not establish background.':r.kind==='Relabel'?'Only the track class was corrected. Verify the box and class mapping before reuse.':'Excluded by the geometric or diversity checks.');
+ $('msg').textContent='';for(const c of ['identity','geometry','full']){$(c).checked=!!decisions[r.id]?.[c];$(c).disabled=!eligible||(c==='full'&&others.length>0)}
+ draw();buttons()
+}
+function decide(d){
+ const r=list[pos];if(!r)return;
+ if(d)decisions[r.id]={decision:d,video:r.v,track:r.t,frame:r.f,seed:r.seed,category:group(r),box:r.b,cls:r.cls,identity:$('identity').checked,geometry:$('geometry').checked,full:d==='Complete frame',time:new Date().toISOString()};
+ else delete decisions[r.id];
+ try{localStorage.setItem(storeKey,JSON.stringify(decisions));$('msg').textContent='Saved in this browser.'}catch{$('msg').textContent='Browser storage unavailable. Export before closing.'}
+ buttons()
+}
+$('approve').onclick=()=>decide($('full').checked?'Complete frame':'Box only');$('flag').onclick=()=>decide('Review');$('reject').onclick=()=>decide('Rejected');$('reset').onclick=()=>{decide(null);render()};
+$('export').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:storeKey,decisions},null,2)],{type:'application/json'}));a.download='cyclescope-decisions.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+for(const c of ['identity','geometry','full'])$(c).onchange=buttons;
+for(const c of ['boxes','extra'])$(c).onchange=draw;
+for(const c of ['kind','site','light'])$(c).onchange=filter;
+$('prev').onclick=()=>{pos--;render()};$('next').onclick=()=>{pos++;render()};$('case').onchange=e=>{pos=Number(e.target.value);render()};filter()
+</script></html>
